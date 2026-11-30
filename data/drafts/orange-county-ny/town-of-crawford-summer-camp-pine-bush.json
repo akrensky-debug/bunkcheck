@@ -1,0 +1,99 @@
+{
+  "slug": "town-of-crawford-summer-camp-pine-bush",
+  "name": "Town of Crawford Summer Camp",
+  "operator_name": "Town of Crawford Community Services",
+  "website_url": "https://www.townofcrawford.org/Community-Services/Summer-Camp",
+  "email": "communityservices2@townofcrawford.org",
+  "phone": "845-744-2029 ext. 1134",
+  "city": "Pine Bush",
+  "state": "NY",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "age_min": 4,
+  "age_max": 13,
+  "description_short": "Five week town day camp for ages 4 to 13 run by the Town of Crawford, open to residents and non-residents, with a 9 to 3 day or a 9 to 1 half day option.",
+  "price_min": 500,
+  "price_max": 550,
+  "price_per": "summer",
+  "meals_included": false,
+  "refund_policy_summary": "Fees are non-refundable. Late pickup costs $1 a minute per child after a 5 minute grace period.",
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Summer 2026 (five weeks)",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-31",
+      "price": 550,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Non-resident rate shown (first child, 6 hour day $550, 4 hour day $500; 2nd child $525 or $475; 3rd and more $500 or $450). Town of Crawford residents pay $425 (6 hour) or $375 (4 hour) for the first child, $400 or $350 for the second, $375 or $325 for the third and more. 10% off for children of active military. No camp Friday July 3. Four year olds must be entering kindergarten in September and show proof of a full time Pre-K program. Application deadline June 8, 2026 or when full. Campers bring lunch and snacks.",
+  "sources": [
+    {
+      "url": "https://www.townofcrawford.org/Community-Services/Summer-Camp",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "phone",
+        "city",
+        "state"
+      ],
+      "note": "Researched by Claude from this page. Town of Crawford Summer Camp page; links the 2026 camper registration packet. Contact Mary Licardi-DeVliegher, Community Services Director and Youth Coordinator, 845-744-2029 ext. 1134. The town offices are in Pine Bush."
+    },
+    {
+      "url": "https://www.townofcrawford.org/Portals/6/2026%20Summer%20Camper%20Registration%20Packet.pdf",
+      "checked": "2026-11-30",
+      "fields": [
+        "email",
+        "camp_type",
+        "primary_categories",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_min",
+        "price_max",
+        "price_per",
+        "meals_included",
+        "refund_policy_summary",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. 2026 Camper Registration Packet (PDF). Open to residents and non-residents, ages 4 to 13. Camp dates Monday June 29 to Friday July 31, 2026, no camp July 3; 9am to 3pm or 9am to 1pm. Non-refundable fees per camper for the five week program as in notes. Packets mailed to the Government Center, 121 State Rte. 302, Pine Bush, NY 12566 (an office, not where camp meets)."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.townofcrawford.org/Community-Services/Summer-Camp",
+      "kind": "html",
+      "title": "Summer Camp | Town of Crawford"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Where camp meets (street address and ZIP)",
+      "Activities",
+      "Extended care",
+      "2027 dates and prices",
+      "ACA accreditation"
+    ],
+    "low_confidence": [],
+    "errors": [
+      "missing required zip"
+    ],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://www.townofcrawford.org/Community-Services/Summer-Camp",
+      "changes": [
+        "New camp, researched from https://www.townofcrawford.org/Community-Services/Summer-Camp"
+      ],
+      "for_andrew": [
+        "Neither the camp page nor the packet says where camp meets (the pickup policy only says 'Park property'), so there is no street address or ZIP and the draft fails the required zip check. The town's parks are Crawford Town Park, 19 Red Mills Road, Pine Bush, and Bullville Park, 612 Lybolt Road; the packet goes to the Government Center at 121 State Rte. 302. Andrew to decide whether to ask the town or leave it.",
+        "Prices are per child for the whole five weeks, with sibling discounts; price_min and price_max are the non-resident first child half day and full day rates."
+      ]
+    }
+  }
+}
