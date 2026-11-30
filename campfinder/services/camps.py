@@ -115,6 +115,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         price_per_week=float(camp["price_per_week"]) if camp.get("price_per_week") else None,
         price_per=camp.get("price_per"),
         fees=camp.get("fees") or [],
+        price_on_request=camp.get("price_on_request") is True,
         deposit_required=camp.get("deposit_required"),
         financial_aid=camp.get("financial_aid") or False,
         extended_care=camp.get("extended_care") or False,
@@ -162,6 +163,8 @@ def build_trust_summary(
     ]
     missing_fields: list[str] = []
     for field in TRUST_IMPORTANT_FIELDS:
+        if field in ("price_min", "price_per_week") and camp.get("price_on_request") is True:
+            continue  # the camp's stated policy is rates on request, so the price isn't a gap in the listing
         if field == "sessions":
             if not has_sessions:
                 missing_fields.append("sessions")

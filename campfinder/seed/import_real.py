@@ -74,7 +74,7 @@ CAMP_FIELDS = (
     "price_min", "price_max", "price_per_week", "price_per",
     "extended_care", "transportation", "meals_included", "financial_aid",
     "refund_policy_summary", "special_needs_notes", "swim_waterfront_notes",
-    "aca_accredited", "aca_source_url", "season_year", "fees",
+    "aca_accredited", "aca_source_url", "season_year", "fees", "price_on_request",
 )
 REQUIRED = ("name", "website_url", "city", "state", "zip", "camp_type", "season_year")
 # Derived or bookkeeping fields that don't need their own source row.
@@ -134,6 +134,10 @@ def validate(records: list[tuple[str, dict[str, Any]]]) -> list[str]:
         for f in TRI_STATE:
             if c.get(f) not in (True, False, None):
                 err(f"{f} must be true, false or null")
+        if c.get("price_on_request") not in (True, None):
+            err("price_on_request must be true or left out")
+        elif c.get("price_on_request") and any(_is_filled(c.get(f)) for f in ("price_min", "price_max", "price_per_week")):
+            err("price_on_request is for a camp that posts no price; this one has a price")
         for i, fee in enumerate(c.get("fees") or []):
             if not isinstance(fee, dict) or set(fee) - FEE_KEYS:
                 err(f"fees[{i}] must be an object with {sorted(FEE_KEYS)}")
@@ -241,6 +245,7 @@ def build_rows(records: list[tuple[str, dict[str, Any]]]) -> tuple[list[dict], l
             "last_updated_date": max((s["checked"] for s in c.get("sources") or []), default=None),
             "is_active": True,
             "fees": c.get("fees") or [],
+            "price_on_request": bool(c.get("price_on_request")),
         })
         camps.append(row)
 
