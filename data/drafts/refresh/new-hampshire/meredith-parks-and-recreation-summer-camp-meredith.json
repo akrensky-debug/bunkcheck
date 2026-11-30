@@ -1,0 +1,110 @@
+{
+ "slug": "meredith-parks-and-recreation-summer-camp-meredith",
+ "name": "Meredith Parks and Recreation Summer Camp",
+ "operator_name": "Meredith Parks and Recreation Department",
+ "website_url": "https://www.meredithnh.gov",
+ "registration_url": "https://meredithnh.recdesk.com/Community/Home",
+ "email": "parksnrec@meredithnh.gov",
+ "phone": "603-279-8197",
+ "street_address": "One Circle Drive",
+ "city": "Meredith",
+ "state": "NH",
+ "zip": "03253",
+ "camp_type": "day",
+ "primary_categories": [
+  "general"
+ ],
+ "age_min": 5,
+ "grade_min": 0,
+ "grade_max": 8,
+ "description_short": "A town-run weekday day camp at the Meredith Community Center for kids entering grades K-8. Activities include games, arts and crafts, daily outside time, walks, baking and cooking, and field trips.",
+ "activities": [
+  "active and passive games",
+  "cooperative activities",
+  "arts and crafts",
+  "daily outside time",
+  "walks",
+  "baking/cooking",
+  "field trips"
+ ],
+ "price_per_week": 175,
+ "price_min": 88,
+ "price_max": 175,
+ "extended_care": true,
+ "refund_policy_summary": "Prices are weekly and there are no daily rates. You are not reimbursed for days your child is absent. If your child is signed up for a week with a field trip, you owe the field trip fee. Changing 3-day option days needs two weeks' written notice, or you are charged the full-week price.",
+ "special_needs_notes": "If your child gets extra help from staff at school, email Sarah (sperkins@meredithnh.gov) to set up a meeting about camp options for your child.",
+ "season_year": 2026,
+ "price_per": "week",
+ "sources": [
+  {
+   "url": "https://meredithnh.gov/DocumentCenter/View/1653/Summer-Camp-2026-NOTICE---Price-Increase-PDF?bidId=",
+   "checked": "2026-11-30",
+   "fields": [
+    "name",
+    "operator_name",
+    "website_url",
+    "email",
+    "phone",
+    "street_address",
+    "city",
+    "state",
+    "zip",
+    "camp_type",
+    "primary_categories",
+    "activities",
+    "age_min",
+    "grade_min",
+    "grade_max",
+    "description_short",
+    "price_min",
+    "price_max",
+    "price_per_week",
+    "price_per",
+    "extended_care",
+    "refund_policy_summary",
+    "special_needs_notes",
+    "fees"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew. Refreshed by Claude from this page on 2026-11-30. Prices are non-resident rates for one child"
+  },
+  {
+   "url": "https://www.meredithnh.gov/424/Registration",
+   "checked": "2026-11-13",
+   "fields": [
+    "registration_url"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+  }
+ ],
+ "fees": [
+  {
+   "name": "Early drop off",
+   "amount": 35,
+   "per": "week",
+   "required": false,
+   "note": "7:30 to 8:45 am, per family. Residents pay $25."
+  },
+  {
+   "name": "Late pick up",
+   "amount": 35,
+   "per": "week",
+   "required": false,
+   "note": "4:00 to 5:30 pm, per family. Residents pay $25."
+  }
+ ],
+ "notes": "Prices shown are non-resident rates for one child: $175 a week full day, $88 half day, $110 for the 3-day option. Meredith residents pay $125 full day, $63 half day and $80 for the 3-day option. Lower per-family rates apply for 2 or more children.",
+ "review": {
+  "status": "ready",
+  "first_pass": {
+   "by": "Claude",
+   "date": "2026-11-30",
+   "page_checked": "https://meredithnh.gov/DocumentCenter/View/1653/Summer-Camp-2026-NOTICE---Price-Increase-PDF?bidId=",
+   "changes": [
+    "Price per week $125 to $175 (one child full day non-resident; resident $125 now in notes)",
+    "Price min $63 to $88 (one child half day non-resident; resident $63 now in notes)",
+    "Price max stays $175; early drop off and late pick up fees were already non-resident ($35)"
+   ],
+   "for_andrew": []
+  }
+ }
+}

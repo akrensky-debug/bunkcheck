@@ -1,0 +1,130 @@
+{
+ "slug": "hockomock-ymca-camp-wiggi-franklin",
+ "name": "Camp Wiggi at the Franklin YMCA",
+ "operator_name": "Hockomock Area YMCA",
+ "website_url": "https://hockymca.org/camp/traditional/",
+ "registration_url": "https://hockymcafranklin.campbrainregistration.com/",
+ "street_address": "45 Forge Hill Road",
+ "city": "Franklin",
+ "state": "MA",
+ "zip": "02038",
+ "camp_type": "day",
+ "primary_categories": [
+  "general"
+ ],
+ "secondary_categories": [
+  "swimming",
+  "sports",
+  "arts"
+ ],
+ "activities": [
+  "swim lessons",
+  "field trips",
+  "arts",
+  "games"
+ ],
+ "age_min": 3,
+ "age_max": 12,
+ "grade_max": 6,
+ "description_short": "Traditional YMCA day camp at the Franklin Y for preschoolers and grades 1-6, with weekly swim lessons, themed weeks, and field trips.",
+ "price_per_week": 443,
+ "price_min": 404,
+ "price_max": 561,
+ "price_per": "week",
+ "extended_care": true,
+ "financial_aid": true,
+ "season_year": 2026,
+ "sources": [
+  {
+   "url": "https://hockymca.org/camp/franklin",
+   "checked": "2026-11-30",
+   "fields": [
+    "operator_name",
+    "registration_url",
+    "email"
+   ],
+   "note": "New franklin camps page; email from the camp director card ('Reach the camp team at frcamp@hockymca.org'). Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/camp/traditional/",
+   "checked": "2026-11-30",
+   "fields": [
+    "name",
+    "website_url",
+    "camp_type",
+    "primary_categories",
+    "secondary_categories",
+    "activities",
+    "age_max",
+    "grade_max",
+    "description_short",
+    "price_per_week",
+    "price_per"
+   ],
+   "note": "Grades 1 to 6; age_max derived from the top grade. Price per week is the 2026 non-member weekly rate $443 from the page's '2026 Rates' pop-up (#rates-franklin). Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/camp/junior-traditional/",
+   "checked": "2026-11-30",
+   "fields": [
+    "age_min",
+    "price_min",
+    "price_max"
+   ],
+   "note": "Junior camp ages 3 to 5. Price range is the 2026 non-member junior camp week, half day $404 to full day $561, from the '2026 Rates' pop-up. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/camp/pre-post-camp-add-on/",
+   "checked": "2026-11-30",
+   "fields": [
+    "extended_care"
+   ],
+   "note": "Pre Camp from 7 am and Post Camp 4 to 6 pm for full day campers at this branch. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/camp",
+   "checked": "2026-11-30",
+   "fields": [
+    "financial_aid"
+   ],
+   "note": "Camps overview FAQ links the Financial Assistance page. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/locations/franklin/",
+   "checked": "2026-11-30",
+   "fields": [
+    "street_address",
+    "city",
+    "state",
+    "zip",
+    "phone"
+   ],
+   "note": "Branch page address and phone. Refreshed by Claude from this page on 2026-11-30"
+  }
+ ],
+ "email": "frcamp@hockymca.org",
+ "phone": "508.528.8708",
+ "notes": "Member rates are lower (for example the school-age week is $352 for Y members in 2026). A $10 deposit per week holds a spot.",
+ "review": {
+  "status": "needs_andrew",
+  "first_pass": {
+   "by": "Claude",
+   "date": "2026-11-30",
+   "page_checked": "https://hockymca.org/camp/traditional/",
+   "changes": [
+    "Name 'Camp Wiggi (Bernon Family YMCA Day Camp)' to 'Camp Wiggi at the Franklin YMCA' (as the new traditional camps page heads its section)",
+    "Website https://www.hockymca.org/camp/options/core-day-camp-franklin/ to https://hockymca.org/camp/traditional/ (old page now redirects to the franklin camps page)",
+    "Description: dropped 'for grades 2-6' after field trips; the new page says field trips are for grades 2 to 5 in its shared intro",
+    "Removed 12 2026 weekly sessions: the old program page redirects and the new pages give only 2027 weeks (June 14 to September 4, 2027) with 2026 rates",
+    "Removed meals_included (campers bring lunch): no new page says so, and the old camp info page redirects to the camps overview",
+    "Removed contact Monica Schmidt (monicas@hockymca.org): no new page shows her",
+    "Sources moved from the old www.hockymca.org camp, options, camp-info and camp-leadership pages (all now redirect) to the new hockymca.org pages",
+    "Prices unchanged; they are the 2026 non-member rates the new pages still print under '2026 Rates'"
+   ],
+   "for_andrew": [
+    "The new pages already list 2027 weeks (June 14 to September 4, 2027) but only 2026 rates; this listing stays on 2026 rates with no sessions until 2027 rates are posted.",
+    "The 2027 Camp FAQs PDF and the parent handbooks are on hockymca.wpenginepowered.com, which refused our fetch (403)."
+   ]
+  }
+ }
+}
