@@ -1,0 +1,119 @@
+{
+  "slug": "frozen-ropes-chester-summer-camp-chester",
+  "name": "Frozen Ropes Chester Summer Camp",
+  "operator_name": "Frozen Ropes Chester",
+  "website_url": "https://www.frozenropes.com/chester/camps/",
+  "registration_url": "https://apps.daysmartrecreation.com/dash/x/#/online/frozenropeschester/programs/7/level?&facility_ids=1",
+  "email": "chester@frozenropes.com",
+  "phone": "845-469-9507",
+  "street_address": "24 Old Black Meadow Rd.",
+  "city": "Chester",
+  "state": "NY",
+  "zip": "10918",
+  "camp_type": "day",
+  "primary_categories": [
+    "sports"
+  ],
+  "secondary_categories": [],
+  "activities": [
+    "baseball",
+    "softball",
+    "soccer",
+    "basketball",
+    "cooperative games",
+    "water slide",
+    "fitness trail"
+  ],
+  "age_min": 5,
+  "age_max": 17,
+  "description_short": "Sports day camp at The Rock Sports Park in Chester, home of the Frozen Ropes training center, with an All Sport camp for ages 5 to 13 (baseball, softball, soccer, basketball and games) and instructional baseball and softball camps for 7 to 12. Full day campers cool off on a giant water slide; a 15,000 square foot field house is used on hot or rainy days.",
+  "indoor_outdoor": "both",
+  "fees": [
+    {
+      "name": "Early drop off (from 7:30 am)",
+      "amount": 10,
+      "per": "day",
+      "required": false
+    },
+    {
+      "name": "Late pick up (3 to 5 pm, full day campers)",
+      "amount": 15,
+      "per": "day",
+      "required": false
+    }
+  ],
+  "extended_care": true,
+  "meals_included": false,
+  "refund_policy_summary": "Payment in full at registration. Refunds only for medical reasons with a doctor's note; a $20 surcharge per camp for changes after registering.",
+  "season_year": 2026,
+  "notes": "2026 camp began Monday, June 29; full day 9 am to 3 pm, half day 9 am to noon. Baseball tournament camp weeks for ages 7 to 14 and a senior baseball tournament week August 10 to 14 for ages 13 to 17 (full week, full day only). Lunch and snacks can be bought at the cafe or brought from home. Member rates apply to Frozen Ropes members. Tuition is shown only in the online registration system, which listed no programs when checked.",
+  "sources": [
+    {
+      "url": "https://www.frozenropes.com/chester/camps/",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. Camps page: 2026 Summer Camps, registration link, parent handbook; 24 Old Black Meadow Rd. Chester, NY 10918, 845-469-9507."
+    },
+    {
+      "url": "https://www.frozenropes.com/chester/wp-content/uploads/sites/6/2026/01/2026-Summer-Camp-Parent-Handbook.docx-compressed.pdf",
+      "checked": "2026-11-30",
+      "fields": [
+        "email",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "indoor_outdoor",
+        "fees",
+        "extended_care",
+        "meals_included",
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page. 2026 Summer Camp Parent Handbook: camp options and ages, start date June 29, 2026, hours, early drop off $10 a day and late pick up $15 a day, cafe lunch or bring your own, refund policy, member rates mentioned. Indoor and outdoor from the fields and field house description."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.frozenropes.com/chester/camps/",
+      "kind": "html",
+      "title": "Summer Camp – Frozen Ropes Chester, NY"
+    },
+    "warnings": [],
+    "unknowns": [
+      "tuition",
+      "weekly session dates",
+      "end of season",
+      "financial_aid",
+      "transportation"
+    ],
+    "low_confidence": [],
+    "errors": [
+      "city 'Chester', NY is not in cities.py"
+    ],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://www.frozenropes.com/chester/camps/",
+      "changes": [
+        "New camp, researched from https://www.frozenropes.com/chester/camps/"
+      ],
+      "for_andrew": [
+        "No tuition or week list is posted: the handbook gives only the June 29 start, and the registration system (DaySmart) showed no programs when checked. List it with no price or sessions, or wait for 2027?",
+        "The handbook says member rates exist, so the non member rate will be the one to show once found."
+      ]
+    }
+  }
+}
