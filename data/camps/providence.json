@@ -1,6 +1,6 @@
 {
   "metro": "Providence, RI",
-  "checked": "2026-11-25",
+  "checked": "2026-11-30",
   "notes": "Real listings from each camp's own website. Unverified until a camp confirms. Edit here and re-run: python -m campfinder.seed.import_real --check",
   "camps": [
     {
@@ -3180,7 +3180,7 @@
           "name": "Week 2",
           "start_date": "2026-06-22",
           "end_date": "2026-06-26",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         },
         {
@@ -3194,49 +3194,49 @@
           "name": "Week 4",
           "start_date": "2026-07-06",
           "end_date": "2026-07-10",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         },
         {
           "name": "Week 5",
           "start_date": "2026-07-13",
           "end_date": "2026-07-17",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         },
         {
           "name": "Week 6",
           "start_date": "2026-07-20",
           "end_date": "2026-07-24",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         },
         {
           "name": "Week 7",
           "start_date": "2026-07-27",
           "end_date": "2026-07-31",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         },
         {
           "name": "Week 8",
           "start_date": "2026-08-03",
           "end_date": "2026-08-07",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         },
         {
           "name": "Week 9",
           "start_date": "2026-08-10",
           "end_date": "2026-08-14",
-          "price": null,
+          "price": 550,
           "availability": "unknown"
         }
       ],
       "sources": [
         {
           "url": "https://www.rockyhill.org/summer/",
-          "checked": "2026-10-02",
+          "checked": "2026-11-30",
           "fields": [
             "website_url",
             "name",
@@ -3260,11 +3260,19 @@
             "meals_included",
             "refund_policy_summary",
             "swim_waterfront_notes",
-            "sessions"
+            "sessions",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per"
           ],
-          "note": "Full Day Camp ages 3-15. Weeks from the page's weekly-theme list (June 15-August 14); the camps-by-date list also shows an Aug 17-20 week, not included. Prices omitted: page lists both $550/week and $335/week for full-day camp. Early Bird 7:45-9:00 and After Camp 3:30-5:00. Full-day campers bring lunch."
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
-      ]
+      ],
+      "price_per_week": 550,
+      "price_min": 550,
+      "price_max": 550,
+      "price_per": "week"
     },
     {
       "slug": "roger-williams-park-zoo-zoocamp",
@@ -10335,14 +10343,14 @@
         "Tennis"
       ],
       "price_per_week": 600,
-      "price_min": 450,
+      "price_min": 600,
       "price_max": 600,
       "season_year": 2026,
       "price_per": "week",
       "sources": [
         {
           "url": "https://www.tennisfame.com/club/junior",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "name",
             "operator_name",
@@ -10365,10 +10373,11 @@
             "price_per_week",
             "price_per"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-12, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
       ],
-      "registration_url": "https://tennisfame.wufoo.com/forms/2026-hall-of-fame-summer-tennis-camp/"
+      "registration_url": "https://tennisfame.wufoo.com/forms/2026-hall-of-fame-summer-tennis-camp/",
+      "notes": "Price shown is the non-member rate of $600 a week; members pay $450 a week. A junior summer membership costs $200."
     },
     {
       "slug": "jamestown-sea-adventure-camp-jamestown",
