@@ -1,0 +1,124 @@
+{
+  "slug": "walden-summer-day-camp-walden",
+  "name": "Walden Summer Day Camp",
+  "operator_name": "Village of Walden Recreation & Parks Department",
+  "website_url": "https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070",
+  "phone": "845-778-2177 ext 1527",
+  "street_address": "97 Sherman Avenue",
+  "city": "Walden",
+  "state": "NY",
+  "zip": "12586",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "sports",
+    "swimming",
+    "arts",
+    "nature"
+  ],
+  "activities": [
+    "athletic games",
+    "swimming",
+    "arts and crafts",
+    "nature walks",
+    "team building"
+  ],
+  "age_min": 5,
+  "age_max": 13,
+  "description_short": "Village run day camp for ages 5 to 13 at James W. Olley Community Park in Walden, with games, swimming, crafts, nature walks and team building, as a half day (9 to 1) or full day (9 to 5).",
+  "price_min": 150,
+  "price_max": 450,
+  "price_per": "summer",
+  "fees": [
+    {
+      "name": "Early drop off from 7:45am",
+      "amount": 25,
+      "per": "week",
+      "required": false,
+      "note": "Or $150 for the full six weeks."
+    }
+  ],
+  "extended_care": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Summer 2026",
+      "start_date": "2026-07-06",
+      "end_date": "2026-08-13",
+      "price": 450,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Non-Town resident rate shown: half day $150, full day $450 for the summer. Village residents pay $100 half day or $375 full day; Town of Montgomery residents $125 or $425. Family picnic August 14 at 5pm. An online registration fee applies (amount not shown). Immunization forms are due before the first day.",
+  "sources": [
+    {
+      "url": "https://waldenrecreation.sportngin.com/",
+      "checked": "2026-11-30",
+      "fields": [
+        "operator_name",
+        "phone"
+      ],
+      "note": "Researched by Claude from this page. Village of Walden Recreation home page: Recreation & Parks Department, 1 Municipal Square, Walden, NY 12586, phone (845)778-2177 ext 1527."
+    },
+    {
+      "url": "https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "website_url",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "extended_care",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Summer Camp tab. Registration 'Village of Walden Summer Camp 2026' (now closed). Ages 5 to 13, James W. Olley Community Park, 97 Sherman Avenue, Walden, NY 12586, Monday to Friday July 6 to August 13. Half day 9am to 1pm $100 village / $125 town / $150 non-town; full day 9am to 5pm $375 / $425 / $450. Early drop off 7:45am $25 per week or $150 for six weeks. The year comes from the registration name; the text itself gives no year."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070",
+      "kind": "html",
+      "title": "Village Of Walden Recreation: Summer Camp"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Online registration fee amount",
+      "Lunch",
+      "2027 dates and prices",
+      "ACA accreditation"
+    ],
+    "low_confidence": [
+      "season_year: the 2026 year is in the registration name, not in the camp text"
+    ],
+    "errors": [
+      "city 'Walden', NY is not in cities.py"
+    ],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070",
+      "changes": [
+        "New camp, researched from https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070"
+      ],
+      "for_andrew": [
+        "The page says the camp is 'open to all Town of Montgomery residents' but also posts a Non-Town Resident rate. Recorded the non-town rate as the price per the 22 November rule; Andrew to decide whether non-residents can actually enroll and how the description should say it."
+      ]
+    }
+  }
+}
