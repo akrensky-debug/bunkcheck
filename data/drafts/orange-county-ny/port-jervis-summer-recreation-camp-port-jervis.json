@@ -101,15 +101,14 @@
       "Weather or field trip extras"
     ],
     "low_confidence": [],
-    "errors": [
-      "city 'Port Jervis', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://www.portjervisny.gov/195/Parks-and-Recreation",
       "changes": [
-        "New camp, researched from https://www.portjervisny.gov/195/Parks-and-Recreation"
+        "New camp, researched from https://www.portjervisny.gov/195/Parks-and-Recreation",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": [
         "This is a free supervised summer recreation program at two city sites rather than an enrolled camp: it uses a permission form, no registration fee, and the schedule reads like drop in hours. Andrew to decide whether it belongs in Bunkcheck as a camp.",

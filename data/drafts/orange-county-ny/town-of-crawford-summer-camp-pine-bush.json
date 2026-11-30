@@ -81,15 +81,15 @@
     ],
     "low_confidence": [],
     "errors": [
-      "missing required zip",
-      "city 'Pine Bush', NY is not in cities.py"
+      "missing required zip"
     ],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://www.townofcrawford.org/Community-Services/Summer-Camp",
       "changes": [
-        "New camp, researched from https://www.townofcrawford.org/Community-Services/Summer-Camp"
+        "New camp, researched from https://www.townofcrawford.org/Community-Services/Summer-Camp",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": [
         "Neither the camp page nor the packet says where camp meets (the pickup policy only says 'Park property'), so there is no street address or ZIP and the draft fails the required zip check. The town's parks are Crawford Town Park, 19 Red Mills Road, Pine Bush, and Bullville Park, 612 Lybolt Road; the packet goes to the Government Center at 121 State Rte. 302. Andrew to decide whether to ask the town or leave it.",

@@ -167,9 +167,7 @@
     "low_confidence": [
       "fees"
     ],
-    "errors": [
-      "city 'Otisville', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
@@ -177,7 +175,8 @@
       "changes": [
         "New camp, researched from https://cceorangecounty.org/4-h-camp-clover",
         "ZIP 10963 looked up from the camp's street address with the Census geocoder (ZIP lookups allowed by Andrew, 22 November).",
-        "Dropped the $50 deposit from fees: the page doesn't say whether it goes toward tuition (deposit rule)."
+        "Dropped the $50 deposit from fees: the page doesn't say whether it goes toward tuition (deposit rule).",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": []
     }

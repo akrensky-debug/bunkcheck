@@ -192,15 +192,14 @@
     "low_confidence": [
       "street_address"
     ],
-    "errors": [
-      "city 'Middletown', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://middletownymca.org/summer-squad/",
       "changes": [
-        "New camp, researched from https://middletownymca.org/summer-squad/"
+        "New camp, researched from https://middletownymca.org/summer-squad/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": [
         "The Summer Squad page says 'Location: 6 Liberty St', but the Y's summer camps page and the 2026 flyer both put Summer Squad at 81 Highland Avenue and Camp Funshine at 6 Liberty Street. I used 81 Highland Avenue. Agree?"

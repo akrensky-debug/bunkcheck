@@ -157,15 +157,14 @@
       "Financial aid"
     ],
     "low_confidence": [],
-    "errors": [
-      "city 'Goshen', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://www.kennetts.com/summer-camp/",
       "changes": [
-        "New camp, researched from https://www.kennetts.com/summer-camp/"
+        "New camp, researched from https://www.kennetts.com/summer-camp/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": []
     }

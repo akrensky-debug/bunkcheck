@@ -82,15 +82,14 @@
       "Refund policy"
     ],
     "low_confidence": [],
-    "errors": [
-      "city 'Middletown', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://12throck.org/archery/",
       "changes": [
-        "New camp, researched from https://12throck.org/archery/"
+        "New camp, researched from https://12throck.org/archery/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": []
     }

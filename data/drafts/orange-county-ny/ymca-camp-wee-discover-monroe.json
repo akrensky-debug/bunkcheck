@@ -184,15 +184,14 @@
     "low_confidence": [
       "phone: the flyer gives 845-395-1013 and the web page gives 845-915-5341 for the same director"
     ],
-    "errors": [
-      "city 'Monroe', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://middletownymca.org/camp-wee-discover/",
       "changes": [
-        "New camp, researched from https://middletownymca.org/camp-wee-discover/"
+        "New camp, researched from https://middletownymca.org/camp-wee-discover/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": []
     }

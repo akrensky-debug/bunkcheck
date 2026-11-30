@@ -106,15 +106,14 @@
     "low_confidence": [
       "season_year: the 2026 year is in the registration name, not in the camp text"
     ],
-    "errors": [
-      "city 'Walden', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070",
       "changes": [
-        "New camp, researched from https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070"
+        "New camp, researched from https://waldenrecreation.sportngin.com/layout_container/show_layout_tab?layout_container_id=88333105&page_node_id=6951563&tab_element_id=270070",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": [
         "The page says the camp is 'open to all Town of Montgomery residents' but also posts a Non-Town Resident rate. Recorded the non-town rate as the price per the 22 November rule; Andrew to decide whether non-residents can actually enroll and how the description should say it."

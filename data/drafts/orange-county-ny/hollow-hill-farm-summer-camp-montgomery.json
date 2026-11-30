@@ -150,16 +150,15 @@
       "2027 dates"
     ],
     "low_confidence": [],
-    "errors": [
-      "city 'Montgomery', NY is not in cities.py"
-    ],
+    "errors": [],
     "first_pass": {
       "by": "Claude",
       "date": "2026-11-30",
       "page_checked": "https://www.hollowhillfarmllc.com/summer-camp",
       "changes": [
         "New camp, researched from https://www.hollowhillfarmllc.com/summer-camp",
-        "ZIP 12549 looked up from the camp's street address with the Census geocoder (ZIP lookups allowed by Andrew, 22 November)."
+        "ZIP 12549 looked up from the camp's street address with the Census geocoder (ZIP lookups allowed by Andrew, 22 November).",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
       ],
       "for_andrew": [
         "The beginner and mini session prices are only on the JotForm registration forms, which need a browser our fetcher couldn't run. Only the $525 advanced week price is posted. List without the beginner price?"
