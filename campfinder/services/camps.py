@@ -163,6 +163,8 @@ def build_trust_summary(
     ]
     missing_fields: list[str] = []
     for field in TRUST_IMPORTANT_FIELDS:
+        if field in ("price_min", "price_per_week") and camp.get("price_on_request") is True:
+            continue  # the camp's stated policy is rates on request, so the price isn't a gap in the listing
         if field == "sessions":
             if not has_sessions:
                 missing_fields.append("sessions")

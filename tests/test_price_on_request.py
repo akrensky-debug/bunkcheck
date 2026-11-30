@@ -44,3 +44,11 @@ def test_rows_default_to_false() -> None:
 def test_on_request_is_not_called_last_seasons_price() -> None:
     cards = [{"last_season": True, "price_label": ON_REQUEST, "weekly_price": None}]
     assert search_note(cards, None) is None
+
+
+def test_trust_summary_does_not_call_an_on_request_price_missing() -> None:
+    from campfinder.services.camps import build_trust_summary
+    asked = build_trust_summary({"price_on_request": True}, [], False)
+    plain = build_trust_summary({}, [], False)
+    assert "price_min" not in asked.fields_missing and "price_per_week" not in asked.fields_missing
+    assert "price_min" in plain.fields_missing
