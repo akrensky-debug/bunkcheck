@@ -1,0 +1,130 @@
+{
+  "slug": "black-ridge-farm-horse-camp-middletown",
+  "name": "Black Ridge Farm Horse Camp",
+  "operator_name": "Black Ridge Farm Inc.",
+  "website_url": "http://www.blackridgefarm.com/camp-programs.html",
+  "email": "blackridgefarm2@gmail.com",
+  "phone": "845-741-3248",
+  "street_address": "324 Toad Pasture Road",
+  "city": "Middletown",
+  "state": "NY",
+  "zip": "10940",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "outdoor"
+  ],
+  "secondary_categories": [
+    "nature",
+    "arts"
+  ],
+  "activities": [
+    "daily riding lessons",
+    "horsemanship",
+    "grooming",
+    "saddling",
+    "stable safety",
+    "games",
+    "arts and crafts",
+    "water games"
+  ],
+  "description_short": "Full day drop off horse camp at a Middletown riding farm for all ages and levels, with a riding lesson every day in indoor or outdoor arenas plus horsemanship, grooming, games and crafts. Advanced riders also cover basic farrier and vet care, training and show management.",
+  "indoor_outdoor": "both",
+  "meals_included": false,
+  "season_year": 2027,
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2027-07-19",
+      "end_date": "2027-07-23",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2",
+      "start_date": "2027-07-26",
+      "end_date": "2027-07-30",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 3",
+      "start_date": "2027-08-09",
+      "end_date": "2027-08-13",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 4",
+      "start_date": "2027-08-16",
+      "end_date": "2027-08-20",
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Campers ride every day, rain or shine, and bring lunch, riding boots, long pants, a water bottle, sunscreen and a swimsuit on water game days. Also runs winter break (December 28 to 30) and spring break 2027 (March 29 to 31) camps. Price, ages and hours are not on the page; the 2026 to 2027 application is a Word file.",
+  "sources": [
+    {
+      "url": "http://www.blackridgefarm.com/camp-programs.html",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "website_url",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "description_short",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Camp Programs page: full day drop off camp for all ages and levels, daily riding lessons; summer camp dates 2027, four weeks."
+    },
+    {
+      "url": "http://www.blackridgefarm.com/contact.html",
+      "checked": "2026-11-30",
+      "fields": [
+        "operator_name",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. Contact page: Black Ridge Farm Inc., 324 Toad Pasture Rd., Middletown NY 10940, 845-741-3248."
+    },
+    {
+      "url": "https://nebula.wsimg.com/3c88ecdcfac32cfdd2d79f4b7ebcdd27?AccessKeyId=EC73A5863C3D1E21B980&disposition=0&alloworigin=1",
+      "checked": "2026-11-30",
+      "fields": [
+        "indoor_outdoor",
+        "meals_included"
+      ],
+      "note": "Researched by Claude from this page. Camp Information and Equipment List (PDF linked from the camp page): indoor and outdoor arenas, campers bring lunch."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "http://www.blackridgefarm.com/camp-programs.html",
+      "kind": "html",
+      "title": "Boarding at Black Ridge Farm"
+    },
+    "warnings": [],
+    "unknowns": [
+      "price",
+      "ages",
+      "daily hours",
+      "financial_aid"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "http://www.blackridgefarm.com/camp-programs.html",
+      "changes": [
+        "New camp, researched from http://www.blackridgefarm.com/camp-programs.html",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
+      ],
+      "for_andrew": [
+        "No price, ages or hours on the page. They may be in the 2026 to 2027 camp application, a Word file our fetcher can't read. List with 2027 dates and no price, or ask the farm?"
+      ]
+    }
+  }
+}

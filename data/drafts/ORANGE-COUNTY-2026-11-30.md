@@ -1,0 +1,48 @@
+# Orange County, NY: first camps, 30 November 2026
+
+A discovery pass found 47 camps in Orange County: town and village recreation, the YMCA of Middletown's five camps, nature centers, farms and stables, arts and sports. Four sites refused the fetcher (Village of Warwick rec, Town of Wallkill day camp, Monroe-Woodbury enrichment, Minisink Valley sports) and one is for a club's members only, so 42 were researched from each camp's own pages. That gave 33 drafts; the rest have no 2026 or 2027 season posted (Camp Olmsted, Camp Warwick, Goshen rec, Brandwein, Mount Saint Mary sports camps and others) or aren't camps (Pine Bush's credit courses).
+
+Prices are the non-resident or non-member rate, with the other rate in notes. Towns were added to cities.py from the Census 2024 Gazetteer; New Hampton, a hamlet, uses its ZIP code centroid.
+
+## Ready (19)
+
+- [12th Rock Archery Camp](orange-county-ny/12th-rock-archery-camp-middletown.json), Middletown, 2027
+- [4-H Camp Clover](orange-county-ny/4-h-camp-clover-otisville.json), Otisville, 2026
+- [Ballet & Performance Camp](orange-county-ny/ballet-and-performance-camp-cornwall.json), Cornwall, 2026
+- [Bill Pilat's The Goalie School in New York For Boys](orange-county-ny/bill-pilats-the-goalie-school-for-boys-newburgh.json), Newburgh, 2027
+- [Blooming Grove Rec Summer Camp](orange-county-ny/blooming-grove-rec-summer-camp-salisbury-mills.json), Salisbury Mills, 2026
+- [Braeside Camp](orange-county-ny/braeside-camp-middletown.json), Middletown, 2026
+- [Camp Invention at Chester Elementary School](orange-county-ny/camp-invention-chester-elementary-chester.json), Chester, 2026
+- [Camp Sportsplex](orange-county-ny/camp-sportsplex-new-windsor.json), New Windsor, 2026
+- [Greystone Stables Summer Day Camp](orange-county-ny/greystone-stables-summer-camp-new-hampton.json), New Hampton, 2026
+- [Hudson Highlands Nature Center Summer Camp (Cornwall Campus)](orange-county-ny/hudson-highlands-nature-center-summer-camp-cornwall.json), Cornwall, 2026
+- [Hudson Highlands Nature Center Warwick Summer Camp](orange-county-ny/hudson-highlands-nature-center-warwick-summer-camp-warwick.json), Warwick, 2026
+- [Kennett's Summer Gym Camp](orange-county-ny/kennetts-summer-gym-camp-goshen.json), Goshen, 2026
+- [Newburgh Creates Summer Camps](orange-county-ny/newburgh-creates-summer-camps-newburgh.json), Newburgh, 2026
+- [Summer Knights STEAM Camp](orange-county-ny/summer-knights-steam-camp-newburgh.json), Newburgh, 2026
+- [Summer Adventures at Winslow](orange-county-ny/winslow-summer-adventures-warwick.json), Warwick, 2026
+- [Camp Discovery](orange-county-ny/ymca-camp-discovery-harriman.json), Harriman, 2026
+- [Camp Funshine](orange-county-ny/ymca-camp-funshine-middletown.json), Middletown, 2026
+- [YMCA Camp Robbins](orange-county-ny/ymca-camp-robbins-walden.json), Walden, 2026
+- [YMCA Camp Wee Discover](orange-county-ny/ymca-camp-wee-discover-monroe.json), Monroe, 2026
+
+## Needs Andrew (14)
+
+- **[Black Ridge Farm Horse Camp](orange-county-ny/black-ridge-farm-horse-camp-middletown.json)**, Middletown: No price, ages or hours on the page. They may be in the 2026 to 2027 camp application, a Word file our fetcher can't read. List with 2027 dates and no price, or ask the farm?
+- **[Frozen Ropes Chester Summer Camp](orange-county-ny/frozen-ropes-chester-summer-camp-chester.json)**, Chester: No tuition or week list is posted: the handbook gives only the June 29 start, and the registration system (DaySmart) showed no programs when checked. List it with no price or sessions, or wait for 2027? The handbook says member rates exist, so the non member rate will be the one to show once found.
+- **[Gardnertown Farm Summer Camp](orange-county-ny/gardnertown-farm-summer-camp-newburgh.json)**, Newburgh: The page prints Session 2 as July 5 to July 16, which overlaps Session 1 (June 28 to July 9). Recorded as printed; it may be a typo for July 12 to 23. Andrew to decide whether to ask the farm. Whether the $100 non-refundable deposit is part of the $650 or extra is not stated, so it is in notes and the refund summary, not in fees.
+- **[Hollow Hill Farm Summer Camp](orange-county-ny/hollow-hill-farm-summer-camp-montgomery.json)**, Montgomery: The beginner and mini session prices are only on the JotForm registration forms, which need a browser our fetcher couldn't run. Only the $525 advanced week price is posted. List without the beginner price?
+- **[Kids Summer Art Camp (Warwick NY)](orange-county-ny/mosaic-art-studio-kids-summer-art-camp-warwick.json)**, Warwick: The page gives no street address ('full address details are sent in your booking confirmation'), so there is no ZIP and the draft fails the zip check. The Warwick workshops page doesn't print one either. Andrew to decide whether to ask the studio or drop it. This is a national studio chain's templated page (business address in Voorhees, NJ) with a countdown discount. Andrew may want to confirm the Warwick camp is real before listing it. The candidate list quoted $256 a week; that was the 20% sale price. Recorded the listed $320.
+- **[Northern Summer Camp](orange-county-ny/northern-summer-camp-middletown.json)**, Middletown: Recorded as a day camp with optional boarding ($1,950 on top of tuition). Andrew to decide whether it should show as sleepaway too; the schema takes one camp_type. The camp seems aimed partly at international boarders (English Fluency track, strict dress code, no phones). Worth a look before listing.
+- **[Port Jervis Summer Recreation Camp](orange-county-ny/port-jervis-summer-recreation-camp-port-jervis.json)**, Port Jervis: This is a free supervised summer recreation program at two city sites rather than an enrolled camp: it uses a permission form, no registration fee, and the schedule reads like drop in hours. Andrew to decide whether it belongs in Bunkcheck as a camp. Two sites share dates and ages, so it is one listing with the Youth Center as the address and Church Street Playground in notes. meals_included is true because the city delivers a free lunch to both sites July 6 to Aug 6, funded by the state for Port Jervis youth; it is not a camp meal plan.
+- **[Ritz Kidz Circus](orange-county-ny/ritz-kidz-circus-newburgh.json)**, Newburgh: The page gives no address for the program itself, so the ZIP 12550 comes from Safe Harbors' office address in the footer (all of the City of Newburgh is 12550). OK to list with no street address? It's free and capped at 25 to 30 youth, described as for Newburgh area youth, with no application or registration link on the page. List it as is?
+- **[Town of Crawford Summer Camp](orange-county-ny/town-of-crawford-summer-camp-pine-bush.json)**, Pine Bush: Neither the camp page nor the packet says where camp meets (the pickup policy only says 'Park property'), so there is no street address or ZIP and the draft fails the required zip check. The town's parks are Crawford Town Park, 19 Red Mills Road, Pine Bush, and Bullville Park, 612 Lybolt Road; the packet goes to the Government Center at 121 State Rte. 302. Andrew to decide whether to ask the town or leave it. Prices are per child for the whole five weeks, with sibling discounts; price_min and price_max are the non-resident first child half day and full day rates.
+- **[Village of Florida Summer Recreation](orange-county-ny/village-of-florida-summer-recreation-florida.json)**, Florida: Residents only: open just to Florida Union Free School District children, and no fee is posted. List it with no price, or leave it out?
+- **[Village of Montgomery Summer Camp](orange-county-ny/village-of-montgomery-summer-camp-montgomery.json)**, Montgomery: The page does not say where camp meets, so there is no street address or ZIP and the draft fails the zip check. Registration was held at the Recreation Center, 60 Bachelor Street, Montgomery, NY 12549. Andrew to decide whether to use it as the camp location. The page's fee table came through out of order: '$485' printed before the 1 week line and the 3 weeks line had no amount next to it. $485 for three weeks fits the steps between the other rates, but it is in notes only, not in a field. Sessions 2 to 6 run Tuesday to Friday as printed (e.g. Jul 07 to Jul 10). Kept as printed.
+- **[Walden Summer Day Camp](orange-county-ny/walden-summer-day-camp-walden.json)**, Walden: The page says the camp is 'open to all Town of Montgomery residents' but also posts a Non-Town Resident rate. Recorded the non-town rate as the price per the 22 November rule; Andrew to decide whether non-residents can actually enroll and how the description should say it.
+- **[Warwick Center for the Performing Arts Summer Camps](orange-county-ny/warwick-center-for-the-performing-arts-summer-camps-warwick.json)**, Warwick: The candidate was the Improvisation & Choreography Camp, but the same page lists ten other 2026 camps at the same studio, so this is one listing for all of them (all part day, 1 to 4.5 hours). Fine as one listing, or list only the camps of 4 hours or more? Youngest option is a Monday, Wednesday, Friday class for ages 2.5 to 4; I set age_min to 4 since age fields are whole years and that option runs 75 minutes.
+- **[YMCA Summer Squad](orange-county-ny/ymca-summer-squad-middletown.json)**, Middletown: The Summer Squad page says 'Location: 6 Liberty St', but the Y's summer camps page and the 2026 flyer both put Summer Squad at 81 Highland Avenue and Camp Funshine at 6 Liberty Street. I used 81 Highland Avenue. Agree?
+
+## Still to find
+
+About fifteen town recreation departments had no 2026 or 2027 camp page the fetcher could read (both Newburghs, Middletown, New Windsor, Chester, Monroe, Warwick, Montgomery, Highland Falls, Tuxedo, Woodbury and others). Worth another pass in the spring.

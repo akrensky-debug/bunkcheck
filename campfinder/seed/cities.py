@@ -734,8 +734,27 @@ CITY_COORDS: dict[tuple[str, str], tuple[float, float]] = {
     ("west haverstraw", "NY"): (41.2063, -73.9868),
     ("west nyack", "NY"): (41.0911, -73.9688),
     # Hamlets the Census lists as no place: the centroid of their ZIP code (ZCTA, 2024 Gazetteer).
+    ("new hampton", "NY"): (41.3793, -74.4238),
     ("bear mountain", "NY"): (41.3084, -73.996),
     ("southfields", "NY"): (41.257, -74.1677),
+    # Towns added for camp listings, 27 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions, then places for New York and New Jersey villages).
+    ("chester", "NY"): (41.3303, -74.277),
+    ("cornwall", "NY"): (41.4142, -74.0613),
+    ("florida", "NY"): (41.3306, -74.3542),  # Florida village, Orange County (2024 Gazetteer places)
+    ("goshen", "NY"): (41.3812, -74.3525),
+    ("harriman", "NY"): (41.3091, -74.1441),
+    ("middletown", "NY"): (41.4449, -74.4236),  # Middletown city, Orange County (2024 Gazetteer places)
+    ("monroe", "NY"): (41.3041, -74.1952),
+    ("montgomery", "NY"): (41.5397, -74.21),
+    ("new windsor", "NY"): (41.4746, -74.1109),
+    ("newburgh", "NY"): (41.5032, -74.0196),
+    ("otisville", "NY"): (41.4714, -74.5397),
+    ("pine bush", "NY"): (41.6095, -74.2965),
+    ("port jervis", "NY"): (41.378, -74.6908),
+    ("salisbury mills", "NY"): (41.4323, -74.1063),
+    ("walden", "NY"): (41.56, -74.1882),
+    ("warwick", "NY"): (41.2598, -74.361),
 }
 
 

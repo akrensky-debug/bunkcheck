@@ -1,0 +1,96 @@
+{
+  "slug": "summer-knights-steam-camp-newburgh",
+  "name": "Summer Knights STEAM Camp",
+  "operator_name": "Mount Saint Mary College",
+  "website_url": "https://www.msmc.edu/summer-camps/",
+  "street_address": "330 Powell Ave.",
+  "city": "Newburgh",
+  "state": "NY",
+  "zip": "12550",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "STEM",
+    "academic"
+  ],
+  "secondary_categories": [
+    "arts",
+    "technology"
+  ],
+  "activities": [
+    "code breaking",
+    "filmmaking",
+    "biology",
+    "finance",
+    "hands on workshops"
+  ],
+  "grade_min": 10,
+  "grade_max": 12,
+  "age_min": 15,
+  "age_max": 18,
+  "description_short": "One week of hands on workshops for high school students at Mount Saint Mary College in Newburgh, led by professors, on topics from code breaking and filmmaking to biology and banking; morning, afternoon or full day.",
+  "meals_included": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Summer Knights STEAM Camp",
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-17",
+      "price": null,
+      "availability": "unknown"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.msmc.edu/summer-camps/",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "grade_min",
+        "grade_max",
+        "age_min",
+        "age_max",
+        "description_short",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Summer Camps page, '2026 Summer Camp offerings'. Summer Knights STEAM Camp for 10th to 12th graders (grade as of Fall 2026), July 13 to 17, 2026; morning or afternoon, or both at a discount for a full day; lunch included. Registration has closed. No price on this page or on msmcacademiccamps.com. Ages derived from grades 10 to 12, not stated. Address from the page footer (college campus)."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://www.msmc.edu/summer-camps/",
+      "kind": "html",
+      "title": "Summer Camps at Mount Saint Mary College | Mount Saint Mary College"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Price",
+      "Daily hours",
+      "2027 dates",
+      "Registration page for 2027"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://www.msmc.edu/summer-camps/",
+      "changes": [
+        "New camp, researched from https://www.msmc.edu/summer-camps/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
+      ],
+      "for_andrew": []
+    }
+  }
+}

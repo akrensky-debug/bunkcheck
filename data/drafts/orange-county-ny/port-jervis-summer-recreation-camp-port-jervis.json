@@ -1,0 +1,120 @@
+{
+  "slug": "port-jervis-summer-recreation-camp-port-jervis",
+  "name": "Port Jervis Summer Recreation Camp",
+  "operator_name": "City of Port Jervis Recreation Department",
+  "website_url": "https://www.portjervisny.gov/195/Parks-and-Recreation",
+  "email": "recreationdirector@portjervisny.gov",
+  "phone": "845-858-4045",
+  "street_address": "134 Pike Street",
+  "city": "Port Jervis",
+  "state": "NY",
+  "zip": "12771",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "sports",
+    "arts"
+  ],
+  "activities": [
+    "basketball",
+    "dodgeball",
+    "kickball",
+    "street hockey",
+    "tennis",
+    "pickleball",
+    "wiffleball",
+    "arts and crafts",
+    "bowling",
+    "board games",
+    "ping pong",
+    "weekly special events"
+  ],
+  "age_min": 7,
+  "description_short": "Free city summer program for children 7 and up, run weekdays at the Youth Center on Pike Street (games, crafts, bowling) and at Church Street Playground (organized sports).",
+  "indoor_outdoor": "both",
+  "price_min": 0,
+  "price_max": 0,
+  "price_per": "summer",
+  "meals_included": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Summer 2026",
+      "start_date": "2026-06-29",
+      "end_date": "2026-08-07",
+      "price": 0,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Two sites with the same dates: the Youth Center, 134 Pike Street, 9am to 4:30pm (Fridays to 4pm), and Church Street Playground, 55 Church St, 9am to 3pm. No camp July 3. A signed permission form is required. Free summer lunch July 6 to Aug 6 at both sites for Port Jervis students and youth 18 and under.",
+  "sources": [
+    {
+      "url": "https://www.portjervisny.gov/195/Parks-and-Recreation",
+      "checked": "2026-11-30",
+      "fields": [
+        "operator_name",
+        "website_url",
+        "phone"
+      ],
+      "note": "Researched by Claude from this page. Recreation Department page; office at the Youth Community Center, 134 Pike Street, phone 845-858-4045. Links the 2026 summer schedule PDF."
+    },
+    {
+      "url": "https://www.portjervisny.gov/DocumentCenter/View/181",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "email",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "description_short",
+        "indoor_outdoor",
+        "price_min",
+        "price_max",
+        "price_per",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. City of Port Jervis Recreation Dept. Summer Schedule 2026 (PDF). Camp June 29 to August 7, no camp July 3; kids must be at least 7. 'All activities are FREE of charge unless otherwise indicated.' Free summer lunch funded by NYS Ed. Dept., Monday to Friday July 6 to August 6, for Port Jervis School District students or Port Jervis youth 18 and under. Name is ours from 'Summer Recreation Schedule' and 'Camp Locations and Hours'."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.portjervisny.gov/195/Parks-and-Recreation",
+      "kind": "html",
+      "title": "Parks and Recreation | Port Jervis, NY"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Upper age limit",
+      "Whether campers sign in for the day or come and go (drop in)",
+      "ACA accreditation",
+      "Weather or field trip extras"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://www.portjervisny.gov/195/Parks-and-Recreation",
+      "changes": [
+        "New camp, researched from https://www.portjervisny.gov/195/Parks-and-Recreation",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
+      ],
+      "for_andrew": [
+        "This is a free supervised summer recreation program at two city sites rather than an enrolled camp: it uses a permission form, no registration fee, and the schedule reads like drop in hours. Andrew to decide whether it belongs in Bunkcheck as a camp.",
+        "Two sites share dates and ages, so it is one listing with the Youth Center as the address and Church Street Playground in notes.",
+        "meals_included is true because the city delivers a free lunch to both sites July 6 to Aug 6, funded by the state for Port Jervis youth; it is not a camp meal plan."
+      ]
+    }
+  }
+}
