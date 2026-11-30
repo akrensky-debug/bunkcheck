@@ -733,6 +733,9 @@ CITY_COORDS: dict[tuple[str, str], tuple[float, float]] = {
     ("suffern", "NY"): (41.112, -74.1414),
     ("west haverstraw", "NY"): (41.2063, -73.9868),
     ("west nyack", "NY"): (41.0911, -73.9688),
+    # Hamlets the Census lists as no place: the centroid of their ZIP code (ZCTA, 2024 Gazetteer).
+    ("bear mountain", "NY"): (41.3084, -73.996),
+    ("southfields", "NY"): (41.257, -74.1677),
 }
 
 
