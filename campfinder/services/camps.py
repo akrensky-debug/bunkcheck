@@ -115,6 +115,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         price_per_week=float(camp["price_per_week"]) if camp.get("price_per_week") else None,
         price_per=camp.get("price_per"),
         fees=camp.get("fees") or [],
+        price_on_request=camp.get("price_on_request") is True,
         deposit_required=camp.get("deposit_required"),
         financial_aid=camp.get("financial_aid") or False,
         extended_care=camp.get("extended_care") or False,

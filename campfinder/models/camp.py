@@ -98,6 +98,8 @@ class CampDetail(BaseModel):
     price_per: str | None = None
     fees: list[Fee] = Field(default_factory=list, description="Costs beyond tuition, each with its unit and "
                             "whether every camper pays it. Mention required ones when you give a price.")
+    price_on_request: bool = Field(default=False, description="True when the camp doesn't post tuition and says "
+                                   "families should ask for rates. Say so instead of 'price not posted'.")
     deposit_required: bool | None = None
     financial_aid: bool = False
     extended_care: bool = False
