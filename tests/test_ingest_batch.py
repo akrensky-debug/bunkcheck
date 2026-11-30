@@ -241,3 +241,31 @@ def test_zip_from_a_town_with_one_zip_code() -> None:
     # Cranston has several ZIP codes: left for a person.
     d2 = to_draft(listing(zip=None), PAGE, metro="Providence, RI", today=TODAY)
     assert fill_draft(d2, metro="Providence, RI", today=TODAY, lookup=lambda url: []) == [] and not d2.get("zip")
+
+
+def test_replace_refreshes_a_published_camp_in_place(tmp_path):
+    data = tmp_path / "camps"
+    shutil.copytree(DATA_DIR, data)
+    dataset = json.loads((data / "providence.json").read_text())
+    at, old = 3, dataset["camps"][3]
+    drafts = tmp_path / "drafts" / "refresh" / "providence"
+    drafts.mkdir(parents=True)
+    fresh = {**old, "description_short": "Refreshed for the new season.",
+             "review": {"status": "ready", "first_pass": {"by": "Claude", "date": "2026-11-30"}}}
+    path = drafts / f"{old['slug']}.json"
+    path.write_text(json.dumps(fresh))
+
+    # Without --replace, a published slug is refused and nothing changes.
+    with pytest.raises(ValueError, match="already published"):
+        promote.promote(path, by="Andrew", data_dir=data)
+    promote.promote(path, by="Andrew", today=date(2026, 12, 1), data_dir=data, replace=True)
+    after = json.loads((data / "providence.json").read_text())["camps"]
+    assert len(after) == len(dataset["camps"]) and after[at]["slug"] == old["slug"]
+    assert after[at]["description_short"] == "Refreshed for the new season." and "review" not in after[at]
+    assert all(s["checked"] == "2026-12-01" for s in after[at]["sources"])
+
+    # --replace on a slug that isn't published is refused.
+    stray = drafts / "no-such-camp.json"
+    stray.write_text(json.dumps({**fresh, "slug": "no-such-camp"}))
+    with pytest.raises(ValueError, match="not published"):
+        promote.promote(stray, by="Andrew", data_dir=data, replace=True)
