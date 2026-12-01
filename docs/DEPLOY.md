@@ -52,8 +52,8 @@ One Railway cron service (`cron`, image `curlimages/curl`, schedule `5 * * * *`)
     POST https://api-production-4a03.up.railway.app/api/v1/internal/cron/tick
     X-Cron-Secret: ${{api.BOOKING_CRON_SECRET}}
 
-every hour. The API decides what is due (`campfinder/jobs/tick.py`): registration alerts every
-hour; registration reminders and household morning digests at 7am, household evening
+every hour. The API decides what is due (`campfinder/jobs/tick.py`): registration alerts and the
+removal of unused guest families (`campfinder/services/guest_cleanup.py`) every hour; registration reminders and household morning digests at 7am, household evening
 reminders at 6pm, in `REMINDER_TZ` (default America/New_York). Every job records what it sent,
 so a repeated tick sends nothing twice. Nothing is emailed while `EMAIL_MODE=log`.
 Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-run`.
