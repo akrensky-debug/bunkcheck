@@ -117,7 +117,7 @@ export default function CampDetailPage() {
           <p className="mb-4 text-body font-semibold text-ink">{[
             camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
             camp.price_per_week ? `$${Math.round(camp.price_per_week)} a week${camp.last_season && camp.season_year ? ` (${camp.season_year})` : ''}` : null,
-            camp.extended_care && !unknown.has('extended_care') ? 'Extended care' : null,
+            camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {camp.trust_summary?.confirmed_by_camp_at && (
