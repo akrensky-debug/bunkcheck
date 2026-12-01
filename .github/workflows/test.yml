@@ -27,6 +27,8 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Licenses of every Python package we install (docs/legal/licenses.md)
+        run: python scripts/check_licenses.py --python
       - run: python -m playwright install --with-deps chromium
       - run: python -m compileall -q campfinder
       - run: python -m pytest -q
@@ -47,6 +49,8 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Licenses of every npm package in the lockfile (docs/legal/licenses.md)
+        run: python3 ../scripts/check_licenses.py --npm .
       - run: npx tsc --noEmit
       - run: npm run check:ui
       - run: node scripts/check-public-env.test.mjs
