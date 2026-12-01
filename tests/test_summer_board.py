@@ -159,3 +159,18 @@ def test_a_two_week_session_fills_both_weeks_at_its_own_price(client, db, family
     # Removing it from the second week clears both.
     b = client.delete(f"/api/v1/families/{fid}/picks/{w2['picks'][0]['id']}", headers=h(OWNER)).json()
     assert [cell(b, w)["state"] for w in ("2027-07-05", "2027-07-12")] == ["open", "open"]
+
+
+def test_a_one_day_week_is_named_short_and_never_where_we_start(client, db, family) -> None:
+    """School lets out on a Friday: that week has one day of summer. It isn't where planning starts."""
+    fid = family["id"]
+    seed(db, fid)
+    db.table("families").update({"profile": {
+        "kids": [{"name": "Maya", "age": 8}], "home_location": "Providence, RI",
+        "summer_start": "2027-07-09", "summer_end": "2027-07-23",
+    }}).eq("id", fid).execute()
+    b = board(client, fid)
+    first = b["weeks"][0]
+    assert (first["week_of"], first["first_day"], first["last_day"], first["days"]) == ("2027-07-05", "2027-07-09", "2027-07-09", 1)
+    assert [w["days"] for w in b["weeks"]] == [1, 5, 5]
+    assert cell(b, "2027-07-05")["state"] == "open" and b["start_with"] == "2027-07-12"

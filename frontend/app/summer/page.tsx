@@ -55,12 +55,15 @@ export default function SummerPage() {
     setError('')
     try {
       const out = await step(family.id)
-      if (out && 'chips' in out) setBrief(out)
-      if (out && 'kids' in out && 'weeks' in out) setBoard(out)
-      const [f, bd] = await Promise.all([loadFamily(), out && 'weeks' in out ? Promise.resolve(out as Board) : getBoard(family.id)])
+      // A step returns the questions (they have chips) or the board (it has kids). Both carry weeks.
+      const isBrief = !!out && 'chips' in out
+      const isBoard = !!out && 'kids' in out
+      const [f, bd] = await Promise.all([loadFamily(), isBoard ? Promise.resolve(out as Board) : getBoard(family.id)])
+      // The new question and the board it shapes appear together: answering the weeks question
+      // must never flash the old board, built before the parent said which weeks.
       setFamily(f)
       setBoard(bd)
-      if (!(out && 'chips' in out)) setBrief(await getBrief(family.id, context))
+      setBrief(isBrief ? out as Brief : await getBrief(family.id, context))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong')
     } finally {
@@ -108,7 +111,10 @@ export default function SummerPage() {
   }
 
   const isNew = !brief.chips.length
-  const weeks = board.weeks.map(w => w.week_of)
+  // The questions carry the summer's weeks, so the weeks question has them the moment it's asked.
+  const weeks = brief.weeks?.length ? brief.weeks : board.weeks
+  // Until the parent says which weeks need camp, a board would mark every week red on a guess.
+  const showBoard = board.ready && brief.next_question?.field !== 'camp_weeks'
 
   return (
     <Container size="wide" className="space-y-10 py-12 sm:py-16">
@@ -125,9 +131,9 @@ export default function SummerPage() {
       {error && <Notice tone="error" className="max-w-narrow">{error}</Notice>}
 
       <div className="max-w-narrow">
-        {/* Once the board is up it's the main thing on the page, so the next question waits on
-            one line above it and opens when tapped. Before that, the question leads. */}
-        {question && board.ready && !editing ? (
+        {/* The questions that shape the summer stay open, one after another. Only the later
+            ones (budget, drive, booked elsewhere) wait on one line above the board. */}
+        {question && showBoard && !editing && !SHAPES_THE_SUMMER.includes(question.field) ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-4">
             <Text>
               <span className="text-muted">Next question: </span>
@@ -174,7 +180,7 @@ export default function SummerPage() {
         )}
       </div>
 
-      {board.ready ? (
+      {showBoard ? (
         <SummerBoard board={board} busy={busy} home={family.profile.home_location ?? null} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove} />
       ) : (
         <div className="max-w-narrow">
@@ -191,6 +197,9 @@ export default function SummerPage() {
     </Container>
   )
 }
+
+/** Asked one after another as the full question, even once the board is up (summer_brief.CORE). */
+const SHAPES_THE_SUMMER: BriefField[] = ['kids', 'home', 'school', 'camp_weeks', 'sleepaway', 'care_hours', 'interests']
 
 const PROMPTS: Record<BriefField, string> = {
   kids: 'Who’s going to camp?',

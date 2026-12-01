@@ -12,7 +12,9 @@ export type Context = 'suggestions' | 'prices'
 export interface Question { field: BriefField; prompt: string; help?: string | null; returning: boolean }
 export interface Chip { field: BriefField; label: string; source: Source; why?: string | null }
 export interface LaterItem { field: BriefField; prompt: string; why: 'skipped' | 'not_sure' }
-export interface Brief { chips: Chip[]; next_question: Question | null; finish_later: LaterItem[] }
+/** One summer week: its Monday and Sunday, and the weekdays in it that are summer (5 for a full week). */
+export interface Week { week_of: string; week_end: string; first_day: string; last_day: string; days: number }
+export interface Brief { chips: Chip[]; next_question: Question | null; finish_later: LaterItem[]; weeks: Week[] }
 
 export interface BriefKid { name?: string | null; age?: number | null; grade?: number | null; age_estimated?: boolean; interests?: string[]; notes?: string | null }
 export interface WorkBlock { parent: string; days: string[]; start: string; end: string }
@@ -85,7 +87,7 @@ export interface Board {
   ready: boolean
   summer_start: string | null
   summer_end: string | null
-  weeks: Array<{ week_of: string; week_end: string }>
+  weeks: Week[]
   kids: KidRow[]
   planned: number
   weeks_needed: number
@@ -139,6 +141,24 @@ export const removePick = (familyId: string, pickId: string) =>
 
 export function fmtDay(d: string) {
   return new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+/**
+ * A week by its name. A full week is "Week of Jun 21" ("Jun 21" short). A short one is named
+ * by its days, so a parent never plans a week that is really the Friday school lets out:
+ * "Fri, Jun 18 only", or "Jun 16 to 18".
+ */
+export function weekName(w: Week | undefined, weekOf: string, short = false) {
+  if (!w || w.days >= 5 || w.days === 0) return short ? fmtDay(weekOf) : `Week of ${fmtDay(weekOf)}`
+  const first = new Date(w.first_day + 'T00:00:00')
+  if (w.days === 1) {
+    const day = first.toLocaleDateString('en-US', { weekday: 'short' })
+    return short ? `${day}, ${fmtDay(w.first_day)}` : `${day}, ${fmtDay(w.first_day)} only`
+  }
+  const last = new Date(w.last_day + 'T00:00:00')
+  return first.getMonth() === last.getMonth()
+    ? `${fmtDay(w.first_day)} to ${last.getDate()}`
+    : `${fmtDay(w.first_day)} to ${fmtDay(w.last_day)}`
 }
 
 export function money(n: number) {

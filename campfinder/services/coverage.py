@@ -14,7 +14,7 @@ from typing import Any
 from campfinder.activity.schedule import parse_time
 from campfinder.database import get_supabase
 from campfinder.models.coverage import (
-    AwayRange, CoverageGap, CoverageOption, CoverageResponse, CoverageWeek, KidCoverage, WorkBlock,
+    AwayRange, CoverageGap, CoverageOption, CoverageResponse, CoverageWeek, KidCoverage, SummerWeek, WorkBlock,
 )
 from campfinder.services.errors import NotFound
 from campfinder.services.price import session_price, session_price_label
@@ -74,6 +74,26 @@ def _weeks(start: date, end: date) -> list[tuple[date, date]]:
     while cur <= end:
         out.append((cur, cur + timedelta(days=6)))
         cur += timedelta(weeks=1)
+    return out
+
+
+# A week with fewer weekdays of summer than this is a short week: named by its days, and never
+# the week we suggest starting with. Camps run Monday-to-Friday sessions, not one-day ones.
+FULL_ENOUGH = 3
+
+
+def summer_weeks(start: date | None, end: date | None) -> list[SummerWeek]:
+    """The summer's weeks, Monday to Sunday, each with its first and last weekday of summer and how
+    many there are. With Providence's dates (Jun 18 to Aug 23, 2027) the first week holds only
+    Friday, Jun 18 and the last only Monday, Aug 23."""
+    if not start or not end or end < start:
+        return []
+    out = []
+    for ws, we in _weeks(start, end):
+        weekdays = [ws + timedelta(days=i) for i in range(5) if start <= ws + timedelta(days=i) <= end]
+        # Every week stays, so the board's columns line up with coverage; a weekend-only one has 0 days.
+        first, last = (weekdays[0], weekdays[-1]) if weekdays else (max(ws, start), min(we, end))
+        out.append(SummerWeek(week_of=ws, week_end=we, first_day=first, last_day=last, days=len(weekdays)))
     return out
 
 

@@ -31,6 +31,16 @@ class AwayRange(BaseModel):
     )
 
 
+class SummerWeek(BaseModel):
+    """One Monday-to-Sunday week of the summer, and the part of it that is summer."""
+
+    week_of: date = Field(description="The Monday.")
+    week_end: date = Field(description="The Sunday.")
+    first_day: date = Field(description="The first weekday of the week that is summer.")
+    last_day: date = Field(description="The last weekday of the week that is summer.")
+    days: int = Field(description="Weekdays of summer in the week: 5 for a full week, 1 for the Friday after school ends.")
+
+
 class CoverageOption(BaseModel):
     camp_id: UUID
     name: str
