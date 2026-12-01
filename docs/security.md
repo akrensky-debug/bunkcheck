@@ -99,8 +99,8 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | --- | --- | --- | --- |
 | `POST /api/v1/claims` | None; the code goes only to an address the camp published | 5 an hour per IP, 3 a day per address, 10 a day per camp | Held for a person when the address isn't the camp's |
 | `GET /api/v1/claims/verify` | Code, 256 bits, hashed, once, 72 hours | None | Raises "unverified" to "claimed"; never lowers a verified listing |
-| `POST /api/v1/submissions` | None | **None** | Fill the review queue with junk |
-| `POST /api/v1/events` | None | **None** | Write any JSON, any size, into `analytics_events` |
+| `POST /api/v1/submissions` | None | 10 an hour per IP; every field has a length cap | Fill the review queue with junk; capped |
+| `POST /api/v1/events` | None | 120 per 10 minutes per IP; 4 KB a body, checked before it is parsed | Fill `analytics_events` by script; capped. A refused event costs a parent nothing (the site fires and forgets) |
 | `POST /api/v1/csp-report` (via the site's `/csp-report`) | None | 600 reports an hour, 16 KB a body | Junk rows in `csp_reports`; capped, and it keeps no full URLs |
 
 ### Camp data, MCP and the Activity API
@@ -176,7 +176,9 @@ through `family_access` or `authorize_family`.
 ## Open gaps, ranked
 
 Fixed since this doc was written: camp claims were self-verified and could send our email to any
-address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md).
+address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md). And
+`/submissions` and `/events` took anonymous writes with no cap, and `/events` stored any JSON at
+any size; both now have a per-IP limit and a size cap (`routers/operators.py`, issue #174).
 
 1. **The script policy only reports.** The site sends the headers from #141 (no framing,
    `nosniff`, a referrer policy, stricter ones on token pages) and, since 22 November 2026, a full
@@ -187,20 +189,18 @@ address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-conf
    keeps `'unsafe-inline'`, because the inline scripts Next.js writes into every page change per
    page and a nonce would make every static page render per request; and the toolbar hosts are
    allowed on preview builds only.
-2. **Open forms with no limit.** `/submissions` and `/events` take anonymous writes without a cap,
-   and `/events` stores any JSON at any size. Fix: per-IP limits and a size cap on `properties`.
-3. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
+2. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
    are worth something. The everyone cap bounds the damage. Supabase's sign-up rate limits and
    CAPTCHA are dashboard settings.
-4. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
+3. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
    and `npm audit --omit=dev` in CI, and Dependabot for both.
-5. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
+4. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
    Part 3.
-6. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
+5. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
    domain and filters nothing. A flood reaches our process. Cloudflare in front of the API domain
    would add a WAF and bot filtering; then set `CLIENT_IP_HEADER=cf-connecting-ip` and accept only
    Cloudflare's addresses at the origin. Worth it once traffic is real, not before launch.
-7. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
+6. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
    in Railway's request logs. Low: only we read those logs, and shares expire and can be revoked.
 
 ## Turning on the script policy
