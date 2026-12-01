@@ -93,7 +93,7 @@ export default function KitPage() {
 
   async function eraseEverything() {
     if (!family) return
-    if (!confirm('Delete your family, calendar, conversations and info kit permanently? This cannot be undone.')) return
+    if (!confirm('Delete your family, calendar, conversations, info kit and registration alerts, and close your Bunkcheck account? This cannot be undone.')) return
     await deleteFamily(family.id)
     await signOut()
     router.replace('/')
@@ -215,8 +215,8 @@ export default function KitPage() {
         {family.role === 'owner' && (
           <Text tone="muted" variant="small">
             Download is one file with everything we hold about your family, including this info kit, so keep it
-            somewhere safe. Deleting removes your family profile, calendar, conversations, info kit and every share
-            link, permanently.
+            somewhere safe. Deleting removes your family profile, calendar, conversations, info kit, every share link and
+            your registration alerts, and closes your account unless you belong to another household. It is permanent.
           </Text>
         )}
         <div className="flex flex-wrap gap-6">

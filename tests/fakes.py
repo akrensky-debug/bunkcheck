@@ -71,6 +71,8 @@ UNIQUE = {
     "plan_picks": [("family_id", "child_name", "week_of", "camp_id")],
     "reminder_sends": [("member_id", "kind", "period")],
 }
+# family_id is ON DELETE SET NULL here, not CASCADE (migration 0048).
+SET_NULL_ON_FAMILY_DELETE = {"inquiries"}
 SERIAL = {"csp_reports", "family_audit_log", "reminder_sends", "kit_share_events", "activity_demand", "registration_reminder_sends",
           "registration_alert_sends", "result_appearances"}
 
@@ -216,16 +218,34 @@ class FakeAuth:
         uid = self.tokens.get(token)
         return SimpleNamespace(user=SimpleNamespace(id=uid, email=self.emails.get(uid))) if uid else None
 
+    deleted: list[str] = field(default_factory=list)       # user ids removed with admin.delete_user
+    db: Any = None
+
     @property
     def admin(self) -> Any:
         return SimpleNamespace(get_user_by_id=lambda uid: SimpleNamespace(
-            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)))))
+            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)))), delete_user=self._delete_user)
+
+    def _delete_user(self, uid: str) -> None:
+        """Like Supabase: the account goes, its member rows cascade, an owned family loses its owner."""
+        uid = str(uid)
+        if uid not in self.emails:
+            raise Exception("User not found")
+        self.emails.pop(uid)
+        self.tokens = {t: u for t, u in self.tokens.items() if u != uid}
+        self.deleted.append(uid)
+        if self.db is not None:
+            for m in [m for m in self.db.tables.get("family_members", []) if str(m.get("user_id")) == uid]:
+                self.db.table("family_members").delete().eq("id", m["id"]).execute()
+            for f in self.db.tables.get("families", []):
+                if str(f.get("owner_user_id")) == uid:
+                    f["owner_user_id"] = None
 
 
 class FakeSupabase:
     def __init__(self) -> None:
         self.tables: dict[str, list[dict[str, Any]]] = {}
-        self.auth = FakeAuth()
+        self.auth = FakeAuth(db=self)
 
     def table(self, name: str) -> Query:
         return Query(self, name)
@@ -263,6 +283,11 @@ class FakeSupabase:
     def cascade(self, table: str, row: dict[str, Any]) -> None:
         if table == "families":
             for t, rows in self.tables.items():
+                if t in SET_NULL_ON_FAMILY_DELETE:
+                    for r in rows:
+                        if str(r.get("family_id")) == str(row["id"]):
+                            r["family_id"] = None
+                    continue
                 self.tables[t] = [r for r in rows if str(r.get("family_id")) != str(row["id"])]
         if table == "family_members":
             for t in self.tables.get("family_tasks", []):
@@ -273,6 +298,9 @@ class FakeSupabase:
                                              if str(r["member_id"]) != str(row["id"])]
             self.tables["agent_conversations"] = [r for r in self.tables.get("agent_conversations", [])
                                                   if str(r.get("started_by")) != str(row["id"])]
+        if table == "registration_alerts":
+            self.tables["registration_alert_sends"] = [r for r in self.tables.get("registration_alert_sends", [])
+                                                       if str(r["alert_id"]) != str(row["id"])]
         if table == "family_events":
             for t in self.tables.get("family_tasks", []):
                 if str(t.get("event_id")) == str(row["id"]):

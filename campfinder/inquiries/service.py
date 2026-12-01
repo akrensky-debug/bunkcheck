@@ -726,8 +726,32 @@ async def run_scheduled(now: datetime | None = None, dry_run: bool = False) -> d
             continue
         out["redacted"] += 1
         if not dry_run:
-            sb.table("inquiries").update({
-                "question": None, "replies": [], "contact": None, "kit_token": None, "kit_share_id": None,
-                "family_key": None, "family_id": None, "redacted_at": now.isoformat(),
-            }).eq("id", row["id"]).execute()
+            sb.table("inquiries").update(_redaction(now)).eq("id", row["id"]).execute()
+    return out
+
+
+def _redaction(now: datetime) -> dict[str, Any]:
+    """What redacting an inquiry removes: the words, the contact, the kit link and who asked.
+    The date, camp, source and billing fields stay for the camp's invoice (docs/legal/retention.md)."""
+    return {"question": None, "replies": [], "contact": None, "kit_token": None, "kit_share_id": None,
+            "family_key": None, "family_id": None, "redacted_at": now.isoformat()}
+
+
+def forget_family(family_id: str, now: datetime | None = None) -> dict[str, int]:
+    """A parent deleted her family. Inquiries a camp never received go, including confirmed ones
+    still waiting to be sent, so the retry job can't deliver an empty question. Delivered ones
+    are redacted and keep their billing fields, and every link to them stops working
+    (docs/legal/retention.md, decided 13 November 2026)."""
+    now = now or _now()
+    sb = get_supabase()
+    out = {"deleted": 0, "redacted": 0}
+    for row in sb.table("inquiries").select("id,status,delivered_at").eq("family_id", family_id).execute().data or []:
+        if row["status"] == "delivered" or row.get("delivered_at"):
+            dead = {col: _hash(secrets.token_urlsafe(32))
+                    for col in ("token_hash", "confirm_token_hash", "reply_token_hash")}
+            sb.table("inquiries").update(_redaction(now) | dead).eq("id", row["id"]).execute()
+            out["redacted"] += 1
+        else:
+            sb.table("inquiries").delete().eq("id", row["id"]).execute()
+            out["deleted"] += 1
     return out

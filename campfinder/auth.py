@@ -42,6 +42,12 @@ def _user_id_for_token(token: str) -> str | None:
     return user_id
 
 
+def forget_user(user_id: str) -> None:
+    """Stop honouring cached tokens for an account that was just deleted."""
+    for key in [k for k, (_, uid) in _token_cache.items() if str(uid) == str(user_id)]:
+        _token_cache.pop(key, None)
+
+
 async def optional_user(authorization: str | None = Header(default=None)) -> str | None:
     """The signed-in parent's user id, or None for a guest. A bad token is an error."""
     if not authorization:

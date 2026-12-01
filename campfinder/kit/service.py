@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import hashlib
+import logging
 import os
 import secrets
 from datetime import datetime, timedelta, timezone
@@ -25,6 +26,8 @@ from campfinder.database import get_supabase
 from campfinder.kit.models import (
     CHILD_FIELDS, HOUSEHOLD_FIELDS, InfoKit, ShareCreate, SharedPackage, ShareSummary,
 )
+
+log = logging.getLogger(__name__)
 
 _VERSION = "v1"
 
@@ -175,6 +178,47 @@ def open_share(token: str) -> SharedPackage:
     )
 
 
-def delete_family_data(family_id: str) -> None:
-    """Delete everything we hold for a family. Child tables cascade from families."""
-    get_supabase().table("families").delete().eq("id", family_id).execute()
+def delete_family_data(family_id: str) -> dict[str, Any]:
+    """Delete everything we hold for a family. Child tables cascade from families.
+
+    The owner's sign-in account and the registration alerts on her email go too, unless she
+    still belongs to another household: deleting the account would also take her out of
+    that one (family_members.user_id cascades from auth.users), and she still uses us.
+    Co-parents' accounts are their own and stay; their place in this family goes with it.
+    Delivered inquiries keep their billing fields (inquiries.forget_family)."""
+    from campfinder.auth import forget_user
+    from campfinder.household.service import user_email
+    from campfinder.inquiries.service import forget_family
+
+    sb = get_supabase()
+    rows = sb.table("families").select("id, owner_user_id").eq("id", family_id).execute().data
+    if not rows:
+        return {}
+    owner = rows[0].get("owner_user_id")
+    out: dict[str, Any] = {"account_deleted": False, "alerts_deleted": 0, "kept_for_other_household": False}
+
+    if owner:
+        owner = str(owner)
+        memberships = sb.table("family_members").select("family_id, email").eq("user_id", owner).execute().data or []
+        if any(str(m["family_id"]) != family_id for m in memberships):
+            out["kept_for_other_household"] = True
+        else:
+            emails = {(user_email(owner) or "").lower()} | {(m.get("email") or "").lower() for m in memberships}
+            emails.discard("")
+            if emails:
+                out["alerts_deleted"] = len(
+                    sb.table("registration_alerts").delete().in_("email", sorted(emails)).execute().data or [])
+
+    out["inquiries"] = forget_family(family_id)
+    sb.table("families").delete().eq("id", family_id).execute()
+
+    if owner and not out["kept_for_other_household"]:
+        try:
+            sb.auth.admin.delete_user(owner)
+            out["account_deleted"] = True
+            forget_user(owner)
+        except Exception:
+            # The family is already gone, so the parent can't retry. Leave a line to act on.
+            log.error("family %s deleted but sign-in account %s was not; delete it in Supabase Auth",
+                      family_id, owner, exc_info=True)
+    return out

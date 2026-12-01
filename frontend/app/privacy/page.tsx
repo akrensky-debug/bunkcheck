@@ -67,7 +67,8 @@ export default function PrivacyPage() {
       <h2>Your choices</h2>
       <ul>
         <li>Download everything we hold about your family as one file, from the info kit page.</li>
-        <li>Delete your family, calendar and info kit from your account page, or email us and we will delete them.</li>
+        <li>Delete everything from the info kit page, or email us and we will do it. That removes your family profile, calendar, conversations, info kit, registration alerts and sign-in account. If you also belong to another family&apos;s household, your account and alerts stay so you can keep using Bunkcheck.</li>
+        <li>If a camp already received a question you sent through Bunkcheck, we keep a record that it arrived, for the camp&apos;s billing, without your question, your name or your contact details.</li>
         <li>Reset your private calendar link at any time; the old one stops working.</li>
         <li>Revoke any info kit share link at any time.</li>
         <li>Ask us what we hold about you, or ask us to correct it, at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</li>

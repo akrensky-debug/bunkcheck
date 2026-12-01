@@ -131,3 +131,23 @@ async def test_public_roles_reach_no_table(migrated: asyncpg.Connection) -> None
         SELECT table_name, grantee, privilege_type FROM information_schema.role_table_grants
         WHERE table_schema = 'public' AND grantee IN ('anon', 'authenticated')""")
     assert not rows, f"public roles still have table privileges: {[tuple(r) for r in rows][:10]}"
+
+
+async def test_a_family_delete_that_skips_the_backend_keeps_billing_records(migrated: asyncpg.Connection) -> None:
+    """A delivered inquiry is a camp's billing record (migration 0048, docs/legal/retention.md)."""
+    tx = migrated.transaction()
+    await tx.start()
+    try:
+        camp = await migrated.fetchval(
+            "INSERT INTO camps (name, city, state, zip, camp_type, location) VALUES "
+            "('Billed Camp', 'Providence', 'RI', '02906', 'day', ST_GeogFromText('POINT(-71.4 41.8)')) RETURNING id")
+        family = await migrated.fetchval("INSERT INTO families DEFAULT VALUES RETURNING id")
+        inquiry = await migrated.fetchval(
+            "INSERT INTO inquiries (camp_id, channel, family_id, token_hash, confirm_token_hash, expires_at, "
+            "status, delivered_at, billable, price_cents) VALUES "
+            "($1, 'site', $2, 'a', 'b', now(), 'delivered', now(), true, 500) RETURNING id", camp, family)
+        await migrated.execute("DELETE FROM families WHERE id = $1", family)
+        row = await migrated.fetchrow("SELECT family_id, billable, price_cents FROM inquiries WHERE id = $1", inquiry)
+        assert row is not None and row["family_id"] is None and row["billable"] and row["price_cents"] == 500
+    finally:
+        await tx.rollback()
