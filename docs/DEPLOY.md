@@ -64,6 +64,23 @@ Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-ru
 - Authentication → URL Configuration: Site URL is the Vercel address; add `<Vercel>/signin`
   and `http://localhost:3000/signin` to the redirect URLs.
 
+## The admin page
+
+`/admin` on the app's own address (`frontend-camp-finder.vercel.app/admin`) shows what has come
+in: the waitlist, camp submissions, listing claims, registration alerts and a week of usage. It
+only reads. On www it sends people to the home page, because nobody can sign in there while www
+is the hand-raiser.
+
+An account is an admin when Supabase says so. The person signs in on the app once, so the
+account exists, then in Supabase, SQL Editor:
+
+    update auth.users
+    set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"bunkcheck_admin": true}'::jsonb
+    where email = 'the-address@example.com';
+
+To take it away, run the same with `false`. Both take effect on the next page load. Nothing in
+Railway or Vercel changes. Rules and the route's entry are in `docs/security.md`.
+
 ## Check a deploy
 
 A failed deploy leaves the previous version running, so `/health` stays green while `main`
