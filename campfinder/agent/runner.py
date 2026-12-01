@@ -15,7 +15,7 @@ from typing import Any, AsyncIterator
 
 import anthropic
 
-from campfinder.agent.budget import ChatBudget
+from campfinder.agent.budget import VENDOR_LIMIT, ChatBudget, vendor_limit_reached
 from campfinder.agent.booking_tools import BOOKING_PROMPT, registrations_context
 from campfinder.agent.inquiry_tools import INQUIRY_PROMPT
 from campfinder.activity.family_week import compact_event
@@ -302,8 +302,16 @@ async def run_agent(
             messages.append({"role": "user", "content": results})
 
         yield {"type": "done"}
-    except anthropic.RateLimitError:
-        yield {"type": "error", "message": "We're a little busy right now. Please try again in a minute."}
+    except anthropic.APIStatusError as e:
+        if vendor_limit_reached(e):
+            log.error("assistant paused: Anthropic refused for spend (%s). Raise the limit in the Claude Console "
+                      "or wait for the month to turn", e.status_code)
+            yield {"type": "error", "message": VENDOR_LIMIT}
+        elif isinstance(e, anthropic.RateLimitError):
+            yield {"type": "error", "message": "We're a little busy right now. Please try again in a minute."}
+        else:
+            log.exception("agent turn failed: %s", e)
+            yield {"type": "error", "message": "Something went wrong on our side. Please try again."}
     except (anthropic.APIError, RuntimeError, ValueError) as e:
         log.exception("agent turn failed: %s", e)
         yield {"type": "error", "message": "Something went wrong on our side. Please try again."}

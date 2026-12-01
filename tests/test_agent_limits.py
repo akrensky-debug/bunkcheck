@@ -239,3 +239,43 @@ async def test_public_roles_cannot_call_the_spend_functions(migrated: asyncpg.Co
         for fn in ("ai_spend_today(date, uuid)", "record_ai_spend(date, uuid, bigint)"):
             allowed = await migrated.fetchval("SELECT has_function_privilege($1, $2, 'EXECUTE')", role, fn)
             assert not allowed, f"{role} can execute {fn}"
+
+
+# ---------------------------------------------------------------------------
+# Anthropic's own spend limit (the hard cap in the Claude Console)
+# ---------------------------------------------------------------------------
+
+
+def _refusal(status: int, body: dict):
+    import anthropic
+    import httpx
+    req = httpx.Request("POST", "https://api.anthropic.com/v1/messages")
+    cls = {400: anthropic.BadRequestError, 429: anthropic.RateLimitError}[status]
+    return cls(body["error"]["message"], response=httpx.Response(status, request=req, json=body), body=body)
+
+
+@pytest.mark.parametrize("status, body", [
+    (400, {"type": "error", "error": {"type": "invalid_request_error", "message":
+           "You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC."}}),
+    (429, {"type": "error", "error": {"type": "rate_limit_error", "message": "enforced_spend_limit_reached"}}),
+])
+def test_anthropics_spend_limit_pauses_the_assistant_plainly(client, monkeypatch, caplog, status, body):
+    """With a $5 monthly limit in the Console this is what parents will hit; "try again" would
+    send them round in circles."""
+    class Refusing:
+        beta = type("B", (), {"messages": type("M", (), {"stream": staticmethod(
+            lambda **_k: (_ for _ in ()).throw(_refusal(status, body)))})()})()
+    monkeypatch.setattr(runner, "_client", lambda: Refusing())
+    _, events = chat(client, guest(client))
+    assert {"type": "error", "message": budget.VENDOR_LIMIT} in events
+    assert "Anthropic refused for spend" in caplog.text
+
+
+def test_a_busy_minute_is_still_a_busy_minute(client, monkeypatch):
+    body = {"type": "error", "error": {"type": "rate_limit_error", "message": "Number of request tokens has exceeded your per-minute rate limit"}}
+    class Busy:
+        beta = type("B", (), {"messages": type("M", (), {"stream": staticmethod(
+            lambda **_k: (_ for _ in ()).throw(_refusal(429, body)))})()})()
+    monkeypatch.setattr(runner, "_client", lambda: Busy())
+    _, events = chat(client, guest(client))
+    assert any("busy" in e.get("message", "") for e in events)

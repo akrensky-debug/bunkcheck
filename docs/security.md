@@ -203,6 +203,35 @@ address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-conf
 7. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
    in Railway's request logs. Low: only we read those logs, and shares expire and can be revoked.
 
+## Spend caps
+
+Checked 1 December 2026 from each vendor's own docs (linked). PromptBridge LLC pays for
+everything below. A hard cap stops the spending and usually the service with it; an alert only
+tells you. Where a vendor offers only alerts, the in-app limits are the cap.
+
+| Vendor | What bills us | Hard cap? | Where | Recommended |
+| --- | --- | --- | --- | --- |
+| Anthropic | The planning chat; the owner email reader; the listing tool and its eval | **Yes.** At the limit every call gets a 400 ("reached your specified API usage limits") until the month turns or you raise it. The chat now tells parents it is paused instead of "try again" | Claude Console, Settings, Spend limits, Monthly spend limit ([docs](https://platform.claude.com/docs/en/api/rate-limits)) | $5 now (set). At launch, set it to the month you can afford, and put the listing tool and eval in a second workspace with its own limit so a long eval can't pause the chat |
+| Railway | The API and the hourly cron | **Yes.** At the hard limit every workload goes offline: the API and the cron stop | Workspace, Usage, Set Usage Limits, Hard limit; minimum $10 ([docs](https://docs.railway.com/reference/usage-limits)) | Soft alert $10, hard limit $25. Two to three times a normal month, so a traffic spike alerts you before the site goes down |
+| Supabase | Database, sign-in, storage | **Yes, on Pro, for usage items** (egress, disk, sign-ins, storage). Compute, branches, point-in-time recovery and add-ons are not covered. The Free plan never charges | Organization, Billing, Cost Control, Spend cap: on ([docs](https://supabase.com/docs/guides/platform/spend-cap)) | Keep the spend cap on. Don't add branching or a read replica without deciding their monthly cost first |
+| Vercel | The website | **Only on Pro**: a budget with "Pause production deployments" serves visitors a 503 until you resume each project. Hobby has no spend management | Team, Settings, Billing, Spend Management, Add Budget ([docs](https://vercel.com/docs/spend-management)) | On Hobby now (`docs/DEPLOY.md`, 18 November 2026): nothing to set. On Pro: budget $40 with pause on, alerts at 50% and 75% |
+| Resend | Every email we send | **Yes.** Free stops at 100 a day and 3,000 a month. Paid overage is off by default; if turned on, it pauses at a set percentage of the plan | Settings, Usage, Transactional pay-as-you-go ([docs](https://resend.com/docs/knowledge-base/account-quotas-and-limits)) | Leave pay-as-you-go off. A paused send fails loudly in our logs; a bill doesn't |
+| Firecrawl | Research sessions only, not the app | **Yes.** With pay-as-you-go off, out of credits means HTTP 402 and no charge | Settings, Billing, Monthly pay-as-you-go limit ([docs](https://docs.firecrawl.dev/billing)) | 0 (off), unless a task needs more and Andrew agrees the amount first |
+| Stripe (later) | Fees on camp payments | No cap; fees follow revenue | n/a | Nothing to cap. Turn on Radar and dispute alerts when billing starts |
+| GitHub | Actions minutes for CI | Public repository: Actions are free. A private one bills over the free minutes; the budget defaults to $0 | Settings, Billing and plans, Budgets and alerts | Keep the $0 budget if the repository goes private |
+| Domain registrar | bunkcheck.ai renewal | Fixed yearly price | n/a | Auto-renew on, so the domain can't lapse |
+
+The in-app limits on the planning chat (above, "Gap 1") sit under Anthropic's cap and stop
+spend per family, per address and for everyone. Two things to line up:
+
+- **The everyone cap should trip before Anthropic's.** `AGENT_GLOBAL_DAILY_USD` defaults to $50
+  a day, so with a $5 monthly limit the Console limit trips first, and the assistant stays
+  paused for the rest of the month. Set `AGENT_GLOBAL_DAILY_USD` to the monthly limit divided by
+  30 ($0.15 for $5).
+- **Two callers sit outside the in-app caps.** The owner email reader calls Claude once per
+  email from a known camp address, at most 8,000 tokens out. The listing tool runs by hand.
+  Only Anthropic's limit bounds them.
+
 ## Turning on the script policy
 
 The policy in `frontend/csp.js` is sent as `Content-Security-Policy-Report-Only`. Reports reach
