@@ -9,7 +9,7 @@ import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
 import AskCamp from '@/components/inquiries/AskCamp'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
-import { SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
+import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
   Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink,
   type StatusTone,
@@ -174,6 +174,7 @@ export default function CampDetailPage() {
                 </p>
               )}
               {mySummer && <SessionsFitLine board={mySummer} sessions={camp.sessions} />}
+              {mySummer && <CampCalendar board={mySummer} sessions={camp.sessions} />}
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
@@ -189,7 +190,7 @@ export default function CampDetailPage() {
                         {spotsLine(s) && (
                           <p className="text-caption text-muted">{spotsLine(s)}</p>
                         )}
-                        {mySummer && <SessionFit board={mySummer} start={s.start_date} end={s.end_date} />}
+                        {mySummer && <SessionFit board={mySummer} session={s} />}
                       </div>
                       {(sharedPrice == null || sharedAvail == null) && (
                         <div className="shrink-0 text-right">
