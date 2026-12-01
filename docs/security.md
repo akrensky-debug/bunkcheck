@@ -112,6 +112,16 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | `/api/activity/v1/*` (10 routes) | Partner key, except the schema and session `.ics` | 120 a minute per key by default | A leaked key; revoke it in `api_clients` |
 | `GET /docs`, `/redoc`, `/openapi.json`, `/health` | None | None | Shows our route list; public by choice for an agent-first API |
 
+### Admin
+
+| Route | Auth | Limit | Abuse case |
+| --- | --- | --- | --- |
+| `GET /api/v1/admin/overview` (the site's `/admin`) | A signed-in account whose Supabase `app_metadata` holds `"bunkcheck_admin": true`. Anyone else gets the 404 a missing page gives | None | Reads the waitlist, camp submissions, listing claims and registration alerts, with their email addresses. Read-only. It returns no token or token hash, and nothing from a family |
+
+Only the service key can write `app_metadata`, so no one can make themselves an admin. The API
+reads the flag from Supabase on every request, not from the session token, so taking it away
+works at once. To grant or remove it, see "The admin page" in [`docs/DEPLOY.md`](DEPLOY.md).
+
 ### Internal
 
 | Route | Auth | Limit | Abuse case |

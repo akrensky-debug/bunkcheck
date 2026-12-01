@@ -76,8 +76,8 @@ SERIAL = {"csp_reports", "family_audit_log", "reminder_sends", "kit_share_events
 
 
 class Result:
-    def __init__(self, data: list[dict[str, Any]]):
-        self.data = data
+    def __init__(self, data: list[dict[str, Any]], count: int | None = None):
+        self.data, self.count = data, count
 
 
 class Query:
@@ -88,11 +88,12 @@ class Query:
         self.payload: Any = None
         self._order: tuple[str, bool] | None = None
         self._limit: int | None = None
+        self._count: str | None = None
         self.on_conflict: list[str] = []
 
     # builders
-    def select(self, *_a: Any, **_k: Any) -> "Query":
-        self.op = "select"
+    def select(self, *_a: Any, count: str | None = None, **_k: Any) -> "Query":
+        self.op, self._count = "select", count
         return self
 
     def insert(self, rows: Any, **_k: Any) -> "Query":
@@ -202,15 +203,17 @@ class Query:
         if self._order:
             col, desc = self._order
             matched = sorted(matched, key=lambda r: str(r.get(col) or ""), reverse=desc)
+        total = len(matched)   # count="exact" counts every match, whatever the limit
         if self._limit is not None:
             matched = matched[: self._limit]
-        return Result(copy.deepcopy(matched))
+        return Result(copy.deepcopy(matched), total if self._count else None)
 
 
 @dataclass
 class FakeAuth:
     tokens: dict[str, str] = field(default_factory=dict)   # access token -> user id
     emails: dict[str, str] = field(default_factory=dict)   # user id -> email
+    admins: set[str] = field(default_factory=set)          # user ids with app_metadata.bunkcheck_admin
 
     def get_user(self, token: str) -> Any:
         uid = self.tokens.get(token)
@@ -219,7 +222,8 @@ class FakeAuth:
     @property
     def admin(self) -> Any:
         return SimpleNamespace(get_user_by_id=lambda uid: SimpleNamespace(
-            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)))))
+            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)),
+                                 app_metadata={"provider": "email", **({"bunkcheck_admin": True} if str(uid) in self.admins else {})})))
 
 
 class FakeSupabase:
