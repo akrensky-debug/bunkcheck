@@ -39,6 +39,8 @@ class CoverageOption(BaseModel):
     extended_care: bool | None = None
     transportation: bool | None = None
     price_per_week: float | None = None
+    price_label: str | None = Field(default=None, description="The offered session's price: '$1,375 for 2 weeks', "
+                                    "'$350/week'. Never a session price written as weekly.")
     session_id: UUID
     session_name: str | None = None
     start_date: date

@@ -118,16 +118,20 @@ const STATE_LINE: Partial<Record<Cell['state'], string>> = {
   registered: 'Registered', waitlisted: 'Waitlisted', chosen: 'Picked', covered: 'On your calendar', away: 'Away',
 }
 
+/** ", week 2 of 2" on each week of a chosen session that runs more than a week. */
+const sessionPart = (c: Cell) =>
+  c.session_week && c.session_weeks ? `, week ${c.session_week} of ${c.session_weeks}` : ''
+
 const kidAnchor = (kid: KidRow, c: Cell) => `week-${kid.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${c.week_of}`
 
 /** How a week reads to a screen reader on the strip: "Week of Jun 29: open, nothing yet". */
 function weekWord(c: Cell) {
   const state = {
     registered: 'registered', covered: 'on your calendar', away: 'away', chosen: 'picked', waitlisted: 'waitlisted',
-    ideas: `${c.picks.length} idea${c.picks.length === 1 ? '' : 's'}`, open: 'open, nothing yet', not_needed: 'no care needed',
+    ideas: `${c.picks.length} idea${c.picks.length === 1 ? '' : 's'}`, open: 'open, nothing yet', not_needed: 'no camp needed',
   }[c.state]
   const hours = c.hours === 'short' ? ', hours short' : c.hours === 'check' ? ', confirm hours' : ''
-  return `Week of ${fmtDay(c.week_of)}: ${state}${c.label && c.state !== 'away' ? ` (${c.label})` : ''}${hours}`
+  return `Week of ${fmtDay(c.week_of)}: ${state}${sessionPart(c)}${c.label && c.state !== 'away' ? ` (${c.label})` : ''}${hours}`
 }
 
 /** One kid's summer at a glance: counts by tone and a strip with a segment per week. */
@@ -186,7 +190,7 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
             {planned ? (
               <Text className="font-semibold">
                 {cell.label ?? STATE_LINE[cell.state]}
-                <span className="font-normal text-muted"> · {STATE_LINE[cell.state]}</span>
+                <span className="font-normal text-muted"> · {STATE_LINE[cell.state]}{sessionPart(cell)}</span>
               </Text>
             ) : cell.state === 'waitlisted' ? (
               <Text className="font-semibold">
@@ -214,11 +218,10 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
                 <li key={p.id} className="space-y-1">
                   <Text variant="small" className="font-semibold">
                     <TextLink href={`/camps/${p.camp_id}`}>{p.name}</TextLink>
-                    {p.state === 'chosen' && <span className="font-normal text-muted"> · picked</span>}
                   </Text>
                   <Meta parts={[
                     p.city,
-                    p.price_per_week != null ? `${money(p.price_per_week)}/wk` : null,
+                    p.price_label,
                     p.last_season ? 'price from last summer' : null,
                   ]} />
                   <div className="flex gap-4">
@@ -241,7 +244,7 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
                     <Meta parts={[
                       o.city,
                       miles(o.distance_miles),
-                      o.price_per_week != null ? `${money(o.price_per_week)}/wk` : null,
+                      o.price_label,
                       o.extended_care ? 'extended care' : null,
                       o.last_season ? 'dates from last summer' : null,
                     ]} />

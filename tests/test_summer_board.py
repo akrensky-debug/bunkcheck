@@ -69,7 +69,7 @@ def test_weeks_shortlist_choice_and_hours(client, db, family):
     b = pick(client, fid, week_of="2027-07-21", camp_id=KENT, session_id=KENT_W3).json()
     w3 = cell(b, "2027-07-19")
     assert w3["state"] == "ideas" and w3["picks"][0]["name"] == "Kent County Y"
-    assert w3["picks"][0]["price_per_week"] == 325  # the session's price beats the camp's
+    assert (w3["picks"][0]["price"], w3["picks"][0]["price_label"]) == (325, "$325/week")  # the session's price beats the camp's
 
     # Choose a 9-to-3 camp against an 8-to-6 workday: planned, but the hours are short.
     b = pick(client, fid, week_of="2027-07-05", camp_id=ART, session_id=ART_W1, state="chosen").json()
@@ -134,3 +134,28 @@ def test_a_camp_chosen_from_last_seasons_dates_still_covers_the_week(client, db,
     assert (w2["state"], w2["hours"]) == ("chosen", "check")  # counted for the week: only its hours are unknown
     assert w2["picks"][0]["last_season"] is True
     assert "last season's price" in " ".join(b["notes"])
+
+
+def test_a_two_week_session_fills_both_weeks_at_its_own_price(client, db, family) -> None:
+    """Wheeler's Session 1 runs Jun 21 to Jul 2 for $1,375. It is not $1,375 a week, and its second
+    week is picked, not on the calendar."""
+    fid = family["id"]
+    seed(db, fid)
+    two = "abababab-abab-abab-abab-abababababab"
+    db.table("sessions").insert([{"id": two, "camp_id": KENT, "name": "Session 1", "start_date": "2027-07-05",
+                                  "end_date": "2027-07-16", "availability": "open", "price": 1375}]).execute()
+    # Offered in the first week with the session's price and length, never as a weekly price.
+    offered = next(o for o in cell(board(client, fid), "2027-07-05")["options"] if o["session_id"] == two)
+    assert offered["price_label"] == "$1,375 for 2 weeks"
+
+    b = pick(client, fid, week_of="2027-07-05", camp_id=KENT, session_id=two, state="chosen").json()
+    w1, w2, w3 = cell(b, "2027-07-05"), cell(b, "2027-07-12"), cell(b, "2027-07-19")
+    assert (w1["state"], w1["session_week"], w1["session_weeks"]) == ("chosen", 1, 2)
+    assert (w2["state"], w2["label"], w2["session_week"], w2["session_weeks"]) == ("chosen", "Kent County Y", 2, 2)
+    assert w2["picks"][0]["price_label"] == "$1,375 for 2 weeks"  # Change on week 2 can remove it
+    assert w3["state"] == "open" and w3["session_week"] is None
+    assert (b["planned"], b["cost"]) == (2, 1375)  # two weeks planned, the price counted once
+
+    # Removing it from the second week clears both.
+    b = client.delete(f"/api/v1/families/{fid}/picks/{w2['picks'][0]['id']}", headers=h(OWNER)).json()
+    assert [cell(b, w)["state"] for w in ("2027-07-05", "2027-07-12")] == ["open", "open"]
