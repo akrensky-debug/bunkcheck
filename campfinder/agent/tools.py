@@ -33,7 +33,7 @@ from campfinder.services.compare import compare_camps
 from campfinder.services.coverage import check_coverage
 from campfinder.services.errors import ServiceError
 from campfinder.services.plan import build_summer_plan
-from campfinder.services.price import NOT_POSTED
+from campfinder.services.price import NOT_POSTED, ON_REQUEST
 from campfinder.services.search import run_search
 from campfinder.services.season import is_last_season, planning_year
 from campfinder.models.board import PickCreate
@@ -244,7 +244,7 @@ def search_note(camps: list[dict[str, Any]], budget: float | None) -> str | None
                 f"{unpriced} of these have no weekly price posted (price_label), so they are listed after the "
                 f"camps at or under ${budget:,.0f}/week. Don't call them within budget: say the price isn't "
                 "posted, or give the price they do list with its unit.")
-    old = sum(1 for c in camps if c.get("last_season") and c.get("price_label") != NOT_POSTED)
+    old = sum(1 for c in camps if c.get("last_season") and c.get("price_label") not in (NOT_POSTED, ON_REQUEST))
     if old:
         notes.append(f"{old} of these show last season's prices (last_season); {planning_year()} prices "
                      "aren't posted yet. Say so when you mention a price.")

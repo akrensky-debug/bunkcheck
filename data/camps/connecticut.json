@@ -1,6 +1,6 @@
 {
   "metro": "Connecticut",
-  "checked": "2026-11-25",
+  "checked": "2026-11-30",
   "notes": "Real listings from each camp's own website. Unverified until a camp confirms. Edit here and re-run: python -m campfinder.seed.import_real --check",
   "camps": [
     {
@@ -46,7 +46,7 @@
         "crafting",
         "field trips"
       ],
-      "price_min": 800,
+      "price_min": 900,
       "price_max": 900,
       "financial_aid": true,
       "transportation": true,
@@ -57,7 +57,7 @@
       "sources": [
         {
           "url": "https://asapct.org/programs/summer-camp/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "name",
             "operator_name",
@@ -80,15 +80,15 @@
             "financial_aid",
             "refund_policy_summary"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://asapct.org/contact/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "email"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
       ]
     },
@@ -307,11 +307,11 @@
       "zip": "06763",
       "camp_type": "sleepaway",
       "description_short": "Camp Awosting is an overnight summer camp for boys ages 7 to 16 on Bantam Lake in Morris, Connecticut, with 40+ activities including motor sports, waterskiing, high ropes and team sports. Summer 2027 sessions run from 1 to 8 weeks between June 27 and August 21. Tuition covers meals, snacks, laundry, towel service, gratuities, the canteen shop and all on-camp activities.",
-      "price_min": 2675,
+      "price_min": 2755,
       "price_max": 13230,
       "transportation": true,
       "meals_included": true,
-      "refund_policy_summary": "Half of the deposit cannot be refunded under any circumstances, and the whole deposit becomes non-refundable after 12/31/26. Balances are due May 1. Unused canteen money is not refunded. Families in the Guaranteed Tuition Program pay no deposit; they pay half the tuition by November 15 and half by January 15.",
+      "refund_policy_summary": "Half of the deposit cannot be refunded under any circumstances, and the whole deposit becomes non-refundable after 12/31/26. Balances are due May 1. Unused canteen money is not refunded. Families in the Guaranteed Tuition Program pay no deposit; they make two payments, in November and January.",
       "season_year": 2027,
       "gender_policy": "boys",
       "age_min": 7,
@@ -354,112 +354,112 @@
           "name": "1 Week Rookie Session 1",
           "start_date": "2027-06-27",
           "end_date": "2027-07-03",
-          "price": 2675,
+          "price": 2755,
           "availability": "open"
         },
         {
           "name": "1 Week Rookie Session 7",
           "start_date": "2027-08-08",
           "end_date": "2027-08-14",
-          "price": 2675,
+          "price": 2755,
           "availability": "open"
         },
         {
           "name": "2 Week Session 1",
           "start_date": "2027-06-27",
           "end_date": "2027-07-10",
-          "price": 5200,
+          "price": 5360,
           "availability": "open"
         },
         {
           "name": "2 Week Session 2",
           "start_date": "2027-07-11",
           "end_date": "2027-07-24",
-          "price": 5200,
+          "price": 5360,
           "availability": "open"
         },
         {
           "name": "2 Week Session 3",
           "start_date": "2027-07-25",
           "end_date": "2027-08-07",
-          "price": 5200,
+          "price": 5360,
           "availability": "open"
         },
         {
           "name": "2 Week Session 4",
           "start_date": "2027-08-08",
           "end_date": "2027-08-21",
-          "price": 5200,
+          "price": 5360,
           "availability": "open"
         },
         {
           "name": "3 Week Session: Weeks 1–3",
           "start_date": "2027-06-27",
           "end_date": "2027-07-17",
-          "price": 7060,
+          "price": 7270,
           "availability": "open"
         },
         {
           "name": "3 Week Session: Weeks 3–5",
           "start_date": "2027-07-11",
           "end_date": "2027-07-31",
-          "price": 7060,
+          "price": 7270,
           "availability": "open"
         },
         {
           "name": "3 Week Session: Weeks 5–7",
           "start_date": "2027-07-25",
           "end_date": "2027-08-14",
-          "price": 7060,
+          "price": 7270,
           "availability": "open"
         },
         {
           "name": "4 Week Session: Sessions 1 & 2",
           "start_date": "2027-06-27",
           "end_date": "2027-07-24",
-          "price": 9000,
+          "price": 9180,
           "availability": "open"
         },
         {
           "name": "4 Week Session: Sessions 2 & 3",
           "start_date": "2027-07-11",
           "end_date": "2027-08-07",
-          "price": 9000,
+          "price": 9180,
           "availability": "open"
         },
         {
           "name": "4 Week Session: Sessions 3 & 4",
           "start_date": "2027-07-25",
           "end_date": "2027-08-21",
-          "price": 9000,
+          "price": 9180,
           "availability": "open"
         },
         {
           "name": "6 Week Session: Sessions 1, 2 & 3",
           "start_date": "2027-06-27",
           "end_date": "2027-08-07",
-          "price": 11320,
+          "price": 11435,
           "availability": "open"
         },
         {
           "name": "6 Week Session: Sessions 2, 3 & 4",
           "start_date": "2027-07-11",
           "end_date": "2027-08-21",
-          "price": 11320,
+          "price": 11435,
           "availability": "open"
         },
         {
           "name": "Full Season (8 Weeks)",
           "start_date": "2027-06-27",
           "end_date": "2027-08-21",
-          "price": 13100,
+          "price": 13230,
           "availability": "open"
         }
       ],
       "sources": [
         {
           "url": "https://awosting.com/dates-rates/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "name",
             "operator_name",
@@ -479,35 +479,35 @@
             "sessions",
             "fees"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://awosting.com/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "gender_policy",
             "description_short",
             "primary_categories"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://awosting.com/future-families/faqs/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "age_min",
             "age_max"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://awosting.com/activities/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "activities",
             "swim_waterfront_notes"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
       ],
       "fees": [
@@ -608,7 +608,7 @@
         "STEM",
         "Overnight camping"
       ],
-      "price_min": 2675,
+      "price_min": 2755,
       "price_max": 13230,
       "transportation": true,
       "meals_included": true,
@@ -628,112 +628,112 @@
           "name": "1 Week Rookie Session 1",
           "start_date": "2027-06-27",
           "end_date": "2027-07-03",
-          "price": 2675,
+          "price": 2755,
           "availability": "unknown"
         },
         {
           "name": "1 Week Rookie Session 7",
           "start_date": "2027-08-08",
           "end_date": "2027-08-14",
-          "price": 2675,
+          "price": 2755,
           "availability": "unknown"
         },
         {
           "name": "2 Week Session 1",
           "start_date": "2027-06-27",
           "end_date": "2027-07-10",
-          "price": 5200,
+          "price": 5360,
           "availability": "unknown"
         },
         {
           "name": "2 Week Session 2",
           "start_date": "2027-07-11",
           "end_date": "2027-07-24",
-          "price": 5200,
+          "price": 5360,
           "availability": "unknown"
         },
         {
           "name": "2 Week Session 3",
           "start_date": "2027-07-25",
           "end_date": "2027-08-07",
-          "price": 5200,
+          "price": 5360,
           "availability": "unknown"
         },
         {
           "name": "2 Week Session 4",
           "start_date": "2027-08-08",
           "end_date": "2027-08-21",
-          "price": 5200,
+          "price": 5360,
           "availability": "unknown"
         },
         {
           "name": "3 Week Session: Weeks 1–3",
           "start_date": "2027-06-27",
           "end_date": "2027-07-17",
-          "price": 7060,
+          "price": 7270,
           "availability": "unknown"
         },
         {
           "name": "3 Week Session: Weeks 3–5",
           "start_date": "2027-07-11",
           "end_date": "2027-07-31",
-          "price": 7060,
+          "price": 7270,
           "availability": "unknown"
         },
         {
           "name": "3 Week Session: Weeks 5–7",
           "start_date": "2027-07-25",
           "end_date": "2027-08-14",
-          "price": 7060,
+          "price": 7270,
           "availability": "unknown"
         },
         {
           "name": "4 Week Session: Sessions 1 & 2",
           "start_date": "2027-06-27",
           "end_date": "2027-07-24",
-          "price": 9000,
+          "price": 9180,
           "availability": "unknown"
         },
         {
           "name": "4 Week Session: Sessions 2 & 3",
           "start_date": "2027-07-11",
           "end_date": "2027-08-07",
-          "price": 9000,
+          "price": 9180,
           "availability": "unknown"
         },
         {
           "name": "4 Week Session: Sessions 3 & 4",
           "start_date": "2027-07-25",
           "end_date": "2027-08-21",
-          "price": 9000,
+          "price": 9180,
           "availability": "unknown"
         },
         {
           "name": "6 Week Session: Sessions 1, 2 & 3",
           "start_date": "2027-06-27",
           "end_date": "2027-08-07",
-          "price": 11320,
+          "price": 11435,
           "availability": "unknown"
         },
         {
           "name": "6 Week Session: Sessions 2, 3 & 4",
           "start_date": "2027-07-11",
           "end_date": "2027-08-21",
-          "price": 11320,
+          "price": 11435,
           "availability": "unknown"
         },
         {
           "name": "Full Season (8 weeks)",
           "start_date": "2027-06-27",
           "end_date": "2027-08-21",
-          "price": 13100,
+          "price": 13230,
           "availability": "unknown"
         }
       ],
       "sources": [
         {
           "url": "https://chinqueka.com/dates-rates/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "name",
             "operator_name",
@@ -754,34 +754,34 @@
             "sessions",
             "fees"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://chinqueka.com/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "gender_policy"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://chinqueka.com/future-families/faqs/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "age_min",
             "age_max"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://chinqueka.com/activities/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "activities",
             "primary_categories",
             "swim_waterfront_notes"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
       ],
       "fees": [
@@ -1938,7 +1938,7 @@
         "Field trips",
         "GaGa ball"
       ],
-      "price_min": 444,
+      "price_min": 538,
       "price_max": 585,
       "extended_care": true,
       "swim_waterfront_notes": "Includes swimming lessons, sailing and canoeing. Paddle boarding is only for the Adventure (finished grades 4–5) and Pioneers (finished grades 6–7) groups. The page does not say where the water activities take place.",
@@ -2011,7 +2011,7 @@
       "sources": [
         {
           "url": "https://darien-ymca.org/child-care/summer-camp/school-age-camp/",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "name",
             "operator_name",
@@ -2034,10 +2034,11 @@
             "sessions",
             "price_per"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
       ],
-      "price_per": "week"
+      "price_per": "week",
+      "notes": "Prices shown are 2026 non-member weekly fees ($538 to $585 by age group). Darien YMCA members pay $444 to $485 a week. An 8-week discount code is offered."
     },
     {
       "slug": "day-camps-the-j-summer-the-j-stamford",
@@ -6118,7 +6119,7 @@
       "grade_min": 0,
       "grade_max": 8,
       "description_short": "A day camp running Monday to Friday in four two-week sessions. The full-day camp (9:00am–3:15pm) is for children entering kindergarten through eighth grade. A half-day camp (9:00am–1:45pm) is for 3- and 4-year-olds.",
-      "price_min": 575,
+      "price_min": 650,
       "price_max": 835,
       "financial_aid": true,
       "extended_care": true,
@@ -6186,7 +6187,7 @@
       "sources": [
         {
           "url": "https://windingtrails.org/session-dates-and-fees",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "name",
             "operator_name",
@@ -6206,36 +6207,36 @@
             "sessions",
             "fees"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://windingtrails.org/hours-directions-maps",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "street_address",
             "city",
             "state",
             "zip"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://windingtrails.org/camp-age-groups-and-activities",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "age_min",
             "primary_categories",
             "activities"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         },
         {
           "url": "https://windingtrails.org/contact-us",
-          "checked": "2026-11-13",
+          "checked": "2026-11-30",
           "fields": [
             "phone"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-30, approved by Andrew Krensky"
         }
       ],
       "price_per": "session",
@@ -6261,7 +6262,8 @@
           "required": false,
           "note": "3:30 to 5:30 pm"
         }
-      ]
+      ],
+      "notes": "Prices shown are nonmember rates; 2027 Winding Trails members pay $745 a session for full day camp and $575 for half day camp."
     },
     {
       "slug": "woodbridge-recreation-summer-camp-woodbridge",

@@ -15,6 +15,7 @@ import math
 from typing import Any
 
 NOT_POSTED = "Price not posted"
+ON_REQUEST = "Rates on request"  # the camp's stated policy: it gives rates when a family asks
 FREE = "Free"
 _WEEK = {"week", "weekly", "per week", "wk", "/week", "/wk"}
 
@@ -60,7 +61,8 @@ def _money(v: float) -> str:
 
 
 def price_label(camp: dict[str, Any]) -> str:
-    """The price as a parent should read it: '$350/week', '$900 to $1,200 per session', 'Free', 'Price not posted'."""
+    """The price as a parent should read it: '$350/week', '$900 to $1,200 per session', 'Free', 'Rates on request',
+    'Price not posted'."""
     if weekly_price(camp) == 0:
         return FREE
     ppw = as_price(camp.get("price_per_week"))
@@ -68,7 +70,7 @@ def price_label(camp: dict[str, Any]) -> str:
         return f"{_money(ppw)}/week"
     lo, hi = _range(camp)
     if lo is None and hi is None:
-        return NOT_POSTED
+        return ON_REQUEST if camp.get("price_on_request") is True else NOT_POSTED
     if lo is None:
         amount = f"up to {_money(hi)}"
     elif hi is None or hi == lo:

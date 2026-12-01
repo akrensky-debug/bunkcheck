@@ -111,6 +111,8 @@ export interface CampDetail extends CampSearchResult {
   gender_policy: string | null
   refund_policy_summary: string | null
   fees?: Fee[]
+  /** The camp posts no tuition and says families should ask for rates. */
+  price_on_request?: boolean
   special_needs_notes: string | null
   swim_waterfront_notes: string | null
   aca_source_url: string | null

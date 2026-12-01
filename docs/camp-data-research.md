@@ -43,6 +43,8 @@ in the table only if the camp's mailing address uses it; otherwise skip that cam
      // doesn't print (no "add 20%" math). "fees" is listed under the source page that prints most
      // of them; a fee printed on another page carries that page as its source_url, and that page
      // must also be in "sources" (its "fields" may be empty).
+  "price_on_request": true,             // only when the camp posts no tuition AND its page says to ask for rates;
+     // source it to that page. Leave it out otherwise (no price and no stated policy = "Price not posted").
   "extended_care": true|false|null,     // before/after care offered. false ONLY if the site says none
   "transportation": true|false|null,    // bus/van service
   "meals_included": true|false|null,    // lunch (day) or all meals (sleepaway) provided

@@ -1,0 +1,163 @@
+{
+ "slug": "camp-laurelwood-madison",
+ "name": "Camp Laurelwood",
+ "website_url": "https://www.camplaurelwood.org/",
+ "registration_url": "https://laurelwood.campintouch.com/ui/forms/application/camper/App",
+ "email": "info@camplaurelwood.org",
+ "phone": "(203) 421-3736",
+ "street_address": "463 Summer Hill Rd.",
+ "city": "Madison",
+ "state": "CT",
+ "zip": "06443",
+ "primary_categories": [
+  "faith",
+  "general"
+ ],
+ "grade_min": 0,
+ "grade_max": 11,
+ "description_short": "Jewish summer camp in Madison, CT. Overnight camp for grades 2-9 in sessions from 2 to 7 weeks, a day camp for rising K-7th graders that can be booked by the week, the Bonim travel program (grades 10-11) and an SIT program (grade 11). Overnight tuition is all-inclusive.",
+ "financial_aid": true,
+ "season_year": 2027,
+ "sources": [
+  {
+   "url": "https://www.camplaurelwood.org/dates-and-rates/",
+   "checked": "2026-11-13",
+   "fields": [
+    "name",
+    "website_url",
+    "registration_url",
+    "email",
+    "phone",
+    "street_address",
+    "city",
+    "state",
+    "zip",
+    "primary_categories",
+    "grade_min",
+    "grade_max",
+    "description_short"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+  },
+  {
+   "url": "https://www.camplaurelwood.org/dates-and-rates-overnight-camp/",
+   "checked": "2026-11-30",
+   "fields": [
+    "camp_type",
+    "price_max",
+    "sessions",
+    "price_per"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew. Refreshed by Claude from this page on 2026-11-30. This page prints the 5 overnight sessions only; the 5 day camp sessions (dates and regular rates $1,225 to $3,880) are printed on https://www.camplaurelwood.org/dates-and-rates-day-camp/"
+  },
+  {
+   "url": "https://www.camplaurelwood.org/dates-and-rates-day-camp/",
+   "checked": "2026-11-30",
+   "fields": [
+    "price_min",
+    "extended_care"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew. Refreshed by Claude from this page on 2026-11-30. Prints the 5 day camp sessions and the $685 regular weekly rate"
+  },
+  {
+   "url": "https://www.camplaurelwood.org/tuition-assistance/",
+   "checked": "2026-11-13",
+   "fields": [
+    "financial_aid"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+  }
+ ],
+ "camp_type": "sleepaway",
+ "price_min": 685,
+ "price_max": 12655,
+ "price_per": "session",
+ "extended_care": true,
+ "sessions": [
+  {
+   "name": "Overnight Full Summer (grades 2-9)",
+   "start_date": "2027-06-27",
+   "end_date": "2027-08-15",
+   "price": 12655,
+   "availability": "unknown"
+  },
+  {
+   "name": "Overnight Session 1 (grades 2-9)",
+   "start_date": "2027-06-27",
+   "end_date": "2027-07-25",
+   "price": 8700,
+   "availability": "unknown"
+  },
+  {
+   "name": "Overnight Session 2 (grades 2-9)",
+   "start_date": "2027-07-25",
+   "end_date": "2027-08-15",
+   "price": 7240,
+   "availability": "unknown"
+  },
+  {
+   "name": "Overnight Mini Session 1 (grades 2-9)",
+   "start_date": "2027-06-27",
+   "end_date": "2027-07-11",
+   "price": 5385,
+   "availability": "unknown"
+  },
+  {
+   "name": "Overnight Mini Session 2 (grades 2-9)",
+   "start_date": "2027-07-25",
+   "end_date": "2027-08-08",
+   "price": 5385,
+   "availability": "unknown"
+  },
+  {
+   "name": "Day Camp Full Summer (rising K-7)",
+   "start_date": "2027-06-28",
+   "end_date": "2027-08-13",
+   "price": 3880,
+   "availability": "unknown"
+  },
+  {
+   "name": "Day Camp Session 1 (rising K-7)",
+   "start_date": "2027-06-28",
+   "end_date": "2027-07-23",
+   "price": 2250,
+   "availability": "unknown"
+  },
+  {
+   "name": "Day Camp Session 2 (rising K-7)",
+   "start_date": "2027-07-26",
+   "end_date": "2027-08-13",
+   "price": 1710,
+   "availability": "unknown"
+  },
+  {
+   "name": "Day Camp Mini Session 1 (rising K-7)",
+   "start_date": "2027-06-28",
+   "end_date": "2027-07-09",
+   "price": 1225,
+   "availability": "unknown"
+  },
+  {
+   "name": "Day Camp Mini Session 2 (rising K-7)",
+   "start_date": "2027-07-26",
+   "end_date": "2027-08-06",
+   "price": 1225,
+   "availability": "unknown"
+  }
+ ],
+ "review": {
+  "status": "needs_andrew",
+  "first_pass": {
+   "by": "Claude",
+   "date": "2026-11-30",
+   "page_checked": "https://www.camplaurelwood.org/dates-and-rates-overnight-camp/",
+   "changes": [
+    "Overnight page source note now says it prints only the overnight sessions and names the day camp page for the day camp sessions",
+    "Checked all 10 session dates and regular rates against the two 2027 pages: they match; no values changed"
+   ],
+   "for_andrew": [
+    "The sessions field can carry only one source, and no single Laurelwood page prints both the overnight and the day camp sessions. The day camp sessions are still credited to the overnight page in the field list. Options: split the listing into an overnight record and a day camp record, or allow per-session sources in the format."
+   ]
+  }
+ }
+}

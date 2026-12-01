@@ -201,6 +201,9 @@ export default function CampDetailPage() {
                   ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` in ${camp.season_year}` : ''}
                 </Fact>
               )}
+              {!camp.price_per_week && camp.price_on_request && (
+                <Fact label="Price">Rates on request. The camp gives them when you ask.</Fact>
+              )}
               {camp.indoor_outdoor && <Fact label="Setting">{sentence(camp.indoor_outdoor)}</Fact>}
               {camp.gender_policy && <Fact label="Gender">{sentence(camp.gender_policy)}</Fact>}
               {/* The API sends false for unknown; the trust summary says which are unknown. */}
