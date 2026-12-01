@@ -206,6 +206,23 @@ have been right.
 | `OWNER_INBOUND_SECRET` | none (endpoint off) | Shared secret the inbound hook sends |
 | `OWNER_UPDATES_AUTO_APPLY` | off | Apply routine updates from verified senders without a person |
 
+## From a session
+
+A session can send a batch without a shell on the server, through
+`POST /api/v1/internal/owners/outreach` (`campfinder/owners/batch.py`). It takes the header
+`X-Outreach-Secret` (`OWNER_OUTREACH_SECRET` on the API; off when unset, and not the cron secret).
+
+1. **Preview:** `{"by": "Claude for Andrew", "limit": 10}` lists who is ready, in order, how many
+   aren't and why, whether email is on, and today's count against the cap. Sends nothing.
+2. **Send:** `{"by": "...", "send": true, "camp_ids": [...]}` with ids from the preview. If any named
+   camp isn't ready any more, nothing is sent. If email is off (`EMAIL_MODE` isn't `resend`), nothing
+   is sent or recorded. Otherwise each camp goes through the same send as the command line (hand
+   check, do-not-contact list, daily cap, postal address) and the batch stops at the first one
+   that can't go out.
+
+Add `"update": true` for the season update email. Answers never include an owner's link. Andrew
+approves each batch before a session sends it (CLAUDE.md: email to a camp needs Andrew).
+
 ## Claims
 
 A camp can claim its listing at `/operators/claim` (`campfinder/services/claims.py`). The code goes
