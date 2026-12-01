@@ -37,8 +37,18 @@ export interface CampSearchResult {
 export interface SearchResponse {
   results: CampSearchResult[]
   total: number
+  /** The town searched, as the API understood it ("South Kingstown, RI"). */
   location: string
+  /** False when the API doesn't know the town, so nothing was searched. */
+  location_found?: boolean
   radius_miles: number
+}
+
+/** Towns we know that start with what's typed, for the Where box. */
+export async function placeSuggestions(q: string): Promise<string[]> {
+  if (q.trim().length < 2) return []
+  const res = await fetch(`${API}/api/v1/places?q=${encodeURIComponent(q.trim())}`, { cache: 'no-store' }).catch(() => null)
+  return res?.ok ? res.json() : []
 }
 
 /** A cost beyond tuition, as the camp posts it. */
