@@ -8,7 +8,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, Field
 
-from campfinder.models.coverage import CoverageOption
+from campfinder.models.coverage import CoverageOption, SummerWeek
 
 PickState = Literal["idea", "chosen", "backup"]
 CellState = Literal["open", "ideas", "chosen", "registered", "waitlisted", "covered", "away", "not_needed"]
@@ -56,9 +56,7 @@ class KidRow(BaseModel):
     cells: list[Cell]
 
 
-class Week(BaseModel):
-    week_of: date
-    week_end: date
+Week = SummerWeek  # the board's columns: each summer week, with how much of it is summer
 
 
 class Board(BaseModel):

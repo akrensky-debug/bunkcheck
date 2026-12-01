@@ -14,8 +14,8 @@ from typing import Any
 from uuid import UUID
 
 from campfinder.database import get_supabase
-from campfinder.models.board import MAX_IDEAS, Board, Cell, KidRow, Pick, PickCreate, PickUpdate, Week
-from campfinder.services.coverage import check_coverage
+from campfinder.models.board import MAX_IDEAS, Board, Cell, KidRow, Pick, PickCreate, PickUpdate
+from campfinder.services.coverage import FULL_ENOUGH, check_coverage, summer_weeks
 from campfinder.services.errors import NotFound, ServiceError
 from campfinder.services.price import session_price, session_price_label
 from campfinder.services.season import is_last_season
@@ -165,13 +165,17 @@ async def build_board(family_id: str) -> Board:
         rows.append(KidRow(name=kc.name, age=kc.age, cells=cells, weeks_needed=len(needed),
                            planned=sum(c.state in PLANNED for c in needed), cost=round(cost, 2)))
 
-    first_kid = coverage.kids[0]
+    weeks = summer_weeks(coverage.summer_start, coverage.summer_end)
+    short = {w.week_of for w in weeks if w.days < FULL_ENOUGH}
     open_weeks = sorted(c.week_of for r in rows for c in r.cells if c.state in ("open", "ideas"))
+    # Start with a week a camp can fill. A one-day week (the Friday school lets out) is only
+    # suggested when nothing else is open.
+    start = next((w for w in open_weeks if w not in short), open_weeks[0] if open_weeks else None)
     return Board(
         ready=True, summer_start=coverage.summer_start, summer_end=coverage.summer_end,
-        weeks=[Week(week_of=w.week_of, week_end=w.week_end) for w in first_kid.weeks],
+        weeks=weeks,
         kids=rows, planned=sum(r.planned for r in rows), weeks_needed=sum(r.weeks_needed for r in rows),
-        cost=round(sum(r.cost for r in rows), 2), start_with=open_weeks[0] if open_weeks else None,
+        cost=round(sum(r.cost for r in rows), 2), start_with=start,
         notes=coverage.notes + (["The cost so far uses last season's price for some camps."] if old_prices else []),
     )
 
