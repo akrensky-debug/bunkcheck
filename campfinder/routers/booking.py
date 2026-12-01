@@ -23,6 +23,7 @@ from campfinder.booking.models import (
     RegistrationFormView, RegistrationUpdate, ReminderPreview, ReminderPrefs,
 )
 from campfinder.config import get_settings
+from campfinder.services import registration_calendar
 
 router = APIRouter()
 
@@ -51,6 +52,19 @@ async def camp_registration(camp_id: UUID, session_id: UUID | None = None) -> di
 @router.get("/registration/upcoming", summary="Checked registration openings still ahead, soonest first")
 async def upcoming_registration(limit: int = Query(default=6, ge=1, le=20)) -> dict:
     return {"openings": service.upcoming_openings(limit)}
+
+
+@router.get("/registration/calendar", summary="The registration calendar: checked openings, recent and ahead")
+async def registration_calendar_view() -> dict:
+    return {"openings": registration_calendar.openings()}
+
+
+@router.get("/registration/calendar.ics", summary="The registration calendar as a feed to subscribe to")
+async def registration_calendar_feed() -> Response:
+    return Response(content=registration_calendar.build_ics(registration_calendar.openings()),
+                    media_type="text/calendar; charset=utf-8",
+                    headers={"Content-Disposition": 'inline; filename="bunkcheck-registration.ics"',
+                             "Cache-Control": "public, max-age=3600"})
 
 
 # ---------------------------------------------------------------------------

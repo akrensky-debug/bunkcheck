@@ -210,6 +210,7 @@ function OpeningSoon() {
           </ListRow>
         ))}
       </List>
+      <Text variant="small" className="mt-3"><TextLink href="/registration-dates">Every date on one calendar</TextLink></Text>
     </section>
   )
 }
