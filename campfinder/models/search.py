@@ -28,5 +28,6 @@ class SearchRequest(BaseModel):
 class SearchResponse(BaseModel):
     results: list[CampSearchResult]
     total: int
-    location: str
+    location: str = Field(description="The town searched, as we understood it ('South Kingstown, RI'), or what was typed if we don't know it.")
+    location_found: bool = Field(default=True, description="False when we don't know the town, so there was nothing to search around.")
     radius_miles: float

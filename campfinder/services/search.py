@@ -17,6 +17,7 @@ from campfinder.database import get_supabase
 from campfinder.models.camp import CampSearchResult
 from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.services.camps import camp_url
+from campfinder.seed.cities import resolve_location
 from campfinder.services.geo import geocode_location, haversine_miles
 from campfinder.services.price import as_price, price_label, weekly_price
 from campfinder.services.ranking import score_camp
@@ -166,7 +167,9 @@ async def run_search(req: SearchRequest) -> SearchResponse:
         sort=req.sort,
     )
     results = [to_search_result(c) for c in camps]
-    return SearchResponse(results=results, total=len(results), location=req.location, radius_miles=req.radius_miles)
+    place = resolve_location(req.location)
+    return SearchResponse(results=results, total=len(results), location=place[0] if place else req.location,
+                          location_found=place is not None, radius_miles=req.radius_miles)
 
 
 def to_search_result(camp: dict[str, Any]) -> CampSearchResult:
