@@ -17,6 +17,7 @@ from campfinder.database import get_supabase
 from campfinder.models.board import MAX_IDEAS, Board, Cell, KidRow, Pick, PickCreate, PickUpdate, Week
 from campfinder.services.coverage import check_coverage
 from campfinder.services.errors import NotFound, ServiceError
+from campfinder.services.price import session_price, session_price_label
 from campfinder.services.season import is_last_season
 
 PLANNED = {"chosen", "registered", "covered", "away"}
@@ -50,7 +51,8 @@ def _by_id(table: str, columns: str, ids: set[str]) -> dict[str, dict[str, Any]]
 
 def _picks(family_id: str) -> list[Pick | Any]:
     rows = get_supabase().table("plan_picks").select("*").eq("family_id", family_id).order("created_at").execute().data or []
-    camps = _by_id("camps", "id,name,city,price_per_week,camp_type,extended_care,season_year", {str(r["camp_id"]) for r in rows})
+    camps = _by_id("camps", "id,name,city,price_per_week,price_min,price_max,price_per,camp_type,extended_care,season_year",
+                   {str(r["camp_id"]) for r in rows})
     sessions = _by_id("sessions", "id,start_date,end_date,price", {str(r["session_id"]) for r in rows if r.get("session_id")})
     out = []
     for r in rows:
@@ -58,11 +60,11 @@ def _picks(family_id: str) -> list[Pick | Any]:
         if not camp:
             continue  # taken off the site
         s = sessions.get(str(r.get("session_id"))) if r.get("session_id") else None
-        price = (s or {}).get("price") or camp.get("price_per_week")
+        price, weeks = session_price(s, camp)
         start = _d((s or {}).get("start_date"))
         out.append((r, Pick(
             id=r["id"], camp_id=r["camp_id"], session_id=r.get("session_id"), name=camp["name"], city=camp.get("city"),
-            price_per_week=float(price) if price is not None else None,
+            price=price, weeks=weeks, price_label=session_price_label(price, weeks),
             start_date=start, end_date=_d((s or {}).get("end_date")),
             last_season=is_last_season(start.year if start else camp.get("season_year")),
             state=r["state"], note=r.get("note"),
@@ -122,6 +124,9 @@ async def build_board(family_id: str) -> Board:
             reg = next((r for r in regs if (r.get("child_name") or "").lower() in ("", kc.name.lower())
                         and r["start"] <= w.week_of + timedelta(days=4) and r["end"] >= w.week_of), None)
             chosen = next((p for p in mine if p.state == "chosen"), None)
+            # A chosen session that runs into this week from an earlier one (Jun 21 to Jul 2 also fills Jun 28).
+            spans = chosen or _spanning(picks, kc.name, w.week_of)
+            part = _session_part(spans, w.week_of) if spans else None
             hours = {"covered": "ok", "check_hours": "check", "partial": "short"}.get(w.status)
             hours_note = (w.check_hours[0] if w.check_hours else
                           f"Not covered: {w.gaps[0].uncovered}" if w.status == "partial" and w.gaps else None)
@@ -132,13 +137,13 @@ async def build_board(family_id: str) -> Board:
                 if reg["status"] == "registered" and reg["price"] and key not in costed:
                     costed.add(key)
                     cost += reg["price"]
-            elif chosen:
-                state, label = "chosen", chosen.name
-                key = f"p{chosen.session_id or chosen.id}"
-                if chosen.price_per_week and key not in costed:
+            elif spans:
+                state, label = "chosen", spans.name
+                key = f"p{spans.session_id or spans.id}"
+                if spans.price and key not in costed:
                     costed.add(key)
-                    cost += chosen.price_per_week
-                    old_prices = old_prices or chosen.last_season
+                    cost += spans.price  # the session's price, once, however many weeks it runs
+                    old_prices = old_prices or spans.last_season
             elif w.status in ("covered", "check_hours", "partial"):
                 state, label = "covered", ", ".join(w.covered_by) or None
             elif w.status == "away":
@@ -147,9 +152,14 @@ async def build_board(family_id: str) -> Board:
                 state, label, hours = "not_needed", None, None
             else:
                 state, label, hours = ("ideas" if mine else "open"), None, None
+            shown = part if state == "chosen" else None
+            # A later week of the session lists the pick too, so Change there can remove it.
+            carried = state == "chosen" and spans is not None and spans not in mine
             cells.append(Cell(
                 week_of=w.week_of, state=state, label=label, hours=hours, hours_note=hours_note if hours else None,
-                picks=mine, options=w.options if state in ("open", "ideas") else [],
+                session_week=shown[0] if shown else None, session_weeks=shown[1] if shown else None,
+                picks=[*mine, spans] if carried else mine,
+                options=w.options if state in ("open", "ideas") else [],
             ))
         needed = [c for c in cells if c.state != "not_needed"]
         rows.append(KidRow(name=kc.name, age=kc.age, cells=cells, weeks_needed=len(needed),
@@ -164,6 +174,26 @@ async def build_board(family_id: str) -> Board:
         cost=round(sum(r.cost for r in rows), 2), start_with=open_weeks[0] if open_weeks else None,
         notes=coverage.notes + (["The cost so far uses last season's price for some camps."] if old_prices else []),
     )
+
+
+def _spanning(picks: list[Any], kid: str, week_of: date) -> Pick | None:
+    """A chosen pick for this kid, picked in an earlier week, whose session runs into this one.
+    Last season's dates don't count: they only stand in for the week the pick was made in."""
+    week_end = week_of + timedelta(days=4)
+    for row, p in picks:
+        if (p.state == "chosen" and row["child_name"].lower() == kid.lower() and _d(row["week_of"]) != week_of
+                and p.start_date and p.end_date and not p.last_season
+                and p.start_date <= week_end and p.end_date >= week_of):
+            return p
+    return None
+
+
+def _session_part(p: Pick, week_of: date) -> tuple[int, int] | None:
+    """(this week's place in the session, its number of weeks), for sessions that run more than a week."""
+    if p.weeks < 2 or not p.start_date or p.last_season:
+        return None
+    first = monday(p.start_date)
+    return (week_of - first).days // 7 + 1, p.weeks
 
 
 # ---------------------------------------------------------------------------

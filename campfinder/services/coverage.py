@@ -17,6 +17,7 @@ from campfinder.models.coverage import (
     AwayRange, CoverageGap, CoverageOption, CoverageResponse, CoverageWeek, KidCoverage, WorkBlock,
 )
 from campfinder.services.errors import NotFound
+from campfinder.services.price import session_price, session_price_label
 from campfinder.services.search import search_camps
 
 DAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
@@ -257,7 +258,8 @@ def week_options(
         opt = CoverageOption(
             camp_id=c["id"], name=c["name"], city=c["city"], distance_miles=c.get("distance_miles"),
             extended_care=c.get("extended_care"), transportation=c.get("transportation"),
-            price_per_week=c.get("price_per_week"), session_id=s["id"], session_name=s.get("name"),
+            price_per_week=c.get("price_per_week"), price_label=session_price_label(*session_price(s, c)),
+            session_id=s["id"], session_name=s.get("name"),
             start_date=_as_date(s["start_date"]), end_date=_as_date(s["end_date"]), last_season=hit is None,
         )
         found.append((0 if (not wants_extra or c.get("extended_care")) else 1, rank, opt))

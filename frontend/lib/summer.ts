@@ -41,7 +41,10 @@ export interface Pick {
   session_id: string | null
   name: string
   city: string | null
-  price_per_week: number | null
+  price: number | null
+  weeks: number
+  /** '$1,375 for 2 weeks' or '$350/week'. A session price is never shown as weekly. */
+  price_label: string | null
   start_date: string | null
   end_date: string | null
   last_season?: boolean
@@ -56,6 +59,7 @@ export interface Option {
   distance_miles: number | null
   extended_care: boolean | null
   price_per_week: number | null
+  price_label: string | null
   session_id: string
   start_date: string
   end_date: string
@@ -68,6 +72,9 @@ export interface Cell {
   label: string | null
   hours: 'ok' | 'check' | 'short' | null
   hours_note: string | null
+  /** A chosen session that runs several weeks: which of its weeks this is, and how many. */
+  session_week: number | null
+  session_weeks: number | null
   picks: Pick[]
   options: Option[]
 }

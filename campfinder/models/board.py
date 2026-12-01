@@ -21,7 +21,10 @@ class Pick(BaseModel):
     session_id: UUID | None = None
     name: str
     city: str | None = None
-    price_per_week: float | None = None
+    price: float | None = Field(default=None, description="What the pick costs: its session's price, or the camp's "
+                                "weekly price for one week.")
+    weeks: int = Field(default=1, description="How many weeks `price` pays for.")
+    price_label: str | None = Field(default=None, description="'$1,375 for 2 weeks' or '$350/week'.")
     start_date: date | None = None
     end_date: date | None = None
     last_season: bool = Field(default=False, description="Its dates and price are last season's; new ones not posted.")
@@ -37,6 +40,9 @@ class Cell(BaseModel):
         default=None, description="Does the week's camp cover the care hours? 'check' when we don't know its hours."
     )
     hours_note: str | None = None
+    session_week: int | None = Field(default=None, description="For a chosen session that runs several weeks: "
+                                     "which of its weeks this is (1-based).")
+    session_weeks: int | None = Field(default=None, description="How many weeks that session runs.")
     picks: list[Pick] = []
     options: list[CoverageOption] = Field(default=[], description="Camps near home with a session this week.")
 
