@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
 import { countdown, fmtWhen } from '@/lib/booking'
-import { ActionTile, Button, Heading, Icon, List, ListRow, Meta, Section, Text, TextLink, cx, type IconName } from '@/components/ui'
+import { ActionTile, Band, Button, Heading, Icon, List, ListRow, Meta, Section, Text, TextLink, cx, type IconName } from '@/components/ui'
 
 /** Starters name no town: the assistant asks, or already knows it from the family profile. */
 export const STARTERS = [
@@ -16,15 +16,16 @@ export const STARTERS = [
 /**
  * Example answers to "So, who do you need to plan for?", shown one at a time in the chat bar.
  * Different family shapes, in the words parents use, at schools we have dates for, so copying
- * one works. Each fits two lines on a 360px phone; a third line is cut off, so check before adding.
+ * one works. Each follows the helper above the box (name, age, grade, school), then one need.
+ * Each fits two lines on a 360px phone; a third line is cut off, so check before adding.
  */
 export const EXAMPLES = [
   'Maya, 8, in 3rd grade, and Leo, 5, in kindergarten. Both at Wheeler.',
-  'Sam, 10, 5th grade at Gordon. Loves coding, not swimming.',
-  'Ella and Max, 7, twins at Providence Public. We work till 6.',
+  'Sam, 10, in 5th grade at Gordon. Loves coding. No swim camps.',
+  'Ella and Max, 7, in 2nd grade in Providence. We work till 6.',
   'Ava, 12, in 7th grade at Lincoln. Open to two weeks of sleepaway.',
-  'Noah, 6, 1st grade in Barrington. Away the last week of July.',
-  'Three kids, 4, 9 and 13, in Cranston. Full days, all summer.',
+  'Noah, 6, in 1st grade in Barrington. Away one week in July.',
+  'Three kids, 5, 9 and 13, in Cranston schools. Full days.',
 ]
 
 const EXAMPLE_MS = 4000
@@ -52,8 +53,9 @@ export function Starters({ onPick, disabled }: { onPick: (text: string) => void;
   return (
     <ul aria-label="Or start with one of these" className="flex flex-wrap gap-2">
       {STARTERS.map(s => (
-        <li key={s}>
-          <Button variant="secondary" size="lg" onClick={() => onPick(s)} disabled={disabled}>{s}</Button>
+        <li key={s} className="max-w-full">
+          {/* On the narrowest phones the longest starter wraps instead of pushing the page sideways. */}
+          <Button variant="secondary" size="lg" onClick={() => onPick(s)} disabled={disabled} className="h-auto max-w-full whitespace-normal py-3 text-left">{s}</Button>
         </li>
       ))}
     </ul>
@@ -104,20 +106,19 @@ const PROMISES: React.ReactNode[] = [
   'Your family’s data is yours. We never sell it.',
 ]
 
-/**
- * Everything under the hero for a parent who is new here. The example summer opens it on phones
- * and tablets; on wide screens it already sits beside the headline (HeroSummer), so it is hidden here.
- */
+/** Everything under the hero for a parent who is new here. */
 export function Landing({ onAsk, disabled, className }: { onAsk: (text: string) => void; disabled: boolean; className?: string }) {
   // One preview open at a time.
   const [open, setOpen] = useState<string | null>(null)
   return (
+    // The background changes only when the page's job does: paper to ask (the hero), tint to show
+    // the product, paper to explain, navy for the promises, paper to invite.
     <div className={cx('space-y-16', className)}>
-      <div className="lg:hidden"><ExampleSummer /></div>
+      <Band tone="tint"><ExampleSummer /></Band>
 
       <OpeningSoon />
 
-      <Section title="What we wish we’d had last summer" divided>
+      <Section title="What we wish we’d had last summer">
         <ul className="grid items-start gap-3 sm:grid-cols-2">
           {ACTIONS.map(a => (
             <li key={a.title}>
@@ -142,7 +143,7 @@ export function Landing({ onAsk, disabled, className }: { onAsk: (text: string) 
 
       <Promises />
 
-      <section className="border-t border-line pt-8">
+      <section>
         <Heading level="h2">Ten weeks to fill. Let&rsquo;s start with one sentence.</Heading>
         <div className="mt-4">
           <Button size="lg" icon="arrow-up" href="#start">Tell us about your summer</Button>
@@ -158,10 +159,11 @@ export function Landing({ onAsk, disabled, className }: { onAsk: (text: string) 
   )
 }
 
-/** What we promise a parent, on the navy panel. */
+/** What we promise a parent, on a full-width navy band: the page's one place for real weight. */
 export function Promises() {
   return (
-      <section className="rounded-lg bg-ink p-6 text-accent-ink sm:p-8">
+    <Band tone="ink">
+      <section>
         <h2 className="font-display text-h2">Parent to parent</h2>
         <ul className="mt-4 grid gap-x-12 gap-y-3 sm:grid-cols-2">
           {PROMISES.map((line, i) => (
@@ -174,6 +176,7 @@ export function Promises() {
           ))}
         </ul>
       </section>
+    </Band>
   )
 }
 
@@ -279,23 +282,9 @@ export function ExampleSummer({ title = 'A whole summer on one page' }: { title?
     <section>
       <Heading level="h2">{title}</Heading>
       <Text className="mt-2">Here&rsquo;s what that looks like for two kids: ten weeks, one gap still to fill. Prices are per week.</Text>
-      <SummerBoard className="mt-6" />
+      {/* Wider than the text column on desktop, so it reads as a screen from the app. */}
+      <SummerBoard className="mt-6 lg:-mx-16 lg:p-8" />
     </section>
-  )
-}
-
-/**
- * The example summer beside the headline, on wide screens only: the product before any more
- * words. Below lg it is hidden and Landing (or the waitlist page) shows ExampleSummer instead.
- */
-export function HeroSummer({ className }: { className?: string }) {
-  return (
-    <figure className={cx('hidden lg:block', className)}>
-      <SummerBoard />
-      <figcaption className="mt-3 text-small text-muted">
-        An example: two kids, ten weeks, one gap still to fill. Prices are per week.
-      </figcaption>
-    </figure>
   )
 }
 
@@ -332,7 +321,8 @@ function SummerBoard({ className }: { className?: string }) {
                 >
                   <span className="truncate font-semibold">{b.label}</span>
                   {b.perWeek != null && <span className="truncate text-muted tabular-nums">{dollars(b.perWeek)}</span>}
-                  {b.kind === 'open' && <span className="truncate">2 weeks</span>}
+                  {/* Phones have no room for it, and the axis already shows the two weeks. */}
+                  {b.kind === 'open' && <span className="hidden truncate sm:block">2 weeks</span>}
                 </li>
               ))}
             </ul>

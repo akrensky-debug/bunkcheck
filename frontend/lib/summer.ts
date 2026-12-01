@@ -10,9 +10,11 @@ export type Source = 'said' | 'looked_up' | 'last_year' | 'guessed'
 export type Context = 'suggestions' | 'prices'
 
 export interface Question { field: BriefField; prompt: string; help?: string | null; returning: boolean }
-export interface Chip { field: BriefField; label: string; source: Source }
+export interface Chip { field: BriefField; label: string; source: Source; why?: string | null }
 export interface LaterItem { field: BriefField; prompt: string; why: 'skipped' | 'not_sure' }
-export interface Brief { chips: Chip[]; next_question: Question | null; finish_later: LaterItem[] }
+/** One summer week: its Monday and Sunday, and the weekdays in it that are summer (5 for a full week). */
+export interface Week { week_of: string; week_end: string; first_day: string; last_day: string; days: number }
+export interface Brief { chips: Chip[]; next_question: Question | null; finish_later: LaterItem[]; weeks: Week[] }
 
 export interface BriefKid { name?: string | null; age?: number | null; grade?: number | null; age_estimated?: boolean; interests?: string[]; notes?: string | null }
 export interface WorkBlock { parent: string; days: string[]; start: string; end: string }
@@ -41,7 +43,10 @@ export interface Pick {
   session_id: string | null
   name: string
   city: string | null
-  price_per_week: number | null
+  price: number | null
+  weeks: number
+  /** '$1,375 for 2 weeks' or '$350/week'. A session price is never shown as weekly. */
+  price_label: string | null
   start_date: string | null
   end_date: string | null
   last_season?: boolean
@@ -56,6 +61,7 @@ export interface Option {
   distance_miles: number | null
   extended_care: boolean | null
   price_per_week: number | null
+  price_label: string | null
   session_id: string
   start_date: string
   end_date: string
@@ -68,6 +74,9 @@ export interface Cell {
   label: string | null
   hours: 'ok' | 'check' | 'short' | null
   hours_note: string | null
+  /** A chosen session that runs several weeks: which of its weeks this is, and how many. */
+  session_week: number | null
+  session_weeks: number | null
   picks: Pick[]
   options: Option[]
 }
@@ -78,7 +87,7 @@ export interface Board {
   ready: boolean
   summer_start: string | null
   summer_end: string | null
-  weeks: Array<{ week_of: string; week_end: string }>
+  weeks: Week[]
   kids: KidRow[]
   planned: number
   weeks_needed: number
@@ -114,6 +123,10 @@ export const answerBrief = (familyId: string, update: BriefUpdate, c: Context[] 
 export const skipQuestion = (familyId: string, field: BriefField, notSure: boolean, c: Context[] = []) =>
   call<Brief>(`/families/${familyId}/brief/${field}/${notSure ? 'not-sure' : 'skip'}${ctx(c)}`, { method: 'POST' })
 
+/** "That works": accept an answer we worked out, so it counts as the parent's own. */
+export const confirmAnswer = (familyId: string, field: BriefField, c: Context[] = []) =>
+  call<Brief>(`/families/${familyId}/brief/${field}/confirm${ctx(c)}`, { method: 'POST' })
+
 export const getBoard = (familyId: string) => call<Board>(`/families/${familyId}/board`)
 
 export const addPick = (familyId: string, body: {
@@ -128,6 +141,24 @@ export const removePick = (familyId: string, pickId: string) =>
 
 export function fmtDay(d: string) {
   return new Date(d + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+/**
+ * A week by its name. A full week is "Week of Jun 21" ("Jun 21" short). A short one is named
+ * by its days, so a parent never plans a week that is really the Friday school lets out:
+ * "Fri, Jun 18 only", or "Jun 16 to 18".
+ */
+export function weekName(w: Week | undefined, weekOf: string, short = false) {
+  if (!w || w.days >= 5 || w.days === 0) return short ? fmtDay(weekOf) : `Week of ${fmtDay(weekOf)}`
+  const first = new Date(w.first_day + 'T00:00:00')
+  if (w.days === 1) {
+    const day = first.toLocaleDateString('en-US', { weekday: 'short' })
+    return short ? `${day}, ${fmtDay(w.first_day)}` : `${day}, ${fmtDay(w.first_day)} only`
+  }
+  const last = new Date(w.last_day + 'T00:00:00')
+  return first.getMonth() === last.getMonth()
+    ? `${fmtDay(w.first_day)} to ${last.getDate()}`
+    : `${fmtDay(w.first_day)} to ${fmtDay(w.last_day)}`
 }
 
 export function money(n: number) {

@@ -36,6 +36,15 @@ in the table only if the camp's mailing address uses it; otherwise skip that cam
   "religious_affiliation": null,
   "price_per_week": 450,      // standard (non-member) price for one week, only if stated or a 1-week session price
   "price_min": 400, "price_max": 520, "price_per": "week | session | day | summer",
+  "fees": [{"name": "Membership", "amount": 125, "per": "once | year | summer | session | week | day | hour",
+            "required": true, "note": "optional", "source_url": "optional"}],   // every cost beyond tuition the camp posts:
+     // membership, registration fee, deposit, bus, extended care, lunch. required = every camper pays it.
+     // A deposit that goes toward tuition is a note, not a fee. Never compute an amount the camp
+     // doesn't print (no "add 20%" math). "fees" is listed under the source page that prints most
+     // of them; a fee printed on another page carries that page as its source_url, and that page
+     // must also be in "sources" (its "fields" may be empty).
+  "price_on_request": true,             // only when the camp posts no tuition AND its page says to ask for rates;
+     // source it to that page. Leave it out otherwise (no price and no stated policy = "Price not posted").
   "extended_care": true|false|null,     // before/after care offered. false ONLY if the site says none
   "transportation": true|false|null,    // bus/van service
   "meals_included": true|false|null,    // lunch (day) or all meals (sleepaway) provided
@@ -54,6 +63,16 @@ in the table only if the camp's mailing address uses it; otherwise skip that cam
 }
 Every filled field (except slug, season_year, region) must appear in exactly one source's "fields";
 use "sessions" as the field name for session data. A field sourced from a PDF uses the PDF URL.
+
+Two rules Andrew set on 22 November 2026:
+- **Town and member rates: show the non-resident (non-member) price.** That is the price most families
+  pay. Put the resident or member rate in `notes`. A camp open only to residents has no non-resident
+  rate; record the one rate it posts and say who can enroll.
+- **ZIP lookups are allowed.** When the camp's own page gives a street address but no ZIP, look the
+  ZIP up with the Census Bureau geocoder
+  (`geocoding.geo.census.gov/geocoder/locations/onelineaddress`) and source `zip` to that query URL,
+  with a note naming the matched address. Use it only when the geocoder returns one ZIP. Never take
+  the street address itself from a directory.
 
 ## Method
 - Use the camp's OWN website as the source (fetch pages with WebFetch, the firecrawl scrape/search MCP tools,

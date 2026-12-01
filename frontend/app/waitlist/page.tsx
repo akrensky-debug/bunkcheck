@@ -1,48 +1,51 @@
 import type { Metadata } from 'next'
 import { HandRaiserForm } from '@/components/home/HandRaiser'
-import { ExampleSummer, HeroSummer, Promises } from '@/components/home/Landing'
-import { Text, TextLink } from '@/components/ui'
+import { ExampleSummer, Promises } from '@/components/home/Landing'
+import { Band, Text, TextLink } from '@/components/ui'
 
 // The public front door while the app itself lives on dev.bunkcheck.ai. On a hand-raiser host
 // (lib/site-mode.ts) the middleware serves this page at "/".
 export const metadata: Metadata = {
   title: 'Bunkcheck: AI summer camp planner for New England families',
-  description: 'An AI summer camp planner built by parents. Plan, book and schedule your family’s summer in a fraction of the time. Opening in New England one state at a time.',
+  description: 'An AI summer camp planner built by parents. More than 450 New England camps in one place. Opening state by state.',
   alternates: { canonical: '/' },
 }
 
 export default function HandRaiserPage() {
   return (
     <div className="mx-auto max-w-wide px-4 sm:px-6">
-      <div className="mx-auto w-full max-w-narrow pb-16 pt-8 sm:pt-20 lg:max-w-none lg:pt-24">
-        <h1 className="font-display text-display text-ink text-balance">
-          Planning summer shouldn&rsquo;t take{' '}
+      <div className="mx-auto w-full max-w-narrow pb-16 pt-8 sm:pt-20 lg:pt-24">
+        <h1 className="font-display text-display text-ink">
+          {/* Three lines, broken where the sentence turns. Only a phone narrower than 360px wraps one. */}
+          <span className="block">Planning summer</span>
+          <span className="block">shouldn&rsquo;t take</span>
           <span className="marker whitespace-nowrap">all winter.</span>
         </h1>
-        <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-12">
-        <div>
+        {/* Andrew's copy, 19 November 2026, edited 20 November for the waitlist review. 457 active camps in the live database both days. */}
         <p className="mt-5 max-w-measure text-lead text-muted">
-          We&rsquo;re parents too. Bunkcheck does the legwork: more than 450 summer camps, with their schedules,
-          costs and details, in one place. You plan, book and schedule the whole summer in a fraction of the time.
+          Bunkcheck takes the legwork out of summer camp wrangling. More than 450 summer camps, with
+          their latest dates, costs and details, all in one place. Soon you&rsquo;ll plan and schedule the whole
+          summer in a fraction of the time.
         </p>
         <p className="mt-4 max-w-measure text-lead text-muted">
-          And registration seems to open at 10 a.m. on a Thursday, right when you&rsquo;re in a meeting. We&rsquo;ll
-          keep an eye on it for you.
+          And when registration opens at 10 a.m. on a Tuesday, we&rsquo;ll make sure to remind you.
+        </p>
+        <p className="mt-4 max-w-measure text-small text-muted">
+          <span className="font-semibold text-ink">Camps listed across New England</span> (CT, MA, ME, NH, RI and VT).
+          The planner opens state by state, starting here.
         </p>
         <p className="mt-8 font-semibold text-ink">
-          We&rsquo;re opening one state at a time, so there&rsquo;s a line. Want us to save you a spot?
+          Want a spot when we open in your state?
         </p>
         <div className="mt-4">
           <HandRaiserForm />
         </div>
-        </div>
-        <HeroSummer className="mt-6" />
-        </div>
 
-        <div className="mt-16 space-y-16 sm:mt-24">
-          <div className="lg:hidden"><ExampleSummer title="What you&rsquo;re in line for" /></div>
+        {/* Show the product on tint, then the promises on navy, back to back; then paper. */}
+        <div className="mt-16 sm:mt-24">
+          <Band tone="tint"><ExampleSummer title="What you&rsquo;re in line for" /></Band>
           <Promises />
-          <div className="border-t border-line pt-8">
+          <div className="pt-12">
             <Text variant="small" tone="muted">
               Run a camp? <TextLink href="/operators">Listing is free</TextLink>
             </Text>

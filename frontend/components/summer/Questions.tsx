@@ -2,9 +2,9 @@
 
 import { useState, type ReactNode } from 'react'
 import type { FamilyProfile } from '@/lib/agent'
-import type { BriefField, BriefKid, BriefUpdate, Chip, Question } from '@/lib/summer'
-import { fmtDay } from '@/lib/summer'
-import { Button, ChoiceChip, Field, Heading, Input, Stack, Text, cx } from '@/components/ui'
+import type { BriefField, BriefKid, BriefUpdate, Chip, Question, Week } from '@/lib/summer'
+import { weekName } from '@/lib/summer'
+import { Button, ChoiceChip, Field, Heading, Input, Stack, StatusDot, Text, cx } from '@/components/ui'
 
 const INTERESTS = ['Sports', 'Swimming', 'Arts', 'Music', 'Theater', 'Science', 'Coding', 'Nature', 'Cooking', 'Dance']
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
@@ -20,13 +20,13 @@ export function AnswerChips({ chips, onEdit }: { chips: Chip[]; onEdit: (f: Brie
             type="button"
             onClick={() => onEdit(c.field)}
             className={cx(
-              'rounded-pill border px-3 py-1 text-small transition-colors duration-150 hover:border-ink',
-              // Two looks only: settled is solid, not settled yet is dashed. The words say why.
-              settled(c) ? 'border-line bg-surface text-ink' : 'border-dashed border-line text-muted',
+              'press inline-flex items-center gap-2 rounded-pill border border-line bg-surface px-3 py-1 text-small text-ink',
+              'transition-colors duration-150 hover:border-ink',
             )}
           >
-            {c.label}
-            {!settled(c) && <span className="text-muted"> ({c.source === 'last_year' ? 'based on last year' : 'our guess'})</span>}
+            {/* Not settled yet wears the board's "in progress" mark, so it means one thing everywhere. */}
+            {!settled(c) && <StatusDot tone="caution" label="Not settled yet:" />}
+            <span>{c.label}</span>
           </button>
         </li>
       ))}
@@ -35,13 +35,13 @@ export function AnswerChips({ chips, onEdit }: { chips: Chip[]; onEdit: (f: Brie
 }
 
 /** Told to us or published for this year. Last year's dates and our guesses aren't settled yet. */
-const settled = (c: Chip) => c.source === 'said' || c.source === 'looked_up'
+export const settled = (c: Chip) => c.source === 'said' || c.source === 'looked_up'
 
 /** One question with Back, Skip for now and Not sure yet. Nothing here is required. */
-export function QuestionCard({ question, profile, weeks, schools, busy, canGoBack, onAnswer, onSkip, onBack, onDone }: {
+export function QuestionCard({ question, profile, weeks, schools, busy, canGoBack, onAnswer, onSkip, onBack, onDone, unsettled, onConfirm }: {
   question: Question
   profile: FamilyProfile & Record<string, unknown>
-  weeks: string[]
+  weeks: Week[]
   schools: string[]
   busy: boolean
   canGoBack: boolean
@@ -49,14 +49,28 @@ export function QuestionCard({ question, profile, weeks, schools, busy, canGoBac
   onSkip: (notSure: boolean) => void
   onBack: () => void
   onDone?: () => void
+  /** The answer on file that isn't settled yet: why we have it, and a way to accept it as is. */
+  unsettled?: Chip
+  onConfirm?: () => void
 }) {
   return (
     <section aria-live="polite" className="space-y-5 border-y border-line py-6">
       <div className="space-y-1">
         {question.returning && <Text variant="small" tone="muted">Back to this one, now that it matters:</Text>}
         <Heading level="h2">{question.prompt}</Heading>
-        {question.help && <Text tone="muted">{question.help}</Text>}
+        {question.help && !unsettled?.why && <Text tone="muted">{question.help}</Text>}
       </div>
+      {unsettled?.why && (
+        // Reason first, then the two choices: keep it, or change it below.
+        <div className="space-y-3">
+          <Text className="inline-flex items-start gap-2">
+            <StatusDot tone="caution" className="mt-1.5 shrink-0" />
+            <span>{unsettled.why}</span>
+          </Text>
+          {onConfirm && <Button variant="secondary" icon="check" onClick={onConfirm} disabled={busy}>That works</Button>}
+          <Text variant="small" tone="muted">Or change it:</Text>
+        </div>
+      )}
       <Editor key={question.field} field={question.field} profile={profile} weeks={weeks} schools={schools}
         busy={busy} onAnswer={onAnswer} />
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -76,7 +90,7 @@ function Save({ busy, disabled, children = 'Save' }: { busy: boolean; disabled?:
 function Editor({ field, profile, weeks, schools, busy, onAnswer }: {
   field: BriefField
   profile: FamilyProfile & Record<string, unknown>
-  weeks: string[]
+  weeks: Week[]
   schools: string[]
   busy: boolean
   onAnswer: (u: BriefUpdate) => void
@@ -211,9 +225,11 @@ function awayWeeks(profile: FamilyProfile, weeks: string[]) {
   return new Set(weeks.filter(w => trips.some(a => a.start_date <= addDays(w, 4) && a.end_date >= w)))
 }
 
-function CampWeeksEditor({ profile, weeks, busy, onAnswer }: {
-  profile: FamilyProfile & Record<string, unknown>; weeks: string[]; busy: boolean; onAnswer: (u: BriefUpdate) => void
+function CampWeeksEditor({ profile, weeks: summerWeeks, busy, onAnswer }: {
+  profile: FamilyProfile & Record<string, unknown>; weeks: Week[]; busy: boolean; onAnswer: (u: BriefUpdate) => void
 }) {
+  const weeks = summerWeeks.map(w => w.week_of)
+  const byWeek = new Map(summerWeeks.map(w => [w.week_of, w]))
   const saved = profile.camp_weeks
   const [picked, setPicked] = useState<Set<string>>(() => {
     if (saved) return new Set(saved)
@@ -237,7 +253,7 @@ function CampWeeksEditor({ profile, weeks, busy, onAnswer }: {
     }}>
       <div className="flex flex-wrap gap-2">
         {weeks.map(w => (
-          <ChoiceChip key={w} checked={picked.has(w)} onChange={() => toggle(w)}>Week of {fmtDay(w)}</ChoiceChip>
+          <ChoiceChip key={w} checked={picked.has(w)} onChange={() => toggle(w)}>{weekName(byWeek.get(w), w)}</ChoiceChip>
         ))}
       </div>
       <Stack row gap={4} align="center" wrap>

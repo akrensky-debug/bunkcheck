@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from campfinder.models.coverage import AwayRange, WorkBlock
+from campfinder.models.coverage import AwayRange, SummerWeek, WorkBlock
 
 BriefField = Literal[
     "kids", "home", "school", "camp_weeks", "sleepaway", "care_hours", "interests",
@@ -100,6 +100,10 @@ class Chip(BaseModel):
     field: BriefField
     label: str
     source: Source
+    why: str | None = Field(
+        default=None,
+        description="For an answer that isn't settled: what it's worked out from, shown when the parent taps it.",
+    )
 
 
 class LaterItem(BaseModel):
@@ -111,4 +115,7 @@ class LaterItem(BaseModel):
 class Brief(BaseModel):
     chips: list[Chip]
     next_question: Question | None
+    weeks: list[SummerWeek] = Field(
+        default=[], description="The summer's weeks from the dates on file, so the weeks question can show them "
+        "the moment it's asked, before the board has loaded.")
     finish_later: list[LaterItem] = Field(description="Skipped or 'not sure' questions, for a quiet 'Finish later' list.")

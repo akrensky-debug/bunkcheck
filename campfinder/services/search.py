@@ -17,6 +17,7 @@ from campfinder.database import get_supabase
 from campfinder.models.camp import CampSearchResult
 from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.services.camps import camp_url, listing_fact
+from campfinder.seed.cities import resolve_location
 from campfinder.services.geo import geocode_location, haversine_miles
 from campfinder.services.price import as_price, price_label, weekly_price
 from campfinder.services.ranking import score_camp
@@ -137,7 +138,8 @@ async def search_camps(
     if sort == "best_match":
         results.sort(key=lambda c: (unpriced(c), -c["match_score"]))
     elif sort == "distance":
-        results.sort(key=lambda c: (unpriced(c), c.get("distance_miles") or 9999))
+        # A camp in the searched town is 0 miles away: test for None, not falsy, or it sorts last.
+        results.sort(key=lambda c: (unpriced(c), 9999 if c.get("distance_miles") is None else c["distance_miles"]))
     elif sort == "price":
         results.sort(key=lambda c: (weekly_price(c) is None, weekly_price(c) or 0))
 
@@ -165,7 +167,9 @@ async def run_search(req: SearchRequest) -> SearchResponse:
         sort=req.sort,
     )
     results = [to_search_result(c) for c in camps]
-    return SearchResponse(results=results, total=len(results), location=req.location, radius_miles=req.radius_miles)
+    place = resolve_location(req.location)
+    return SearchResponse(results=results, total=len(results), location=place[0] if place else req.location,
+                          location_found=place is not None, radius_miles=req.radius_miles)
 
 
 def to_search_result(camp: dict[str, Any]) -> CampSearchResult:

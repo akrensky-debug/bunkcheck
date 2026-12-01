@@ -185,16 +185,18 @@ def fresh_limits() -> Iterator[None]:
     """Rate limits and spend tallies live in module state; start every test with none used."""
     from campfinder.agent import budget
     from campfinder.inquiries import service as inquiries
-    from campfinder.routers import agent
-    from campfinder.services import claims
+    from campfinder.routers import agent, search
+    from campfinder.services import claims, csp_reports
 
     def clear() -> None:
         for window in (agent.guest_families_hourly, agent.guest_families_daily, agent.chats_per_ip,
-                       agent.chats_per_family, claims.ip_hourly, claims.email_daily, claims.camp_daily):
+                       agent.chats_per_family, claims.ip_hourly, claims.email_daily, claims.camp_daily,
+                       search.nearest_per_ip):
             window.clear()
         budget._guest_ip_spend.clear()
         budget._global_logged.clear()
         inquiries._ip_windows.clear()
+        csp_reports.hourly.clear()
 
     clear()
     yield
@@ -205,4 +207,4 @@ def fresh_limits() -> Iterator[None]:
 def _postal_address(monkeypatch: pytest.MonkeyPatch) -> None:
     """Outreach to camps is refused without a postal address for the footer (owners/outreach.py).
     Tests that check the refusal unset it."""
-    monkeypatch.setenv("OWNER_POSTAL_ADDRESS", "Bunkcheck, 1 Test Street, Providence, RI 02906")
+    monkeypatch.setenv("OWNER_POSTAL_ADDRESS", "1 Test Street, Providence, RI 02906")

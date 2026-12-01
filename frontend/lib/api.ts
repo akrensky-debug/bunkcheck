@@ -38,8 +38,38 @@ export interface CampSearchResult {
 export interface SearchResponse {
   results: CampSearchResult[]
   total: number
+  /** The town searched, as the API understood it ("South Kingstown, RI"). */
   location: string
+  /** False when the API doesn't know the town, so nothing was searched. */
+  location_found?: boolean
   radius_miles: number
+}
+
+/** Towns we know that start with what's typed, for the Where box. */
+export async function placeSuggestions(q: string): Promise<string[]> {
+  if (q.trim().length < 2) return []
+  const res = await fetch(`${API}/api/v1/places?q=${encodeURIComponent(q.trim())}`, { cache: 'no-store' }).catch(() => null)
+  return res?.ok ? res.json() : []
+}
+
+/** A cost beyond tuition, as the camp posts it. */
+export interface Fee {
+  name: string
+  amount: number
+  per: 'once' | 'year' | 'summer' | 'session' | 'week' | 'day' | 'hour'
+  required: boolean
+  note?: string | null
+  source_url?: string | null
+}
+
+const FEE_UNIT: Record<Fee['per'], string> = {
+  once: 'once', year: 'a year', summer: 'for the summer', session: 'a session', week: 'a week', day: 'a day',
+  hour: 'an hour',
+}
+
+/** "$125 a year" */
+export function feeAmount(fee: Pick<Fee, 'amount' | 'per'>): string {
+  return `$${Math.round(fee.amount).toLocaleString()} ${FEE_UNIT[fee.per]}`
 }
 
 export interface SessionSummary {
@@ -91,6 +121,9 @@ export interface CampDetail extends CampSearchResult {
   indoor_outdoor: string | null
   gender_policy: string | null
   refund_policy_summary: string | null
+  fees?: Fee[]
+  /** The camp posts no tuition and says families should ask for rates. */
+  price_on_request?: boolean
   special_needs_notes: string | null
   swim_waterfront_notes: string | null
   aca_source_url: string | null
@@ -100,6 +133,27 @@ export interface CampDetail extends CampSearchResult {
   trust_summary: TrustSummary
 }
 
+/** The town we know nearest a position, for "Near me". The position is not stored. */
+export async function nearestPlace(lat: number, lng: number): Promise<string> {
+  // About 1 km is plenty to pick a town, and it's all we send. A POST keeps it out of request logs.
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw new Error('Couldn\u2019t read your location. Type your town instead.')
+  const res = await fetch(`${API}/api/v1/places/nearest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ lat: Math.round(lat * 100) / 100, lng: Math.round(lng * 100) / 100 }),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => { throw new Error('Couldn\u2019t look up your town. Type it instead.') })
+  if (res.status === 404 || res.status === 429) {
+    const body = await res.json().catch(() => ({}))
+    throw new Error(typeof body.detail === 'string' ? body.detail : 'We don\u2019t have camps near you yet.')
+  }
+  if (!res.ok) throw new Error('Couldn\u2019t look up your town. Type it instead.')
+  const town = (await res.json()).location
+  if (typeof town !== 'string' || !town) throw new Error('Couldn\u2019t look up your town. Type it instead.')
+  return town
+}
+
 export async function searchCamps(params: {
   location: string
   age?: number
@@ -107,6 +161,7 @@ export async function searchCamps(params: {
   categories?: string[]
   max_price_per_week?: number
   limit?: number
+  sort?: 'best_match' | 'distance'
 }): Promise<SearchResponse> {
   const res = await fetch(`${API}/api/v1/search`, {
     method: 'POST',

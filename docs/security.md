@@ -41,7 +41,8 @@ our spend on Anthropic, Railway and Supabase.
    forwarded link. They hold at most a link or an invite, never the database.
 4. **Bots.** Credential stuffing on sign-in, junk in open forms, scraping the camp data.
 
-**What they can reach:** the API on Railway (public, CORS limited to our site, no cookies), the
+**What they can reach:** the API on Railway (public, CORS limited to our site and addresses shaped like our Vercel
+previews, no cookies), the
 site on Vercel, the three MCP endpoints, and the Activity API with a partner key. Supabase is
 reached only by the backend with the service key; the browser's anon key is used for sign-in and
 reaches no table.
@@ -98,17 +99,28 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | --- | --- | --- | --- |
 | `POST /api/v1/claims` | None; the code goes only to an address the camp published | 5 an hour per IP, 3 a day per address, 10 a day per camp | Held for a person when the address isn't the camp's |
 | `GET /api/v1/claims/verify` | Code, 256 bits, hashed, once, 72 hours | None | Raises "unverified" to "claimed"; never lowers a verified listing |
-| `POST /api/v1/submissions` | None | **None** | Fill the review queue with junk |
-| `POST /api/v1/events` | None | **None** | Write any JSON, any size, into `analytics_events` |
+| `POST /api/v1/submissions` | None | 10 an hour per IP; every field has a length cap | Fill the review queue with junk; capped |
+| `POST /api/v1/events` | None | 120 per 10 minutes per IP; 4 KB a body, checked before it is parsed | Fill `analytics_events` by script; capped. A refused event costs a parent nothing (the site fires and forgets) |
+| `POST /api/v1/csp-report` (via the site's `/csp-report`) | None | 600 reports an hour, 16 KB a body | Junk rows in `csp_reports`; capped, and it keeps no full URLs |
 
 ### Camp data, MCP and the Activity API
 
 | Route | Auth | Limit | Abuse case |
 | --- | --- | --- | --- |
-| `POST /search`, `/compare`, `/plan`; `GET /camps/...`, `/activities/...`, `/schools`, `/kit/fields` | None | None | Scraping public data; database load |
+| `POST /search`, `/compare`, `/plan`; `GET /camps/...`, `/activities/...`, `/schools`, `/kit/fields`, `/places`, `POST /places/nearest` | None | None; `/places/nearest`: 30 per 10 minutes per IP | Scraping public data; database load. `/places/nearest` takes a position in the body (so it stays out of request logs), rounds it to about 1 km on arrival, refuses anything but two finite numbers without echoing them, and returns a town; it stores nothing. The site sends `Permissions-Policy: geolocation=(self)` |
 | `/mcp`, `/chatgpt/mcp`, `/claude/mcp` | None | 600 a minute per IP (*fixed:* now the real IP) | Scraping; runaway assistant loops |
 | `/api/activity/v1/*` (10 routes) | Partner key, except the schema and session `.ics` | 120 a minute per key by default | A leaked key; revoke it in `api_clients` |
 | `GET /docs`, `/redoc`, `/openapi.json`, `/health` | None | None | Shows our route list; public by choice for an agent-first API |
+
+### Admin
+
+| Route | Auth | Limit | Abuse case |
+| --- | --- | --- | --- |
+| `GET /api/v1/admin/overview` (the site's `/admin`) | A signed-in account whose Supabase `app_metadata` holds `"bunkcheck_admin": true`. Anyone else gets the 404 a missing page gives | None | Reads the waitlist, camp submissions, listing claims and registration alerts, with their email addresses. Read-only. It returns no token or token hash, and nothing from a family |
+
+Only the service key can write `app_metadata`, so no one can make themselves an admin. The API
+reads the flag from Supabase on every request, not from the session token, so taking it away
+works at once. To grant or remove it, see "The admin page" in [`docs/DEPLOY.md`](DEPLOY.md).
 
 ### Internal
 
@@ -174,30 +186,52 @@ through `family_access` or `authorize_family`.
 ## Open gaps, ranked
 
 Fixed since this doc was written: camp claims were self-verified and could send our email to any
-address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md).
+address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md). And
+`/submissions` and `/events` took anonymous writes with no cap, and `/events` stored any JSON at
+any size; both now have a per-IP limit and a size cap (`routers/operators.py`, issue #174).
 
-1. **No security headers on the site beyond HSTS.** The live site sends
-   `strict-transport-security: max-age=63072000` (Vercel's default) and nothing else. Missing:
-   `Content-Security-Policy` with `frame-ancestors 'none'` (the share, join and confirm pages can
-   be framed for clickjacking), `Referrer-Policy: no-referrer` on the pages whose URL holds a token
-   (`/share/[token]`, `/join/[token]`, `/inquiries/[token]`, `/alerts/[token]`), and
-   `X-Content-Type-Options: nosniff`. Fix: a `headers()` block in `frontend/next.config.js`,
-   tested in a browser before it ships, because a strict CSP can break Supabase sign-in.
-2. **Open forms with no limit.** `/submissions` and `/events` take anonymous writes without a cap,
-   and `/events` stores any JSON at any size. Fix: per-IP limits and a size cap on `properties`.
-3. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
+1. **The script policy only reports.** The site sends the headers from #141 (no framing,
+   `nosniff`, a referrer policy, stricter ones on token pages) and, since 22 November 2026, a full
+   script policy as `Content-Security-Policy-Report-Only` (`frontend/csp.js`). Browsers report
+   what it would block and block nothing yet. A crawl of all 30 page types on the production build,
+   sign-in and search included, found no violations. Left to do: enforce it once real traffic
+   agrees (see "Turning on the script policy" below). Two limits stay after that: `script-src`
+   keeps `'unsafe-inline'`, because the inline scripts Next.js writes into every page change per
+   page and a nonce would make every static page render per request; and the toolbar hosts are
+   allowed on preview builds only.
+2. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
    are worth something. The everyone cap bounds the damage. Supabase's sign-up rate limits and
    CAPTCHA are dashboard settings.
-4. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
+3. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
    and `npm audit --omit=dev` in CI, and Dependabot for both.
-5. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
+4. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
    Part 3.
-6. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
+5. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
    domain and filters nothing. A flood reaches our process. Cloudflare in front of the API domain
    would add a WAF and bot filtering; then set `CLIENT_IP_HEADER=cf-connecting-ip` and accept only
    Cloudflare's addresses at the origin. Worth it once traffic is real, not before launch.
-7. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
+6. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
    in Railway's request logs. Low: only we read those logs, and shares expire and can be revoked.
+
+## Turning on the script policy
+
+The policy in `frontend/csp.js` is sent as `Content-Security-Policy-Report-Only`. Reports reach
+`csp_reports` through `/csp-report`. Each row keeps the site's host, the first segment of the page
+path, the directive and the blocked origin, never a full URL. To read them:
+
+```sql
+SELECT site, page, directive, blocked, count(*), max(created_at)
+FROM csp_reports WHERE created_at > now() - interval '7 days' AND disposition = 'report'
+GROUP BY 1, 2, 3, 4 ORDER BY 5 DESC;
+```
+
+Browser extensions cause noise: `blocked` reads `chrome-extension`, `moz-extension` or
+`safari-web-extension`. Ignore those. Anything else on `www.bunkcheck.ai` is a real page that the
+policy would break: allow it in `csp.js` or remove what loads it.
+
+When a week of traffic shows nothing but extension noise, enforce it: in `frontend/next.config.js`,
+send the policy as `Content-Security-Policy` together with `frame-ancestors 'none'`, and drop the
+report-only header. Keep `report-uri` so blocks still show up here.
 
 ## Supabase
 
@@ -207,3 +241,13 @@ the service key, and migration 0015 also took the public roles' table privileges
 `tests/test_migrations.py` fails if a new table ships without row-level security or with grants to
 `anon` or `authenticated`. The new spend functions are closed to both roles, and
 `tests/test_agent_limits.py` checks it.
+
+### CORS and Vercel previews (19 November 2026)
+
+The API accepts browser calls from `https://frontend-<anything>-camp-finder.vercel.app`
+(`CORS_ORIGIN_REGEX`), so previews can load real data. The pattern can't prove a preview is ours:
+anyone can name a Vercel project so that its address matches. That is acceptable because CORS
+here guards nothing secret. The API takes a bearer token, never cookies, so a look-alike site
+can't act as a visitor; it can only do what any script calling the API directly can. If the API
+ever starts using cookies, remove the pattern (set `CORS_ORIGIN_REGEX` to empty) first.
+

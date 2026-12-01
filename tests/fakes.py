@@ -71,13 +71,13 @@ UNIQUE = {
     "plan_picks": [("family_id", "child_name", "week_of", "camp_id")],
     "reminder_sends": [("member_id", "kind", "period")],
 }
-SERIAL = {"family_audit_log", "reminder_sends", "kit_share_events", "activity_demand", "registration_reminder_sends",
+SERIAL = {"csp_reports", "family_audit_log", "reminder_sends", "kit_share_events", "activity_demand", "registration_reminder_sends",
           "registration_alert_sends", "result_appearances"}
 
 
 class Result:
-    def __init__(self, data: list[dict[str, Any]]):
-        self.data = data
+    def __init__(self, data: list[dict[str, Any]], count: int | None = None):
+        self.data, self.count = data, count
 
 
 class Query:
@@ -88,11 +88,12 @@ class Query:
         self.payload: Any = None
         self._order: tuple[str, bool] | None = None
         self._limit: int | None = None
+        self._count: str | None = None
         self.on_conflict: list[str] = []
 
     # builders
-    def select(self, *_a: Any, **_k: Any) -> "Query":
-        self.op = "select"
+    def select(self, *_a: Any, count: str | None = None, **_k: Any) -> "Query":
+        self.op, self._count = "select", count
         return self
 
     def insert(self, rows: Any, **_k: Any) -> "Query":
@@ -128,6 +129,16 @@ class Query:
         self.filters.append(("contains", col, [str(v) for v in vs]))
         return self
 
+    def is_(self, col: str, v: Any) -> "Query":
+        """PostgREST's `is`: only null is used by the app."""
+        assert v in ("null", None), f"the fake only knows is null, not is {v!r}"
+        self.filters.append(("is_null", col, None))
+        return self
+
+    def gt(self, col: str, v: Any) -> "Query":
+        self.filters.append(("gt", col, v))
+        return self
+
     def gte(self, col: str, v: Any) -> "Query":
         self.filters.append(("gte", col, v))
         return self
@@ -151,9 +162,13 @@ class Query:
                 return False
             if op == "neq" and str(have) == str(v):
                 return False
+            if op == "is_null" and have is not None:
+                return False
             if op == "in" and str(have) not in v:
                 return False
             if op == "contains" and not set(v) <= {str(x) for x in have or []}:
+                return False
+            if op == "gt" and (have is None or str(have) <= str(v)):
                 return False
             if op == "gte" and (have is None or str(have) < str(v)):
                 return False
@@ -202,15 +217,17 @@ class Query:
         if self._order:
             col, desc = self._order
             matched = sorted(matched, key=lambda r: str(r.get(col) or ""), reverse=desc)
+        total = len(matched)   # count="exact" counts every match, whatever the limit
         if self._limit is not None:
             matched = matched[: self._limit]
-        return Result(copy.deepcopy(matched))
+        return Result(copy.deepcopy(matched), total if self._count else None)
 
 
 @dataclass
 class FakeAuth:
     tokens: dict[str, str] = field(default_factory=dict)   # access token -> user id
     emails: dict[str, str] = field(default_factory=dict)   # user id -> email
+    admins: set[str] = field(default_factory=set)          # user ids with app_metadata.bunkcheck_admin
 
     def get_user(self, token: str) -> Any:
         uid = self.tokens.get(token)
@@ -219,7 +236,8 @@ class FakeAuth:
     @property
     def admin(self) -> Any:
         return SimpleNamespace(get_user_by_id=lambda uid: SimpleNamespace(
-            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)))))
+            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)),
+                                 app_metadata={"provider": "email", **({"bunkcheck_admin": True} if str(uid) in self.admins else {})})))
 
 
 class FakeSupabase:

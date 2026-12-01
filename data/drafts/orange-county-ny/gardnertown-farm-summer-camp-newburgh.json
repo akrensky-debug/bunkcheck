@@ -1,0 +1,128 @@
+{
+  "slug": "gardnertown-farm-summer-camp-newburgh",
+  "name": "Gardnertown Farm Summer Camp",
+  "operator_name": "Gardnertown Farm",
+  "website_url": "https://www.gardnertownfarm.com/summer-camp/",
+  "email": "tdencker1@aol.com",
+  "phone": "845-564-6658",
+  "street_address": "822 Gardnertown Farm Rd",
+  "city": "Newburgh",
+  "state": "NY",
+  "zip": "12550",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "sports"
+  ],
+  "secondary_categories": [
+    "outdoor"
+  ],
+  "activities": [
+    "horse care and grooming",
+    "barn safety",
+    "horsemanship",
+    "english riding lessons",
+    "polo lessons",
+    "camp horse show"
+  ],
+  "description_short": "Two week half day horsemanship camp at a Newburgh riding farm, weekday mornings 9 to noon, teaching horse care and English riding with some polo, ending in a camp horse show; campers are grouped by age and ability.",
+  "price_min": 650,
+  "price_max": 650,
+  "price_per": "session",
+  "refund_policy_summary": "A $100 deposit holds a place and is non-refundable.",
+  "season_year": 2027,
+  "sessions": [
+    {
+      "name": "Session 1",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-09",
+      "price": 650,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 2",
+      "start_date": "2027-07-05",
+      "end_date": "2027-07-16",
+      "price": 650,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 3",
+      "start_date": "2027-07-19",
+      "end_date": "2027-07-30",
+      "price": 650,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 4",
+      "start_date": "2027-08-02",
+      "end_date": "2027-08-13",
+      "price": 650,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "All ages welcome. $650 per two week session; a $100 non-refundable deposit holds the place (the pages don't say whether it counts toward the $650). Call Trish to reserve. Every camper gets a camp T-shirt. The farm's polo club runs a separate youth polo camp.",
+  "sources": [
+    {
+      "url": "https://www.gardnertownfarm.com/summer-camp/",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "description_short",
+        "price_min",
+        "price_max",
+        "price_per",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Summer camp page. Two week sessions, 9am to noon, Monday to Friday; all ages, grouped by age and ability. 2027 session dates as printed: June 28 to July 9, July 5 to July 16, July 19 to July 30, August 2 to August 13. $650 per two week session, $100 deposit. Address and contact in the page footer."
+    },
+    {
+      "url": "https://www.gardnertownfarm.com/rates/",
+      "checked": "2026-11-30",
+      "fields": [
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page. Rates page: summer camp $650 per two week session, $100 deposit required; 'The $100 deposit is non-refundable.'"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.gardnertownfarm.com/summer-camp/",
+      "kind": "html",
+      "title": "Horse Summer Camp in Newburgh, NY | Gardnertown Farm"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Age range (page says all ages)",
+      "Whether the deposit counts toward tuition",
+      "ACA accreditation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://www.gardnertownfarm.com/summer-camp/",
+      "changes": [
+        "New camp, researched from https://www.gardnertownfarm.com/summer-camp/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
+      ],
+      "for_andrew": [
+        "The page prints Session 2 as July 5 to July 16, which overlaps Session 1 (June 28 to July 9). Recorded as printed; it may be a typo for July 12 to 23. Andrew to decide whether to ask the farm.",
+        "Whether the $100 non-refundable deposit is part of the $650 or extra is not stated, so it is in notes and the refund summary, not in fees."
+      ]
+    }
+  }
+}

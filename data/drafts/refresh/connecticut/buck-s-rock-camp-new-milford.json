@@ -1,0 +1,127 @@
+{
+ "slug": "buck-s-rock-camp-new-milford",
+ "name": "Buck's Rock Camp",
+ "operator_name": "Buck's Rock Camp, Inc.",
+ "website_url": "https://bucksrockcamp.org",
+ "email": "info@bucksrockcamp.org",
+ "phone": "(860) 354-5030",
+ "street_address": "59 Buck's Rock Road",
+ "city": "New Milford",
+ "state": "CT",
+ "zip": "06776",
+ "camp_type": "sleepaway",
+ "primary_categories": [
+  "arts",
+  "performing_arts"
+ ],
+ "description_short": "Buck's Rock is a nonprofit overnight arts camp in New Milford, CT, for teens ages 11 to 17, with 32 visual and performing arts programs plus outdoor activities. In 2027 you can book the 8-week full season (July 1 to August 21), a 4-week first or second session, a 6-week session, or the CIT program. Tuition is tiered by household size and income, from $0 up to the full rate.",
+ "activities": [
+  "Visual arts",
+  "Performing arts",
+  "Outdoor activities"
+ ],
+ "season_year": 2027,
+ "age_min": 11,
+ "age_max": 17,
+ "price_min": 9275,
+ "price_max": 15991,
+ "meals_included": true,
+ "financial_aid": true,
+ "swim_waterfront_notes": "The camp has a swimming pool on its wooded grounds.",
+ "sessions": [
+  {
+   "name": "Full Season (8 weeks)",
+   "start_date": "2027-07-01",
+   "end_date": "2027-08-21",
+   "price": 15991,
+   "availability": "open"
+  },
+  {
+   "name": "CIT Program",
+   "start_date": "2027-06-29",
+   "end_date": "2027-08-21",
+   "price": null,
+   "availability": "open"
+  },
+  {
+   "name": "First Session (4 weeks)",
+   "start_date": "2027-07-01",
+   "end_date": "2027-07-26",
+   "price": 9275,
+   "availability": "open"
+  },
+  {
+   "name": "Second Session (4 weeks)",
+   "start_date": "2027-07-27",
+   "end_date": "2027-08-21",
+   "price": 9275,
+   "availability": "open"
+  },
+  {
+   "name": "Six-Week Session (6 weeks)",
+   "start_date": "2027-07-01",
+   "end_date": "2027-08-08",
+   "price": 12260,
+   "availability": "open"
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://bucksrockcamp.org/dates",
+   "checked": "2026-11-30",
+   "fields": [
+    "name",
+    "operator_name",
+    "website_url",
+    "email",
+    "phone",
+    "street_address",
+    "city",
+    "state",
+    "zip",
+    "sessions"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew. Refreshed by Claude from this page on 2026-11-30. This page prints the 2027 session dates only; the session prices ($15,991 full season, $9,275 first or second session, $12,260 six weeks, Tier 1) are printed on https://bucksrockcamp.org/rates"
+  },
+  {
+   "url": "https://bucksrockcamp.org/rates",
+   "checked": "2026-11-30",
+   "fields": [
+    "camp_type",
+    "primary_categories",
+    "activities",
+    "price_min",
+    "price_max",
+    "meals_included",
+    "financial_aid",
+    "swim_waterfront_notes",
+    "description_short"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://bucksrockcamp.org/faqs",
+   "checked": "2026-11-13",
+   "fields": [
+    "age_min",
+    "age_max"
+   ],
+   "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+  }
+ ],
+ "review": {
+  "status": "needs_andrew",
+  "first_pass": {
+   "by": "Claude",
+   "date": "2026-11-30",
+   "page_checked": "https://bucksrockcamp.org/dates",
+   "changes": [
+    "Dates page source note now says session prices come from the rates page (Tier 1)",
+    "Checked all 5 session dates and the 3 session prices against the 2027 pages: they match; no values changed"
+   ],
+   "for_andrew": [
+    "The sessions field can carry only one source: dates are printed on /dates and prices only on /rates, so it can't be split. Options: allow per-session or per-column sources in the format, or drop session prices and keep them in price_min and price_max (sourced to /rates)."
+   ]
+  }
+ }
+}

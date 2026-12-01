@@ -1,0 +1,91 @@
+{
+  "slug": "village-of-florida-summer-recreation-florida",
+  "name": "Village of Florida Summer Recreation",
+  "operator_name": "Village of Florida",
+  "website_url": "https://villageoffloridany.gov/summer-recreation-registration/",
+  "registration_url": "https://villageoffloridany.gov/summer-recreation-registration/",
+  "street_address": "Walter R. Sturr Memorial Park, Bridge St.",
+  "city": "Florida",
+  "state": "NY",
+  "zip": "10921",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [],
+  "grade_min": 1,
+  "grade_max": 6,
+  "age_min": 6,
+  "age_max": 12,
+  "description_short": "Village summer recreation program at Sturr Park in Florida, NY, weekdays 9 am to 3 pm. Open only to children in the Florida Union Free School District entering grades 1 to 6.",
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Summer 2026",
+      "start_date": "2026-06-29",
+      "end_date": "2026-08-07",
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Only Florida Union Free School District children entering 1st to 6th grade in 2026 to 2027 may attend. Registration is an online form on the page; a child is not fully registered without vaccination records. No price is posted.",
+  "sources": [
+    {
+      "url": "https://villageoffloridany.gov/summer-recreation-registration/",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "camp_type",
+        "primary_categories",
+        "grade_min",
+        "grade_max",
+        "age_min",
+        "age_max",
+        "description_short",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Summer Recreation Registration page: Florida UFSD children entering grades 1 to 6 in 2026 to 2027; June 29 to August 7, 9 am to 3 pm at Sturr Park. Ages derived from grades (grade plus 5 to grade plus 6), not stated."
+    },
+    {
+      "url": "https://villageoffloridany.gov/locations/walter-r-sturr-memorial-park/",
+      "checked": "2026-11-30",
+      "fields": [
+        "street_address",
+        "city",
+        "state",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. Walter R. Sturr Memorial Park page: Bridge St., Florida, NY 10921 (the street number is shown as xxx)."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://villageoffloridany.gov/summer-recreation-registration/",
+      "kind": "html",
+      "title": "Summer Recreation Registration - Village of Florida"
+    },
+    "warnings": [],
+    "unknowns": [
+      "price",
+      "activities",
+      "2027 dates"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://villageoffloridany.gov/summer-recreation-registration/",
+      "changes": [
+        "New camp, researched from https://villageoffloridany.gov/summer-recreation-registration/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
+      ],
+      "for_andrew": [
+        "Residents only: open just to Florida Union Free School District children, and no fee is posted. List it with no price, or leave it out?"
+      ]
+    }
+  }
+}

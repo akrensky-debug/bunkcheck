@@ -10,7 +10,7 @@ import {
 import { AgentBlock, AgentText, CalendarList } from '@/components/agent/AgentBlocks'
 import { WeekView } from '@/components/agent/ActivityBlocks'
 import { getFamilyWeek, type FamilyWeek } from '@/lib/activities'
-import { HeroSummer, Landing, Starters, useRotatingExample } from '@/components/home/Landing'
+import { Landing, Starters, useRotatingExample } from '@/components/home/Landing'
 import { Button, Composer, IconButton, cx } from '@/components/ui'
 
 type Part =
@@ -155,22 +155,20 @@ export default function AgentHome() {
         )}
 
         {empty ? (
-          // On wide screens, with no family column beside it, the hero spreads to two columns so
-          // the example summer sits next to the headline.
-          <div className={cx('mx-auto flex w-full max-w-narrow flex-1 flex-col pb-16 pt-8 sm:pt-20 lg:pt-24', !side && 'lg:max-w-none')}>
-            <h1 className={cx('font-display text-display text-ink text-balance', side && 'lg:-mr-48')}>
-              Planning summer shouldn&rsquo;t take{' '}
-              <span className="marker whitespace-nowrap">all winter.</span>
+          <div className="mx-auto flex w-full max-w-narrow flex-1 flex-col pb-16 pt-8 sm:pt-20 lg:pt-24">
+            <h1 className="font-display text-display text-ink">
+            {/* Three lines, broken where the sentence turns. Only a phone narrower than 360px wraps one. */}
+            <span className="block">Planning summer</span>
+            <span className="block">shouldn&rsquo;t take</span>
+            <span className="marker whitespace-nowrap">all winter.</span>
             </h1>
-            <div className={cx(!side && 'lg:grid lg:grid-cols-2 lg:items-start lg:gap-12')}>
-            <div>
             <p className="mt-5 max-w-measure text-lead text-muted">
-              Bunkcheck does the legwork for you. Hundreds of summer camps, with their schedules, costs and details, in one place. We&rsquo;ve made it easy to plan, book and schedule your kids&rsquo; whole summer in a fraction of the time.
+              More than 450 summer camps, with dates, hours and prices, in one place. Tell us who you&rsquo;re planning for and we&rsquo;ll lay out the summer week by week, gaps and all.
             </p>
-            {/* Where we have camps, said before anyone types. Counted in the live database on
-                16 November 2026: 457 camps in CT, MA, ME, NH, RI and VT. */}
+            {/* "More than 450" above and where we have camps below, said before anyone types. Counted
+                in the live database on 16 and 19 November 2026: 457 camps in CT, MA, ME, NH, RI and VT. */}
             <p className="mt-4 max-w-measure text-small text-muted">
-              <span className="font-semibold text-ink">Now in New England:</span> CT, MA, ME, NH, RI and VT, with the most camps around Boston and Providence.
+              <span className="font-semibold text-ink">Now in New England:</span> CT, MA, ME, NH, RI and VT, with more added every day. Most are around Boston and Providence.
             </p>
             <p className="mt-8 font-semibold text-ink">
               So, who do you need to plan for?
@@ -197,9 +195,6 @@ export default function AgentHome() {
             {familyError && (
               <p className="mt-6 text-small text-error">We couldn&rsquo;t connect. A refresh usually fixes it.</p>
             )}
-            </div>
-            {!side && <HeroSummer className="mt-6" />}
-            </div>
             {!side && <Landing onAsk={send} disabled={!family} className="mt-16 sm:mt-24" />}
           </div>
         ) : (

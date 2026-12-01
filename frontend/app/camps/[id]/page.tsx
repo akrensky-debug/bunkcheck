@@ -2,13 +2,14 @@
 
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
-import { getCamp, spotsLine, type CampDetail } from '@/lib/api'
+import { feeAmount, getCamp, spotsLine, type CampDetail } from '@/lib/api'
 import { NOT_LISTED, fieldLabel, listJoin } from '@/lib/format'
 import { Events, captureAssistantArrival } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
 import AskCamp from '@/components/inquiries/AskCamp'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
+import { SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
   Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink,
   type StatusTone,
@@ -46,10 +47,23 @@ function sentence(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
+// If they came here from our search results, go back to them as they were.
+function backToResults(e: React.MouseEvent) {
+  try {
+    const from = document.referrer ? new URL(document.referrer) : null
+    if (from && from.origin === location.origin && from.pathname === '/search' && history.length > 1) {
+      e.preventDefault()
+      history.back()
+    }
+  } catch {}
+}
+
 export default function CampDetailPage() {
   const { id } = useParams<{ id: string }>()
   const [camp, setCamp]         = useState<CampDetail | null>(null)
   const [loading, setLoading]   = useState(true)
+  // The family's own summer, when this browser plans one: each session shows how it fits.
+  const mySummer = useMySummer()
 
   useEffect(() => {
     captureAssistantArrival(new URLSearchParams(window.location.search))
@@ -87,7 +101,9 @@ export default function CampDetailPage() {
 
   return (
     <Container className="py-10 sm:py-14">
-      <TextLink href="/search" tone="muted" className="mb-10 text-small">
+      {/* Search isn't open on the hand-raiser host (lib/site-mode.ts), where this link bounced to the home page. */}
+      {/* Back to the results they came from (with their town and filters), not an empty search. */}
+      <TextLink href="/search" tone="muted" className="mb-10 text-small" data-app-only onClick={backToResults}>
         <Icon name="arrow-left" size={14} />Back to results
       </TextLink>
 
@@ -95,7 +111,14 @@ export default function CampDetailPage() {
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <Meta className="mb-3" parts={[CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type, `${camp.city}, ${camp.state}`]} />
-          <Heading level="h1" className="mb-4">{camp.name}</Heading>
+          <Heading level="h1" className="mb-2">{camp.name}</Heading>
+          {/* What a parent asks first, under the name on every screen. On a phone the quick facts
+              come last, so ages, price and extended care can't wait there. */}
+          <p className="mb-4 text-body font-semibold text-ink">{[
+            camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
+            camp.price_per_week ? `$${Math.round(camp.price_per_week)} a week${camp.last_season && camp.season_year ? ` (${camp.season_year})` : ''}` : null,
+            camp.extended_care && !unknown.has('extended_care') ? 'Extended care' : null,
+          ].filter(Boolean).join(' \u00b7 ')}</p>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {camp.trust_summary?.confirmed_by_camp_at && (
             <p className="mt-2 flex items-center gap-1.5 text-small font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}
@@ -150,6 +173,7 @@ export default function CampDetailPage() {
                   )}
                 </p>
               )}
+              {mySummer && <SessionsFitLine board={mySummer} sessions={camp.sessions} />}
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
@@ -165,6 +189,7 @@ export default function CampDetailPage() {
                         {spotsLine(s) && (
                           <p className="text-caption text-muted">{spotsLine(s)}</p>
                         )}
+                        {mySummer && <SessionFit board={mySummer} start={s.start_date} end={s.end_date} />}
                       </div>
                       {(sharedPrice == null || sharedAvail == null) && (
                         <div className="shrink-0 text-right">
@@ -200,6 +225,9 @@ export default function CampDetailPage() {
                   ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` in ${camp.season_year}` : ''}
                 </Fact>
               )}
+              {!camp.price_per_week && camp.price_on_request && (
+                <Fact label="Price">Rates on request. The camp gives them when you ask.</Fact>
+              )}
               {camp.indoor_outdoor && <Fact label="Setting">{sentence(camp.indoor_outdoor)}</Fact>}
               {camp.gender_policy && <Fact label="Gender">{sentence(camp.gender_policy)}</Fact>}
               {/* The API sends false for unknown; the trust summary says which are unknown. */}
@@ -209,6 +237,20 @@ export default function CampDetailPage() {
               <Fact label="Financial aid">{yesNo(camp.financial_aid, 'Available')}</Fact>
             </dl>
           </section>
+
+          {camp.fees && camp.fees.length > 0 && (
+            <section>
+              <h2 className="mb-2 text-small font-semibold text-ink">Costs beyond tuition</h2>
+              <dl className="divide-y divide-line border-y border-line">
+                {camp.fees.map(fee => (
+                  <Fact key={`${fee.name}-${fee.per}`} label={fee.required ? fee.name : `${fee.name} (optional)`}>
+                    {feeAmount(fee)}
+                    {fee.note && <span className="block text-muted">{fee.note}</span>}
+                  </Fact>
+                ))}
+              </dl>
+            </section>
+          )}
 
           {(camp.email || camp.phone) && (
             <section>

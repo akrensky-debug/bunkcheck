@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { loadFamily, type Family } from '@/lib/agent'
 import {
-  addPick, answerBrief, getBoard, getBrief, removePick, skipQuestion, updatePick,
+  addPick, confirmAnswer, answerBrief, getBoard, getBrief, removePick, skipQuestion, updatePick,
   type Board, type Brief, type BriefField, type BriefUpdate, type Context, type Option, type Pick,
 } from '@/lib/summer'
-import { AnswerChips, QuestionCard } from '@/components/summer/Questions'
+import { AnswerChips, QuestionCard, settled } from '@/components/summer/Questions'
 import { KidLines, SummerBoard } from '@/components/summer/Board'
 import { Button, Container, Heading, Notice, Text, TextLink } from '@/components/ui'
 
@@ -55,12 +55,15 @@ export default function SummerPage() {
     setError('')
     try {
       const out = await step(family.id)
-      if (out && 'chips' in out) setBrief(out)
-      if (out && 'kids' in out && 'weeks' in out) setBoard(out)
-      const [f, bd] = await Promise.all([loadFamily(), out && 'weeks' in out ? Promise.resolve(out as Board) : getBoard(family.id)])
+      // A step returns the questions (they have chips) or the board (it has kids). Both carry weeks.
+      const isBrief = !!out && 'chips' in out
+      const isBoard = !!out && 'kids' in out
+      const [f, bd] = await Promise.all([loadFamily(), isBoard ? Promise.resolve(out as Board) : getBoard(family.id)])
+      // The new question and the board it shapes appear together: answering the weeks question
+      // must never flash the old board, built before the parent said which weeks.
       setFamily(f)
       setBoard(bd)
-      if (!(out && 'chips' in out)) setBrief(await getBrief(family.id, context))
+      setBrief(isBrief ? out as Brief : await getBrief(family.id, context))
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong')
     } finally {
@@ -88,6 +91,11 @@ export default function SummerPage() {
       setEditing(null)
     })
   }
+  const confirm = () => {
+    const field = current
+    if (!field) return
+    run(id => confirmAnswer(id, field, context)).then(() => setEditing(null))
+  }
   const back = () => {
     const prev = history.findLast(f => f !== current)
     if (prev) setEditing(prev)
@@ -103,7 +111,10 @@ export default function SummerPage() {
   }
 
   const isNew = !brief.chips.length
-  const weeks = board.weeks.map(w => w.week_of)
+  // The questions carry the summer's weeks, so the weeks question has them the moment it's asked.
+  const weeks = brief.weeks?.length ? brief.weeks : board.weeks
+  // Until the parent says which weeks need camp, a board would mark every week red on a guess.
+  const showBoard = board.ready && brief.next_question?.field !== 'camp_weeks'
 
   return (
     <Container size="wide" className="space-y-10 py-12 sm:py-16">
@@ -120,7 +131,17 @@ export default function SummerPage() {
       {error && <Notice tone="error" className="max-w-narrow">{error}</Notice>}
 
       <div className="max-w-narrow">
-        {question ? (
+        {/* The questions that shape the summer stay open, one after another. Only the later
+            ones (budget, drive, booked elsewhere) wait on one line above the board. */}
+        {question && showBoard && !editing && !SHAPES_THE_SUMMER.includes(question.field) ? (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-4">
+            <Text>
+              <span className="text-muted">Next question: </span>
+              <span className="font-semibold">{question.prompt}</span>
+            </Text>
+            <Button variant="secondary" size="sm" onClick={() => setEditing(question.field)}>Answer</Button>
+          </div>
+        ) : question ? (
           <QuestionCard
             question={question}
             profile={family.profile as Family['profile'] & Record<string, unknown>}
@@ -132,6 +153,8 @@ export default function SummerPage() {
             onSkip={skip}
             onBack={back}
             onDone={editing ? () => setEditing(null) : undefined}
+            unsettled={brief.chips.find(c => c.field === current && !settled(c))}
+            onConfirm={confirm}
           />
         ) : (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-4">
@@ -157,8 +180,8 @@ export default function SummerPage() {
         )}
       </div>
 
-      {board.ready ? (
-        <SummerBoard board={board} busy={busy} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove} />
+      {showBoard ? (
+        <SummerBoard board={board} busy={busy} home={family.profile.home_location ?? null} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove} />
       ) : (
         <div className="max-w-narrow">
           <KidLines kids={board.kids} year={summerYear()} />
@@ -174,6 +197,9 @@ export default function SummerPage() {
     </Container>
   )
 }
+
+/** Asked one after another as the full question, even once the board is up (summer_brief.CORE). */
+const SHAPES_THE_SUMMER: BriefField[] = ['kids', 'home', 'school', 'camp_weeks', 'sleepaway', 'care_hours', 'interests']
 
 const PROMPTS: Record<BriefField, string> = {
   kids: 'Who’s going to camp?',
