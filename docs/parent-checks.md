@@ -161,7 +161,7 @@ makes that untrue, the line on the camp page comes off until it's true again.
 
 ## Data
 
-One migration, `0038_parent_checks.sql` (0037 is taken by an open PR). Row-level security on, backend only.
+One migration, `0049_parent_checks.sql` (renumbered on 1 December 2026: main had used 0037 to 0047, and #134 takes 0048). Row-level security on, backend only.
 
 **`parent_reporters`**: one row per address.
 
