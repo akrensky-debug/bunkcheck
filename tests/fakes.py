@@ -128,6 +128,16 @@ class Query:
         self.filters.append(("contains", col, [str(v) for v in vs]))
         return self
 
+    def is_(self, col: str, v: Any) -> "Query":
+        """PostgREST's `is`: only null is used by the app."""
+        assert v in ("null", None), f"the fake only knows is null, not is {v!r}"
+        self.filters.append(("is_null", col, None))
+        return self
+
+    def gt(self, col: str, v: Any) -> "Query":
+        self.filters.append(("gt", col, v))
+        return self
+
     def gte(self, col: str, v: Any) -> "Query":
         self.filters.append(("gte", col, v))
         return self
@@ -151,9 +161,13 @@ class Query:
                 return False
             if op == "neq" and str(have) == str(v):
                 return False
+            if op == "is_null" and have is not None:
+                return False
             if op == "in" and str(have) not in v:
                 return False
             if op == "contains" and not set(v) <= {str(x) for x in have or []}:
+                return False
+            if op == "gt" and (have is None or str(have) <= str(v)):
                 return False
             if op == "gte" and (have is None or str(have) < str(v)):
                 return False
