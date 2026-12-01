@@ -47,6 +47,17 @@ function sentence(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
+// If they came here from our search results, go back to them as they were.
+function backToResults(e: React.MouseEvent) {
+  try {
+    const from = document.referrer ? new URL(document.referrer) : null
+    if (from && from.origin === location.origin && from.pathname === '/search' && history.length > 1) {
+      e.preventDefault()
+      history.back()
+    }
+  } catch {}
+}
+
 export default function CampDetailPage() {
   const { id } = useParams<{ id: string }>()
   const [camp, setCamp]         = useState<CampDetail | null>(null)
@@ -91,7 +102,8 @@ export default function CampDetailPage() {
   return (
     <Container className="py-10 sm:py-14">
       {/* Search isn't open on the hand-raiser host (lib/site-mode.ts), where this link bounced to the home page. */}
-      <TextLink href="/search" tone="muted" className="mb-10 text-small" data-app-only>
+      {/* Back to the results they came from (with their town and filters), not an empty search. */}
+      <TextLink href="/search" tone="muted" className="mb-10 text-small" data-app-only onClick={backToResults}>
         <Icon name="arrow-left" size={14} />Back to results
       </TextLink>
 
@@ -99,7 +111,14 @@ export default function CampDetailPage() {
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <Meta className="mb-3" parts={[CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type, `${camp.city}, ${camp.state}`]} />
-          <Heading level="h1" className="mb-4">{camp.name}</Heading>
+          <Heading level="h1" className="mb-2">{camp.name}</Heading>
+          {/* What a parent asks first, under the name on every screen. On a phone the quick facts
+              come last, so ages, price and extended care can't wait there. */}
+          <p className="mb-4 text-body font-semibold text-ink">{[
+            camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
+            camp.price_per_week ? `$${Math.round(camp.price_per_week)} a week${camp.last_season && camp.season_year ? ` (${camp.season_year})` : ''}` : null,
+            camp.extended_care && !unknown.has('extended_care') ? 'Extended care' : null,
+          ].filter(Boolean).join(' \u00b7 ')}</p>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {camp.trust_summary?.confirmed_by_camp_at && (
             <p className="mt-2 flex items-center gap-1.5 text-small font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}
