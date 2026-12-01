@@ -47,7 +47,7 @@ The same probe against a database built the old way, with PostGIS in `public`:
 | --- | --- |
 | `DELETE /rest/v1/spatial_ref_sys?srid=eq.4326` with the anon key, signed out | **204.** Every geography query then fails with "Cannot find SRID (4326) in spatial_ref_sys", so camp search and nearest-town stop working |
 | `PATCH` the same row | 204: a changed definition makes distances wrong rather than failing |
-| PostGIS functions callable signed out | 230, among them `enablelongtransactions`, which creates a table |
+| PostGIS functions callable signed out | 189, among them `enablelongtransactions`, which creates a table |
 | `REVOKE` as `postgres` | No effect: `supabase_admin` owns PostGIS's tables, so our migrations can't take the rights back |
 
 ## The fix
