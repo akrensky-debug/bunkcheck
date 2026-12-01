@@ -131,3 +131,19 @@ async def test_public_roles_reach_no_table(migrated: asyncpg.Connection) -> None
         SELECT table_name, grantee, privilege_type FROM information_schema.role_table_grants
         WHERE table_schema = 'public' AND grantee IN ('anon', 'authenticated')""")
     assert not rows, f"public roles still have table privileges: {[tuple(r) for r in rows][:10]}"
+
+
+async def test_postgis_is_outside_what_the_api_serves(migrated: asyncpg.Connection) -> None:
+    """In "public", PostGIS's spatial_ref_sys is writable with the anon key and can't be revoked
+    on Supabase; deleting SRID 4326 breaks every distance query (migration 0000,
+    tests/test_public_key.py for the attack itself)."""
+    schema = await migrated.fetchval(
+        "SELECT extnamespace::regnamespace::text FROM pg_extension WHERE extname = 'postgis'")
+    assert schema == "extensions"
+    rows = await migrated.fetch("""
+        SELECT c.relname, r.rolname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+        CROSS JOIN pg_roles r
+        WHERE n.nspname = 'public' AND c.relkind IN ('r', 'v', 'm', 'f', 'p') AND r.rolname IN ('anon', 'authenticated')
+          AND (has_table_privilege(r.oid, c.oid, 'SELECT') OR has_table_privilege(r.oid, c.oid, 'INSERT')
+               OR has_table_privilege(r.oid, c.oid, 'UPDATE') OR has_table_privilege(r.oid, c.oid, 'DELETE'))""")
+    assert not rows, f"the public roles reach: {[tuple(r) for r in rows]}"

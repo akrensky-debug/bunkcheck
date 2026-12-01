@@ -223,6 +223,18 @@ When a week of traffic shows nothing but extension noise, enforce it: in `fronte
 send the policy as `Content-Security-Policy` together with `frame-ancestors 'none'`, and drop the
 report-only header. Keep `report-uri` so blocks still show up here.
 
+## What the public key can reach
+
+Tried as an attacker on 1 December 2026: [`docs/public-key-probe.md`](public-key-probe.md).
+With only the public URL and anon key, signed out or signed in, every table, view, function,
+bucket and Auth admin route refuses. CI repeats the attack against a local Supabase stack on
+every pull request (`tests/test_public_key.py`, job `public-key`).
+
+It found one hole, in databases built from our migrations rather than in the live project:
+PostGIS installed in `public` left `spatial_ref_sys` writable by the anon key, and one request
+could break every distance query. Migration 0000 installs PostGIS in `extensions`, as the live
+project already has it.
+
 ## Supabase
 
 The security advisor (13 November 2026) reports one notice, at INFO level: 41 tables have
