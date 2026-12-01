@@ -2,8 +2,8 @@
 
 import { useState, type ReactNode } from 'react'
 import type { FamilyProfile } from '@/lib/agent'
-import type { BriefField, BriefKid, BriefUpdate, Chip, Question } from '@/lib/summer'
-import { fmtDay } from '@/lib/summer'
+import type { BriefField, BriefKid, BriefUpdate, Chip, Question, Week } from '@/lib/summer'
+import { weekName } from '@/lib/summer'
 import { Button, ChoiceChip, Field, Heading, Input, Stack, StatusDot, Text, cx } from '@/components/ui'
 
 const INTERESTS = ['Sports', 'Swimming', 'Arts', 'Music', 'Theater', 'Science', 'Coding', 'Nature', 'Cooking', 'Dance']
@@ -41,7 +41,7 @@ export const settled = (c: Chip) => c.source === 'said' || c.source === 'looked_
 export function QuestionCard({ question, profile, weeks, schools, busy, canGoBack, onAnswer, onSkip, onBack, onDone, unsettled, onConfirm }: {
   question: Question
   profile: FamilyProfile & Record<string, unknown>
-  weeks: string[]
+  weeks: Week[]
   schools: string[]
   busy: boolean
   canGoBack: boolean
@@ -90,7 +90,7 @@ function Save({ busy, disabled, children = 'Save' }: { busy: boolean; disabled?:
 function Editor({ field, profile, weeks, schools, busy, onAnswer }: {
   field: BriefField
   profile: FamilyProfile & Record<string, unknown>
-  weeks: string[]
+  weeks: Week[]
   schools: string[]
   busy: boolean
   onAnswer: (u: BriefUpdate) => void
@@ -225,9 +225,11 @@ function awayWeeks(profile: FamilyProfile, weeks: string[]) {
   return new Set(weeks.filter(w => trips.some(a => a.start_date <= addDays(w, 4) && a.end_date >= w)))
 }
 
-function CampWeeksEditor({ profile, weeks, busy, onAnswer }: {
-  profile: FamilyProfile & Record<string, unknown>; weeks: string[]; busy: boolean; onAnswer: (u: BriefUpdate) => void
+function CampWeeksEditor({ profile, weeks: summerWeeks, busy, onAnswer }: {
+  profile: FamilyProfile & Record<string, unknown>; weeks: Week[]; busy: boolean; onAnswer: (u: BriefUpdate) => void
 }) {
+  const weeks = summerWeeks.map(w => w.week_of)
+  const byWeek = new Map(summerWeeks.map(w => [w.week_of, w]))
   const saved = profile.camp_weeks
   const [picked, setPicked] = useState<Set<string>>(() => {
     if (saved) return new Set(saved)
@@ -251,7 +253,7 @@ function CampWeeksEditor({ profile, weeks, busy, onAnswer }: {
     }}>
       <div className="flex flex-wrap gap-2">
         {weeks.map(w => (
-          <ChoiceChip key={w} checked={picked.has(w)} onChange={() => toggle(w)}>Week of {fmtDay(w)}</ChoiceChip>
+          <ChoiceChip key={w} checked={picked.has(w)} onChange={() => toggle(w)}>{weekName(byWeek.get(w), w)}</ChoiceChip>
         ))}
       </div>
       <Stack row gap={4} align="center" wrap>

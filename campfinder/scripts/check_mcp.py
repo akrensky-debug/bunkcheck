@@ -112,7 +112,7 @@ def main() -> None:
             sc = r.get("structuredContent") or {}
             cards, note = sc.get("camps") or [], sc.get("note") or ""
             unpriced = [c.get("weekly_price") is None for c in cards]
-            old = sum(1 for c in cards if c.get("last_season") and c.get("price_label") != "Price not posted")
+            old = sum(1 for c in cards if c.get("last_season") and c.get("price_label") not in ("Price not posted", "Rates on request"))
             check(all(c.get("price_label") for c in cards), f"  every card carries a price label ({len(cards)} cards)")
             over = [c["name"] for c in cards if (c.get("weekly_price") or 0) > budget]
             check(not over, f"  no card is over ${budget} a week {over or ''}")

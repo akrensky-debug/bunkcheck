@@ -1,0 +1,137 @@
+{
+  "slug": "village-of-montgomery-summer-camp-montgomery",
+  "name": "Village of Montgomery Summer Camp",
+  "operator_name": "Village of Montgomery",
+  "website_url": "https://villageofmontgomeryny.gov/our-community/recreation/summer-recreation-day-camp",
+  "phone": "845-457-9661",
+  "city": "Montgomery",
+  "state": "NY",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "description_short": "Village run summer day camp in Montgomery, 9 am to 4 pm, in six weekly sessions from late June to early August, with each week capped at 150 campers.",
+  "price_per_week": 185,
+  "price_min": 185,
+  "price_max": 185,
+  "price_per": "week",
+  "extended_care": true,
+  "fees": [
+    {
+      "name": "Early drop off (7:45 to 8:45 am)",
+      "amount": 30,
+      "per": "week",
+      "required": false
+    }
+  ],
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Session 1",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-02",
+      "availability": "unknown",
+      "price": 185
+    },
+    {
+      "name": "Session 2",
+      "start_date": "2026-07-07",
+      "end_date": "2026-07-10",
+      "availability": "unknown",
+      "price": 185
+    },
+    {
+      "name": "Session 3",
+      "start_date": "2026-07-14",
+      "end_date": "2026-07-17",
+      "availability": "unknown",
+      "price": 185
+    },
+    {
+      "name": "Session 4",
+      "start_date": "2026-07-21",
+      "end_date": "2026-07-24",
+      "availability": "unknown",
+      "price": 185
+    },
+    {
+      "name": "Session 5",
+      "start_date": "2026-07-28",
+      "end_date": "2026-07-31",
+      "availability": "unknown",
+      "price": 185
+    },
+    {
+      "name": "Session 6",
+      "start_date": "2026-08-04",
+      "end_date": "2026-08-07",
+      "availability": "unknown",
+      "price": 185
+    }
+  ],
+  "notes": "2026 fee schedule per camper: 1 week $185, 2 weeks $335, 4 weeks $610, 5 weeks $710, 6 weeks $785; the 3 week price reads as $485. A $75 non refundable administration fee is included in the registration fee. Registration was in person at the Recreation Center, 60 Bachelor Street, on April 18, 2026: Village and Town of Montgomery residents first, then open registration, with no separate non resident rate posted. Pay by check or money order, in full or in two installments. No camp Friday July 3. Current immunization records required. 2027 not posted yet.",
+  "sources": [
+    {
+      "url": "https://villageofmontgomeryny.gov/our-community/recreation/summer-recreation-day-camp",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "extended_care",
+        "fees",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. 2026 camp June 29 to August 7, 9 am to 4 pm, sessions of four days (Monday to Thursday in week 1, Tuesday to Friday after), capped at 150 campers a week. Fee schedule per camper; price per week is the one week rate. Early drop off 7:45 to 8:45 am for $30 a week per camper. No ages stated."
+    },
+    {
+      "url": "https://villageofmontgomeryny.gov/",
+      "checked": "2026-11-30",
+      "fields": [
+        "phone"
+      ],
+      "note": "Researched by Claude from this page. Village Hall phone, 133 Clinton Street."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://villageofmontgomeryny.gov/our-community/recreation/summer-recreation-day-camp",
+      "kind": "html",
+      "title": "Village of Montgomery Summer Camp"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Where camp meets (street address and ZIP)",
+      "Ages served",
+      "2027 dates and prices",
+      "Email"
+    ],
+    "low_confidence": [
+      "3 week price ($485) read from a garbled fee table"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://villageofmontgomeryny.gov/our-community/recreation/summer-recreation-day-camp",
+      "changes": [
+        "New camp, researched from https://villageofmontgomeryny.gov/our-community/recreation/summer-recreation-day-camp"
+      ],
+      "for_andrew": [
+        "The page does not say where camp meets, so there is no street address or ZIP and the draft fails the zip check. Registration was held at the Recreation Center, 60 Bachelor Street, Montgomery, NY 12549. Andrew to decide whether to use it as the camp location.",
+        "The page's fee table came through out of order: '$485' printed before the 1 week line and the 3 weeks line had no amount next to it. $485 for three weeks fits the steps between the other rates, but it is in notes only, not in a field.",
+        "Sessions 2 to 6 run Tuesday to Friday as printed (e.g. Jul 07 to Jul 10). Kept as printed."
+      ]
+    }
+  }
+}

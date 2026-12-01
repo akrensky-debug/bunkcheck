@@ -1,0 +1,107 @@
+{
+  "slug": "ritz-kidz-circus-newburgh",
+  "name": "Ritz Kidz Circus",
+  "operator_name": "Safe Harbors of the Hudson",
+  "website_url": "https://safe-harbors.org/the-ritz-theater/ritzkidzcircus/",
+  "email": "kmartinez@safe-harbors.org",
+  "phone": "845-784-1110",
+  "city": "Newburgh",
+  "state": "NY",
+  "zip": "12550",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "performing_arts"
+  ],
+  "secondary_categories": [
+    "arts",
+    "sports"
+  ],
+  "activities": [
+    "acrobatics",
+    "tumbling",
+    "juggling",
+    "clowning",
+    "comedy",
+    "music",
+    "dance",
+    "flying trapeze"
+  ],
+  "age_min": 12,
+  "age_max": 16,
+  "description_short": "Free two week circus program in downtown Newburgh for 25 to 30 youth ages 12 to 16, run by Safe Harbors of the Hudson with professional circus coaches. Campers learn acrobatics, juggling, clowning, dance and flying trapeze, then create and perform their own show.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_per": "session",
+  "meals_included": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "2026 program",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-14",
+      "price": 0,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Monday to Friday, 9 am to 5 pm. Free; snacks and lunch provided daily. The page describes it as bringing together Newburgh area youth. Ends with a student showcase on Safe Harbors Green, 97 Broadway. The Spanish version of the page says August 4 to 14.",
+  "sources": [
+    {
+      "url": "https://safe-harbors.org/the-ritz-theater/ritzkidzcircus/",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "email",
+        "phone",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_min",
+        "price_max",
+        "price_per",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Ritz Kidz Circus page: free two week summer program for ages 12 to 16; 2026 schedule August 3 to 14, Monday to Friday 9 to 5; snacks and lunch provided; contact Ken Martinez. ZIP 12550 is from the Safe Harbors address in the footer (111 Broadway, Newburgh); the page doesn't say where the program meets."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://safe-harbors.org/the-ritz-theater/ritzkidzcircus/",
+      "kind": "html",
+      "title": "Ritz Kidz Circus - Safe Harbors of the Hudson"
+    },
+    "warnings": [],
+    "unknowns": [
+      "street_address",
+      "how to apply",
+      "2027 dates"
+    ],
+    "low_confidence": [
+      "zip"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://safe-harbors.org/the-ritz-theater/ritzkidzcircus/",
+      "changes": [
+        "New camp, researched from https://safe-harbors.org/the-ritz-theater/ritzkidzcircus/",
+        "Town added to cities.py from the Census 2024 Gazetteer, so the city validates."
+      ],
+      "for_andrew": [
+        "The page gives no address for the program itself, so the ZIP 12550 comes from Safe Harbors' office address in the footer (all of the City of Newburgh is 12550). OK to list with no street address?",
+        "It's free and capped at 25 to 30 youth, described as for Newburgh area youth, with no application or registration link on the page. List it as is?"
+      ]
+    }
+  }
+}

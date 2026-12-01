@@ -22,7 +22,7 @@ from typing import Any, Iterable, Literal
 from campfinder.database import get_supabase
 from campfinder.models.brief import Brief, BriefField, BriefUpdate, Chip, LaterItem, Question, Source
 from campfinder.models.coverage import WorkBlock
-from campfinder.services.coverage import care_windows
+from campfinder.services.coverage import care_windows, summer_weeks
 from campfinder.services.errors import NotFound
 from campfinder.services.school_calendars import find_school
 from campfinder.services.season import planning_year
@@ -411,7 +411,15 @@ def build_brief(profile: dict[str, Any], today: date, context: Iterable[Context]
         for why, bucket in (("skipped", meta.get("skipped", {})), ("not_sure", meta.get("not_sure", {})))
         if f in bucket and not answered(profile, f) and not (q and q.field == f)
     ]
-    return Brief(chips=chips(profile), next_question=q, finish_later=later)
+    weeks = summer_weeks(_date(profile.get("summer_start")), _date(profile.get("summer_end")))
+    return Brief(chips=chips(profile), next_question=q, finish_later=later, weeks=weeks)
+
+
+def _date(v: Any) -> date | None:
+    try:
+        return date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None
 
 
 # ---------------------------------------------------------------------------

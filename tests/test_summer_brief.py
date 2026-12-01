@@ -255,3 +255,14 @@ def test_api_that_works(client, family) -> None:
     assert [c["source"] for c in r.json()["chips"] if c["field"] == "care_hours"] == ["said"]
     # Caregivers can't settle the family's answers.
     assert client.post(f"/api/v1/families/{fid}/brief/care_hours/confirm", headers=h(GRANDMA)).status_code in (403, 404)
+
+
+def test_the_weeks_come_with_the_questions() -> None:
+    """The weeks question can show its weeks the moment it's asked, without waiting for the board."""
+    p = said({}, kids=[{"name": "Maya", "age": 6}], home_location="Providence, RI",
+             summer_start="2027-06-18", summer_end="2027-08-23")
+    brief = sb.build_brief(p, OCT)
+    assert brief.next_question and brief.next_question.field == "camp_weeks"
+    assert len(brief.weeks) == 11
+    assert [(w.first_day.isoformat(), w.days) for w in (brief.weeks[0], brief.weeks[-1])] == [("2027-06-18", 1), ("2027-08-23", 1)]
+    assert sb.build_brief({}, OCT).weeks == []  # no dates, no weeks

@@ -1,0 +1,182 @@
+{
+  "slug": "northern-summer-camp-middletown",
+  "name": "Northern Summer Camp",
+  "operator_name": "Northern Academy",
+  "website_url": "https://summer.northernacademy.org/",
+  "registration_url": "https://summer.northernacademy.org/registration/",
+  "email": "summer@northernacademy.org",
+  "phone": "845-288-0636",
+  "street_address": "49 Seward Ave",
+  "city": "Middletown",
+  "state": "NY",
+  "zip": "10940",
+  "camp_type": "day",
+  "primary_categories": [
+    "general",
+    "arts"
+  ],
+  "secondary_categories": [
+    "performing_arts",
+    "STEM",
+    "academic",
+    "outdoor",
+    "sports"
+  ],
+  "activities": [
+    "arts and crafts",
+    "dance",
+    "music",
+    "entrepreneurship",
+    "english fluency",
+    "outdoor adventure",
+    "science",
+    "badminton",
+    "math",
+    "weekend trips",
+    "cookouts"
+  ],
+  "age_min": 6,
+  "age_max": 18,
+  "description_short": "Three week day camp at Northern Academy in Middletown, with optional boarding in the school dormitory. Younger campers join Northern Explorers; older ones pick themed tracks such as outdoor adventure, music, science, dance, English fluency or entrepreneurship.",
+  "price_min": 1350,
+  "price_max": 2495,
+  "price_per": "session",
+  "extended_care": true,
+  "refund_policy_summary": "The $200 deposit is non refundable. Cancel before June 22 for a full refund of other payments; no refund after that.",
+  "fees": [
+    {
+      "name": "Boarding (3 meals a day, 24/7 supervision, one Saturday trip)",
+      "amount": 1950,
+      "per": "session",
+      "required": false
+    },
+    {
+      "name": "Afternoon extension (3 to 5 pm, ages 11 to 16)",
+      "amount": 450,
+      "per": "session",
+      "required": false,
+      "note": "Not available for Northern Explorers."
+    },
+    {
+      "name": "Special trips (mostly weekends)",
+      "amount": 365,
+      "per": "session",
+      "required": false,
+      "note": "Under 11s need a guardian."
+    },
+    {
+      "name": "Entrepreneurship business start up fee",
+      "amount": 750,
+      "per": "session",
+      "required": false,
+      "note": "Required for the Entrepreneurship track only."
+    },
+    {
+      "name": "Camp or class change fee",
+      "amount": 50,
+      "per": "once",
+      "required": false,
+      "note": "Within 72 hours of the start or during camp."
+    }
+  ],
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Northern Explorers (ages 6 to 11)",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-24",
+      "availability": "unknown",
+      "price": 1350
+    },
+    {
+      "name": "Themed camps (Smash Champs, Outdoor Adventure, Music Adventure, Arts & Crafts, SciBite, English Fluency, Entrepreneurship)",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-24",
+      "availability": "unknown",
+      "price": 1895
+    },
+    {
+      "name": "Dance Stars (ages 7 to 17)",
+      "start_date": "2026-07-06",
+      "end_date": "2026-08-01",
+      "availability": "unknown",
+      "price": 2495
+    }
+  ],
+  "notes": "Themed camps by age: Smash Champs, Outdoor Adventure, Music Adventure and Arts & Crafts 11 to 16; SciBite 13 to 18; English Fluency 11 to 18; Entrepreneurship 13 to 18. Day camp 9 am to 3 pm. A $200 non refundable deposit goes toward tuition. Discounts: 10% early bird, 10% returning or Northern families, 5% siblings. Boarding move in July 5, move out July 25, 2026. No personal phones; dress code applies. 2027 not posted yet.",
+  "sources": [
+    {
+      "url": "https://summer.northernacademy.org/",
+      "checked": "2026-11-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "description_short"
+      ],
+      "note": "Researched by Claude from this page. Camp July 6 to July 24, 2026 at 49 Seward Ave, Middletown, NY 10940; rotating themes; boarding campers and day campers."
+    },
+    {
+      "url": "https://summer.northernacademy.org/registration/",
+      "checked": "2026-11-30",
+      "fields": [
+        "registration_url"
+      ],
+      "note": "Researched by Claude from this page."
+    },
+    {
+      "url": "https://summer.northernacademy.org/wp-content/uploads/2026/05/2026-Summer-Camp-Tuition-Policies.pdf",
+      "checked": "2026-11-30",
+      "fields": [
+        "camp_type",
+        "age_min",
+        "age_max",
+        "price_min",
+        "price_max",
+        "price_per",
+        "extended_care",
+        "refund_policy_summary",
+        "fees",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. 2026 tuition and policies, revised May 5, 2026. Boarding is an add on to day camp tuition, so camp_type is day."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://summer.northernacademy.org/",
+      "kind": "html",
+      "title": "Northern Summer Camp – Unplug and Open Up Your World"
+    },
+    "warnings": [],
+    "unknowns": [
+      "2027 dates and prices",
+      "Lunch cost (the refund policy mentions a lunch fee but no amount)",
+      "ACA accreditation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-11-30",
+      "page_checked": "https://summer.northernacademy.org/",
+      "changes": [
+        "New camp, researched from https://summer.northernacademy.org/"
+      ],
+      "for_andrew": [
+        "Recorded as a day camp with optional boarding ($1,950 on top of tuition). Andrew to decide whether it should show as sleepaway too; the schema takes one camp_type.",
+        "The camp seems aimed partly at international boarders (English Fluency track, strict dress code, no phones). Worth a look before listing."
+      ]
+    }
+  }
+}

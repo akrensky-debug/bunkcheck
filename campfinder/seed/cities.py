@@ -491,6 +491,270 @@ CITY_COORDS: dict[tuple[str, str], tuple[float, float]] = {
     ("craftsbury common", "VT"): (44.6481, -72.3894),   # village of Craftsbury
     ("post mills", "VT"): (43.8367, -72.2495),   # village of Thetford
     ("thetford center", "VT"): (43.8367, -72.2495),   # village of Thetford
+    # Towns added for camp listings, 20 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions).
+    ("colchester", "CT"): (41.5573, -72.3442),
+    ("coventry", "CT"): (41.7802, -72.3438),
+    ("manchester", "CT"): (41.7752, -72.5244),
+    ("mansfield", "CT"): (41.7893, -72.2285),
+    ("middletown", "CT"): (41.5486, -72.6568),
+    ("new london", "CT"): (41.333, -72.0962),
+    ("pomfret", "CT"): (41.868, -71.9723),
+    ("portland", "CT"): (41.5988, -72.5891),
+    ("southington", "CT"): (41.6072, -72.8788),
+    ("wallingford", "CT"): (41.4587, -72.8045),
+    ("waterbury", "CT"): (41.5585, -73.0367),
+    ("watertown", "CT"): (41.6172, -73.1144),
+    ("windham", "CT"): (41.7145, -72.1687),
+    ("woodstock", "CT"): (41.9662, -72.0228),
+    ("deerfield", "MA"): (42.518, -72.6131),
+    ("east longmeadow", "MA"): (42.0624, -72.4981),
+    ("greenfield", "MA"): (42.6147, -72.5971),
+    ("holyoke", "MA"): (42.2117, -72.6424),
+    ("huntington", "MA"): (42.2818, -72.8626),
+    ("shelburne", "MA"): (42.6187, -72.6793),
+    ("south hadley", "MA"): (42.2565, -72.5802),
+    ("spencer", "MA"): (42.2472, -71.9919),
+    ("stockbridge", "MA"): (42.302, -73.323),
+    ("tolland", "MA"): (42.1021, -73.0346),
+    ("albion", "ME"): (44.5084, -69.4452),
+    ("biddeford", "ME"): (43.4387, -70.3929),
+    ("harpswell", "ME"): (43.7337, -69.9714),
+    ("lyman", "ME"): (43.4997, -70.648),
+    ("milbridge", "ME"): (44.4596, -67.8635),
+    ("saco", "ME"): (43.528, -70.4196),
+    ("searsport", "ME"): (44.4709, -68.9287),
+    ("sedgwick", "ME"): (44.3469, -68.6344),
+    ("stoneham", "ME"): (44.2631, -70.8755),
+    ("west gardiner", "ME"): (44.2246, -69.8755),
+    ("bow", "NH"): (43.1332, -71.5372),
+    ("canaan", "NH"): (43.6877, -72.044),
+    ("goffstown", "NH"): (43.0192, -71.5554),
+    ("marlow", "NH"): (43.1385, -72.2088),
+    ("new london", "NH"): (43.4177, -71.9906),
+    ("stratham", "NH"): (43.015, -70.9026),
+    ("barre", "VT"): (44.1991, -72.508),
+    ("east montpelier", "VT"): (44.2961, -72.5069),
+    ("hubbardton", "VT"): (43.734, -73.1635),
+    ("jericho", "VT"): (44.464, -72.9626),
+    ("roxbury", "VT"): (44.0651, -72.7296),
+    ("st. albans", "VT"): (44.8115, -73.0845),
+    ("waterbury", "VT"): (44.3882, -72.7396),
+    ("williston", "VT"): (44.4292, -73.0963),
+    ("woodbury", "VT"): (44.4581, -72.3791),
+    # Towns added for camp listings, 22 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions).
+    ("hopkinton", "RI"): (41.4791, -71.7579),
+    ("bethel", "CT"): (41.3698, -73.3895),
+    ("bristol", "CT"): (41.6816, -72.9407),
+    ("brookfield", "CT"): (41.4704, -73.3948),
+    ("newtown", "CT"): (41.3995, -73.294),
+    ("old saybrook", "CT"): (41.2935, -72.3836),
+    ("rocky hill", "CT"): (41.6566, -72.6618),
+    ("southbury", "CT"): (41.476, -73.2297),
+    ("vernon", "CT"): (41.8376, -72.459),
+    ("wethersfield", "CT"): (41.7025, -72.6693),
+    ("agawam", "MA"): (42.0639, -72.653),
+    ("belchertown", "MA"): (42.279, -72.4005),
+    ("charlton", "MA"): (42.1339, -71.968),
+    ("chicopee", "MA"): (42.1776, -72.5702),
+    ("lancaster", "MA"): (42.4836, -71.6756),
+    ("leicester", "MA"): (42.2384, -71.9123),
+    ("leominster", "MA"): (42.5209, -71.7706),
+    ("bar harbor", "ME"): (44.3975, -68.2638),
+    ("ellsworth", "ME"): (44.5829, -68.4801),
+    ("levant", "ME"): (44.8768, -68.9967),
+    ("montville", "ME"): (44.4326, -69.2917),
+    ("rockport", "ME"): (44.1697, -69.0933),
+    ("topsham", "ME"): (43.965, -69.9556),
+    ("union", "ME"): (44.2294, -69.2871),
+    ("waterville", "ME"): (44.5453, -69.6614),
+    ("woolwich", "ME"): (43.9597, -69.7694),
+    ("ashland", "NH"): (43.726, -71.6426),
+    ("milford", "NH"): (42.8186, -71.6734),
+    ("new boston", "NH"): (42.9812, -71.6775),
+    ("danville", "VT"): (44.4375, -72.1248),
+    ("georgia", "VT"): (44.7224, -73.1285),
+    ("richmond", "VT"): (44.382, -72.9796),
+    ("starksboro", "VT"): (44.2103, -72.9934),
+    ("old town", "ME"): (44.9542, -68.7397),
+    # Towns added for camp listings, 25 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions, then places for New York and New Jersey villages).
+    ("abington", "PA"): (40.1136, -75.1142),
+    ("ambler", "PA"): (40.1564, -75.2215),
+    ("bala cynwyd", "PA"): (40.0116, -75.2279),
+    ("berwyn", "PA"): (40.0388, -75.4421),
+    ("bristol", "PA"): (40.1028, -74.8523),
+    ("bryn mawr", "PA"): (40.0208, -75.3162),
+    ("cheltenham", "PA"): (40.0781, -75.1382),
+    ("chesterbrook", "PA"): (40.0704, -75.4551),
+    ("conshohocken", "PA"): (40.0772, -75.3041),
+    ("devon", "PA"): (40.0489, -75.4268),
+    ("doylestown", "PA"): (40.3142, -75.1277),
+    ("drexel hill", "PA"): (39.9495, -75.3039),
+    ("exton", "PA"): (40.0299, -75.6331),
+    ("fort washington", "PA"): (40.1408, -75.1926),
+    ("hatboro", "PA"): (40.1774, -75.1055),
+    ("horsham", "PA"): (40.1993, -75.1665),
+    ("jenkintown", "PA"): (40.0963, -75.1298),
+    ("langhorne", "PA"): (40.1775, -74.9234),
+    ("lower merion", "PA"): (40.0299, -75.279),
+    ("lower moreland", "PA"): (40.1206, -75.0749),
+    ("malvern", "PA"): (40.0331, -75.5154),
+    ("media", "PA"): (39.92, -75.3883),
+    ("newtown", "PA"): (40.2283, -74.9323),
+    ("oxford", "PA"): (39.8495, -77.0451),
+    ("phoenixville", "PA"): (40.1352, -75.5227),
+    ("radnor", "PA"): (40.0229, -75.3734),
+    ("rosemont", "PA"): (40.0306, -75.327),
+    ("schwenksville", "PA"): (40.2579, -75.4657),
+    ("swarthmore", "PA"): (39.9023, -75.3487),
+    ("tinicum", "PA"): (40.4858, -75.0964),
+    ("warminster", "PA"): (40.2027, -75.089),
+    ("west chester", "PA"): (39.9599, -75.6054),
+    ("west pikeland", "PA"): (40.088, -75.6196),
+    ("wynnewood", "PA"): (39.9976, -75.2692),
+    ("yardley", "PA"): (40.2403, -74.8389),
+    ("alpine", "NJ"): (40.9688, -73.9169),
+    ("bergenfield", "NJ"): (40.9223, -73.998),
+    ("berkeley heights", "NJ"): (40.6761, -74.4228),
+    ("branchburg", "NJ"): (40.56, -74.7161),
+    ("bridgewater", "NJ"): (40.5924, -74.604),
+    ("caldwell", "NJ"): (40.8392, -74.277),
+    ("clifton", "NJ"): (40.8621, -74.1604),
+    ("cranford", "NJ"): (40.6561, -74.3036),
+    ("englewood", "NJ"): (40.8912, -73.9725),
+    ("flanders", "NJ"): (40.8432, -74.7107),
+    ("florham park", "NJ"): (40.776, -74.3943),
+    ("jersey city", "NJ"): (40.7114, -74.0648),
+    ("kinnelon", "NJ"): (40.982, -74.3859),
+    ("lake hopatcong", "NJ"): (40.9596, -74.6095),
+    ("little falls", "NJ"): (40.8756, -74.2174),
+    ("livingston", "NJ"): (40.7858, -74.3291),
+    ("maplewood", "NJ"): (40.7336, -74.2712),
+    ("mendham", "NJ"): (40.7673, -74.5978),
+    ("morris plains", "NJ"): (40.8388, -74.4742),
+    ("netcong", "NJ"): (40.8992, -74.7008),
+    ("new milford", "NJ"): (40.9342, -74.0195),
+    ("north bergen", "NJ"): (40.7936, -74.025),
+    ("park ridge", "NJ"): (41.0362, -74.0443),
+    ("peapack and gladstone", "NJ"): (40.7158, -74.6541),
+    ("pequannock", "NJ"): (40.9627, -74.3052),
+    ("randolph", "NJ"): (40.8416, -74.5785),
+    ("ringwood", "NJ"): (41.104, -74.2711),
+    ("roseland", "NJ"): (40.8217, -74.3101),
+    ("somerset", "NJ"): (40.5085, -74.5002),
+    ("springfield", "NJ"): (40.0396, -74.7099),
+    ("stanhope", "NJ"): (40.9134, -74.7036),
+    ("tenafly", "NJ"): (40.9183, -73.9505),
+    ("verona", "NJ"): (40.8325, -74.2429),
+    ("warren", "NJ"): (40.6346, -74.519),
+    ("wayne", "NJ"): (40.9459, -74.2451),
+    ("west milford", "NJ"): (41.1052, -74.391),
+    ("west orange", "NJ"): (40.7858, -74.2651),
+    ("morris township", "NJ"): (40.7961, -74.4938),
+    ("south orange", "NJ"): (40.7491, -74.2614),
+    ("bedford hills", "NY"): (41.2406, -73.6881),
+    ("briarcliff manor", "NY"): (41.1403, -73.8475),
+    ("dobbs ferry", "NY"): (41.01, -73.8686),
+    ("harrison", "NY"): (41.0235, -73.7193),
+    ("hastings-on-hudson", "NY"): (40.988, -73.8812),
+    ("katonah", "NY"): (41.2551, -73.6852),
+    ("lewisboro", "NY"): (41.2661, -73.5883),
+    ("mount vernon", "NY"): (40.9131, -73.8293),
+    ("north castle", "NY"): (41.1363, -73.6905),
+    ("ossining", "NY"): (41.1577, -73.8554),
+    ("pleasantville", "NY"): (41.134, -73.7841),
+    ("port chester", "NY"): (41.0047, -73.6672),
+    ("rye brook", "NY"): (41.03, -73.6864),
+    ("somers", "NY"): (41.3044, -73.7226),
+    ("yorktown heights", "NY"): (41.2706, -73.7747),
+    # Towns added for camp listings, 27 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions, then places for New York and New Jersey villages).
+    ("bayonne", "NJ"): (40.6625, -74.1102),
+    ("blairstown", "NJ"): (40.9802, -74.9968),
+    ("chester", "NJ"): (40.7906, -74.6901),
+    ("dumont", "NJ"): (40.9452, -73.9924),
+    ("east orange", "NJ"): (40.7651, -74.2117),
+    ("elizabeth", "NJ"): (40.6664, -74.1935),
+    ("glen ridge", "NJ"): (40.8048, -74.2046),
+    ("glen rock", "NJ"): (40.9595, -74.1252),
+    ("hardyston", "NJ"): (41.1248, -74.5588),
+    ("kenilworth", "NJ"): (40.6781, -74.2881),
+    ("lincoln park", "NJ"): (40.9238, -74.3042),
+    ("linden", "NJ"): (40.6273, -74.2363),
+    ("lyndhurst", "NJ"): (40.7971, -74.113),
+    ("midland park", "NJ"): (40.9958, -74.1413),
+    ("millburn", "NJ"): (40.7416, -74.3213),
+    ("newton", "NJ"): (41.0515, -74.7536),
+    ("plainfield", "NJ"): (40.6154, -74.4158),
+    ("rahway", "NJ"): (40.6072, -74.2805),
+    ("riverdale", "NJ"): (40.9959, -74.3145),
+    ("roselle park", "NJ"): (40.6653, -74.2666),
+    ("rutherford", "NJ"): (40.8203, -74.106),
+    ("scotch plains", "NJ"): (40.633, -74.3729),
+    ("stillwater", "NJ"): (41.0741, -74.8689),
+    ("union", "NJ"): (40.6322, -74.965),
+    ("wyckoff", "NJ"): (40.9991, -74.1688),
+    ("buchanan", "NY"): (41.2632, -73.945),
+    ("north salem", "NY"): (41.3337, -73.6145),
+    ("sleepy hollow", "NY"): (41.0975, -73.8696),
+    ("yorktown", "NY"): (41.2699, -73.8179),
+    ("chalfont", "PA"): (40.289, -75.2096),
+    ("collegeville", "PA"): (40.1869, -75.4575),
+    ("gilbertsville", "PA"): (40.323, -75.6086),
+    ("lower gwynedd", "PA"): (40.1888, -75.2384),
+    ("new hope", "PA"): (40.3614, -74.9568),
+    ("norristown", "PA"): (40.1221, -75.3399),
+    ("paoli", "PA"): (40.042, -75.4903),
+    ("rose valley", "PA"): (39.8948, -75.3852),
+    ("southampton", "PA"): (39.783, -78.5285),
+    ("springfield", "PA"): (41.8637, -76.7345),
+    ("thornbury", "PA"): (39.924, -75.5575),
+    ("villanova", "PA"): (40.0405, -75.341),
+    ("west norriton", "PA"): (40.1309, -75.3775),
+    ("willow grove", "PA"): (40.1472, -75.1169),
+    ("orange", "NJ"): (40.768, -74.2357),
+    # Towns added for camp listings, 27 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions, then places for New York and New Jersey villages).
+    ("airmont", "NY"): (41.0992, -74.0979),
+    ("blauvelt", "NY"): (41.0682, -73.9549),
+    ("chestnut ridge", "NY"): (41.0849, -74.0481),
+    ("congers", "NY"): (41.1491, -73.9464),
+    ("hillburn", "NY"): (41.1272, -74.1705),
+    ("nanuet", "NY"): (41.0955, -74.0159),
+    ("new city", "NY"): (41.1522, -73.9904),
+    ("nyack", "NY"): (41.093, -73.9152),
+    ("orangeburg", "NY"): (41.0487, -73.9408),
+    ("pearl river", "NY"): (41.0616, -74.0078),
+    ("pomona", "NY"): (41.1892, -74.0542),
+    ("sparkill", "NY"): (41.0289, -73.9333),
+    ("stony point", "NY"): (41.2515, -74.0037),
+    ("suffern", "NY"): (41.112, -74.1414),
+    ("west haverstraw", "NY"): (41.2063, -73.9868),
+    ("west nyack", "NY"): (41.0911, -73.9688),
+    # Hamlets the Census lists as no place: the centroid of their ZIP code (ZCTA, 2024 Gazetteer).
+    ("new hampton", "NY"): (41.3793, -74.4238),
+    ("bear mountain", "NY"): (41.3084, -73.996),
+    ("southfields", "NY"): (41.257, -74.1677),
+    # Towns added for camp listings, 27 November 2026. Coordinates are the town's internal point
+    # from the Census Bureau 2024 Gazetteer (county subdivisions, then places for New York and New Jersey villages).
+    ("chester", "NY"): (41.3303, -74.277),
+    ("cornwall", "NY"): (41.4142, -74.0613),
+    ("florida", "NY"): (41.3306, -74.3542),  # Florida village, Orange County (2024 Gazetteer places)
+    ("goshen", "NY"): (41.3812, -74.3525),
+    ("harriman", "NY"): (41.3091, -74.1441),
+    ("middletown", "NY"): (41.4449, -74.4236),  # Middletown city, Orange County (2024 Gazetteer places)
+    ("monroe", "NY"): (41.3041, -74.1952),
+    ("montgomery", "NY"): (41.5397, -74.21),
+    ("new windsor", "NY"): (41.4746, -74.1109),
+    ("newburgh", "NY"): (41.5032, -74.0196),
+    ("otisville", "NY"): (41.4714, -74.5397),
+    ("pine bush", "NY"): (41.6095, -74.2965),
+    ("port jervis", "NY"): (41.378, -74.6908),
+    ("salisbury mills", "NY"): (41.4323, -74.1063),
+    ("walden", "NY"): (41.56, -74.1882),
+    ("warwick", "NY"): (41.2598, -74.361),
 }
 
 
@@ -503,14 +767,74 @@ def geocode_city(city: str, state: str) -> tuple[float, float] | None:
     return CITY_COORDS.get(key)
 
 
-def parse_location_string(location: str) -> tuple[float, float] | None:
+# How people write a state. Two-letter codes are matched separately.
+STATE_NAMES: dict[str, str] = {
+    "rhode island": "RI", "massachusetts": "MA", "mass": "MA", "connecticut": "CT", "conn": "CT",
+    "new hampshire": "NH", "maine": "ME", "vermont": "VT", "new york": "NY", "new jersey": "NJ",
+    "pennsylvania": "PA",
+}
+STATE_CODES = {code for _, code in CITY_COORDS}
+# With no state given, a town name several states share means ours first: Warwick is Warwick, RI.
+STATE_ORDER = ["RI", "MA", "CT", "NH", "ME", "VT", "NY", "NJ", "PA"]
+
+
+def _state(text: str) -> str | None:
+    t = " ".join(text.replace(".", "").lower().split())
+    if t.upper() in STATE_CODES:
+        return t.upper()
+    return STATE_NAMES.get(t)
+
+
+def place_label(city: str, state: str) -> str:
+    return f"{' '.join(w.capitalize() for w in city.split())}, {state}"
+
+
+def resolve_location(location: str) -> tuple[str, tuple[float, float]] | None:
     """
-    Parse a 'City, ST' string and return coordinates.
-    Returns None if the city is not in the lookup table.
+    A town as people type it, to ('City, ST', (lat, lng)), or None if we don't know it.
+
+    Takes 'South Kingstown, RI', 'south kingstown, rhode island', 'South Kingstown RI',
+    'South Kingstown, RI 02879' and plain 'South Kingstown'. With no state, a name several states
+    share resolves in STATE_ORDER, and the label says which one it chose.
     """
-    parts = location.strip().split(",")
-    if len(parts) < 2:
+    text = " ".join(location.replace(",", " , ").split())
+    # Drop a ZIP code: we place towns by name, not by ZIP.
+    words = [w for w in text.split() if not (w.isdigit() and len(w) == 5) and w != "usa"]
+    if "," in words:
+        i = words.index(",")
+        city, rest = " ".join(words[:i]), " ".join(w for w in words[i + 1:] if w != ",")
+        state = _state(rest) if rest else None
+        if rest and state is None:
+            return None
+    else:
+        city, state = " ".join(words), None
+        for k in (2, 1):  # "South Kingstown Rhode Island", "South Kingstown RI"
+            if len(words) > k and _state(" ".join(words[-k:])):
+                city, state = " ".join(words[:-k]), _state(" ".join(words[-k:]))
+                break
+    city = city.strip().lower()
+    if not city:
         return None
-    city = parts[0].strip()
-    state = parts[1].strip().upper()[:2]
-    return geocode_city(city, state)
+    for st in [state] if state else STATE_ORDER:
+        coords = CITY_COORDS.get((city, st))
+        if coords:
+            return place_label(city, st), coords
+    return None
+
+
+def suggest_places(prefix: str, limit: int = 8) -> list[str]:
+    """Known towns whose name, or a word in it, starts with what's typed: ours first, then A to Z."""
+    p = " ".join(prefix.lower().replace(",", " ").split())
+    if len(p) < 2:
+        return []
+    order = {st: i for i, st in enumerate(STATE_ORDER)}
+    hits = [(city, st) for city, st in CITY_COORDS
+            if city.startswith(p) or any(w.startswith(p) for w in city.split())]
+    hits.sort(key=lambda cs: (not cs[0].startswith(p), order.get(cs[1], 99), cs[0]))
+    return [place_label(c, s) for c, s in hits[:limit]]
+
+
+def parse_location_string(location: str) -> tuple[float, float] | None:
+    """Coordinates for a town as people type it (see resolve_location), or None."""
+    found = resolve_location(location)
+    return found[1] if found else None

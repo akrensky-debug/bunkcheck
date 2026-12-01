@@ -2,7 +2,8 @@
 
 import { useState } from 'react'
 import type { Board, Cell, KidRow, Option, Pick } from '@/lib/summer'
-import { TONE_WORD, cellTone, fmtDay, money, toneCounts } from '@/lib/summer'
+import type { Week } from '@/lib/summer'
+import { TONE_WORD, cellTone, fmtDay, money, toneCounts, weekName } from '@/lib/summer'
 import {
   Button, ChoiceChip, Heading, Meta, StatusCounts, StatusDot, StatusMark, StatusStrip, Text, TextLink, cx,
   statusEdge,
@@ -23,9 +24,11 @@ export function KidLines({ kids, year }: { kids: Array<{ name: string; age: numb
   )
 }
 
-export function SummerBoard({ board, busy, onAdd, onChoose, onRemove }: {
+export function SummerBoard({ board, busy, home = null, onAdd, onChoose, onRemove }: {
   board: Board
   busy: boolean
+  /** The family's town, so "Browse all camps" searches there instead of an empty search. */
+  home?: string | null
   onAdd: (kid: string, week: string, o: Option, choose: boolean) => void
   onChoose: (p: Pick) => void
   onRemove: (p: Pick) => void
@@ -33,7 +36,8 @@ export function SummerBoard({ board, busy, onAdd, onChoose, onRemove }: {
   const [kidIndex, setKidIndex] = useState(0)
   const [openCell, setOpenCell] = useState<string | null>(null)
   const kid = board.kids[Math.min(kidIndex, board.kids.length - 1)]
-  const props = { busy, openCell, setOpenCell, onAdd, onChoose, onRemove }
+  const weeks = new Map(board.weeks.map(w => [w.week_of, w]))  // short weeks are named by their days
+  const props = { weeks, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove }
 
   return (
     <section className="space-y-6" aria-label="Your summer board">
@@ -66,7 +70,7 @@ export function SummerBoard({ board, busy, onAdd, onChoose, onRemove }: {
             ))}
           </div>
         )}
-        <KidStatus kid={kid} anchor={c => c.state === 'not_needed' ? undefined : `#${kidAnchor(kid, c)}`} />
+        <KidStatus kid={kid} byWeek={weeks} anchor={c => c.state === 'not_needed' ? undefined : `#${kidAnchor(kid, c)}`} />
         <ul className="divide-y divide-line border-y border-line">
           {kid.cells.filter(c => c.state !== 'not_needed').map(c => (
             <li key={c.week_of} id={kidAnchor(kid, c)} className="scroll-mt-20 py-4">
@@ -80,7 +84,7 @@ export function SummerBoard({ board, busy, onAdd, onChoose, onRemove }: {
       <div className="hidden space-y-8 lg:block">
         <div className="max-w-narrow space-y-5">
           {board.kids.map(k => (
-            <KidStatus key={k.name} kid={k} named={board.kids.length > 1} anchor={c => `#week-${c.week_of}`} />
+            <KidStatus key={k.name} kid={k} byWeek={weeks} named={board.kids.length > 1} anchor={c => `#week-${c.week_of}`} />
           ))}
         </div>
         <table className="w-full table-fixed border-collapse">
@@ -97,7 +101,7 @@ export function SummerBoard({ board, busy, onAdd, onChoose, onRemove }: {
           <tbody>
             {board.weeks.map((w, wi) => (
               <tr key={w.week_of} id={`week-${w.week_of}`} className="scroll-mt-20 border-b border-line align-top">
-                <th scope="row" className="py-4 pr-4 text-left text-small font-semibold text-ink">{fmtDay(w.week_of)}</th>
+                <th scope="row" className="py-4 pr-4 text-left text-small font-semibold text-ink">{weekName(w, w.week_of, true)}</th>
                 {board.kids.map(k => (
                   <td key={k.name} className="py-4 pr-4">
                     <WeekCell kid={k} cell={k.cells[wi]} {...props} />
@@ -118,20 +122,26 @@ const STATE_LINE: Partial<Record<Cell['state'], string>> = {
   registered: 'Registered', waitlisted: 'Waitlisted', chosen: 'Picked', covered: 'On your calendar', away: 'Away',
 }
 
+/** ", week 2 of 2" on each week of a chosen session that runs more than a week. */
+const sessionPart = (c: Cell) =>
+  c.session_week && c.session_weeks ? `, week ${c.session_week} of ${c.session_weeks}` : ''
+
 const kidAnchor = (kid: KidRow, c: Cell) => `week-${kid.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${c.week_of}`
 
 /** How a week reads to a screen reader on the strip: "Week of Jun 29: open, nothing yet". */
-function weekWord(c: Cell) {
+function weekWord(c: Cell, w?: Week) {
   const state = {
     registered: 'registered', covered: 'on your calendar', away: 'away', chosen: 'picked', waitlisted: 'waitlisted',
-    ideas: `${c.picks.length} idea${c.picks.length === 1 ? '' : 's'}`, open: 'open, nothing yet', not_needed: 'no care needed',
+    ideas: `${c.picks.length} idea${c.picks.length === 1 ? '' : 's'}`, open: 'open, nothing yet', not_needed: 'no camp needed',
   }[c.state]
   const hours = c.hours === 'short' ? ', hours short' : c.hours === 'check' ? ', confirm hours' : ''
-  return `Week of ${fmtDay(c.week_of)}: ${state}${c.label && c.state !== 'away' ? ` (${c.label})` : ''}${hours}`
+  return `${weekName(w, c.week_of)}: ${state}${sessionPart(c)}${c.label && c.state !== 'away' ? ` (${c.label})` : ''}${hours}`
 }
 
 /** One kid's summer at a glance: counts by tone and a strip with a segment per week. */
-function KidStatus({ kid, named, anchor }: { kid: KidRow; named?: boolean; anchor: (c: Cell) => string | undefined }) {
+function KidStatus({ kid, byWeek, named, anchor }: {
+  kid: KidRow; byWeek: Map<string, Week>; named?: boolean; anchor: (c: Cell) => string | undefined
+}) {
   const n = toneCounts(kid)
   const weeks = (k: number) => `${k} week${k === 1 ? '' : 's'}`
   return (
@@ -147,17 +157,22 @@ function KidStatus({ kid, named, anchor }: { kid: KidRow; named?: boolean; ancho
       </div>
       <StatusStrip
         label={`${kid.name}'s summer, ${weeks(kid.cells.length)}`}
-        segments={kid.cells.map(c => ({ key: c.week_of, tone: cellTone(c), label: weekWord(c), href: anchor(c) }))}
+        segments={kid.cells.map(c => ({ key: c.week_of, tone: cellTone(c), label: weekWord(c, byWeek.get(c.week_of)), href: anchor(c) }))}
       />
     </div>
   )
 }
 
-function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onChoose, onRemove }: {
+// A week opens on its three nearest camps; the rest are one tap away, so a week never fills two screens.
+const FIRST_OPTIONS = 3
+
+function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove }: {
   kid: KidRow
   cell: Cell
+  weeks: Map<string, Week>
   showWeek?: boolean
   busy: boolean
+  home: string | null
   openCell: string | null
   setOpenCell: (k: string | null) => void
   onAdd: (kid: string, week: string, o: Option, choose: boolean) => void
@@ -166,10 +181,18 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
 }) {
   const key = `${kid.name}|${cell.week_of}`
   const open = openCell === key
+  const [allOptions, setAllOptions] = useState(false)
+  // Camps not already on this week's list, nearest first (no distance last), then cheapest.
+  const options = cell.options
+    .filter(o => !cell.picks.some(p => p.camp_id === o.camp_id))
+    .sort((a, b) => (a.distance_miles ?? Infinity) - (b.distance_miles ?? Infinity)
+      || (a.price_per_week ?? Infinity) - (b.price_per_week ?? Infinity))
+  const shown = allOptions ? options : options.slice(0, FIRST_OPTIONS)
+  const browse = `/search?${new URLSearchParams({ ...(home ? { location: home } : {}), ...(kid.age != null ? { age: String(kid.age) } : {}) })}`
   const tone = cellTone(cell)
   if (cell.state === 'not_needed') return (
     <div className={cx('pl-3', statusEdge(tone))}>
-      {showWeek && <Text variant="small" tone="muted">Week of {fmtDay(cell.week_of)}</Text>}
+      {showWeek && <Text variant="small" tone="muted">{weekName(weeks.get(cell.week_of), cell.week_of)}</Text>}
       <Text variant="small" tone="muted" className="inline-flex items-center gap-2"><StatusDot tone={tone} />No camp needed</Text>
     </div>
   )
@@ -180,13 +203,13 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
     <div className={cx('space-y-2 pl-3', statusEdge(tone))}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
         <div className="min-w-0">
-          {showWeek && <Text variant="small" tone="muted">Week of {fmtDay(cell.week_of)}</Text>}
+          {showWeek && <Text variant="small" tone="muted">{weekName(weeks.get(cell.week_of), cell.week_of)}</Text>}
           <div className="flex items-start gap-2">
             <StatusDot tone={tone} className="mt-1.5" />
             {planned ? (
               <Text className="font-semibold">
                 {cell.label ?? STATE_LINE[cell.state]}
-                <span className="font-normal text-muted"> · {STATE_LINE[cell.state]}</span>
+                <span className="font-normal text-muted"> · {STATE_LINE[cell.state]}{sessionPart(cell)}</span>
               </Text>
             ) : cell.state === 'waitlisted' ? (
               <Text className="font-semibold">
@@ -214,11 +237,10 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
                 <li key={p.id} className="space-y-1">
                   <Text variant="small" className="font-semibold">
                     <TextLink href={`/camps/${p.camp_id}`}>{p.name}</TextLink>
-                    {p.state === 'chosen' && <span className="font-normal text-muted"> · picked</span>}
                   </Text>
                   <Meta parts={[
                     p.city,
-                    p.price_per_week != null ? `${money(p.price_per_week)}/wk` : null,
+                    p.price_label,
                     p.last_season ? 'price from last summer' : null,
                   ]} />
                   <div className="flex gap-4">
@@ -229,19 +251,19 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
               ))}
             </ul>
           )}
-          {cell.options.length > 0 ? (
+          {options.length > 0 ? (
             <div className="space-y-2">
               <Text variant="small" tone="muted">
-                {cell.options.length} camp{cell.options.length === 1 ? '' : 's'} near you this week
+                {cell.picks.length ? 'More' : options.length} camp{options.length === 1 ? '' : 's'} near you this week, nearest first
               </Text>
               <ul className="space-y-3">
-                {cell.options.filter(o => !cell.picks.some(p => p.camp_id === o.camp_id)).map(o => (
+                {shown.map(o => (
                   <li key={o.camp_id} className="space-y-1">
                     <Text variant="small" className="font-semibold"><TextLink href={`/camps/${o.camp_id}`}>{o.name}</TextLink></Text>
                     <Meta parts={[
                       o.city,
                       miles(o.distance_miles),
-                      o.price_per_week != null ? `${money(o.price_per_week)}/wk` : null,
+                      o.price_label,
                       o.extended_care ? 'extended care' : null,
                       o.last_season ? 'dates from last summer' : null,
                     ]} />
@@ -252,11 +274,16 @@ function WeekCell({ kid, cell, showWeek, busy, openCell, setOpenCell, onAdd, onC
                   </li>
                 ))}
               </ul>
+              {options.length > shown.length && (
+                <Button variant="link" size="sm" onClick={() => setAllOptions(true)}>
+                  Show {options.length - shown.length} more
+                </Button>
+              )}
             </div>
           ) : !cell.picks.length && (
             <Text variant="small" tone="muted">No camps near you list this week yet.</Text>
           )}
-          <TextLink href={`/search?age=${kid.age ?? ''}`} arrow className="text-small">Browse all camps</TextLink>
+          <TextLink href={browse} arrow className="text-small">Browse all camps{home ? ` near ${home.split(',')[0]}` : ''}</TextLink>
         </div>
       )}
     </div>

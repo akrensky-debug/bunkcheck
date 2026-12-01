@@ -60,6 +60,32 @@ async def test_row_level_security_is_on_for_every_table(migrated: asyncpg.Connec
     assert not rows, f"tables without row-level security: {[r['relname'] for r in rows]}"
 
 
+async def test_guest_cleanup_reads_columns_that_exist(migrated: asyncpg.Connection) -> None:
+    """The cleanup runs against the real schema every hour; its tests run against a fake."""
+    from campfinder.services.guest_cleanup import CONTENT
+
+    wanted = {(t, c) for t, c in CONTENT.items()} | {("inquiries", "status"), ("family_members", "family_id")}
+    wanted |= {("families", c) for c in ("id", "profile", "created_at", "updated_at", "owner_user_id")}
+    wanted |= {(t, "family_id") for t in CONTENT}
+    have = {(r["table_name"], r["column_name"]) for r in await migrated.fetch(
+        "SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'")}
+    assert not wanted - have, f"guest cleanup reads columns that don't exist: {sorted(wanted - have)}"
+
+
+async def test_guest_cleanup_knows_every_table_a_family_owns(migrated: asyncpg.Connection) -> None:
+    """A new table that hangs off families must be weighed by the cleanup: add it to CONTENT
+    (its rows mean the family is in use) or to the short list here (they don't)."""
+    from campfinder.services.guest_cleanup import CONTENT
+
+    not_content = {"family_members",   # marks a claimed family, checked on its own
+                   "ai_spend_daily"}   # bookkeeping, exists only where a conversation does
+    owned = {r["relname"] for r in await migrated.fetch(
+        "SELECT DISTINCT cl.relname FROM pg_constraint con JOIN pg_class cl ON cl.oid = con.conrelid "
+        "WHERE con.contype = 'f' AND con.confrelid = 'public.families'::regclass")}
+    assert owned == set(CONTENT) | not_content, (
+        f"new: {sorted(owned - set(CONTENT) - not_content)}; gone: {sorted((set(CONTENT) | not_content) - owned)}")
+
+
 def test_migration_files_are_numbered() -> None:
     names = [p.name for p in list_migration_files(Path(MIGRATIONS_DIR))]
     assert names, "no migrations found"

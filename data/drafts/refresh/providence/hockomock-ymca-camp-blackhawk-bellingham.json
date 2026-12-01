@@ -1,0 +1,129 @@
+{
+ "slug": "hockomock-ymca-camp-blackhawk-bellingham",
+ "name": "Blackhawk Day Camp",
+ "operator_name": "Hockomock Area YMCA",
+ "website_url": "https://hockymca.org/camp/blackhawk-day-camp/",
+ "registration_url": "https://hockymcafranklin.campbrainregistration.com/",
+ "city": "Bellingham",
+ "state": "MA",
+ "zip": "02019",
+ "camp_type": "day",
+ "primary_categories": [
+  "general",
+  "outdoor"
+ ],
+ "secondary_categories": [
+  "swimming",
+  "sports",
+  "arts"
+ ],
+ "activities": [
+  "sports",
+  "games",
+  "arts and crafts",
+  "water games",
+  "swimming",
+  "paddle boarding",
+  "swim lessons"
+ ],
+ "age_min": 6,
+ "age_max": 12,
+ "grade_min": 1,
+ "grade_max": 6,
+ "description_short": "YMCA day camp at Silver Lake Park in Bellingham, run with the town, for grades 1-6. Campers rotate through sports, crafts, water games, swimming and paddle boarding, with swim lessons in the camp day.",
+ "indoor_outdoor": "outdoor",
+ "price_per_week": 471,
+ "price_min": 358,
+ "price_max": 471,
+ "price_per": "week",
+ "extended_care": false,
+ "financial_aid": true,
+ "season_year": 2026,
+ "sources": [
+  {
+   "url": "https://hockymca.org/camp/blackhawk-day-camp/",
+   "checked": "2026-11-30",
+   "fields": [
+    "name",
+    "operator_name",
+    "website_url",
+    "registration_url",
+    "camp_type",
+    "primary_categories",
+    "secondary_categories",
+    "activities",
+    "age_min",
+    "age_max",
+    "grade_min",
+    "grade_max",
+    "description_short",
+    "indoor_outdoor",
+    "price_per_week",
+    "price_min",
+    "price_max",
+    "price_per",
+    "city",
+    "state"
+   ],
+   "note": "Ages derived from grades 1-6. 2026 non-member rates from the '2026 Rates' pop-up: $471 a week, $413 for 4 days, $358 for 3 days (members $377, $331, $287). Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/camp/bellingham",
+   "checked": "2026-11-30",
+   "fields": [
+    "extended_care",
+    "email"
+   ],
+   "note": "Bellingham camps page FAQ: Camp Blackhawk runs 8:00am to 5:30pm and does not offer Pre- or Post-Camp. Email from the Camp Director card. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/camp",
+   "checked": "2026-11-30",
+   "fields": [
+    "financial_aid"
+   ],
+   "note": "Camps overview FAQ links the Financial Assistance page. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://hockymca.org/locations/franklin/",
+   "checked": "2026-11-30",
+   "fields": [
+    "phone"
+   ],
+   "note": "Franklin YMCA branch phone; the new pages say Camp Blackhawk is part of the Franklin camp program. Refreshed by Claude from this page on 2026-11-30"
+  },
+  {
+   "url": "https://www.hockymca.org/camp/blackhawk-day-camp/",
+   "checked": "2026-11-30",
+   "fields": [
+    "zip"
+   ],
+   "note": "This URL now redirects to the new Blackhawk page, which prints no ZIP. ZIP 02019 kept only because the listing needs one; needs Andrew. Refreshed by Claude from this page on 2026-11-30"
+  }
+ ],
+ "email": "frcamp@hockymca.org",
+ "phone": "508.528.8708",
+ "notes": "Members pay $377 a week in 2026. A $10 deposit per week holds a spot.",
+ "review": {
+  "status": "needs_andrew",
+  "first_pass": {
+   "by": "Claude",
+   "date": "2026-11-30",
+   "page_checked": "https://hockymca.org/camp/blackhawk-day-camp/",
+   "changes": [
+    "Name 'Blackhawk YMCA Day Camp' to 'Blackhawk Day Camp' (the new page's title)",
+    "Website https://www.hockymca.org/camp/blackhawk-day-camp/ to https://hockymca.org/camp/blackhawk-day-camp/ (same page, now served at hockymca.org)",
+    "Removed 9 2026 weekly sessions: the new page gives only 2027 weeks 2 to 10 (June 21 to August 20, 2027) with 2026 rates",
+    "Removed street address 100 Cross Street: the new pages say only Silver Lake in Bellingham",
+    "Removed meals_included: no new page says campers bring lunch",
+    "Removed contact Monica Schmidt (monicas@hockymca.org): no new page shows her",
+    "extended_care stays false, now sourced to the Bellingham camps page FAQ: 'this location does not offer Pre- or Post-Camp'"
+   ],
+   "for_andrew": [
+    "ZIP 02019 has no page that prints it any more (old address 100 Cross Street is gone from the site), but zip is a required field so it is still credited to the old URL. Ask the camp for the address, or allow a town ZIP.",
+    "Hours disagree: the Blackhawk page says Full Day 9 am to 4 pm for 2027; the Bellingham page FAQ says 8:00am to 5:30pm with no Pre- or Post-Camp. The pre and post camp page lists Foxboro, Franklin, Mansfield and North Attleboro only. I could not check the 2027 Camp FAQs PDF (refused, 403), so extended_care stays false.",
+    "Phone 508.528.8708 is the Franklin YMCA branch number; the camp is run by the Franklin YMCA."
+   ]
+  }
+ }
+}
