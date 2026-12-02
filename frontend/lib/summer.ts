@@ -180,7 +180,7 @@ export function cellTone(c: Cell): StatusTone {
 
 /** The words for each tone on the summer board: "6 set · 2 in progress · 2 open". */
 export const TONE_WORD: Record<StatusTone, string> = {
-  go: 'set', caution: 'in progress', stop: 'open', neutral: 'no care needed',
+  go: 'set', caution: 'in progress', stop: 'open', neutral: 'no camp needed',
 }
 
 /** One kid's weeks counted by tone, care-needed weeks only. */

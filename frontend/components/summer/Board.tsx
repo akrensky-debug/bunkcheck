@@ -24,11 +24,13 @@ export function KidLines({ kids, year }: { kids: Array<{ name: string; age: numb
   )
 }
 
-export function SummerBoard({ board, busy, home = null, onAdd, onChoose, onRemove }: {
+export function SummerBoard({ board, busy, home = null, overnight = false, onAdd, onChoose, onRemove }: {
   board: Board
   busy: boolean
   /** The family's town, so "Browse all camps" searches there instead of an empty search. */
   home?: string | null
+  /** The family said overnight camp is an option: link to overnight camps for kids old enough. */
+  overnight?: boolean
   onAdd: (kid: string, week: string, o: Option, choose: boolean) => void
   onChoose: (p: Pick) => void
   onRemove: (p: Pick) => void
@@ -38,12 +40,22 @@ export function SummerBoard({ board, busy, home = null, onAdd, onChoose, onRemov
   const kid = board.kids[Math.min(kidIndex, board.kids.length - 1)]
   const weeks = new Map(board.weeks.map(w => [w.week_of, w]))  // short weeks are named by their days
   const props = { weeks, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove }
+  // The header counts in the strip's own words: weeks set, and weeks in progress (picked, not booked).
+  const counts = board.kids.map(toneCounts)
+  const set = counts.reduce((n, c) => n + c.go, 0)
+  const inProgress = counts.reduce((n, c) => n + c.caution, 0)
+  const overnightKids = overnight ? board.kids.filter(k => (k.age ?? 0) >= OVERNIGHT_MIN_AGE) : []
 
   return (
     <section className="space-y-6" aria-label="Your summer board">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <Heading level="h2">{board.planned} of {board.weeks_needed} weeks planned</Heading>
-        {board.cost > 0 && <Text tone="muted">{money(board.cost)} so far, at listed prices</Text>}
+        <Heading level="h2">{set} of {board.weeks_needed} weeks set</Heading>
+        {(inProgress > 0 || board.cost > 0) && (
+          <Text tone="muted">
+            {[inProgress > 0 ? `${inProgress} in progress` : '', board.cost > 0 ? `${money(board.cost)} so far, at listed prices` : '']
+              .filter(Boolean).join(' · ')}
+          </Text>
+        )}
       </div>
       {/* The next step is a place to go, not a sentence to read. No legend: every count and
           every week already says set, in progress or open in words. */}
@@ -58,6 +70,15 @@ export function SummerBoard({ board, busy, home = null, onAdd, onChoose, onRemov
           </TextLink>
         </Text>
       )}
+      {overnightKids.length > 0 && (
+        <div className="flex flex-wrap gap-x-6 gap-y-1">
+          {overnightKids.map(k => (
+            <TextLink key={k.name} href={overnightSearch(k.age, home)} arrow className="text-small">
+              Overnight camps for {k.name}
+            </TextLink>
+          ))}
+        </div>
+      )}
 
       {/* Phones: one kid at a time, weeks down the page. */}
       <div className="space-y-4 lg:hidden">
@@ -65,7 +86,7 @@ export function SummerBoard({ board, busy, home = null, onAdd, onChoose, onRemov
           <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Whose summer">
             {board.kids.map((k, i) => (
               <ChoiceChip key={k.name} type="radio" name="kid" checked={i === kidIndex} onChange={() => setKidIndex(i)}>
-                {k.name}: {k.planned} of {k.weeks_needed}
+                {k.name}: {toneCounts(k).go} of {k.weeks_needed}
               </ChoiceChip>
             ))}
           </div>
@@ -93,7 +114,7 @@ export function SummerBoard({ board, busy, home = null, onAdd, onChoose, onRemov
               <th scope="col" className="w-28 py-2 pr-4 text-left text-small font-semibold text-muted">Week of</th>
               {board.kids.map(k => (
                 <th key={k.name} scope="col" className="py-2 pr-4 text-left text-small font-semibold text-ink">
-                  {k.name} <span className="font-normal text-muted">{k.planned} of {k.weeks_needed}</span>
+                  {k.name} <span className="font-normal text-muted">{toneCounts(k).go} of {k.weeks_needed} set</span>
                 </th>
               ))}
             </tr>
@@ -126,6 +147,17 @@ const STATE_LINE: Partial<Record<Cell['state'], string>> = {
 const sessionPart = (c: Cell) =>
   c.session_week && c.session_weeks ? `, week ${c.session_week} of ${c.session_weeks}` : ''
 
+// Overnight camps take kids from about 7 (summer_brief.OVERNIGHT_MIN_AGE: the median youngest age
+// across our overnight listings).
+const OVERNIGHT_MIN_AGE = 7
+
+function overnightSearch(age: number | null, home?: string | null) {
+  const q = new URLSearchParams({ camp_type: 'sleepaway' })
+  if (age != null) q.set('age', String(age))
+  if (home) q.set('location', home)
+  return `/search?${q}`
+}
+
 const kidAnchor = (kid: KidRow, c: Cell) => `week-${kid.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${c.week_of}`
 
 /** How a week reads to a screen reader on the strip: "Week of Jun 29: open, nothing yet". */
@@ -153,7 +185,7 @@ function KidStatus({ kid, byWeek, named, anchor }: {
           { tone: 'caution', count: n.caution, label: TONE_WORD.caution },
           { tone: 'stop', count: n.stop, label: TONE_WORD.stop },
         ]} />
-        {n.go + n.caution + n.stop === 0 && <Text as="span" variant="small" tone="muted">No care needed yet</Text>}
+        {n.go + n.caution + n.stop === 0 && <Text as="span" variant="small" tone="muted">No camp needed yet</Text>}
       </div>
       <StatusStrip
         label={`${kid.name}'s summer, ${weeks(kid.cells.length)}`}
