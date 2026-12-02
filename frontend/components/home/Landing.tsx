@@ -80,7 +80,7 @@ const ACTIONS: Action[] = [
   {
     icon: 'board', title: 'See every week', hint: 'So no week sneaks up on you',
     more: 'Your whole summer on one board: a row for each kid, a column for each week. You’ll spot gaps and overlaps before you pay a deposit.',
-    cta: 'Open your summer board', href: '/summer',
+    cta: 'Open your summer', href: '/summer',
   },
   {
     icon: 'lock', title: 'Save your forms once', hint: 'Not once per camp',

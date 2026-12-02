@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { loadFamily, type Family } from '@/lib/agent'
 import {
@@ -9,9 +9,14 @@ import {
 } from '@/lib/summer'
 import { AnswerChips, QuestionCard, settled } from '@/components/summer/Questions'
 import { KidLines, SummerBoard } from '@/components/summer/Board'
-import { Button, Container, Heading, Notice, Text, TextLink } from '@/components/ui'
+import { Button, Container, Heading, Notice, Text, TextLink, cx } from '@/components/ui'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
+
+/** Camps and prices are on screen once the board offers options: budget and drive questions matter then. */
+function contextFor(board: Board | null): Context[] {
+  return board?.kids.some(k => k.cells.some(c => c.options.length || c.picks.length)) ? ['suggestions', 'prices'] : []
+}
 
 function summerYear() {
   const now = new Date()
@@ -29,45 +34,70 @@ export default function SummerPage() {
   const [showLater, setShowLater] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  // Each save gets a number. The board shown is fresh when it was loaded after the latest save.
+  const latest = useRef(0)
+  const [saved, setSaved] = useState(0)
+  const [boardAt, setBoardAt] = useState(0)
+  const boardSeen = useRef(false)
 
-  // Camps and prices are on screen once the board offers options: budget and drive questions matter then.
-  const context = useMemo<Context[]>(
-    () => (board?.kids.some(k => k.cells.some(c => c.options.length || c.picks.length)) ? ['suggestions', 'prices'] : []),
-    [board],
-  )
+  const context = useMemo(() => contextFor(board), [board])
 
   useEffect(() => {
     loadFamily()
       .then(async f => {
         if (f.role === 'caregiver' || f.role === 'viewer') return router.replace('/household')
         setFamily(f)
-        const [b, bd] = await Promise.all([getBrief(f.id), getBoard(f.id)])
-        setBrief(b)
+        // The questions depend on what the board shows (budget once prices are on screen), so the
+        // board comes first: otherwise a reload drops the question the parent was just asked.
+        const bd = await getBoard(f.id)
+        const b = await getBrief(f.id, contextFor(bd))
         setBoard(bd)
+        setBrief(b)
       })
       .catch(e => setError(e.message || 'Could not load your summer'))
     fetch(`${API}/api/v1/schools`).then(r => (r.ok ? r.json() : [])).then(setSchools).catch(() => {})
   }, [])
 
+  /**
+   * Save, then let the parent carry on: the card is busy only while the save itself runs. The
+   * board and the family catch up behind it; a newer save makes an older refresh stand down.
+   */
   async function run(step: (familyId: string) => Promise<Brief | Board | void>) {
     if (!family) return
     setBusy(true)
     setError('')
+    let out: Brief | Board | void
     try {
-      const out = await step(family.id)
-      // A step returns the questions (they have chips) or the board (it has kids). Both carry weeks.
-      const isBrief = !!out && 'chips' in out
-      const isBoard = !!out && 'kids' in out
-      const [f, bd] = await Promise.all([loadFamily(), isBoard ? Promise.resolve(out as Board) : getBoard(family.id)])
-      // The new question and the board it shapes appear together: answering the weeks question
-      // must never flash the old board, built before the parent said which weeks.
-      setFamily(f)
-      setBoard(bd)
-      setBrief(isBrief ? out as Brief : await getBrief(family.id, context))
+      out = await step(family.id)
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong')
-    } finally {
       setBusy(false)
+      return
+    }
+    const mine = ++latest.current
+    setSaved(mine)
+    // A step returns the questions (they have chips) or the board (it has kids). Both carry weeks.
+    const isBrief = !!out && 'chips' in out
+    const isBoard = !!out && 'kids' in out
+    if (isBrief) setBrief(out as Brief)
+    if (isBoard) { setBoard(out as Board); setBoardAt(mine) }
+    setBusy(false)
+    void catchUp(family.id, mine, isBrief, isBoard ? out as Board : null)
+  }
+
+  async function catchUp(familyId: string, mine: number, haveBrief: boolean, haveBoard: Board | null) {
+    try {
+      const [f, bd] = await Promise.all([loadFamily(), haveBoard ?? getBoard(familyId)])
+      if (mine !== latest.current) return  // a newer save is catching up instead
+      setFamily(f)
+      setBoard(bd)
+      setBoardAt(mine)
+      if (!haveBrief) {
+        const b = await getBrief(familyId, contextFor(bd))
+        if (mine === latest.current) setBrief(b)
+      }
+    } catch (e) {
+      if (mine === latest.current) setError(e instanceof Error ? e.message : 'Something went wrong')
     }
   }
 
@@ -114,7 +144,11 @@ export default function SummerPage() {
   // The questions carry the summer's weeks, so the weeks question has them the moment it's asked.
   const weeks = brief.weeks?.length ? brief.weeks : board.weeks
   // Until the parent says which weeks need camp, a board would mark every week red on a guess.
-  const showBoard = board.ready && brief.next_question?.field !== 'camp_weeks'
+  // Once it has been on screen it stays while it catches up, marked as updating. Before that it
+  // waits for a board loaded after the latest save, so it never appears out of date.
+  const fresh = boardAt === saved
+  const showBoard = board.ready && brief.next_question?.field !== 'camp_weeks' && (fresh || boardSeen.current)
+  if (showBoard && fresh) boardSeen.current = true
 
   return (
     <Container size="wide" className="space-y-10 py-12 sm:py-16">
@@ -181,8 +215,10 @@ export default function SummerPage() {
       </div>
 
       {showBoard ? (
-        <SummerBoard board={board} busy={busy} home={family.profile.home_location ?? null}
-          overnight={family.profile.sleepaway === true} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove} />
+        <div aria-busy={!fresh} className={cx('transition-opacity duration-150', !fresh && 'opacity-60')}>
+          <SummerBoard board={board} busy={busy || !fresh} home={family.profile.home_location ?? null}
+            overnight={family.profile.sleepaway === true} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove} />
+        </div>
       ) : (
         <div className="max-w-narrow">
           <KidLines kids={board.kids} year={summerYear()} />
