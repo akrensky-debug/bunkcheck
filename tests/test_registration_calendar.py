@@ -60,7 +60,7 @@ def test_one_row_per_camp_next_opening_first_then_recently_opened(client: TestCl
 
 
 def test_nothing_checked_is_empty(client: TestClient, db: Any) -> None:
-    assert client.get("/api/v1/registration/calendar").json() == {"openings": []}
+    assert client.get("/api/v1/registration/calendar").json()["openings"] == []
     feed = client.get("/api/v1/registration/calendar.ics")
     assert feed.status_code == 200 and "BEGIN:VCALENDAR" in feed.text and "BEGIN:VEVENT" not in feed.text
 
@@ -83,3 +83,16 @@ def test_parsers() -> None:
     assert cal.opens_for(NOTE) == "new families"
     assert cal.opens_for("date is for everyone (first come, first served)") is None
     assert cal.opens_for("date is for lottery entries; day only") == "lottery entries"
+
+
+def test_not_posted_lists_live_region_camps_without_a_checked_date(client: TestClient, db: Any) -> None:
+    _seed(db)
+    for cid, region in ((WHEELER, "Providence, RI"), (PCD, "Providence, RI"), (FULLER, "Providence, RI"),
+                        (PARK, "Boston, MA"), (CLOSED, "Providence, RI")):
+        db.table("camps").update({"region": region}).eq("id", cid).execute()
+    body = client.get("/api/v1/registration/calendar").json()
+    # Wheeler and Fuller have checked dates this season; PCD's isn't checked; Closed is unpublished.
+    assert body["region"] == "Providence, RI"
+    assert [c["name"] for c in body["not_posted"]] == ["Summer at PCD"]
+    boston = client.get("/api/v1/registration/calendar", params={"region": "Boston, MA"}).json()["not_posted"]
+    assert boston == []   # Park has a checked date

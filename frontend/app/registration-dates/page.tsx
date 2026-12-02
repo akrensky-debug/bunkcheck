@@ -39,11 +39,20 @@ interface Opening {
   from_owner: boolean
 }
 
-async function load(): Promise<Opening[] | null> {
+interface Waiting {
+  camp_id: string
+  slug: string | null
+  name: string
+  city: string | null
+  state: string | null
+}
+
+async function load(): Promise<{ openings: Opening[]; not_posted: Waiting[] } | null> {
   try {
     const res = await fetch(`${API}/api/v1/registration/calendar`, { next: { revalidate } })
     if (!res.ok) return null
-    return (await res.json()).openings as Opening[]
+    const body = await res.json()
+    return { openings: body.openings ?? [], not_posted: body.not_posted ?? [] }
   } catch {
     return null
   }
@@ -94,7 +103,9 @@ function Row({ o }: { o: Opening }) {
 }
 
 export default async function RegistrationDatesPage() {
-  const rows = await load()
+  const data = await load()
+  const rows = data?.openings ?? null
+  const waiting = data?.not_posted ?? []
   const open = (rows ?? []).filter(o => o.status === 'open')
   const ahead = (rows ?? []).filter(o => o.status === 'upcoming')
 
@@ -135,6 +146,28 @@ export default async function RegistrationDatesPage() {
           <List>{g.rows.map(o => <Row key={o.id} o={o} />)}</List>
         </Section>
       ))}
+
+      {waiting.length > 0 && (
+        <Section
+          divided
+          title="Not posted yet"
+          description={`${waiting.length} camps around Providence haven\u2019t posted a 2027 date we\u2019ve checked. Most post between December and March. Open one to get an email the day its date goes up.`}
+        >
+          <details className="group">
+            <summary className="cursor-pointer text-small font-semibold text-ink">Show all {waiting.length}</summary>
+            <List className="mt-3">
+              {waiting.map(c => (
+                <ListRow key={c.camp_id} density="compact" href={`/camps/${c.slug || c.camp_id}#registration`}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                    <span className="min-w-0 text-ink">{c.name}</span>
+                    <Meta as="span" parts={[[c.city, c.state].filter(Boolean).join(', '), 'Tell me when it\u2019s posted']} />
+                  </div>
+                </ListRow>
+              ))}
+            </List>
+          </details>
+        </Section>
+      )}
 
       <Section divided title="Missing a camp?">
         <Text tone="muted">

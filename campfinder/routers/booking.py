@@ -55,8 +55,11 @@ async def upcoming_registration(limit: int = Query(default=6, ge=1, le=20)) -> d
 
 
 @router.get("/registration/calendar", summary="The registration calendar: checked openings, recent and ahead")
-async def registration_calendar_view() -> dict:
-    return {"openings": registration_calendar.openings()}
+async def registration_calendar_view(
+    region: str = Query(default="Providence, RI", max_length=80, description="Region for the not-posted list"),
+) -> dict:
+    return {"openings": registration_calendar.openings(), "region": region,
+            "not_posted": registration_calendar.not_posted(region)}
 
 
 @router.get("/registration/calendar.ics", summary="The registration calendar as a feed to subscribe to")

@@ -19,6 +19,7 @@ from campfinder.booking.service import local_tz
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.services.calendar import ics_escape, ics_fold
+from campfinder.services.season import planning_year
 
 RECENT_DAYS = 14
 
@@ -82,6 +83,25 @@ def openings(now: datetime | None = None, recent_days: int = RECENT_DAYS) -> lis
             "checked_on": checked_on(w.get("notes")), "from_owner": bool(_OWNER.match(w.get("notes") or "")),
         })
     return sorted(out, key=lambda o: o["opens_at"])
+
+
+def not_posted(region: str, today: datetime | None = None) -> list[dict[str, Any]]:
+    """Live camps in `region` with no checked opening date for the summer being planned, by name.
+    Parents heart these to hear when the date is posted."""
+    year = planning_year((today or datetime.now(timezone.utc)).date())
+    season_start = datetime(year - 1, 7, 1, tzinfo=timezone.utc).isoformat()
+    db = get_supabase()
+    camps = (db.table("camps").select("id,slug,name,city,state,is_active,region")
+             .eq("region", region).execute().data or [])
+    live = [c for c in camps if c.get("is_active")]
+    if not live:
+        return []
+    posted = {str(w["camp_id"]) for w in (db.table("registration_windows").select("camp_id,opens_at")
+              .eq("verified", True).gte("opens_at", season_start)
+              .in_("camp_id", [c["id"] for c in live]).execute().data or [])}
+    return sorted(({"camp_id": str(c["id"]), "slug": c.get("slug"), "name": c["name"], "city": c.get("city"),
+                    "state": c.get("state")} for c in live if str(c["id"]) not in posted),
+                  key=lambda c: c["name"].lower())
 
 
 def _camp_url(o: dict[str, Any]) -> str:
