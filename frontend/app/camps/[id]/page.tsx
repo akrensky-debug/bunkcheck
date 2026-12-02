@@ -7,6 +7,7 @@ import { fieldLabel, listJoin } from '@/lib/format'
 import { Events, captureAssistantArrival } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
+import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
 import {
@@ -96,7 +97,10 @@ export default function CampDetailPage() {
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <Meta className="mb-3" parts={[CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type, `${camp.city}, ${camp.state}`]} />
-          <Heading level="h1" className="mb-4">{camp.name}</Heading>
+          <div className="mb-4 flex items-start justify-between gap-4">
+            <Heading level="h1">{camp.name}</Heading>
+            <HeartButton campId={camp.id} campName={camp.name} size="lg" className="mt-1" />
+          </div>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {camp.trust_summary?.confirmed_by_camp_at && (
             <p className="mt-2 flex items-center gap-1.5 text-small font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}

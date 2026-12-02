@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
-import { Button, Container, Heading, List, ListRow, Meta, Notice, Section, Text, TextLink } from '@/components/ui'
+import { Button, Container, Heading, List, Meta, Notice, Section, Text, TextLink } from '@/components/ui'
 import { SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
+import HeartButton from '@/components/HeartButton'
+import SavedCamps from './SavedCamps'
 
 // The public registration calendar. Server-rendered so search engines and a parent's first
 // visit see the dates; public on www (not in lib/site-mode.ts GATED). Only dates a person
@@ -88,17 +90,20 @@ function Row({ o }: { o: Opening }) {
       ? `Checked ${CHECKED.format(new Date(`${o.checked_on}T12:00:00Z`))} on the camp’s site`
       : 'From the camp’s site'
   return (
-    <ListRow href={`/camps/${o.slug || o.camp_id}`}>
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-        <div className="min-w-0">
-          <p className="font-semibold text-ink">{o.name}</p>
-          <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.opens_for && `For ${o.opens_for}`, source]} />
+    <li className="flex items-start gap-2">
+      <a href={`/camps/${o.slug || o.camp_id}`} className="block min-w-0 flex-1 rounded-md px-3 py-5 transition-colors duration-150 hover:bg-tint active:bg-tint">
+        <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+          <div className="min-w-0">
+            <p className="font-semibold text-ink">{o.name}</p>
+            <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.opens_for && `For ${o.opens_for}`, source]} />
+          </div>
+          <span className="rounded-pill bg-highlight px-3 py-1 text-small font-semibold text-ink">
+            {o.status === 'open' ? `Opened ${DAY.format(new Date(o.opens_at))}` : when(o)}
+          </span>
         </div>
-        <span className="rounded-pill bg-highlight px-3 py-1 text-small font-semibold text-ink">
-          {o.status === 'open' ? `Opened ${DAY.format(new Date(o.opens_at))}` : when(o)}
-        </span>
-      </div>
-    </ListRow>
+      </a>
+      <HeartButton campId={o.camp_id} campName={o.name} className="pt-4" />
+    </li>
   )
 }
 
@@ -122,9 +127,11 @@ export default async function RegistrationDatesPage() {
           <Button href={FEED} variant="secondary">Add to Apple or Outlook</Button>
         </div>
         <Text variant="small" tone="muted">
-          The calendar updates itself as camps post new dates. Open a camp to get an email the day before it opens.
+          The calendar updates itself as camps post new dates. Tap the heart on a camp and we&rsquo;ll email you when its date is posted, the day before it opens, and when it opens.
         </Text>
       </header>
+
+      <SavedCamps />
 
       {rows === null && <Notice tone="error">The dates didn&rsquo;t load. Try again in a minute.</Notice>}
 
@@ -151,18 +158,19 @@ export default async function RegistrationDatesPage() {
         <Section
           divided
           title="Not posted yet"
-          description={`${waiting.length} camps around Providence haven\u2019t posted a 2027 date we\u2019ve checked. Most post between December and March. Open one to get an email the day its date goes up.`}
+          description={`${waiting.length} ${waiting.length === 1 ? 'camp' : 'camps'} around Providence ${waiting.length === 1 ? 'hasn\u2019t' : 'haven\u2019t'} posted a 2027 date we\u2019ve checked. Most post between December and March. Tap the heart and we\u2019ll email you the day its date goes up.`}
         >
           <details className="group">
             <summary className="cursor-pointer text-small font-semibold text-ink">Show all {waiting.length}</summary>
             <List className="mt-3">
               {waiting.map(c => (
-                <ListRow key={c.camp_id} density="compact" href={`/camps/${c.slug || c.camp_id}#registration`}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                    <span className="min-w-0 text-ink">{c.name}</span>
-                    <Meta as="span" parts={[[c.city, c.state].filter(Boolean).join(', '), 'Tell me when it\u2019s posted']} />
-                  </div>
-                </ListRow>
+                <li key={c.camp_id} className="flex items-center gap-2">
+                  <a href={`/camps/${c.slug || c.camp_id}`} className="block min-w-0 flex-1 rounded-md px-3 py-3 transition-colors duration-150 hover:bg-tint active:bg-tint">
+                    <span className="block text-ink">{c.name}</span>
+                    <Meta parts={[[c.city, c.state].filter(Boolean).join(', ')]} />
+                  </a>
+                  <HeartButton campId={c.camp_id} campName={c.name} />
+                </li>
               ))}
             </List>
           </details>
