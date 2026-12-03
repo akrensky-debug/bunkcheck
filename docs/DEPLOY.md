@@ -60,6 +60,14 @@ Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-ru
 
 ## Supabase settings
 
+- Google sign-in (optional): the "Continue with Google" button appears on `/signin` by itself
+  once Google is on in Supabase; nothing to deploy. To turn it on:
+  1. Google Cloud Console, APIs & Services: set up the OAuth consent screen (app name
+     Bunkcheck, support email, scopes `openid`, `email`, `profile` only).
+  2. Credentials, Create credentials, OAuth client ID, Web application. Authorized redirect URI:
+     `https://cdzzmyambonhkhsoltfw.supabase.co/auth/v1/callback`.
+  3. Supabase, Authentication, Sign In / Providers, Google: paste the client ID and secret, Save.
+
 - Authentication → Sign In / Providers: Email on.
 - Authentication → URL Configuration: Site URL is the Vercel address; add `<Vercel>/signin`
   and `http://localhost:3000/signin` to the redirect URLs.
