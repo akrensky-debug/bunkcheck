@@ -24,6 +24,7 @@ const PATHS = {
   'status-caution': <><circle cx="8" cy="8" r="5.75" /><path d="M8 2.25a5.75 5.75 0 0 1 0 11.5z" fill="currentColor" /></>,
   'status-stop': <circle cx="8" cy="8" r="5.5" strokeWidth={2.5} />,
   'status-neutral': <path d="M5 8h6" strokeWidth={2.5} />,
+  heart: <path d="M8 13.25S2.25 9.9 2.25 6.1A2.85 2.85 0 0 1 8 4.75a2.85 2.85 0 0 1 5.75 1.35C13.75 9.9 8 13.25 8 13.25Z" />,
   bell: <path d="M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3L4 11ZM6.75 14h2.5" />,
   lock: <><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5.25a2.5 2.5 0 0 1 5 0V7" /></>,
   users: <><circle cx="6" cy="5.5" r="2.25" /><path d="M1.75 13c.6-2 2.2-3 4.25-3s3.65 1 4.25 3M10.5 3.5a2.25 2.25 0 0 1 0 4.25M12 10.2c1.2.4 2 1.4 2.4 2.8" /></>,

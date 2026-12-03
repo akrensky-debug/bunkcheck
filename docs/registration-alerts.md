@@ -19,6 +19,20 @@
 4. Every email has "Stop alerts for {camp}". Stopping is final for that link; signing up
    again on the camp page starts over with a new confirm email.
 
+## Hearts (2 December 2026)
+
+The heart on a camp page and on the [registration calendar](../frontend/app/registration-dates/page.tsx)
+is the same alert with less typing (`campfinder/alerts/hearts.py`):
+
+1. The first heart on a device asks for an email and sends the normal confirm email.
+2. Confirming returns a key (`heart_key`) that the confirm page keeps in the browser. We keep only
+   its SHA-256 in `heart_keys` (migration 0049).
+3. With the key, a heart is one tap: `PUT /hearts/{camp_id}` makes a confirmed alert for that
+   address, `DELETE` stops it, `GET /hearts` lists them. The emails, limits and stop links are the
+   alert job's, unchanged, and each email links to `/register/{camp}` to get ready.
+
+A key in another browser does nothing for this one: a new device starts with one confirm email.
+
 ## Trust rules
 
 - Only dates from a **verified** `registration_windows` row trigger an alert, and only
