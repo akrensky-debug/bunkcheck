@@ -3,7 +3,7 @@ One hourly tick runs every scheduled job at the right local time (REMINDER_TZ, d
 America/New_York), so the scheduler stays a dumb "call this every hour":
 
     every hour   registration alerts (announced / opens soon / open now), inquiry delivery
-                 retries, expiry and retention
+                 retries, expiry and retention, unused guest families removed
     7am          registration reminders, household morning digests
     Mon, Tue 5-11am  the re-read of camps' pages for registration dates (campfinder/watch)
     6pm          household evening (day-before) reminders
@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import logging
 from datetime import datetime, timezone
 from typing import Any
 
@@ -26,9 +27,11 @@ from campfinder.booking import reminders as registration_reminders
 from campfinder.booking.service import local_tz
 from campfinder.household.reminders import run_reminders as household_reminders
 from campfinder.inquiries.service import run_scheduled as inquiry_jobs
+from campfinder.services import guest_cleanup
 from campfinder.watch import service as watch
 
 MORNING, EVENING = 7, 18
+logger = logging.getLogger(__name__)
 
 
 async def tick(now: datetime | None = None, dry_run: bool = False) -> dict[str, Any]:
@@ -40,8 +43,17 @@ async def tick(now: datetime | None = None, dry_run: bool = False) -> dict[str, 
 
     ran["registration_alerts"] = {k: v for k, v in (await alerts.run(now, dry_run)).items() if k != "emails"}
     ran["inquiries"] = await inquiry_jobs(now, dry_run)
+    try:
+        ran["guest_families"] = await guest_cleanup.run(now, dry_run)
+    except Exception as exc:   # housekeeping must never stop the reminders below
+        logger.exception("guest family cleanup failed")
+        ran["guest_families"] = {"error": type(exc).__name__}
     if watch.is_run_time(now):
-        ran["registration_watch"] = await watch.run(now, dry_run)
+        try:
+            ran["registration_watch"] = await watch.run(now, dry_run)
+        except Exception as exc:   # the re-read must never stop the reminders below
+            logger.exception("registration re-read failed")
+            ran["registration_watch"] = {"error": type(exc).__name__}
     if local.hour == MORNING:
         out = await registration_reminders.run(local.date(), dry_run)
         ran["registration_reminders"] = {k: v for k, v in out.items() if k != "emails"}

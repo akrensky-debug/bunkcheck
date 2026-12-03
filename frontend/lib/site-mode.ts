@@ -19,7 +19,8 @@ export const HANDRAISER_HOSTS = list(process.env.NEXT_PUBLIC_HANDRAISER_HOSTS, '
 export const NOINDEX_HOSTS = list(process.env.NEXT_PUBLIC_NOINDEX_HOSTS, 'frontend-camp-finder.vercel.app,dev.bunkcheck.ai')
 
 // The parent app. Each entry covers the path itself and anything under it.
-const GATED = ['/search', '/summer', '/household', '/kit', '/registrations', '/signin', '/activities']
+// /admin is here because sign-in is: on a hand-raiser host nobody can sign in, so it would be a dead end.
+const GATED = ['/search', '/summer', '/household', '/kit', '/registrations', '/signin', '/activities', '/admin']
 
 export function isGated(pathname: string): boolean {
   return pathname === '/' || GATED.some(p => pathname === p || pathname.startsWith(p + '/'))

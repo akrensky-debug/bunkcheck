@@ -37,8 +37,18 @@ export interface CampSearchResult {
 export interface SearchResponse {
   results: CampSearchResult[]
   total: number
+  /** The town searched, as the API understood it ("South Kingstown, RI"). */
   location: string
+  /** False when the API doesn't know the town, so nothing was searched. */
+  location_found?: boolean
   radius_miles: number
+}
+
+/** Towns we know that start with what's typed, for the Where box. */
+export async function placeSuggestions(q: string): Promise<string[]> {
+  if (q.trim().length < 2) return []
+  const res = await fetch(`${API}/api/v1/places?q=${encodeURIComponent(q.trim())}`, { cache: 'no-store' }).catch(() => null)
+  return res?.ok ? res.json() : []
 }
 
 /** A cost beyond tuition, as the camp posts it. */
@@ -168,26 +178,32 @@ export async function getCamp(id: string): Promise<CampDetail> {
   return res.json()
 }
 
+// Field names match CampSubmissionCreate (campfinder/models/operator.py);
+// tests/test_submission_contract.py checks they still do.
 export async function submitCamp(data: {
   name: string
   city: string
   state: string
+  email: string
   camp_type?: string
-  contact_email: string
   contact_name?: string
   phone?: string
   website_url?: string
-  description_short?: string
+  description?: string
   age_min?: number
   age_max?: number
-  price_per_week?: number
   primary_categories?: string[]
+  notes?: string
 }): Promise<{ id: string; name: string }> {
   const res = await fetch(`${API}/api/v1/submissions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   })
-  if (!res.ok) throw new Error('Failed to submit')
+  if (!res.ok) {
+    // A limit (429) explains itself; a field error (422) comes back as a list, so say it plainly.
+    const detail = await res.json().then(b => b?.detail).catch(() => null)
+    throw new Error(typeof detail === 'string' ? detail : 'Something in the form needs another look.')
+  }
   return res.json()
 }
