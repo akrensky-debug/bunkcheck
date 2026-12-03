@@ -134,6 +134,7 @@ works at once. To grant or remove it, see "The admin page" in [`docs/DEPLOY.md`]
 | --- | --- | --- | --- |
 | `POST /internal/cron/tick`, `/internal/*/run` (4 routes) | Secret (`BOOKING_CRON_SECRET`, `REMINDER_CRON_SECRET`) | None | Off when the secret is unset |
 | `POST /internal/owner-mail`, `/internal/inquiry-mail` | Secret (`OWNER_INBOUND_SECRET`, `INQUIRY_INBOUND_SECRET`) | None | Off when the secret is unset |
+| `POST /internal/owners/outreach` | Secret (`OWNER_OUTREACH_SECRET`, not the cron secret) | 20 camps a call; the 24-hour outreach cap | Emails camps. Sends only to camps named from a preview, all still ready, with email on; returns no confirmation links. Off when the secret is unset |
 
 ## What #77 and #78 fix
 
