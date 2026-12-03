@@ -86,7 +86,13 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | `GET /camps/{id}/registration`, `GET /registration/upcoming`, `GET /booking/status` | None | None | Public data |
 | `POST /camps/{id}/registration/alerts` | None | 10 unconfirmed sign-ups per address a day | Mail-bombing an address; capped |
 | `GET, POST /registration-alerts/{token}`, `/confirm`, `/stop` | Link, 192 bits | None | Guessing is infeasible |
+| `GET /hearts`, `PUT, DELETE /hearts/{camp_id}` | `X-Heart-Key` header, 256 bits, issued on an alert confirm; only its SHA-256 stored | 60 new hearts per key per day | A key only adds, stops and lists alerts for its own confirmed address and never shows the address in full |
+| `GET /registration-findings/{token}`, `POST .../apply`, `.../reject` | Link in the re-read's email, 192 bits, 21 days; only its SHA-256 stored | None | Apply writes a verified registration date, which emails parents who saved the camp; the link goes only to `OWNER_FORWARD_TO` |
+| `GET /registration/calendar`, `/registration/calendar.ics` | None | Read only, checked dates and live camps | Public by design |
 | `POST /hand-raisers` | None | 10 an hour per IP | Filling the list by script; capped. The answer is the same for a new and a known address, and no email is sent |
+| `GET /camps/{id}/checks` | None | None | Public: the facts a parent can check, and counts from two parents up |
+| `POST /camps/{id}/checks` | None, or signed in | 10 an hour per IP; 30 reports a day per camp emailed to the person; one confirm email an hour and three a day per address | Flooding the report queue or mail-bombing an address; capped. A report changes nothing until a person acts. A typed address proves nothing: its answers wait for the emailed link |
+| `GET, POST /checks/{token}`, `/confirm`, `/stop` | Link, 192 bits, hash stored; confirm works for 7 days | None | Guessing is infeasible. Opening changes nothing |
 | `POST /api/v1/inquiries`, `/inquiries/link/{token}/confirm` | None, or the family | 20 an hour per IP; 5 a day per family; 40 a day per camp | Flooding a camp's inbox; capped |
 | `GET /inquiries/link/{token}`, `/cancel` | Link, 192 bits | None | Guessing is infeasible |
 | `GET /owners/inquiries/{token}`, `/reply` | Link, 192 bits | None | Guessing is infeasible |
@@ -99,18 +105,28 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | --- | --- | --- | --- |
 | `POST /api/v1/claims` | None; the code goes only to an address the camp published | 5 an hour per IP, 3 a day per address, 10 a day per camp | Held for a person when the address isn't the camp's |
 | `GET /api/v1/claims/verify` | Code, 256 bits, hashed, once, 72 hours | None | Raises "unverified" to "claimed"; never lowers a verified listing |
-| `POST /api/v1/submissions` | None | **None** | Fill the review queue with junk |
-| `POST /api/v1/events` | None | **None** | Write any JSON, any size, into `analytics_events` |
+| `POST /api/v1/submissions` | None | 10 an hour per IP; every field has a length cap | Fill the review queue with junk; capped |
+| `POST /api/v1/events` | None | 120 per 10 minutes per IP; 4 KB a body, checked before it is parsed | Fill `analytics_events` by script; capped. A refused event costs a parent nothing (the site fires and forgets) |
 | `POST /api/v1/csp-report` (via the site's `/csp-report`) | None | 600 reports an hour, 16 KB a body | Junk rows in `csp_reports`; capped, and it keeps no full URLs |
 
 ### Camp data, MCP and the Activity API
 
 | Route | Auth | Limit | Abuse case |
 | --- | --- | --- | --- |
-| `POST /search`, `/compare`, `/plan`; `GET /camps/...`, `/activities/...`, `/schools`, `/kit/fields`, `POST /places/nearest` | None | None; `/places/nearest`: 30 per 10 minutes per IP | Scraping public data; database load. `/places/nearest` takes a position in the body (so it stays out of request logs), rounds it to about 1 km on arrival, refuses anything but two finite numbers without echoing them, and returns a town; it stores nothing. The site sends `Permissions-Policy: geolocation=(self)` |
+| `POST /search`, `/compare`, `/plan`; `GET /camps/...`, `/activities/...`, `/schools`, `/kit/fields`, `/places`, `POST /places/nearest` | None | None; `/places/nearest`: 30 per 10 minutes per IP | Scraping public data; database load. `/places/nearest` takes a position in the body (so it stays out of request logs), rounds it to about 1 km on arrival, refuses anything but two finite numbers without echoing them, and returns a town; it stores nothing. The site sends `Permissions-Policy: geolocation=(self)` |
 | `/mcp`, `/chatgpt/mcp`, `/claude/mcp` | None | 600 a minute per IP (*fixed:* now the real IP) | Scraping; runaway assistant loops |
 | `/api/activity/v1/*` (10 routes) | Partner key, except the schema and session `.ics` | 120 a minute per key by default | A leaked key; revoke it in `api_clients` |
 | `GET /docs`, `/redoc`, `/openapi.json`, `/health` | None | None | Shows our route list; public by choice for an agent-first API |
+
+### Admin
+
+| Route | Auth | Limit | Abuse case |
+| --- | --- | --- | --- |
+| `GET /api/v1/admin/overview` (the site's `/admin`) | A signed-in account whose Supabase `app_metadata` holds `"bunkcheck_admin": true`. Anyone else gets the 404 a missing page gives | None | Reads the waitlist, camp submissions, listing claims and registration alerts, with their email addresses. Read-only. It returns no token or token hash, and nothing from a family |
+
+Only the service key can write `app_metadata`, so no one can make themselves an admin. The API
+reads the flag from Supabase on every request, not from the session token, so taking it away
+works at once. To grant or remove it, see "The admin page" in [`docs/DEPLOY.md`](DEPLOY.md).
 
 ### Internal
 
@@ -177,9 +193,20 @@ through `family_access` or `authorize_family`.
 ## Open gaps, ranked
 
 Fixed since this doc was written: camp claims were self-verified and could send our email to any
-address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md).
+address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md). And
+`/submissions` and `/events` took anonymous writes with no cap, and `/events` stored any JSON at
+any size; both now have a per-IP limit and a size cap (`routers/operators.py`, issue #174). And
+the site ran Next.js 14.2.3, whose middleware could be skipped with an `x-middleware-subrequest`
+header (on 14.2.3 that header walked `/search` on www past the gate: 200 instead of 307). Next
+14.2.35, the last 14.x release, fixes that and 11 more Next.js advisories, and the lockfile
+update fixes 4 more in nanoid and source-map-js: 16 of the 46 `npm audit` listed (issue #186). And
+Next 14 left support with 14.2.35; the site moved to Next 15.5.29 and React 19 (issue #188), which
+clears the other 26 Next.js advisories, three of them critical. What stays is gap 1.
 
-1. **The script policy only reports.** The site sends the headers from #141 (no framing,
+1. **Next bundles an old PostCSS.** Next 15.5 still ships PostCSS 8.4.31, which `npm audit` rates
+   high (source map file reads) and moderate (`</style>` escaping). It reads only our own CSS, at
+   build time, never a visitor's input. Next 16 bundles a fixed version; move when upgrading again.
+2. **The script policy only reports.** The site sends the headers from #141 (no framing,
    `nosniff`, a referrer policy, stricter ones on token pages) and, since 22 November 2026, a full
    script policy as `Content-Security-Policy-Report-Only` (`frontend/csp.js`). Browsers report
    what it would block and block nothing yet. A crawl of all 30 page types on the production build,
@@ -188,8 +215,6 @@ address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-conf
    keeps `'unsafe-inline'`, because the inline scripts Next.js writes into every page change per
    page and a nonce would make every static page render per request; and the toolbar hosts are
    allowed on preview builds only.
-2. **Open forms with no limit.** `/submissions` and `/events` take anonymous writes without a cap,
-   and `/events` stores any JSON at any size. Fix: per-IP limits and a size cap on `properties`.
 3. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
    are worth something. The everyone cap bounds the damage. Supabase's sign-up rate limits and
    CAPTCHA are dashboard settings.

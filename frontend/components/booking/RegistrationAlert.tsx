@@ -18,6 +18,9 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
   }, [campId])
 
   const now = Date.now()
+  // The summer parents are planning: this year until July, then next year (services/season.py).
+  const today = new Date(now)
+  const season = today.getMonth() < 6 ? today.getFullYear() : today.getFullYear() + 1
   const opens = reg?.verified && reg.opens_at ? new Date(reg.opens_at).getTime() : null
   const closes = reg?.closes_at ? new Date(reg.closes_at).getTime() : null
   const isOpen = opens !== null && opens <= now && (closes === null || closes > now)
@@ -48,13 +51,20 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
         </div>
       ) : opens && opens > now ? (
         <div className="max-w-measure space-y-1">
-          {isSoon(reg!.opens_at, now) && <StatusMark tone="caution" size="md">Opens soon</StatusMark>}
+          <StatusMark tone="caution" size="md">{isSoon(reg!.opens_at, now) ? 'Opens soon' : `${season} date posted`}</StatusMark>
           <p className="text-body text-ink">Registration opens <strong>{fmtWhen(reg!.opens_at!)}</strong>. Checked against the camp&rsquo;s own site.</p>
+        </div>
+      ) : closed ? (
+        <div className="max-w-measure space-y-1">
+          <StatusMark tone="stop" size="md">Registration closed</StatusMark>
+          <p className="text-body text-ink">Registration for this season has closed.</p>
         </div>
       ) : (
         <div className="max-w-measure space-y-1">
-          {closed && <StatusMark tone="stop" size="md">Registration closed</StatusMark>}
-          <p className="text-body text-ink">We don&rsquo;t have {campName}&rsquo;s next registration date yet.</p>
+          <StatusMark tone="neutral" size="md">{season} date not posted yet</StatusMark>
+          <p className="text-body text-ink">
+            {campName} hasn&rsquo;t posted when {season} registration opens. Most camps post between December and March.
+          </p>
         </div>
       )}
 
