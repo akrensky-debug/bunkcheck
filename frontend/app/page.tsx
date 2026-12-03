@@ -6,8 +6,8 @@ import HomeClient from './HomeClient'
 // asks the API for the nearest town we know, the same call "Use my location" makes, so the
 // first screen can show camps near them before any question. Nothing is stored. Off Vercel, or
 // outside the US, there's no point and the page asks for a town.
-function roughLocation(): { lat: number; lng: number } | null {
-  const h = headers()
+async function roughLocation(): Promise<{ lat: number; lng: number } | null> {
+  const h = await headers() // async since Next 15
   if ((h.get('x-vercel-ip-country') || '') !== 'US') return null
   const lat = Number(h.get('x-vercel-ip-latitude'))
   const lng = Number(h.get('x-vercel-ip-longitude'))
@@ -15,6 +15,6 @@ function roughLocation(): { lat: number; lng: number } | null {
   return { lat: Math.round(lat * 100) / 100, lng: Math.round(lng * 100) / 100 }
 }
 
-export default function HomePage() {
-  return <HomeClient near={roughLocation()} />
+export default async function HomePage() {
+  return <HomeClient near={await roughLocation()} />
 }
