@@ -77,7 +77,8 @@ export default function PrivacyPage() {
       <p>
         Data is encrypted in transit, and info kits are also encrypted at rest with a key held separately
         from the database. We keep family information while your family exists on Bunkcheck and delete
-        it when you delete it. Anonymous search statistics and server logs are kept to run and improve the service.
+        it when you delete it. A family that was never saved to an account is removed after 30 days
+        without activity, or after one day if nothing was added to it. Anonymous search statistics and server logs are kept to run and improve the service.
       </p>
 
       <h2>Changes and contact</h2>
