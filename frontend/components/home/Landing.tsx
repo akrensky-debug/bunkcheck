@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
 import { countdown, fmtWhen } from '@/lib/booking'
 import { ActionTile, Band, Button, Heading, Icon, List, ListRow, Meta, Section, Text, TextLink, cx, type IconName } from '@/components/ui'
@@ -80,7 +80,7 @@ const ACTIONS: Action[] = [
   {
     icon: 'board', title: 'See every week', hint: 'So no week sneaks up on you',
     more: 'Your whole summer on one board: a row for each kid, a column for each week. You’ll spot gaps and overlaps before you pay a deposit.',
-    cta: 'Open your summer board', href: '/summer',
+    cta: 'Open your summer', href: '/summer',
   },
   {
     icon: 'lock', title: 'Save your forms once', hint: 'Not once per camp',
@@ -210,6 +210,7 @@ function OpeningSoon() {
           </ListRow>
         ))}
       </List>
+      <Text variant="small" className="mt-3"><TextLink href="/registration-dates">Every date on one calendar</TextLink></Text>
     </section>
   )
 }
@@ -233,17 +234,16 @@ const AXIS: Array<[string, number[]]> = [['June', [21, 28]], ['July', [5, 12, 19
 const MONTH_SPAN: Record<number, string> = { 2: 'col-span-2', 4: 'col-span-4' }
 
 /**
- * The weeks fill in once, left to right, the first time the board scrolls into view: time moves
- * the way the eye reads, and the open weeks land last so the gap is what she notices. Nothing is
- * hidden until the script has run, and nothing moves for people who ask for reduced motion.
+ * The board is drawn whole and stays that way. The first time it scrolls into view, the open
+ * weeks lift once, so the gap is what she notices. Nothing is ever hidden waiting for a scroll,
+ * and nothing moves for people who ask for reduced motion.
  */
-function useFillIn() {
+function useGapPulse() {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = ref.current
     if (!el || !('IntersectionObserver' in window)) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    el.dataset.armed = ''
     const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       el.dataset.play = ''
@@ -253,12 +253,6 @@ function useFillIn() {
     return () => io.disconnect()
   }, [])
   return ref
-}
-
-/** Column by column across both kids, with the open weeks held back to land last. */
-function fillOrder(col: number, row: number, b: Block): CSSProperties {
-  const step = col * EXAMPLE.length + row + (b.kind === 'open' ? 4 : 0)
-  return { '--step': step } as CSSProperties
 }
 
 const dollars = (n: number) => '$' + n.toLocaleString('en-US')
@@ -281,7 +275,7 @@ export function ExampleSummer({ title = 'A whole summer on one page' }: { title?
   return (
     <section>
       <Heading level="h2">{title}</Heading>
-      <Text className="mt-2">Here&rsquo;s what that looks like for two kids: ten weeks, one gap still to fill. Prices are per week.</Text>
+      <Text className="mt-2">Here&rsquo;s what that looks like for two kids: ten weeks, with two still open for Leo. Prices are per week.</Text>
       {/* Wider than the text column on desktop, so it reads as a screen from the app. */}
       <SummerBoard className="mt-6 lg:-mx-16 lg:p-8" />
     </section>
@@ -289,7 +283,7 @@ export function ExampleSummer({ title = 'A whole summer on one page' }: { title?
 }
 
 function SummerBoard({ className }: { className?: string }) {
-  const board = useFillIn()
+  const board = useGapPulse()
   return (
       <div ref={board} className={cx('summer-board rounded-lg border border-line bg-surface p-4 shadow-soft sm:p-6', className)}>
         <div className="grid grid-cols-10 gap-1 border-b border-line pb-1 text-caption text-muted" aria-hidden="true">
@@ -313,7 +307,7 @@ function SummerBoard({ className }: { className?: string }) {
               {row.blocks.map((b, i) => (
                 <li
                   key={i}
-                  style={fillOrder(i, r, b)}
+                  data-open={b.kind === 'open' ? '' : undefined}
                   className={cx(
                     'summer-block flex h-12 flex-col sm:h-14 justify-center overflow-hidden rounded-sm px-2 text-caption',
                     b.kind === 'open' ? 'bg-highlight text-ink' : b.kind === 'away' ? 'text-muted' : 'bg-tint text-ink',

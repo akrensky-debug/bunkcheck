@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { sendSignInLink, supabase, useSession } from '@/lib/auth'
+import { googleEnabled, sendSignInLink, signInWithGoogle, supabase, useSession } from '@/lib/auth'
 import { loadFamily } from '@/lib/agent'
 import { Button, Container, Heading, Input, Text } from '@/components/ui'
 
@@ -13,6 +13,16 @@ export default function SignInPage() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [google, setGoogle] = useState(false)
+
+  useEffect(() => { googleEnabled().then(setGoogle) }, [])
+
+  async function withGoogle() {
+    setBusy(true)
+    setError('')
+    const err = await signInWithGoogle()
+    if (err) { setError(err); setBusy(false) }
+  }
 
   // Arriving back from the email link: save the guest family to the account, then go on.
   useEffect(() => {
@@ -48,9 +58,16 @@ export default function SignInPage() {
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <Text tone="muted">
-            No password. We&rsquo;ll email you a link. Your kids, plans and calendar are saved to your account,
-            and your info kit stays locked to it.
+            No password. Your kids, plans and calendar are saved to your account, and your info kit stays locked to it.
           </Text>
+          {google && (
+            <>
+              <Button type="button" variant="secondary" size="lg" block disabled={busy} onClick={withGoogle}>
+                Continue with Google
+              </Button>
+              <p className="text-center text-small text-muted">or we&rsquo;ll email you a link</p>
+            </>
+          )}
           <Input
             type="email"
             required

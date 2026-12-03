@@ -23,6 +23,7 @@ export interface AlertView {
   opens_at: string | null
   closes_at: string | null
   registration_url: string | null
+  heart_key?: string   // on a confirm: this browser can heart more camps without another email
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
