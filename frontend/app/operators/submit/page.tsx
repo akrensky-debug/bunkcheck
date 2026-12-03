@@ -56,20 +56,21 @@ export default function SubmitCampPage() {
         name: form.name,
         city: form.city,
         state: form.state,
+        email: form.contact_email,
         camp_type: form.camp_type,
-        contact_email: form.contact_email,
         contact_name: form.contact_name || undefined,
         phone: form.phone || undefined,
         website_url: form.website_url || undefined,
-        description_short: form.description_short || undefined,
+        description: form.description_short || undefined,
         age_min: form.age_min ? Number(form.age_min) : undefined,
         age_max: form.age_max ? Number(form.age_max) : undefined,
-        price_per_week: form.price_per_week ? Number(form.price_per_week) : undefined,
         primary_categories: form.categories.length > 0 ? form.categories : undefined,
+        // Submissions have no price column; the person reviewing reads it here.
+        notes: form.price_per_week ? `Price per week: $${form.price_per_week}` : undefined,
       })
       setStep('done')
-    } catch {
-      setError('Submission failed. Please try again.')
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something in the form needs another look.')
     } finally {
       setLoading(false)
     }
@@ -83,8 +84,7 @@ export default function SubmitCampPage() {
         </p>
         <Heading level="h1" className="mb-3">Camp submitted</Heading>
         <Text tone="muted" className="mb-6">
-          We&rsquo;ll review your listing and publish it within one to two business days. You&rsquo;ll get a
-          confirmation at <strong className="text-ink">{form.contact_email}</strong>.
+          Thanks. A person reads every listing, usually within two business days.
         </Text>
         <TextLink href="/operators/claim" arrow>Already listed? Claim your listing to verify and update it</TextLink>
       </Container>
