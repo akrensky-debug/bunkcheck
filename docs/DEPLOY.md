@@ -54,7 +54,7 @@ One Railway cron service (`cron`, image `curlimages/curl`, schedule `5 * * * *`)
 
 every hour. The API decides what is due (`campfinder/jobs/tick.py`): registration alerts every
 hour; registration reminders and household morning digests at 7am, household evening
-reminders at 6pm, in `REMINDER_TZ` (default America/New_York). Every job records what it sent,
+reminders at 6pm, in `REMINDER_TZ` (default America/New_York). On Monday and Tuesday mornings (5 to 11am) each tick also re-reads the next 40 camps' own pages for the date registration opens (`campfinder/watch`; regions in `WATCH_REGIONS`, default `Providence, RI;Boston, MA`). When the day's pass is done, one email to `OWNER_FORWARD_TO` lists the dates found, each with a link to put it on the calendar. It needs `ANTHROPIC_API_KEY`. Every job records what it sent,
 so a repeated tick sends nothing twice. Nothing is emailed while `EMAIL_MODE=log`.
 Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-run`.
 
