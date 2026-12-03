@@ -27,7 +27,8 @@ export default function SavedCamps() {
             <a href={`/camps/${c.slug || c.camp_id}`} className="block min-w-0 flex-1 rounded-md px-3 py-3 transition-colors duration-150 hover:bg-tint active:bg-tint">
               <span className="block font-semibold text-ink">{c.name}</span>
               <Meta parts={[[c.city, c.state].filter(Boolean).join(', '),
-                c.opens_at ? `Opens ${DAY.format(new Date(c.opens_at))}` : 'Date not posted yet']} />
+                !c.opens_at ? 'Not posted yet'
+                  : new Date(c.opens_at).getTime() <= Date.now() ? 'Open now' : `Opens ${DAY.format(new Date(c.opens_at))}`]} />
             </a>
             <HeartButton campId={c.camp_id} campName={c.name} />
           </li>
