@@ -69,6 +69,8 @@ export default function SubmitCampPage() {
         notes: form.price_per_week ? `Price per week: $${form.price_per_week}` : undefined,
       })
       setStep('done')
+      // The button sits at the foot of a long form; on a phone the thank-you would open off screen.
+      window.scrollTo({ top: 0 })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something in the form needs another look.')
     } finally {
