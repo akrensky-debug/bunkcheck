@@ -86,6 +86,9 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | `GET /camps/{id}/registration`, `GET /registration/upcoming`, `GET /booking/status` | None | None | Public data |
 | `POST /camps/{id}/registration/alerts` | None | 10 unconfirmed sign-ups per address a day | Mail-bombing an address; capped |
 | `GET, POST /registration-alerts/{token}`, `/confirm`, `/stop` | Link, 192 bits | None | Guessing is infeasible |
+| `GET /hearts`, `PUT, DELETE /hearts/{camp_id}` | `X-Heart-Key` header, 256 bits, issued on an alert confirm; only its SHA-256 stored | 60 new hearts per key per day | A key only adds, stops and lists alerts for its own confirmed address and never shows the address in full |
+| `GET /registration-findings/{token}`, `POST .../apply`, `.../reject` | Link in the re-read's email, 192 bits, 21 days; only its SHA-256 stored | None | Apply writes a verified registration date, which emails parents who saved the camp; the link goes only to `OWNER_FORWARD_TO` |
+| `GET /registration/calendar`, `/registration/calendar.ics` | None | Read only, checked dates and live camps | Public by design |
 | `POST /hand-raisers` | None | 10 an hour per IP | Filling the list by script; capped. The answer is the same for a new and a known address, and no email is sent |
 | `GET /camps/{id}/checks` | None | None | Public: the facts a parent can check, and counts from two parents up |
 | `POST /camps/{id}/checks` | None, or signed in | 10 an hour per IP; 30 reports a day per camp emailed to the person; one confirm email an hour and three a day per address | Flooding the report queue or mail-bombing an address; capped. A report changes nothing until a person acts. A typed address proves nothing: its answers wait for the emailed link |
@@ -191,9 +194,20 @@ through `family_access` or `authorize_family`.
 Fixed since this doc was written: camp claims were self-verified and could send our email to any
 address without limit. See "Claims" in [`docs/owner-confirmation.md`](owner-confirmation.md). And
 `/submissions` and `/events` took anonymous writes with no cap, and `/events` stored any JSON at
-any size; both now have a per-IP limit and a size cap (`routers/operators.py`, issue #174).
+any size; both now have a per-IP limit and a size cap (`routers/operators.py`, issue #174). And
+the site ran Next.js 14.2.3, whose middleware could be skipped with an `x-middleware-subrequest`
+header (on 14.2.3 that header walked `/search` on www past the gate: 200 instead of 307). Next
+14.2.35, the last 14.x release, fixes that and 11 more Next.js advisories, and the lockfile
+update fixes 4 more in nanoid and source-map-js: 16 of the 46 `npm audit` listed (issue #186).
 
-1. **The script policy only reports.** The site sends the headers from #141 (no framing,
+1. **Next.js 14 is out of security support.** 14.2.35 (11 December 2025) is the last 14.x
+   release. On 2 December 2026, `npm audit --omit=dev` lists 26 Next.js advisories fixed only in
+   15.5.x or later, three of them critical: remote code execution in the image optimizer through
+   AVIF or SVG files, and on Windows servers. The site uses no `next/image` and configures no image
+   options, and Vercel serves `/_next/image` itself, which narrows but does not rule out exposure.
+   PostCSS 8.4.31, which Next 14 bundles, also stays flagged; it reads only our own CSS at build
+   time. Fix: move to Next 15.5 (React 19), a major upgrade with its own PR and a full click-through.
+2. **The script policy only reports.** The site sends the headers from #141 (no framing,
    `nosniff`, a referrer policy, stricter ones on token pages) and, since 22 November 2026, a full
    script policy as `Content-Security-Policy-Report-Only` (`frontend/csp.js`). Browsers report
    what it would block and block nothing yet. A crawl of all 30 page types on the production build,
@@ -202,18 +216,18 @@ any size; both now have a per-IP limit and a size cap (`routers/operators.py`, i
    keeps `'unsafe-inline'`, because the inline scripts Next.js writes into every page change per
    page and a nonce would make every static page render per request; and the toolbar hosts are
    allowed on preview builds only.
-2. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
+3. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
    are worth something. The everyone cap bounds the damage. Supabase's sign-up rate limits and
    CAPTCHA are dashboard settings.
-3. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
+4. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
    and `npm audit --omit=dev` in CI, and Dependabot for both.
-4. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
+5. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
    Part 3.
-5. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
+6. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
    domain and filters nothing. A flood reaches our process. Cloudflare in front of the API domain
    would add a WAF and bot filtering; then set `CLIENT_IP_HEADER=cf-connecting-ip` and accept only
    Cloudflare's addresses at the origin. Worth it once traffic is real, not before launch.
-6. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
+7. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
    in Railway's request logs. Low: only we read those logs, and shares expire and can be revoked.
 
 ## Turning on the script policy

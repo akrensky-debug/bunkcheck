@@ -66,6 +66,8 @@ const nextConfig = {
     return [
       { source: '/mcp', destination: `${MCP_UPSTREAM}/claude/mcp` },
       { source: '/chatgpt/mcp', destination: `${MCP_UPSTREAM}/chatgpt/mcp` },
+      // The registration calendar feed, so a parent's subscription points at our own domain.
+      { source: '/registration-dates.ics', destination: `${API_URL}/api/v1/registration/calendar.ics` },
       { source: '/.well-known/openai-apps-challenge', destination: `${MCP_UPSTREAM}/.well-known/openai-apps-challenge` },
       // Script policy reports, same origin so browsers send them without a CORS preflight.
       { source: '/csp-report', destination: `${API_URL}/api/v1/csp-report` },

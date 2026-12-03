@@ -75,7 +75,7 @@ def test_weeks_shortlist_choice_and_hours(client, db, family):
     b = pick(client, fid, week_of="2027-07-05", camp_id=ART, session_id=ART_W1, state="chosen").json()
     w1 = cell(b, "2027-07-05")
     assert (w1["state"], w1["label"], w1["hours"]) == ("chosen", "Sunny Art", "short")
-    assert "no extended care" in w1["hours_note"]
+    assert w1["hours_note"] == "Not covered: 8 to 9 a.m. and 3 to 6 p.m. No extended care."
     assert (b["planned"], b["cost"]) == (1, 280)
 
     # One choice per week: choosing Kent in week 1 puts Sunny Art back on the shortlist.

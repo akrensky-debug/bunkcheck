@@ -42,6 +42,48 @@ def _span(a: time, b: time) -> str:
     return f"{_fmt(a)}-{_fmt(b)}"
 
 
+def _clock(t: time) -> tuple[str, str]:
+    h = t.hour % 12 or 12
+    return (f"{h}" if t.minute == 0 else f"{h}:{t.minute:02d}"), ("a.m." if t.hour < 12 else "p.m.")
+
+
+def say_time(t: time) -> str:
+    """How a parent says it: '6 p.m.', '7:30 a.m.'."""
+    n, m = _clock(t)
+    return f"{n} {m}"
+
+
+def say_span(a: time, b: time) -> str:
+    """'8 to 9 a.m.', '3 to 6 p.m.', '8 a.m. to 6 p.m.'. Never a 24-hour clock in front of a parent."""
+    (na, ma), (nb, mb) = _clock(a), _clock(b)
+    return f"{na} to {nb} {mb}" if ma == mb else f"{na} {ma} to {nb} {mb}"
+
+
+def _check_hours(window: tuple[time, time], extended_care: bool | None) -> str:
+    """What to ask a camp that lists no hours, for a care day longer than a typical camp day."""
+    early, late = window[0] < CORE_START, window[1] > CORE_END
+    ask = (f"covers {say_span(*window)}" if early and late
+           else f"runs until {say_time(window[1])}" if late else f"starts by {say_time(window[0])}")
+    if extended_care:
+        return _sentence(f"Has extended care. Check it {ask}")
+    return _sentence(f"Extended care isn't listed. Ask the camp if it {ask}")
+
+
+def _outside_camp_day(window: tuple[time, time]) -> str:
+    """The care hours a camp day (9 to 3) leaves, for a camp with no extended care."""
+    spans = []
+    if window[0] < CORE_START:
+        spans.append(say_span(window[0], CORE_START))
+    if window[1] > CORE_END:
+        spans.append(say_span(CORE_END, window[1]))
+    return _sentence(" and ".join(spans)) + " No extended care."
+
+
+def _sentence(s: str) -> str:
+    """End with one period, even after 'p.m.'."""
+    return s if s.endswith(".") else s + "."
+
+
 def care_windows(work: list[WorkBlock]) -> dict[str, tuple[time, time] | None]:
     """
     Weekday -> (start, end) when every parent is at work, or None when someone is home.
@@ -138,10 +180,10 @@ def _day_cover(
                 return "covered", e["title"], None
             spans = []
             if s > window[0]:
-                spans.append(_span(window[0], s))
+                spans.append(say_span(window[0], s))
             if en < window[1]:
-                spans.append(_span(en, window[1]))
-            best = best or ("partial", e["title"], ", ".join(spans))
+                spans.append(say_span(en, window[1]))
+            best = best or ("partial", e["title"], " and ".join(spans))
             continue
         if camp is not None or e.get("kind") == "camp":
             if not hours_known:
@@ -150,10 +192,9 @@ def _day_cover(
             if not needs_extra:
                 return "covered", e["title"], None
             if camp and camp.get("extended_care") is False:
-                best = best or ("partial", e["title"], f"outside camp hours ({_span(window[0], window[1])} needed; no extended care)")
+                best = best or ("partial", e["title"], _outside_camp_day(window))
                 continue
-            note = "offers extended care" if camp and camp.get("extended_care") else "extended care not listed"
-            best = ("check_hours", e["title"], f"{e['title']}: confirm it covers {_span(window[0], window[1])} ({note})")
+            best = ("check_hours", e["title"], _check_hours(window, camp.get("extended_care") if camp else None))
             continue
         # A commitment without times (e.g. "Maya at Grandma's") covers the day.
         return "covered", e["title"], None
@@ -176,7 +217,7 @@ def compute_coverage(
     kids = [k for k in profile.get("kids") or [] if k.get("name")]
     notes: list[str] = []
     if not hours_known:
-        notes.append("No work schedule saved, so every weekday counts as needing care and hours aren't checked.")
+        notes.append("We haven't checked camp hours yet. Tell us when you need care and we'll flag camps that end too early.")
     if not kids:
         raise ValueError("Add the kids to the family profile first.")
 

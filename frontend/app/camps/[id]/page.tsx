@@ -7,9 +7,10 @@ import { fieldLabel, listJoin } from '@/lib/format'
 import { Events, captureAssistantArrival } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
+import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
-import { SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
+import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
   Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink,
   type StatusTone,
@@ -111,7 +112,10 @@ export default function CampDetailPage() {
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <Meta className="mb-3" parts={[CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type, `${camp.city}, ${camp.state}`]} />
-          <Heading level="h1" className="mb-2">{camp.name}</Heading>
+          <div className="mb-2 flex items-start justify-between gap-4">
+            <Heading level="h1">{camp.name}</Heading>
+            <HeartButton campId={camp.id} campName={camp.name} size="lg" className="mt-1" />
+          </div>
           {/* What a parent asks first, under the name on every screen. On a phone the quick facts
               come last, so ages, price and extended care can't wait there. */}
           <p className="mb-4 text-body font-semibold text-ink">{[
@@ -174,6 +178,7 @@ export default function CampDetailPage() {
                 </p>
               )}
               {mySummer && <SessionsFitLine board={mySummer} sessions={camp.sessions} />}
+              {mySummer && <CampCalendar board={mySummer} sessions={camp.sessions} />}
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
@@ -189,7 +194,7 @@ export default function CampDetailPage() {
                         {spotsLine(s) && (
                           <p className="text-caption text-muted">{spotsLine(s)}</p>
                         )}
-                        {mySummer && <SessionFit board={mySummer} start={s.start_date} end={s.end_date} />}
+                        {mySummer && <SessionFit board={mySummer} session={s} />}
                       </div>
                       {(sharedPrice == null || sharedAvail == null) && (
                         <div className="shrink-0 text-right">
@@ -210,7 +215,8 @@ export default function CampDetailPage() {
             </Section>
           )}
 
-          <RegistrationAlert campId={camp.id} campName={camp.name} />
+          {/* id: the registration calendar links "Tell me when it's posted" here. */}
+          <div id="registration" className="scroll-mt-24"><RegistrationAlert campId={camp.id} campName={camp.name} /></div>
           <AskCamp campId={camp.id} campName={camp.name} />
         </div>
 
