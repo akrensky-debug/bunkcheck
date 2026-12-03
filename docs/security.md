@@ -195,15 +195,13 @@ any size; both now have a per-IP limit and a size cap (`routers/operators.py`, i
 the site ran Next.js 14.2.3, whose middleware could be skipped with an `x-middleware-subrequest`
 header (on 14.2.3 that header walked `/search` on www past the gate: 200 instead of 307). Next
 14.2.35, the last 14.x release, fixes that and 11 more Next.js advisories, and the lockfile
-update fixes 4 more in nanoid and source-map-js: 16 of the 46 `npm audit` listed (issue #186).
+update fixes 4 more in nanoid and source-map-js: 16 of the 46 `npm audit` listed (issue #186). And
+Next 14 left support with 14.2.35; the site moved to Next 15.5.29 and React 19 (issue #188), which
+clears the other 26 Next.js advisories, three of them critical. What stays is gap 1.
 
-1. **Next.js 14 is out of security support.** 14.2.35 (11 December 2025) is the last 14.x
-   release. On 2 December 2026, `npm audit --omit=dev` lists 26 Next.js advisories fixed only in
-   15.5.x or later, three of them critical: remote code execution in the image optimizer through
-   AVIF or SVG files, and on Windows servers. The site uses no `next/image` and configures no image
-   options, and Vercel serves `/_next/image` itself, which narrows but does not rule out exposure.
-   PostCSS 8.4.31, which Next 14 bundles, also stays flagged; it reads only our own CSS at build
-   time. Fix: move to Next 15.5 (React 19), a major upgrade with its own PR and a full click-through.
+1. **Next bundles an old PostCSS.** Next 15.5 still ships PostCSS 8.4.31, which `npm audit` rates
+   high (source map file reads) and moderate (`</style>` escaping). It reads only our own CSS, at
+   build time, never a visitor's input. Next 16 bundles a fixed version; move when upgrading again.
 2. **The script policy only reports.** The site sends the headers from #141 (no framing,
    `nosniff`, a referrer policy, stricter ones on token pages) and, since 22 November 2026, a full
    script policy as `Content-Security-Policy-Report-Only` (`frontend/csp.js`). Browsers report
