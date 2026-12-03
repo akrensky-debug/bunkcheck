@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { feeAmount, getCamp, spotsLine, type CampDetail } from '@/lib/api'
-import { fieldLabel, listJoin } from '@/lib/format'
+import { NOT_LISTED, fieldLabel, listJoin } from '@/lib/format'
 import { Events, captureAssistantArrival } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
@@ -89,9 +89,9 @@ export default function CampDetailPage() {
     <Container><EmptyState title="Camp not found." action={<Button href="/search" variant="secondary">Browse camps</Button>} /></Container>
   )
 
-  const unknown = new Set(camp.trust_summary?.fields_missing ?? [])
-  const yesNo = (field: string, value: boolean, yes: string) =>
-    unknown.has(field) ? <span className="text-muted">Ask the camp</span> : value ? yes : 'No'
+  // null means the listing doesn't say: show "Ask the camp", never "No".
+  const yesNo = (value: boolean | null, yes: string) =>
+    value == null ? <span className="text-muted">{NOT_LISTED}</span> : value ? yes : 'No'
 
   const sessions = camp.sessions ?? []
   const sharedPrice = shared(sessions.map(s => (s.price ? Math.round(s.price) : null)))
@@ -121,7 +121,7 @@ export default function CampDetailPage() {
           <p className="mb-4 text-body font-semibold text-ink">{[
             camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
             camp.price_per_week ? `$${Math.round(camp.price_per_week)} a week${camp.last_season && camp.season_year ? ` (${camp.season_year})` : ''}` : null,
-            camp.extended_care && !unknown.has('extended_care') ? 'Extended care' : null,
+            camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {camp.trust_summary?.confirmed_by_camp_at && (
@@ -237,10 +237,10 @@ export default function CampDetailPage() {
               {camp.indoor_outdoor && <Fact label="Setting">{sentence(camp.indoor_outdoor)}</Fact>}
               {camp.gender_policy && <Fact label="Gender">{sentence(camp.gender_policy)}</Fact>}
               {/* The API sends false for unknown; the trust summary says which are unknown. */}
-              <Fact label="Transport">{yesNo('transportation', camp.transportation, 'Yes')}</Fact>
-              <Fact label="Extended care">{yesNo('extended_care', camp.extended_care, 'Yes')}</Fact>
-              <Fact label="Meals">{yesNo('meals_included', camp.meals_included, 'Included')}</Fact>
-              <Fact label="Financial aid">{camp.financial_aid ? 'Available' : 'No'}</Fact>
+              <Fact label="Transport">{yesNo(camp.transportation, 'Yes')}</Fact>
+              <Fact label="Extended care">{yesNo(camp.extended_care, 'Yes')}</Fact>
+              <Fact label="Meals">{yesNo(camp.meals_included, 'Included')}</Fact>
+              <Fact label="Financial aid">{yesNo(camp.financial_aid, 'Available')}</Fact>
             </dl>
           </section>
 
