@@ -39,6 +39,29 @@ export async function sendSignInLink(email: string, returnPath = '/signin'): Pro
   return error ? error.message : null
 }
 
+/** Continue with Google. Leaves the page for Google and comes back to returnPath signed in.
+ *  Returns an error message, or null when the browser is on its way to Google. */
+export async function signInWithGoogle(returnPath = '/signin'): Promise<string | null> {
+  const sb = supabase()
+  if (!sb) return 'Sign-in is not set up yet.'
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: `${window.location.origin}${returnPath}` },
+  })
+  return error ? error.message : null
+}
+
+/** Whether Google sign-in is switched on in Supabase (its public settings say so). The button
+ *  appears by itself once it is, with no new deploy. */
+export async function googleEnabled(): Promise<boolean> {
+  try {
+    const res = await fetch(`${URL}/auth/v1/settings`, { headers: { apikey: ANON } })
+    return res.ok && Boolean((await res.json())?.external?.google)
+  } catch {
+    return false
+  }
+}
+
 export async function signOut() {
   await supabase()?.auth.signOut()
 }
