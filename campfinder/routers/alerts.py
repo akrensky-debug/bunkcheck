@@ -13,7 +13,7 @@ from uuid import UUID
 from fastapi import APIRouter, Header, HTTPException
 from pydantic import BaseModel, Field
 
-from campfinder.alerts import service
+from campfinder.alerts import hearts, service
 
 router = APIRouter()
 
@@ -47,6 +47,24 @@ async def confirm(token: str) -> dict:
 @router.post("/registration-alerts/{token}/stop", summary="Stop alerts for this camp")
 async def stop(token: str) -> dict:
     return service.stop(token)
+
+
+# Hearts: one tap with the key a confirmed browser holds (alerts/hearts.py). The key goes in a
+# header, never the URL, so it stays out of logs and history.
+
+@router.get("/hearts", summary="The camps this device has hearted")
+async def list_hearts(x_heart_key: str | None = Header(default=None)) -> dict:
+    return hearts.hearts(x_heart_key)
+
+
+@router.put("/hearts/{camp_id}", summary="Heart a camp: email when its registration date is posted and opens")
+async def add_heart(camp_id: UUID, x_heart_key: str | None = Header(default=None)) -> dict:
+    return hearts.heart(x_heart_key, str(camp_id))
+
+
+@router.delete("/hearts/{camp_id}", summary="Un-heart a camp: stop its emails")
+async def remove_heart(camp_id: UUID, x_heart_key: str | None = Header(default=None)) -> dict:
+    return hearts.unheart(x_heart_key, str(camp_id))
 
 
 @router.post("/internal/registration-alerts/run", summary="Cron (hourly): send due registration alerts")

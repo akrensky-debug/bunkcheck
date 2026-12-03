@@ -12,6 +12,7 @@ const STATE: Record<AlertStatus, { tone: StatusTone; label: string }> = {
   expired: { tone: 'stop', label: 'Link expired' },
 }
 import { fmtWhen } from '@/lib/booking'
+import { saveHeartKey } from '@/lib/hearts'
 
 /** The page behind every registration alert email: confirm, see the date, or stop. Opening it changes nothing. */
 export default function AlertPage() {
@@ -28,7 +29,9 @@ export default function AlertPage() {
     setBusy(true)
     setError('')
     try {
-      setView(await fn(token))
+      const next = await fn(token)
+      if (next.heart_key) saveHeartKey(next.heart_key)
+      setView(next)
     } catch (e) {
       setError((e as Error).message)
     } finally {
@@ -82,6 +85,10 @@ export default function AlertPage() {
             <TextLink href={`/register/${view.camp_id}`}>Get your forms ready</TextLink>
             <TextLink href={campPage}>Camp page</TextLink>
           </div>
+          <Text variant="small" tone="muted">
+            Tap the heart on any other camp and we&rsquo;ll email you about it too, with no new confirmation on this device.
+            See them all on the <TextLink href="/registration-dates">registration calendar</TextLink>.
+          </Text>
           <div className="border-t border-line pt-6">
             <Button variant="quiet" onClick={() => act(stopAlert)} disabled={busy}>
               Stop alerts for {view.camp_name}

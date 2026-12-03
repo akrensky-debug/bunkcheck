@@ -72,14 +72,14 @@ def test_weeks_are_covered_checked_partial_open_or_away() -> None:
 
     # Camp with extended care listed: counted, but the hours need confirming.
     assert maya["2027-06-21"].status == "check_hours"
-    assert "offers extended care" in maya["2027-06-21"].check_hours[0]
+    assert maya["2027-06-21"].check_hours[0] == "Has extended care. Check it runs until 5 p.m."
     # Camp without extended care can't cover 9-5.
     assert maya["2027-06-28"].status == "partial"
     # Sleepaway covers the whole week.
     assert maya["2027-07-05"].status == "covered"
     # A 9-3 camp leaves 3-5 uncovered each workday.
     art = maya["2027-07-12"]
-    assert art.status == "partial" and art.gaps[0].uncovered == "15:00-17:00" and art.days_needed == 4
+    assert art.status == "partial" and art.gaps[0].uncovered == "3 to 5 p.m." and art.days_needed == 4
     # Nothing booked.
     assert maya["2027-07-19"].status == "open" and len(maya["2027-07-19"].gaps) == 4
     # Family vacation, and Maya's week at Grandma's.

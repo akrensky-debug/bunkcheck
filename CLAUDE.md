@@ -68,6 +68,7 @@ older docs keep the working name CampFinder; don't rename them.
 `docs/DEPLOY.md`, `docs/household.md`, `docs/activity-api.md`, `docs/chatgpt-app.md`,
 `docs/claude-connector.md`, `docs/ingest-test-set.md`, `docs/owner-confirmation.md`,
 `docs/booking-strategy.md`, `docs/registration-alerts.md`, `docs/inquiries.md`,
+`docs/parent-checks.md` (parents confirm or report a fact; step 1 of 4 built, no page yet),
 `docs/security.md` (threat model, every public route with its auth and limits, open gaps).
 
 ## Order of work
@@ -96,6 +97,9 @@ shared test fake, `leads` and the Pro columns dropped (migration 0013).
 - `npm run check:ui` (also in CI) fails on hex colors, arbitrary values, emoji and uppercase
   labels outside `components/ui`. Every primitive renders at `/ui`; rules in
   `components/ui/README.md`. `/kit` is the family info kit, not the UI kit.
+- Repo skills in `.claude/skills`: `apple-design`; `improve-ui`, a read-only audit of one page
+  against the kit's own rules; `fixing-metadata`, for titles, descriptions and share previews
+  on a new page. The last two are pinned copies from `ui-skills` 0.2.4, with our notes on top.
 
 ## Schema
 

@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { feeAmount, getCamp, spotsLine, type CampDetail } from '@/lib/api'
-import { fieldLabel, listJoin } from '@/lib/format'
+import { NOT_LISTED, fieldLabel, listJoin } from '@/lib/format'
 import { Events, captureAssistantArrival } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
+import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
+import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
   Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink,
   type StatusTone,
@@ -46,10 +48,23 @@ function sentence(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1)
 }
 
+// If they came here from our search results, go back to them as they were.
+function backToResults(e: React.MouseEvent) {
+  try {
+    const from = document.referrer ? new URL(document.referrer) : null
+    if (from && from.origin === location.origin && from.pathname === '/search' && history.length > 1) {
+      e.preventDefault()
+      history.back()
+    }
+  } catch {}
+}
+
 export default function CampDetailPage() {
   const { id } = useParams<{ id: string }>()
   const [camp, setCamp]         = useState<CampDetail | null>(null)
   const [loading, setLoading]   = useState(true)
+  // The family's own summer, when this browser plans one: each session shows how it fits.
+  const mySummer = useMySummer()
 
   useEffect(() => {
     captureAssistantArrival(new URLSearchParams(window.location.search))
@@ -74,9 +89,9 @@ export default function CampDetailPage() {
     <Container><EmptyState title="Camp not found." action={<Button href="/search" variant="secondary">Browse camps</Button>} /></Container>
   )
 
-  const unknown = new Set(camp.trust_summary?.fields_missing ?? [])
-  const yesNo = (field: string, value: boolean, yes: string) =>
-    unknown.has(field) ? <span className="text-muted">Ask the camp</span> : value ? yes : 'No'
+  // null means the listing doesn't say: show "Ask the camp", never "No".
+  const yesNo = (value: boolean | null, yes: string) =>
+    value == null ? <span className="text-muted">{NOT_LISTED}</span> : value ? yes : 'No'
 
   const sessions = camp.sessions ?? []
   const sharedPrice = shared(sessions.map(s => (s.price ? Math.round(s.price) : null)))
@@ -88,7 +103,8 @@ export default function CampDetailPage() {
   return (
     <Container className="py-10 sm:py-14">
       {/* Search isn't open on the hand-raiser host (lib/site-mode.ts), where this link bounced to the home page. */}
-      <TextLink href="/search" tone="muted" className="mb-10 text-small" data-app-only>
+      {/* Back to the results they came from (with their town and filters), not an empty search. */}
+      <TextLink href="/search" tone="muted" className="mb-10 text-small" data-app-only onClick={backToResults}>
         <Icon name="arrow-left" size={14} />Back to results
       </TextLink>
 
@@ -96,7 +112,17 @@ export default function CampDetailPage() {
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <Meta className="mb-3" parts={[CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type, `${camp.city}, ${camp.state}`]} />
-          <Heading level="h1" className="mb-4">{camp.name}</Heading>
+          <div className="mb-2 flex items-start justify-between gap-4">
+            <Heading level="h1">{camp.name}</Heading>
+            <HeartButton campId={camp.id} campName={camp.name} size="lg" className="mt-1" />
+          </div>
+          {/* What a parent asks first, under the name on every screen. On a phone the quick facts
+              come last, so ages, price and extended care can't wait there. */}
+          <p className="mb-4 text-body font-semibold text-ink">{[
+            camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
+            camp.price_per_week ? `$${Math.round(camp.price_per_week)} a week${camp.last_season && camp.season_year ? ` (${camp.season_year})` : ''}` : null,
+            camp.extended_care === true ? 'Extended care' : null,
+          ].filter(Boolean).join(' \u00b7 ')}</p>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {camp.trust_summary?.confirmed_by_camp_at && (
             <p className="mt-2 flex items-center gap-1.5 text-small font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}
@@ -151,6 +177,8 @@ export default function CampDetailPage() {
                   )}
                 </p>
               )}
+              {mySummer && <SessionsFitLine board={mySummer} sessions={camp.sessions} />}
+              {mySummer && <CampCalendar board={mySummer} sessions={camp.sessions} />}
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
@@ -166,6 +194,7 @@ export default function CampDetailPage() {
                         {spotsLine(s) && (
                           <p className="text-caption text-muted">{spotsLine(s)}</p>
                         )}
+                        {mySummer && <SessionFit board={mySummer} session={s} />}
                       </div>
                       {(sharedPrice == null || sharedAvail == null) && (
                         <div className="shrink-0 text-right">
@@ -186,7 +215,8 @@ export default function CampDetailPage() {
             </Section>
           )}
 
-          <RegistrationAlert campId={camp.id} campName={camp.name} />
+          {/* id: the registration calendar links "Tell me when it's posted" here. */}
+          <div id="registration" className="scroll-mt-24"><RegistrationAlert campId={camp.id} campName={camp.name} /></div>
           <AskCamp campId={camp.id} campName={camp.name} />
         </div>
 
@@ -207,10 +237,10 @@ export default function CampDetailPage() {
               {camp.indoor_outdoor && <Fact label="Setting">{sentence(camp.indoor_outdoor)}</Fact>}
               {camp.gender_policy && <Fact label="Gender">{sentence(camp.gender_policy)}</Fact>}
               {/* The API sends false for unknown; the trust summary says which are unknown. */}
-              <Fact label="Transport">{yesNo('transportation', camp.transportation, 'Yes')}</Fact>
-              <Fact label="Extended care">{yesNo('extended_care', camp.extended_care, 'Yes')}</Fact>
-              <Fact label="Meals">{yesNo('meals_included', camp.meals_included, 'Included')}</Fact>
-              <Fact label="Financial aid">{camp.financial_aid ? 'Available' : 'No'}</Fact>
+              <Fact label="Transport">{yesNo(camp.transportation, 'Yes')}</Fact>
+              <Fact label="Extended care">{yesNo(camp.extended_care, 'Yes')}</Fact>
+              <Fact label="Meals">{yesNo(camp.meals_included, 'Included')}</Fact>
+              <Fact label="Financial aid">{yesNo(camp.financial_aid, 'Available')}</Fact>
             </dl>
           </section>
 

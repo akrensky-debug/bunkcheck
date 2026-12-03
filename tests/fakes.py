@@ -42,6 +42,11 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "listing_confirmations": {"kind": "listing", "season_year": None, "answer": None, "responded_at": None},
     "registration_windows": {"session_id": None, "closes_at": None, "source_url": None, "verified": False, "notes": None},
     "registration_alerts": {"session_id": None, "confirm_sent_at": None, "confirmed_at": None, "unsubscribed_at": None},
+    "heart_keys": {"last_used_at": None, "revoked_at": None},
+    "registration_watch_pages": {"last_checked_at": None, "last_status": None, "content_hash": None, "last_error": None},
+    "registration_findings": {"opens_time": None, "opens_for": None, "note": None, "status": "new",
+                              "review_token_hash": None, "handled_by": None, "handled_at": None,
+                              "found_at": lambda: datetime.now(timezone.utc).isoformat()},
     "email_suppressions": {"note": None, "created_at": lambda: datetime.now(timezone.utc).isoformat()},
     "owner_messages": {"message_id": None, "sender_verified": False, "subject": None, "camp_id": None,
                        "status": "received", "reason": None, "proposal": None, "applied": None, "handled_by": None,
@@ -59,6 +64,12 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "camp_ownership": {"contact_name": None, "role": None, "verified": False, "plan": "free"},
     "ai_spend_daily": {"family_id": None, "cost_micros": 0, "calls": 0},
     "hand_raisers": {"state": None, "town": None, "kids_ages": []},
+    "parent_reporters": {"confirm_token_hash": None, "confirm_sent_at": None, "confirmed_at": None},
+    "parent_checks": {"session_id": None, "value_seen": None, "says": None, "basis": None, "evidence_url": None,
+                      "reporter_id": None, "confirmed_at": None, "reason": None, "handled_by": None,
+                      "handled_at": None, "listing_change_id": None},
+    "listing_changes": {"session_id": None, "actor": None, "old_value": None, "new_value": None,
+                        "raw_message": None},
     "booking_attempts": {"registration_id": None, "consent": None, "provider_ref": None, "error": None,
                          "status": "quoted", "environment": "sandbox"},
 }
@@ -66,7 +77,9 @@ UNIQUE = {
     "registration_reminder_sends": [("registration_id", "kind", "due_on", "days_before")],
     "registration_alerts": [("camp_id", "session_id", "email"), ("token",)],
     "registration_alert_sends": [("alert_id", "kind", "opens_at")],
+    "heart_keys": [("key_hash",)],
     "hand_raisers": [("email",)],
+    "parent_reporters": [("email",)],
     "family_members": [("family_id", "email")],
     "plan_picks": [("family_id", "child_name", "week_of", "camp_id")],
     "reminder_sends": [("member_id", "kind", "period")],
@@ -76,8 +89,8 @@ SERIAL = {"csp_reports", "family_audit_log", "reminder_sends", "kit_share_events
 
 
 class Result:
-    def __init__(self, data: list[dict[str, Any]]):
-        self.data = data
+    def __init__(self, data: list[dict[str, Any]], count: int | None = None):
+        self.data, self.count = data, count
 
 
 class Query:
@@ -88,11 +101,12 @@ class Query:
         self.payload: Any = None
         self._order: tuple[str, bool] | None = None
         self._limit: int | None = None
+        self._count: str | None = None
         self.on_conflict: list[str] = []
 
     # builders
-    def select(self, *_a: Any, **_k: Any) -> "Query":
-        self.op = "select"
+    def select(self, *_a: Any, count: str | None = None, **_k: Any) -> "Query":
+        self.op, self._count = "select", count
         return self
 
     def insert(self, rows: Any, **_k: Any) -> "Query":
@@ -128,6 +142,16 @@ class Query:
         self.filters.append(("contains", col, [str(v) for v in vs]))
         return self
 
+    def is_(self, col: str, v: Any) -> "Query":
+        """PostgREST's `is`: only null is used by the app."""
+        assert v in ("null", None), f"the fake only knows is null, not is {v!r}"
+        self.filters.append(("is_null", col, None))
+        return self
+
+    def gt(self, col: str, v: Any) -> "Query":
+        self.filters.append(("gt", col, v))
+        return self
+
     def gte(self, col: str, v: Any) -> "Query":
         self.filters.append(("gte", col, v))
         return self
@@ -151,9 +175,13 @@ class Query:
                 return False
             if op == "neq" and str(have) == str(v):
                 return False
+            if op == "is_null" and have is not None:
+                return False
             if op == "in" and str(have) not in v:
                 return False
             if op == "contains" and not set(v) <= {str(x) for x in have or []}:
+                return False
+            if op == "gt" and (have is None or str(have) <= str(v)):
                 return False
             if op == "gte" and (have is None or str(have) < str(v)):
                 return False
@@ -202,15 +230,17 @@ class Query:
         if self._order:
             col, desc = self._order
             matched = sorted(matched, key=lambda r: str(r.get(col) or ""), reverse=desc)
+        total = len(matched)   # count="exact" counts every match, whatever the limit
         if self._limit is not None:
             matched = matched[: self._limit]
-        return Result(copy.deepcopy(matched))
+        return Result(copy.deepcopy(matched), total if self._count else None)
 
 
 @dataclass
 class FakeAuth:
     tokens: dict[str, str] = field(default_factory=dict)   # access token -> user id
     emails: dict[str, str] = field(default_factory=dict)   # user id -> email
+    admins: set[str] = field(default_factory=set)          # user ids with app_metadata.bunkcheck_admin
 
     def get_user(self, token: str) -> Any:
         uid = self.tokens.get(token)
@@ -219,7 +249,8 @@ class FakeAuth:
     @property
     def admin(self) -> Any:
         return SimpleNamespace(get_user_by_id=lambda uid: SimpleNamespace(
-            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)))))
+            user=SimpleNamespace(id=uid, email=self.emails.get(str(uid)),
+                                 app_metadata={"provider": "email", **({"bunkcheck_admin": True} if str(uid) in self.admins else {})})))
 
 
 class FakeSupabase:
