@@ -211,7 +211,8 @@ export default function CampDetailPage() {
             </Section>
           )}
 
-          <RegistrationAlert campId={camp.id} campName={camp.name} />
+          {/* id: the registration calendar links "Tell me when it's posted" here. */}
+          <div id="registration" className="scroll-mt-24"><RegistrationAlert campId={camp.id} campName={camp.name} /></div>
           <AskCamp campId={camp.id} campName={camp.name} />
         </div>
 
