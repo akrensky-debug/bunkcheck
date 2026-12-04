@@ -29,6 +29,7 @@ from campfinder.booking.service import local_tz
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.ingest.fetch import FetchError, Refused, Source, fetch
+from campfinder.emails import layout
 from campfinder.mailer import Email, get_mailer
 from campfinder.services.season import planning_year
 from campfinder.watch import read
@@ -224,12 +225,16 @@ async def send_digest(now: datetime) -> int:
     for f, _ in items:
         who = f" (for {f['opens_for']})" if f.get("opens_for") else ""
         text += f"{f['_camp']}: {_when(f)}{who}\n  \"{f['quote']}\"\n  {f['url']}\n  Check it: {f['_link']}\n\n"
-        rows += (f"<p><b>{html.escape(f['_camp'])}</b>: {html.escape(_when(f) + who)}<br>"
-                 f"&ldquo;{html.escape(f['quote'])}&rdquo;<br>"
-                 f"<a href='{html.escape(f['url'], quote=True)}'>The camp's page</a> &middot; "
-                 f"<a href='{html.escape(f['_link'], quote=True)}'>Check it</a></p>")
+        rows += layout.box(f"<strong>{html.escape(f['_camp'])}</strong>: {html.escape(_when(f) + who)}<br>"
+                           f"&ldquo;{html.escape(f['quote'])}&rdquo;<br>"
+                           f"{layout.link('The camp' + chr(39) + 's page', f['url'])} &middot; "
+                           f"{layout.link('Check it', f['_link'])}")
+    first_line = text.split(chr(10))[0]
     email = Email(to=to, subject=f"Registration dates to check: {len(items)}", text=text,
-                  html=f"<p>{html.escape(text.split(chr(10))[0])}</p>{rows}")
+                  html=layout.wrap(f"<p>{html.escape(first_line)}</p>{rows}", preheader=first_line,
+                                   why="You get this because this address reads registration date findings "
+                                       "for Bunkcheck (OWNER_FORWARD_TO)."),
+                  from_name=layout.BUNKCHECK)
     if not await get_mailer().send(email):
         return 0
     for f, token in items:
