@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any
 
 from campfinder.booking.service import _fmt_when, local_tz
 from campfinder.config import get_settings
+from campfinder.emails import layout
 from campfinder.mailer import Email
 
 if TYPE_CHECKING:
@@ -33,10 +34,13 @@ def confirm(to: str, camp: dict[str, Any], session: dict[str, Any] | None, token
             "If it wasn't you, ignore this email and we won't write again.\n\nThanks,\nBunkcheck")
     body = (f"<p>Hi,</p><p>Someone (we hope you) asked Bunkcheck to email this address when registration "
             f"opens for <strong>{html.escape(what)}</strong>.</p>"
-            f"<p><a href='{html.escape(link)}'>Confirm and start the alerts</a></p>"
-            "<p style='color:#666'>If it wasn't you, ignore this email and we won't write again.</p>"
+            + layout.button("Confirm and start the alerts", link)
+            + f"<p style='color:{layout.MUTED}'>If it wasn't you, ignore this email and we won't write again.</p>"
             "<p>Thanks,<br>Bunkcheck</p>")
-    return Email(to=to, subject=f"Confirm: registration alerts for {camp['name']}", html=body, text=text)
+    html_ = layout.wrap(body, preheader=f"Confirm to get registration alerts for {what}.",
+                        why="You get this because someone asked for registration alerts on Bunkcheck with this address.")
+    return Email(to=to, subject=f"Confirm: registration alerts for {camp['name']}", html=html_, text=text,
+                 from_name=layout.BUNKCHECK)
 
 
 def _day(opens_at: datetime, now_day: Any) -> str:
@@ -80,18 +84,22 @@ def alert(to: str, items: list["Item"], now: datetime) -> Email:
             f"  Get your forms ready: {ready}",
             f"  Stop alerts for {i.camp['name']}: {stop}",
         ])))
-        links = " · ".join(filter(None, [
-            f"<a href='{html.escape(register)}'>Register on the camp's site</a>" if register else None,
-            f"<a href='{html.escape(ready)}'>Get your forms ready</a>",
+        # Register is the button; forms and stop are quieter, so a parent can't tap stop by mistake.
+        action = (layout.button("Register on the camp's site", register) if register
+                  else layout.button("Get your forms ready", ready))
+        quiet = " &nbsp;·&nbsp; ".join(filter(None, [
+            layout.link("Get your forms ready", ready) if register else None,
+            layout.link(f"Stop alerts for {i.camp['name']}", stop, quiet=True),
         ]))
-        html_parts.append(f"<li><p>{html.escape(line(i, today))}<br>{links}<br>"
-                          f"<a style='color:#999;font-size:12px' href='{html.escape(stop)}'>"
-                          f"Stop alerts for {html.escape(i.camp['name'])}</a></p></li>")
+        html_parts.append(layout.box(f"<p style='margin:0 0 8px'>{html.escape(line(i, today))}</p>{action}"
+                                     f"<p style='margin:0;font-size:14px'>{quiet}</p>"))
     text = ("Hi,\n\nYou asked us to tell you when camp registration opens.\n\n" + "\n\n".join(text_parts)
             + "\n\nDates are checked by our team against the camp's own site. If anything looks off, the camp's "
               "page is the final word.\n\nThanks,\nBunkcheck\n")
     body = ("<p>Hi,</p><p>You asked us to tell you when camp registration opens.</p>"
-            f"<ul>{''.join(html_parts)}</ul>"
-            "<p style='color:#666'>Dates are checked by our team against the camp's own site. If anything looks "
-            "off, the camp's page is the final word.</p><p>Thanks,<br>Bunkcheck</p>")
-    return Email(to=to, subject=subject(items, today), html=body, text=text)
+            + "".join(html_parts)
+            + f"<p style='color:{layout.MUTED};font-size:14px'>Dates are checked by our team against the camp's own "
+            "site. If anything looks off, the camp's page is the final word.</p><p>Thanks,<br>Bunkcheck</p>")
+    html_ = layout.wrap(body, preheader=line(items[0], today),
+                        why="You get this because you asked for registration alerts on Bunkcheck. Each camp above has its own stop link.")
+    return Email(to=to, subject=subject(items, today), html=html_, text=text, from_name=layout.BUNKCHECK)

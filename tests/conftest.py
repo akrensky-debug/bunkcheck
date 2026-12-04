@@ -208,3 +208,55 @@ def _postal_address(monkeypatch: pytest.MonkeyPatch) -> None:
     """Outreach to camps is refused without a postal address for the footer (owners/outreach.py).
     Tests that check the refusal unset it."""
     monkeypatch.setenv("OWNER_POSTAL_ADDRESS", "1 Test Street, Providence, RI 02906")
+
+
+# ── Every email follows the shared layout (campfinder/emails/layout.py, issue #196) ──────────
+
+import html as _html
+import inspect as _inspect
+import re as _re
+
+from campfinder.emails import layout as _layout
+
+# Emails that quote what someone else wrote may carry their bare links: an owner's forwarded reply.
+_QUOTES_OTHERS = {"forwarded"}
+
+
+def email_problems(email: mailer.Email) -> list[str]:
+    """What keeps an email from the shared layout's rules. Empty when it follows them."""
+    problems = []
+    if _layout.MARK not in email.html or not email.html.lstrip().lower().startswith("<!doctype html>"):
+        problems.append("not wrapped in the shared layout")
+    pre = _re.search(r'<div style="display:none[^"]*">(.*?)</div>', email.html, _re.S)
+    if not pre or not pre.group(1).strip():
+        problems.append("no preview line")
+    if not email.text.strip():
+        problems.append("no plain-text part")
+    for part, value in (("subject", email.subject), ("html", email.html), ("text", email.text)):
+        if "—" in value or "–" in value:
+            problems.append(f"a dash in the {part} (house style: a period, comma or 'to')")
+    body = _re.sub(r"<head>.*?</head>", "", email.html, flags=_re.S)
+    visible = _html.unescape(_re.sub(r"<[^>]+>", " ", body))
+    if _re.search(r"https?://", visible):
+        problems.append("a bare link in the HTML; give it a label")
+    # The font stack holds 'Segoe UI' in single quotes, so a single-quoted style attribute ends there.
+    if _re.search(r"style='[^']*-apple-system", email.html):
+        problems.append("the font stack inside a single-quoted style attribute cuts it short")
+    return problems
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _every_email_follows_the_layout() -> Iterator[None]:
+    original = mailer.Email.__init__
+
+    def checked(self: mailer.Email, *args: Any, **kwargs: Any) -> None:
+        original(self, *args, **kwargs)
+        builder = next((f.function for f in _inspect.stack()[1:] if "campfinder" in f.filename
+                        and not f.filename.endswith("mailer.py")), "?")
+        problems = [p for p in email_problems(self)
+                    if not (builder in _QUOTES_OTHERS and p.startswith("a bare link"))]
+        assert not problems, f"email from {builder}() breaks the layout rules: {problems}"
+
+    mailer.Email.__init__ = checked  # type: ignore[method-assign]
+    yield
+    mailer.Email.__init__ = original  # type: ignore[method-assign]

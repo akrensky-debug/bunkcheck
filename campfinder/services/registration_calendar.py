@@ -5,8 +5,9 @@ same rule the home page list and the alerts follow. One row per camp: its next o
 every checked date has passed in the last RECENT_DAYS, the latest one marked as already open.
 
 The notes column holds how the date was found ("From the camp's site, checked 2026-11-13:
-"..."; date is for new families; ..."). The calendar shows the check date and who the date is
-for, so parse those two out rather than show the notes.
+"..."; date is for new families; ...; verified by Andrew Krensky on 2026-12-03"). The calendar
+shows the latest check date and who the date is for, so parse those two out rather than show
+the notes.
 """
 
 from __future__ import annotations
@@ -23,7 +24,8 @@ from campfinder.services.season import planning_year
 
 RECENT_DAYS = 14
 
-_CHECKED = re.compile(r"checked (\d{4}-\d{2}-\d{2})")
+# When the page was read, and when a person last checked the date against it.
+_CHECKED = re.compile(r"(?:checked|verified by [^;]*? on) (\d{4}-\d{2}-\d{2})")
 _FOR = re.compile(r"date is for ([^;(]+)")
 _OWNER = re.compile(r"^From the owner")
 
@@ -33,8 +35,9 @@ def _ts(value: Any) -> datetime:
 
 
 def checked_on(notes: str | None) -> str | None:
-    m = _CHECKED.search(notes or "")
-    return m.group(1) if m else None
+    """The latest day anyone checked the date on the camp's site: a person's later check wins
+    over the day the page was first read."""
+    return max(_CHECKED.findall(notes or ""), default=None)
 
 
 def opens_for(notes: str | None) -> str | None:

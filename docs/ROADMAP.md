@@ -188,6 +188,15 @@ profile, with sign-in and the encrypted info kit, were built early and are on `m
 confirmation is not built yet, so nothing the MCP server returns can say "confirmed by the
 owner" until it is. That makes item 1 the most important next build.*
 
+*Status on 4 December 2026, from merged PRs and the code: owner confirmation is on `main` (by
+13 November), and so is listing updates by email (#88), off unless `OWNER_UPDATES_FROM_MAIL=1`,
+with a person applying each update from the forwarded email. There is no text-message channel.
+Owner emails now go out in checked batches through the API (#210); the first batch, nine Rhode
+Island camps, was checked on 3 December (#209). Camps are published well past 150, across
+Providence, Boston and the new regions (publish migrations 0037 to 0047). Registration alerts,
+hearts and the registration calendar are live (#190 to #194). How many owners have confirmed
+is in the live database and isn't counted here.*
+
 ### Phase 3: Soft launch (Dec)
 
 Build:
@@ -201,6 +210,14 @@ Build:
   assistant they already use.
 
 Done when: a real parent has requested a spot at a real camp and the camp has confirmed it.
+
+*Status on 4 December 2026: request a spot has no code yet. The closest base is the inquiry flow
+(`docs/inquiries.md`, on `main` by 13 November): a parent's question reaches a camp's verified
+contact only after she says yes, and the camp answers by email or on a web page. Booking notices
+with a child's details are not built; they wait on counsel (trust rule 2). The camp page has had
+the most work: sessions against your own summer (#171), what parents ask first under the name
+(#180), your weeks as a calendar (#182), and "ask the camp" for facts a listing leaves out
+(#134).*
 
 ### Phase 4: Booking season (Jan to Mar)
 

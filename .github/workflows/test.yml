@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Mondays: a new advisory against a package we already use shows up even with no PR open.
+  schedule:
+    - cron: "17 11 * * 1"
 
 jobs:
   api:
@@ -27,6 +30,9 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      # Known vulnerabilities in what a fresh install gets (requirements.txt sets minimums, so this
+      # is also what Railway installs). Any finding fails the job; see docs/security.md.
+      - run: pip install pip-audit && pip-audit -r requirements.txt --progress-spinner off
       - run: python -m playwright install --with-deps chromium
       - run: python -m compileall -q campfinder
       - run: python -m pytest -q
@@ -47,6 +53,9 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      # Fails on critical; prints high and lower. The PostCSS that Next bundles stays high until
+      # Next 16 (docs/security.md, open gap 1), so a stricter level would fail every build.
+      - run: npm audit --omit=dev --audit-level=critical
       - run: npx tsc --noEmit
       - run: npm run check:ui
       - run: node scripts/check-public-env.test.mjs

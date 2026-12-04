@@ -32,7 +32,7 @@ const SITE_HEADERS = [
 
 // Pages whose address holds a private token. Keep the token out of the Referer header a link on
 // the page would send, and keep the page out of search.
-const TOKEN_PAGES = ['/share/:path*', '/join/:path*', '/inquiries/:path*', '/alerts/:path*', '/checks/:path*', '/owners/:path*']
+const TOKEN_PAGES = ['/share/:path*', '/join/:path*', '/inquiries/:path*', '/alerts/:path*', '/checks/:path*', '/owners/:path*', '/operators/claim']
 const TOKEN_HEADERS = [
   { key: 'Referrer-Policy', value: 'no-referrer' },
   { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
