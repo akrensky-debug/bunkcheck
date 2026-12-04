@@ -11,7 +11,9 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 function ClaimFlow() {
   const params = useSearchParams()
   const prefillId = params.get('camp_id')
-  // The code email links here with ?step=code; a camp page's "Claim" link passes ?camp_id=.
+  // The claim email links here with ?step=code&token=, which fills in the code; the owner still
+  // presses Verify, so a mail scanner opening the link claims nothing. A camp page's "Claim"
+  // link passes ?camp_id=.
   const fromEmail = params.get('step') === 'code'
 
   const [step, setStep] = useState<'search' | 'confirm' | 'verify' | 'done'>(fromEmail ? 'verify' : prefillId ? 'confirm' : 'search')
@@ -25,7 +27,7 @@ function ClaimFlow() {
   const [role, setRole] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [token, setToken] = useState('')
+  const [token, setToken] = useState(params.get('token') ?? '')
   const [verifying, setVerifying] = useState(false)
   const [verifyError, setVerifyError] = useState('')
 

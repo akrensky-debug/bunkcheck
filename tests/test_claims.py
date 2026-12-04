@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from urllib.parse import unquote
 import uuid
 from datetime import datetime, timedelta, timezone
 
@@ -29,7 +30,8 @@ def claim(client, email, headers=REAL_IP, camp_id=CAMP):
 
 
 def code_in(outbox) -> str:
-    return re.search(r"Your verification code: (\S+)", outbox[-1].text).group(1)
+    """The code, from the claim link in the email: /operators/claim?step=code&token=<code>."""
+    return unquote(re.search(r"/operators/claim\?step=code&token=(\S+)", outbox[-1].text).group(1))
 
 
 def verify(client, code):
