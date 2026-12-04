@@ -127,7 +127,8 @@ def current_value(field: str, camp: dict[str, Any], session: dict[str, Any] | No
     if field == "is_active":
         return camp.get("is_active") is not False
     if field == "registration_opens":
-        opens = _parse_ts(window["opens_at"]) if window else None
+        # Only a date a person has checked is on the camp page; an unchecked one is nothing to vouch for.
+        opens = _parse_ts(window["opens_at"]) if window and window.get("verified") else None
         return _iso(opens) if opens else None
     if field in ("session_dates", "session_price", "session_availability"):
         if session is None:
