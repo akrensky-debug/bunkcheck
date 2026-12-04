@@ -201,7 +201,10 @@ header (on 14.2.3 that header walked `/search` on www past the gate: 200 instead
 14.2.35, the last 14.x release, fixes that and 11 more Next.js advisories, and the lockfile
 update fixes 4 more in nanoid and source-map-js: 16 of the 46 `npm audit` listed (issue #186). And
 Next 14 left support with 14.2.35; the site moved to Next 15.5.29 and React 19 (issue #188), which
-clears the other 26 Next.js advisories, three of them critical. What stays is gap 1.
+clears the other 26 Next.js advisories, three of them critical. What stays is gap 1. And CI
+checked tests only; since issue #175 it also runs `pip-audit` (any finding fails) and `npm audit`
+(critical fails, high and lower are printed), on every PR and every Monday, and Dependabot opens
+weekly grouped updates for pip and npm, majors left out.
 
 1. **Next bundles an old PostCSS.** Next 15.5 still ships PostCSS 8.4.31, which `npm audit` rates
    high (source map file reads) and moderate (`</style>` escaping). It reads only our own CSS, at
@@ -218,15 +221,13 @@ clears the other 26 Next.js advisories, three of them critical. What stays is ga
 3. **Sign-up farms.** A signed-in family gets five times a guest's allowance, so scripted sign-ups
    are worth something. The everyone cap bounds the damage. Supabase's sign-up rate limits and
    CAPTCHA are dashboard settings.
-4. **No dependency scanning in CI.** `.github/workflows/test.yml` runs tests only. Fix: `pip-audit`
-   and `npm audit --omit=dev` in CI, and Dependabot for both.
-5. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
+4. **`KIT_ENCRYPTION_KEY` can't be rotated.** Covered, with a proposed fix, in the legal doc's
    Part 3.
-6. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
+5. **No edge layer in front of the API.** Railway's edge allows about 11,000 requests a second per
    domain and filters nothing. A flood reaches our process. Cloudflare in front of the API domain
    would add a WAF and bot filtering; then set `CLIENT_IP_HEADER=cf-connecting-ip` and accept only
    Cloudflare's addresses at the origin. Worth it once traffic is real, not before launch.
-7. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
+6. **Link tokens in HTTP logs.** Calendar, share and invite tokens sit in URL paths, so they are
    in Railway's request logs. Low: only we read those logs, and shares expire and can be revoked.
 
 ## Turning on the script policy
