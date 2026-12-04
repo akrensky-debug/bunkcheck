@@ -9,6 +9,7 @@ import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
 import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
+import CheckFacts from '@/components/camp/CheckFacts'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
 import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
@@ -243,6 +244,9 @@ export default function CampDetailPage() {
               <Fact label="Financial aid">{yesNo(camp.financial_aid, 'Available')}</Fact>
             </dl>
           </section>
+
+          {/* Parents confirm or report a fact (docs/parent-checks.md). Nothing shows here until a person has looked. */}
+          <CheckFacts campId={camp.id} campName={camp.name} />
 
           {camp.fees && camp.fees.length > 0 && (
             <section>

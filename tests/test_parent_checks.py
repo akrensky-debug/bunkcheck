@@ -116,6 +116,11 @@ def test_a_report_can_say_what_the_listing_lacks(client: TestClient, db: Any, ca
     assert fact(client, "session_availability", WEEK1)["value"] is None
     assert send(client, [right("session_availability", session_id=WEEK1)], email="mom@example.com").status_code == 422
     assert send(client, [wrong("session_availability", "Week 1 is full", session_id=WEEK1)]).status_code == 202
+    # A registration date no person has checked isn't on the camp page, so it isn't offered here either.
+    db.table("registration_windows").insert({"camp_id": CAMP, "opens_at": "2027-01-15T05:00:00+00:00"}).execute()
+    assert fact(client, "registration_opens")["value"] is None
+    db.table("registration_windows").update({"verified": True}).eq("camp_id", CAMP).execute()
+    assert fact(client, "registration_opens")["value"] == "2027-01-15T05:00:00+00:00"
 
 
 def test_what_we_refuse(client: TestClient, db: Any, camp: dict, outbox: Any) -> None:

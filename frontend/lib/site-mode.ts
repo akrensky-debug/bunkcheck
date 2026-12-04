@@ -6,7 +6,7 @@
 // and redeploy. Nothing else changes. See docs/DEPLOY.md.
 //
 // "Keep the plumbing": on a hand-raiser host, only the parent app's own pages are replaced.
-// Camp pages, the links we have already emailed to camps and parents (/owners, /alerts,
+// Camp pages, the links we have already emailed to camps and parents (/owners, /alerts, /checks,
 // /share, /inquiries, /join), the for-camps pages, /connect, /mcp and the legal pages keep
 // working.
 
