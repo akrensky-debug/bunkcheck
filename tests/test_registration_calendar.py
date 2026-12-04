@@ -80,6 +80,11 @@ def test_feed_has_upcoming_only_timed_and_all_day(client: TestClient, db: Any) -
 
 def test_parsers() -> None:
     assert cal.checked_on(NOTE) == "2026-11-13" and cal.checked_on(None) is None
+    # Read on 13 November, then checked by a person on 3 December: show the later day.
+    pcd = ("From the camp's site, checked 2026-11-13: \"Registration for summer 2027 will open on "
+           "December 1, 2026.\"; day only, no time given; Open as of 3 December 2026. Checked by "
+           "Andrew Krensky; verified by Andrew Krensky on 2026-12-03")
+    assert cal.checked_on(pcd) == "2026-12-03"
     assert cal.opens_for(NOTE) == "new families"
     assert cal.opens_for("date is for everyone (first come, first served)") is None
     assert cal.opens_for("date is for lottery entries; day only") == "lottery entries"
