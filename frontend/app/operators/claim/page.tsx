@@ -194,7 +194,9 @@ function ClaimFlow() {
         <>
           <Heading level="h1" className="mb-3">Check your email</Heading>
           <Text tone="muted" className="mb-8">
-            {claimMessage || (fromEmail ? 'Paste the code from your email.' : 'If that address is one your camp publishes, a code is on its way.')} Enter it below to complete your claim.
+            {claimMessage || (fromEmail && params.get('token')
+              ? 'Your code from the email is filled in. Press the button to finish your claim.'
+              : `${fromEmail ? 'Paste the code from your email.' : 'If that address is one your camp publishes, a code is on its way.'} Enter it below to complete your claim.`)}
           </Text>
 
           <form onSubmit={handleVerify} className="space-y-5">
