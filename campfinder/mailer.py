@@ -29,6 +29,7 @@ class Email:
     html: str
     text: str
     reply_to: str | None = None  # where a reply goes, e.g. a person who reads owner replies
+    from_name: str | None = None  # shown as the sender, e.g. "Andrew at Bunkcheck"; the address stays EMAIL_FROM's
 
 
 class Mailer(Protocol):
@@ -62,6 +63,14 @@ class ResendMailer:
         self.api_key = api_key
         self.sender = sender
 
+    def _from(self, email: Email) -> str:
+        """EMAIL_FROM, with the email's own sender name in place of its name when it has one."""
+        if not email.from_name:
+            return self.sender
+        from email.utils import formataddr, parseaddr
+
+        return formataddr((email.from_name, parseaddr(self.sender)[1]))
+
     async def send(self, email: Email) -> bool:
         import httpx
 
@@ -69,7 +78,7 @@ class ResendMailer:
             res = await client.post(
                 "https://api.resend.com/emails",
                 headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
-                json={"from": self.sender, "to": [email.to], "subject": email.subject, "html": email.html, "text": email.text,
+                json={"from": self._from(email), "to": [email.to], "subject": email.subject, "html": email.html, "text": email.text,
                       **({"reply_to": email.reply_to} if email.reply_to else {})},
                 timeout=10,
             )

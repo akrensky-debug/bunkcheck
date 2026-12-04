@@ -11,7 +11,9 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 function ClaimFlow() {
   const params = useSearchParams()
   const prefillId = params.get('camp_id')
-  // The code email links here with ?step=code; a camp page's "Claim" link passes ?camp_id=.
+  // The claim email links here with ?step=code&token=, which fills in the code; the owner still
+  // presses Verify, so a mail scanner opening the link claims nothing. A camp page's "Claim"
+  // link passes ?camp_id=.
   const fromEmail = params.get('step') === 'code'
 
   const [step, setStep] = useState<'search' | 'confirm' | 'verify' | 'done'>(fromEmail ? 'verify' : prefillId ? 'confirm' : 'search')
@@ -25,7 +27,7 @@ function ClaimFlow() {
   const [role, setRole] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [token, setToken] = useState('')
+  const [token, setToken] = useState(params.get('token') ?? '')
   const [verifying, setVerifying] = useState(false)
   const [verifyError, setVerifyError] = useState('')
 
@@ -192,7 +194,9 @@ function ClaimFlow() {
         <>
           <Heading level="h1" className="mb-3">Check your email</Heading>
           <Text tone="muted" className="mb-8">
-            {claimMessage || (fromEmail ? 'Paste the code from your email.' : 'If that address is one your camp publishes, a code is on its way.')} Enter it below to complete your claim.
+            {claimMessage || (fromEmail && params.get('token')
+              ? 'Your code from the email is filled in. Press the button to finish your claim.'
+              : `${fromEmail ? 'Paste the code from your email.' : 'If that address is one your camp publishes, a code is on its way.'} Enter it below to complete your claim.`)}
           </Text>
 
           <form onSubmit={handleVerify} className="space-y-5">

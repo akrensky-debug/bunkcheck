@@ -28,6 +28,7 @@ from zoneinfo import ZoneInfo
 
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
+from campfinder.emails import layout
 from campfinder.mailer import Email, get_mailer
 from campfinder.household.service import _esc, member_names, task_rows
 
@@ -70,8 +71,8 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
         lines.append(f"- {when + ' ' if when else ''}{t['title']}" + (f"\n  {t['notes']}" if t.get("notes") else ""))
         items.append(
             f"<li>{KIND_ICON.get(t['kind'], '•')} {'<strong>' + when + '</strong> ' if when else ''}{_esc(t['title'])}"
-            + (f"<br><span style='color:#666'>{_esc(t['notes'])}</span>" if t.get("notes") else "")
-            + (f"<br><span style='color:#666'>{len(t['checklist'])} things on the list</span>" if t.get("checklist") else "")
+            + (f"<br><span style='color:{layout.MUTED}'>{_esc(t['notes'])}</span>" if t.get("notes") else "")
+            + (f"<br><span style='color:{layout.MUTED}'>{len(t['checklist'])} things on the list</span>" if t.get("checklist") else "")
             + "</li>"
         )
     late = ""
@@ -81,10 +82,12 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
     link = _app_link()
     text = (f"Hi {member['display_name']},\n\nYour family jobs for {label}, {day:%A %B %-d}:\n"
             + "\n".join(lines) + f"\n\nMark them done: {link}\n\nChange or stop these reminders on that page.")
-    html = (f"<p>Hi {_esc(member['display_name'])},</p><p>Your family jobs for {label}, {day:%A %B %-d}:</p>"
-            f"<ul>{''.join(items)}</ul>{late}<p><a href='{_esc(link)}'>Mark them done</a></p>"
-            "<p style='color:#999;font-size:12px'>Change or stop these reminders on that page.</p>")
-    return Email(to=member["email"], subject=subject, html=html, text=text)
+    body = (f"<p>Hi {_esc(member['display_name'])},</p><p>Your family jobs for {label}, {day:%A %B %-d}:</p>"
+            f"<ul style='padding-left:20px'>{''.join(items)}</ul>{late}" + layout.button("Mark them done", link)
+            + f"<p style='color:{layout.MUTED};font-size:14px'>Change or stop these reminders on that page.</p>")
+    html = layout.wrap(body, preheader=f"Your family jobs for {label}: {tasks[0]['title']}",
+                       why="You get this because you turned on job reminders in your family's plan on Bunkcheck.")
+    return Email(to=member["email"], subject=subject, html=html, text=text, from_name=layout.BUNKCHECK)
 
 
 def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str, Any]],
@@ -95,8 +98,8 @@ def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str
     unassigned = by_person.pop("Unassigned", [])
     week_end = week_start + timedelta(days=6)
     rows = [f"{name}: {len(ts)} job{'s' if len(ts) != 1 else ''}" for name, ts in sorted(by_person.items())]
-    text = [f"Hi {member['display_name']},", "", f"The week of {week_start:%B %-d} – {week_end:%B %-d}:", *[f"- {r}" for r in rows]]
-    html = [f"<p>Hi {_esc(member['display_name'])},</p><p>The week of {week_start:%B %-d} – {week_end:%B %-d}:</p>",
+    text = [f"Hi {member['display_name']},", "", f"The week of {week_start:%B %-d} to {week_end:%B %-d}:", *[f"- {r}" for r in rows]]
+    html = [f"<p>Hi {_esc(member['display_name'])},</p><p>The week of {week_start:%B %-d} to {week_end:%B %-d}:</p>",
             "<ul>" + "".join(f"<li>{_esc(r)}</li>" for r in rows) + "</ul>" if rows else "<p>No jobs assigned yet.</p>"]
     if unassigned:
         titles = ", ".join(t["title"] for t in unassigned[:8])
@@ -108,10 +111,12 @@ def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str
         html.append(f"<p style='color:#b45309'><strong>Overdue ({len(overdue)}):</strong> {_esc(titles)}</p>")
     link = _app_link()
     text += ["", f"See the plan: {link}"]
-    html.append(f"<p><a href='{_esc(link)}'>See the plan</a></p>")
+    html.append(layout.button("See the plan", link))
     subject = f"Your week ahead: {len(tasks)} job{'s' if len(tasks) != 1 else ''}" + (
         f", {len(unassigned)} unassigned" if unassigned else "")
-    return Email(to=member["email"], subject=subject, html="".join(html), text="\n".join(text))
+    email_html = layout.wrap("".join(html), preheader=f"The week of {week_start:%B %-d}: " + (rows[0] if rows else "no jobs assigned yet"),
+                             why="You get this because you get the weekly summary of your family's plan on Bunkcheck.")
+    return Email(to=member["email"], subject=subject, html=email_html, text="\n".join(text), from_name=layout.BUNKCHECK)
 
 
 def _already_sent(member_id: str, kind: str, period: date) -> bool:

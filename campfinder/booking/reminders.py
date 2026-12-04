@@ -28,6 +28,7 @@ from campfinder.booking.service import (
 )
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
+from campfinder.emails import layout
 from campfinder.mailer import (  # noqa: F401  (re-exported for callers and tests)
     Email, LogMailer, Mailer, MemoryMailer, OffMailer, ResendMailer, get_mailer, set_mailer,
 )
@@ -140,13 +141,16 @@ def render(items: list[Due]) -> Email:
         link = f"{base}/register/{it.camp['id']}?registration={it.registration['id']}"
         action = "Get ready" if it.kind == "opens" else "Open checklist"
         text_lines.append(f"- {it.line}\n  {action}: {link}")
-        html_items.append(f"<li>{html.escape(it.line)}<br><a href='{html.escape(link)}'>{action}</a></li>")
+        act = layout.button(action, link) if len(items) == 1 else layout.link(action, link)
+        html_items.append(layout.box(f"{html.escape(it.line)}<br>{act}"))
     manage = f"{base}/registrations"
     text = ("Hi,\n\nHere's what's coming up:\n\n" + "\n".join(text_lines)
             + f"\n\nChange or stop these reminders: {manage}\n")
-    body = (f"<p>Hi,</p><p>Here's what's coming up:</p><ul>{''.join(html_items)}</ul>"
-            f"<p style='color:#999;font-size:12px'><a href='{html.escape(manage)}'>Change or stop these reminders</a></p>")
-    return Email(to="", subject=subject, html=body, text=text)
+    body = (f"<p>Hi,</p><p>Here's what's coming up:</p>{''.join(html_items)}"
+            f"<p style='font-size:14px'>{layout.link('Change or stop these reminders', manage, quiet=True)}</p>")
+    email_html = layout.wrap(body, preheader=first.line,
+                             why="You get this because you turned on registration reminders on Bunkcheck.")
+    return Email(to="", subject=subject, html=email_html, text=text, from_name=layout.BUNKCHECK)
 
 
 def preview_for_family(family_id: str, today: date | None = None) -> list[ReminderPreview]:

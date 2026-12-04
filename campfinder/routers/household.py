@@ -68,7 +68,7 @@ async def invite_member(family_id: UUID, req: InviteCreate, user_id: str = Depen
     emailed = False
     if req.send_email:
         subject, html, text = service.invite_email(actor.name, row, url)
-        emailed = await get_mailer().send(Email(to=row["email"], subject=subject, html=html, text=text))
+        emailed = await get_mailer().send(Email(to=row["email"], subject=subject, html=html, text=text, from_name="Bunkcheck"))
     return InviteCreated(member=service.member_view(row, actor), url=url, emailed=emailed)
 
 

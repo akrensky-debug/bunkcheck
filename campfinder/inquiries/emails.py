@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import html
 import os
+import re
 from typing import Any
 
 from campfinder.config import get_settings
+from campfinder.emails import layout
 from campfinder.mailer import Email
 
 REPLY_LINK_PLACEHOLDER = "[the camp's private reply link]"
@@ -61,16 +63,40 @@ def camp_message(camp: dict[str, Any], session: dict[str, Any] | None, question:
     return subject, "\n".join(lines)
 
 
-def _html(text: str) -> str:
+_URL = re.compile(r"(https?://\S+)")
+
+
+def _paragraph(para: str) -> str:
+    """One paragraph of the plain text as HTML. The camp's answer link becomes the button; any
+    other address (the info package) becomes a labelled link. The words stay exactly as the
+    parent approved them."""
+    lines = para.split("\n")
+    last = lines[-1].strip()
+    answer = re.match(r"^(Reply to this email, or answer here|Answer here): (https?://\S+)$", last)
+    if answer:
+        lead = "Reply to this email, or answer on the page." if answer.group(1).startswith("Reply") else ""
+        return (f"<p>{html.escape(lead)}</p>" if lead else "") + layout.button("Answer this question", answer.group(2))
     out = []
-    for para in text.split("\n\n"):
-        escaped = html.escape(para).replace("\n", "<br>")
-        out.append(f"<p>{escaped}</p>")
-    return "".join(out)
+    for line in lines:
+        if _URL.fullmatch(line.strip()):
+            out.append(layout.link("Open their info package", line.strip()))
+        else:
+            out.append(html.escape(line))
+    return f"<p>{'<br>'.join(out)}</p>"
+
+
+def _html(text: str, *, preheader: str, why: str) -> str:
+    paras = [p for p in text.split("\n\n") if p.strip()]
+    if paras and paras[-1].startswith("You get questions like this"):
+        why = paras.pop()
+    return layout.wrap("".join(_paragraph(p) for p in paras), preheader=preheader, why=why)
 
 
 def to_camp(to: str, subject: str, text: str, reply_token: str) -> Email:
-    return Email(to=to, subject=subject, html=_html(text), text=text, reply_to=reply_address(reply_token))
+    first = text.split("\n", 1)[0]
+    body = _html(text, preheader=first, why="You get this because your camp is listed on Bunkcheck.")
+    return Email(to=to, subject=subject, html=body, text=text, reply_to=reply_address(reply_token),
+                 from_name=layout.BUNKCHECK)
 
 
 def reply_to_parent(to: str, camp_name: str, reply: str) -> Email:
@@ -78,4 +104,7 @@ def reply_to_parent(to: str, camp_name: str, reply: str) -> Email:
     text = (f"Hi,\n\n{camp_name} answered the question you sent through Bunkcheck:\n\n{reply.strip()}\n\n"
             f"You shared your email address with {camp_name}, so they can also write to you directly.\n\n"
             "Thanks,\nBunkcheck")
-    return Email(to=to, subject=f"{camp_name} answered your question", html=_html(text), text=text)
+    body = _html(text, preheader=f"{camp_name} answered the question you sent through Bunkcheck.",
+                 why=f"You get this because you asked {camp_name} a question through Bunkcheck.")
+    return Email(to=to, subject=f"{camp_name} answered your question", html=body, text=text,
+                 from_name=layout.BUNKCHECK)

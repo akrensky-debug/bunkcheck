@@ -207,14 +207,16 @@ def invite_email(inviter: str, row: dict[str, Any], url: str) -> tuple[str, str,
         f"You'll see {help_text}.\n\nAccept: {url}\n\nThe link works for {INVITE_DAYS} days. "
         "Sign in with this email address to accept. If you weren't expecting this, ignore it."
     )
-    html = (
+    from campfinder.emails import layout
+
+    body = (
         f"<p>Hi {_esc(row['display_name'])},</p><p>{_esc(inviter)} invited you to join their family on "
-        f"Bunkcheck. You'll see {_esc(help_text)}.</p>"
-        f'<p><a href="{_esc(url)}" style="background:#1d4ed8;color:white;padding:12px 20px;border-radius:8px;'
-        'text-decoration:none;">Accept the invite</a></p>'
-        f"<p style=\"color:#666\">The link works for {INVITE_DAYS} days. Sign in with this email address to accept. "
-        "If you weren't expecting this, ignore it.</p>"
+        f"Bunkcheck. You'll see {_esc(help_text)}.</p>" + layout.button("Accept the invite", url)
+        + f"<p style=\"color:{layout.MUTED};font-size:14px\">The link works for {INVITE_DAYS} days. Sign in with "
+        "this email address to accept. If you weren't expecting this, ignore it.</p>"
     )
+    html = layout.wrap(body, preheader=f"{inviter} invited you to help with the family plan.",
+                       why=f"You get this because {inviter} entered this address on Bunkcheck.")
     return subject, html, text
 
 
