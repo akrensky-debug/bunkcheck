@@ -1,6 +1,8 @@
 """
-Emails to camp owners. Signed as Bunkcheck, never as a person (docs/decisions/agents.md,
-rule 1), and every one says how to reach a person: reply to it. Plain text and HTML.
+Emails to camp owners. Every one says how to reach a person: reply to it. Plain text and HTML,
+the HTML in the shared layout (campfinder/emails/layout.py). The two letters Andrew wrote (the
+listing and the season update) come from "Andrew at Bunkcheck"; the rest come from "Bunkcheck"
+until he approves their wording (docs/decisions/agents.md, rule 1; issue #198).
 
 Copy is a starting point for Andrew to edit; the facts table is what matters.
 """
@@ -12,6 +14,8 @@ from datetime import date
 from typing import Any
 
 from campfinder.config import get_settings
+from campfinder.emails import layout
+from campfinder.emails.layout import possessive
 from campfinder.mailer import Email
 from campfinder.owners import outreach
 
@@ -43,6 +47,15 @@ def _site() -> str:
     return get_settings().frontend_url.rstrip("/")
 
 
+WHY_LISTED = "You get this because {camp} is listed on Bunkcheck."
+WHY_REPLIED = "You get this because you wrote to us about {camp}."
+
+
+def _legal() -> str:
+    """The owner letters' footer: who we are, the postal address, and how to stop."""
+    return outreach.footer_html()
+
+
 def upcoming_season(today: date | None = None) -> int:
     today = today or date.today()
     return today.year + 1 if today.month >= 9 else today.year
@@ -67,6 +80,26 @@ def _session_line(s: dict[str, Any]) -> str:
         price = int(price)
     bits = [b for b in (s.get("name"), when, f"${price}" if price is not None else None) if b]
     return " · ".join(bits)
+
+
+def _value_html(label: str, value: str) -> str:
+    """A fact for the HTML table; a web address becomes a labelled link."""
+    if isinstance(value, str) and value.startswith(("http://", "https://")):
+        return layout.link(layout.short_url(value), value)
+    return _e(value)
+
+
+def _facts_html(rows: list[tuple[str, str]]) -> str:
+    cells = "".join(f"<tr><td style='padding:3px 14px 3px 0;color:{layout.MUTED};vertical-align:top'>{_e(k)}</td>"
+                    f"<td style='padding:3px 0'>{_value_html(k, v)}</td></tr>" for k, v in rows)
+    return f"<table role='presentation' cellpadding='0' cellspacing='0'>{cells}</table>"
+
+
+def _sessions_html(sessions: list[Any], line: Any) -> str:
+    if not sessions:
+        return ""
+    return ("<p style='margin:12px 0 4px'><strong>Sessions</strong></p><ul style='margin:0;padding-left:18px'>"
+            + "".join(f"<li>{_e(line(s))}</li>" for s in sessions) + "</ul>")
 
 
 # How the listing email introduces us: honestly new, and who is behind it (decided by Andrew,
@@ -103,48 +136,51 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         "the same link takes it down.", "",
         f"Thanks,\n{_signature()}",
     ]) + outreach.footer_text()
-    table = "".join(f"<tr><td style='padding:2px 12px 2px 0;color:#666'>{_e(k)}</td><td>{_e(v)}</td></tr>"
-                    for k, v in rows)
-    sess = ("<p><strong>Sessions</strong></p><ul>" + "".join(f"<li>{_e(_session_line(s))}</li>" for s in sessions)
-            + "</ul>") if sessions else ""
-    html = (
+    body = (
         f"<p>Hi {_e(first_name or 'there')},</p>"
         f"<p>{_e(INTRO)}</p>"
         f"<p>We built a listing for <strong>{_e(camp['name'])}</strong> from your website. "
         f"Here's what it says:</p>"
-        f"<table>{table}</table>{sess}"
+        + layout.box(_facts_html(rows) + _sessions_html(sessions, _session_line))
         + (f"<p>{_e(old_note)}</p>" if old_note else "")
-        + f"<p><a href='{_e(camp_url)}'>See the page</a></p>"
-        f"<p><strong>Is it right?</strong> <a href='{_e(page)}'>One click tells us</a>.<br>"
-        f"If anything's off, reply with the fix and I'll change it.</p>"
+        + f"<p><strong>Is it right?</strong> One click tells us.</p>"
+        + layout.button("Yes, it's right", page)
+        + f"<p>If anything's off, reply with the fix and I'll change it. {layout.link('See the page', camp_url)}.</p>"
         f"<p><strong>When does {season} registration open?</strong> Reply and we'll tell the parents who "
         f"ask.{_e(asked)}</p>"
-        f"<p style='color:#666'>Being listed is free, and there's nothing to sign up for. If you'd rather not "
-        f"be listed, <a href='{_e(page)}'>the same link takes it down</a>.</p>"
-        f"<p>Thanks,<br>{_signature_html()}</p>" + outreach.footer_html()
+        f"<p style='color:{layout.MUTED}'>Being listed is free, and there's nothing to sign up for. If you'd rather "
+        f"not be listed, {layout.link('the same link takes it down', page, quiet=True)}.</p>"
+        f"<p>Thanks,<br>{_signature_html()}</p>"
     )
+    html = layout.wrap(body, preheader=f"We built a listing for {camp['name']} from your website. One click tells us it's right.",
+                       why=WHY_LISTED.format(camp=camp["name"]), legal=_legal())
     return Email(to=to, subject=f"Is our listing for {camp['name']} right?",
-                 html=html, text=text, reply_to=_reply_to())
+                 html=html, text=text, reply_to=_reply_to(), from_name=layout.ANDREW)
 
 
 def listing_confirmed(to: str, camp_name: str) -> Email:
-    text = (f"Thank you. {camp_name}'s page now shows \"confirmed by the camp\" with today's date.\n\n"
+    text = (f"Thank you. {possessive(camp_name)} page now shows \"confirmed by the camp\" with today's date.\n\n"
             "If anything changes (a week fills up, a new session, a new price), reply to any email from us "
             f"and a person will update it.\n\nThanks,\n{_signature()}")
-    html = (f"<p>Thank you. <strong>{_e(camp_name)}</strong>'s page now shows \"confirmed by the camp\" with "
-            f"today's date.</p><p>If anything changes (a week fills up, a new session, a new price), reply to "
+    body = (f"<p>Thank you. <strong>{_e(possessive(camp_name))}</strong> page now shows \"confirmed by the camp\" "
+            f"with today's date.</p><p>If anything changes (a week fills up, a new session, a new price), reply to "
             f"any email from us and a person will update it.</p><p>Thanks,<br>{_signature_html()}</p>")
-    return Email(to=to, subject=f"Confirmed: {camp_name}", html=html, text=text, reply_to=_reply_to())
+    html = layout.wrap(body, preheader=f"{possessive(camp_name)} page now shows confirmed by the camp.",
+                       why=WHY_REPLIED.format(camp=camp_name))
+    return Email(to=to, subject=f"Confirmed: {camp_name}", html=html, text=text, reply_to=_reply_to(),
+                 from_name=layout.BUNKCHECK)
 
 
 def listing_removed(to: str, camp_name: str) -> Email:
     text = (f"{camp_name} is off Bunkcheck. Parents won't see it in search or on our pages.\n\n"
             "If that was a mistake, reply to this email and a person will put it back.\n\n"
             f"Thanks,\n{_signature()}")
-    html = (f"<p><strong>{_e(camp_name)}</strong> is off Bunkcheck. Parents won't see it in search or on our "
+    body = (f"<p><strong>{_e(camp_name)}</strong> is off Bunkcheck. Parents won't see it in search or on our "
             f"pages.</p><p>If that was a mistake, reply to this email and a person will put it back.</p>"
             f"<p>Thanks,<br>{_signature_html()}</p>")
-    return Email(to=to, subject=f"Removed: {camp_name}", html=html, text=text, reply_to=_reply_to())
+    html = layout.wrap(body, preheader=f"{camp_name} is off Bunkcheck.", why=WHY_REPLIED.format(camp=camp_name))
+    return Email(to=to, subject=f"Removed: {camp_name}", html=html, text=text, reply_to=_reply_to(),
+                 from_name=layout.BUNKCHECK)
 
 
 def _state(v: dict[str, Any]) -> str:
@@ -165,7 +201,7 @@ def listing_updated(to: str, camp: dict[str, Any], changes: list[dict[str, Any]]
     now = [(_session_line(s), _state(s)) for s in sessions]
     text = "\n".join([
         "Hi,", "",
-        f"We updated {camp['name']}'s listing from your email:", "",
+        f"We updated {possessive(camp['name'])} listing from your email:", "",
         *[f"  {name}: {before} -> {after}   (you wrote: \"{quote}\")" for name, before, after, quote in changed], "",
         "Every session now shows:",
         *[f"  {line}: {state}" for line, state in now], "",
@@ -173,17 +209,22 @@ def listing_updated(to: str, camp: dict[str, Any], changes: list[dict[str, Any]]
         "Is anything wrong? Reply to this email and a person will fix it.", "",
         f"Thanks,\n{_signature()}",
     ])
-    html = (
-        f"<p>Hi,</p><p>We updated <strong>{_e(camp['name'])}</strong>'s listing from your email:</p><ul>"
-        + "".join(f"<li><strong>{_e(n)}</strong>: {_e(b)} &rarr; <strong>{_e(a)}</strong> "
-                  f"<span style='color:#666'>(you wrote: &ldquo;{_e(q)}&rdquo;)</span></li>" for n, b, a, q in changed)
-        + "</ul><p><strong>Every session now shows</strong></p><ul>"
+    body = (
+        f"<p>Hi,</p><p>We updated <strong>{_e(possessive(camp['name']))}</strong> listing from your email:</p>"
+        + layout.box("<ul style='margin:0;padding-left:18px'>" + "".join(
+            f"<li><strong>{_e(n)}</strong>: {_e(b)} &rarr; <strong>{_e(a)}</strong> "
+            f"<span style='color:{layout.MUTED}'>(you wrote: &ldquo;{_e(q)}&rdquo;)</span></li>" for n, b, a, q in changed)
+            + "</ul>")
+        + "<p style='margin-bottom:4px'><strong>Every session now shows</strong></p><ul style='margin-top:0'>"
         + "".join(f"<li>{_e(line)}: {_e(state)}</li>" for line, state in now)
-        + f"</ul><p><a href='{_e(camp_url)}'>See the page</a></p>"
-        f"<p><strong>Is anything wrong?</strong> Reply to this email and a person will fix it.</p>"
+        + "</ul>" + layout.button("See the page", camp_url)
+        + f"<p><strong>Is anything wrong?</strong> Reply to this email and a person will fix it.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"
     )
-    return Email(to=to, subject=f"Updated: {camp['name']}", html=html, text=text, reply_to=_reply_to())
+    html = layout.wrap(body, preheader=f"We updated {possessive(camp['name'])} listing from your email.",
+                       why=WHY_REPLIED.format(camp=camp["name"]))
+    return Email(to=to, subject=f"Updated: {camp['name']}", html=html, text=text, reply_to=_reply_to(),
+                 from_name=layout.BUNKCHECK)
 
 
 # ---------------------------------------------------------------------------
@@ -243,29 +284,25 @@ def season_update_request(to: str, first_name: str | None, camp: dict[str, Any],
         "No login, no fee to be listed. If you'd rather not be listed, reply and say so.", "",
         f"Thanks,\n{_signature()}",
     ]) + outreach.footer_text()
-    table = "".join(f"<tr><td style='padding:2px 12px 2px 0;color:#666'>{_e(k)}</td><td>{_e(v)}</td></tr>"
-                    for k, v in rows)
-    sess = ("<p style='margin-bottom:4px'><strong>Sessions</strong></p><ul style='margin-top:0'>"
-            + "".join(f"<li>{_e(s)}</li>" for s in sessions) + "</ul>") if sessions else ""
     html = (
         f"<p>Hi {_e(first_name or 'there')},</p>"
         f"<p>{_e(opener)}</p>"
         "<ol>" + "".join(f"<li>{_e(a)}</li>" for a in asks) + "</ol>"
-        f"<p><a href='{_e(page)}' style='display:inline-block;padding:10px 18px;background:#1f3d2b;color:#fff;"
-        f"text-decoration:none;border-radius:6px'>Send {season} on the form</a></p>"
+        + layout.button(f"Send {season} on the form", page) +
         f"<p>It takes about two minutes and starts with last year's weeks moved to {season}, so you may only "
         f"need to check them.</p>"
         f"<p>Or reply to this email in your own words, for example: &ldquo;{_e(example)}&rdquo;</p>"
         f"<p>Not decided yet? Send what you have.{(' ' + _e(asked)) if asked else ''}</p>"
         f"<p style='margin-bottom:4px'><strong>What we show now, from {_e(label)}</strong></p>"
-        f"<table>{table}</table>{sess}"
+        + layout.box(_facts_html(rows) + _sessions_html(sessions, str)) +
         "<p>What you send goes on your page as confirmed by the camp, with the date. We'll email you back "
         "exactly what changed, and a person reads every reply.</p>"
-        "<p style='color:#666'>No login, no fee to be listed. If you'd rather not be listed, reply and say so.</p>"
-        f"<p>Thanks,<br>{_signature_html()}</p>" + outreach.footer_html()
+        f"<p style='color:{layout.MUTED}'>No login, no fee to be listed. If you'd rather not be listed, reply and say so.</p>"
+        f"<p>Thanks,<br>{_signature_html()}</p>"
     )
+    html = layout.wrap(html, preheader=opener, why=WHY_LISTED.format(camp=camp["name"]), legal=_legal())
     return Email(to=to, subject=f"{camp['name']}: your {season} dates, price and registration day",
-                 html=html, text=text, reply_to=_reply_to())
+                 html=html, text=text, reply_to=_reply_to(), from_name=layout.ANDREW)
 
 
 def season_updated(to: str, camp: dict[str, Any], season: int, applied: dict[str, Any],
@@ -287,13 +324,14 @@ def season_updated(to: str, camp: dict[str, Any], season: int, applied: dict[str
         said = f"   (you wrote: \"{c['quote']}\")" if c.get("quote") else ""
         text_parts.append(f"{c['what']}{said}\n  Before:\n" + "\n".join(f"    {x}" for x in lines(c["before"]))
                           + "\n  Now:\n" + "\n".join(f"    {x}" for x in lines(c["after"])))
+        cell = f"vertical-align:top;padding-right:12px;color:{layout.MUTED}"
         html_parts.append(
             f"<p style='margin-bottom:4px'><strong>{_e(c['what'])}</strong>"
-            + (f" <span style='color:#666'>(you wrote: &ldquo;{_e(c['quote'])}&rdquo;)</span>" if c.get("quote") else "")
-            + "</p><table><tr><td style='vertical-align:top;padding-right:12px;color:#666'>Before</td><td>"
-            + "<br>".join(_e(x) for x in lines(c["before"])) + "</td></tr><tr><td style='vertical-align:top;"
-            "padding-right:12px;color:#666'>Now</td><td><strong>" + "<br>".join(_e(x) for x in lines(c["after"]))
-            + "</strong></td></tr></table>")
+            + (f" <span style='color:{layout.MUTED}'>(you wrote: &ldquo;{_e(c['quote'])}&rdquo;)</span>" if c.get("quote") else "")
+            + "</p>" + layout.box(
+                f"<table role='presentation' cellpadding='0' cellspacing='0'><tr><td style='{cell}'>Before</td><td>"
+                + "<br>".join(_e(x) for x in lines(c["before"])) + f"</td></tr><tr><td style='{cell}'>Now</td><td><strong>"
+                + "<br>".join(_e(x) for x in lines(c["after"])) + "</strong></td></tr></table>"))
     now = ["Sessions:" if applied["sessions_now"] else "Sessions: none listed",
            *[f"  {s}" for s in applied["sessions_now"]],
            f"Price per week: {applied.get('price_now') or 'not listed'}",
@@ -317,7 +355,7 @@ def season_updated(to: str, camp: dict[str, Any], season: int, applied: dict[str
                     f"{question['why']} Here is what last year's weeks moved to the same weekdays in {season} would be:",
                     *[f"  {x}" for x in question["lines"]], *[f"  Note: {n}" for n in question.get("notes") or []],
                     "Reply \"yes\" if these are right, or send the right dates. We haven't put them on your listing yet."]
-    intro = (f"We updated {camp['name']}'s listing from what you sent:" if changed
+    intro = (f"We updated {possessive(camp['name'])} listing from what you sent:" if changed
              else f"Thanks for your reply about {camp['name']}.")
     text = "\n".join([
         "Hi,", "", intro, "", *(["\n\n".join(text_parts), ""] if text_parts else []),
@@ -340,13 +378,14 @@ def season_updated(to: str, camp: dict[str, Any], season: int, applied: dict[str
         + "<p style='margin-bottom:4px'><strong>Your listing now shows</strong></p><ul style='margin-top:0'>"
         + "".join(f"<li>{_e(x.strip())}</li>" for x in now if x.strip()) + "</ul>"
         + "".join(f"<p>{_e(t)}</p>" for t in tail)
-        + f"<p><a href='{_e(camp_url)}'>See the page</a></p>"
-        "<p><strong>Is anything wrong?</strong> Reply to this email and a person will fix it.</p>"
+        + layout.button("See the page", camp_url)
+        + "<p><strong>Is anything wrong?</strong> Reply to this email and a person will fix it.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"
     )
     subject = (f"One question about your {season} dates: {camp['name']}" if question
                else f"Updated for {season}: {camp['name']}")
-    return Email(to=to, subject=subject, html=html, text=text, reply_to=_reply_to())
+    html = layout.wrap(html, preheader=intro, why=WHY_REPLIED.format(camp=camp["name"]))
+    return Email(to=to, subject=subject, html=html, text=text, reply_to=_reply_to(), from_name=layout.BUNKCHECK)
 
 
 def _and(items: list[str]) -> str:
