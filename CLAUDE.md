@@ -76,9 +76,20 @@ older docs keep the working name CampFinder; don't rename them.
 Done: household sharing, real camp data, year-round activities, owner confirmation with the
 listing change log, registration day, registration alerts, camp logic moved into services, Phase 1 removals
 (Pro plan, email gate, lead capture), listing fields (slug, spots), family data export, one
-shared test fake, `leads` and the Pro columns dropped (migration 0013).
+shared test fake, `leads` and the Pro columns dropped (migration 0013). Since then: listing
+updates by email (#88; off unless `OWNER_UPDATES_FROM_MAIL=1`, and a person applies each one),
+inquiries, the registration calendar and hearts (#190 to #194), parent checks step 1 (#135),
+owner email batches through the API (#210), Google sign-in (#201; the button shows once Google
+is on in Supabase), the admin page (#178), and Next.js 15.5 (#206).
 
-1. Next build (ROADMAP Phase 2): listing updates by email ("Week 3 is full"), once Andrew says go.
+The backlog is GitHub issues labelled `ready`; Andrew applies the label. Updated 4 December 2026:
+
+1. Emails: one shared layout, then the wording, then the Supabase sign-in emails (#196 to #199).
+2. ROADMAP Phase 3, request a spot: plan first, on top of the inquiry flow (`docs/inquiries.md`).
+   Sending a child's details to a camp waits on counsel (trust rule 2).
+3. Sign in with Apple (#202, #203) and calendar subscriptions (#204).
+4. The legal workstream (#205) is Andrew's to lead; sessions keep the policy and terms true to
+   the product and note each change in `docs/legal/README.md`.
 
 ## Where code goes
 
