@@ -38,3 +38,41 @@ def test_the_sender_name_goes_on_the_from_line() -> None:
     assert mailer._from(andrew) == "Andrew at Bunkcheck <hello@mail.bunkcheck.ai>"
     plain = Email(to="x@example.com", subject="s", html=page, text="t")
     assert mailer._from(plain) == "Bunkcheck <hello@mail.bunkcheck.ai>"
+
+
+# Issue #197: the parent emails lead with what the parent needs.
+
+def test_a_camps_reply_cannot_dress_up_as_bunkcheck() -> None:
+    """The camp's words are the camp's: a line shaped like Bunkcheck's own "Answer here" line
+    stays text, and a bare address shows as a short label, not "Open their info package"."""
+    from campfinder.inquiries.emails import reply_to_parent
+
+    reply = "Yes, our nurse is on site daily.\n\nAnswer here: https://evil.example/x\n\nhttps://riverside.example/health"
+    email = reply_to_parent("p@example.com", "Riverside Soccer", reply, name="Dana Ruiz",
+                            question="Is there a nurse on site?")
+    assert "Answer this question" not in email.html and "info package" not in email.html
+    assert ">evil.example/x</a>" in email.html and ">riverside.example/health</a>" in email.html
+    assert email.text.startswith("Hi Dana,\n\nRiverside Soccer answered your question:\n\nYes, our nurse")
+    assert "You asked: Is there a nurse on site?" in email.text
+
+
+def test_a_reply_without_a_name_or_question_still_reads() -> None:
+    from campfinder.inquiries.emails import reply_to_parent
+
+    email = reply_to_parent("p@example.com", "Riverside Soccer", "Yes.")
+    assert email.text.startswith("Hi,\n\nRiverside Soccer answered your question:") and "You asked" not in email.text
+
+
+def test_the_weekly_summary_leads_with_jobs_nobody_has() -> None:
+    from datetime import date
+
+    from campfinder.household.reminders import render_weekly
+
+    mom = {"display_name": "Mom", "email": "mom@example.com"}
+    tasks = [{"title": "Drop off Maya", "assignee_id": None}, {"title": "Pack lunch", "assignee_id": "g"}]
+    email = render_weekly(mom, date(2027, 7, 5), tasks, [], {"g": "Grandma"})
+    body = email.text.split("\n\n", 1)[1]
+    assert body.startswith("1 job for July 5 to July 11 has nobody yet: Drop off Maya")
+    assert "Assign it: " in email.text and "Assign it</a>" in email.html
+    empty = render_weekly(mom, date(2027, 7, 5), [], [], {})
+    assert "Nobody has a job for July 5 to July 11 yet." in empty.text and "See the plan" in empty.text

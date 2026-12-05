@@ -636,7 +636,8 @@ async def _add_reply(row: dict[str, Any], text: str, via: str, message_id: str |
     if email:
         camp = get_supabase().table("camps").select("name").eq("id", str(row["camp_id"])).execute().data[0]
         try:
-            await get_mailer().send(emails.reply_to_parent(email, camp["name"], text))
+            await get_mailer().send(emails.reply_to_parent(
+                email, camp["name"], text, name=(row.get("contact") or {}).get("name"), question=row.get("question")))
         except Exception:
             log.warning("inquiry %s: could not email the parent", row["id"], exc_info=True)
     return updated
