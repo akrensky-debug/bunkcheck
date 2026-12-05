@@ -203,17 +203,17 @@ def invite_email(inviter: str, row: dict[str, Any], url: str) -> tuple[str, str,
     help_text = ROLE_HELP.get(row["role"], "")
     subject = f"{inviter} invited you to help with the family plan on Bunkcheck"
     text = (
-        f"Hi {row['display_name']},\n\n{inviter} invited you to join their family on Bunkcheck. "
-        f"You'll see {help_text}.\n\nAccept: {url}\n\nThe link works for {INVITE_DAYS} days. "
-        "Sign in with this email address to accept. If you weren't expecting this, ignore it."
+        f"Hi {row['display_name']},\n\n{inviter} invited you to help with the family plan on Bunkcheck. "
+        f"You'll see {help_text}.\n\nAccept the invite: {url}\n\nSign in with this email address to accept. "
+        f"The link works for {INVITE_DAYS} days. If you weren't expecting this, ignore it.\n\nBunkcheck"
     )
     from campfinder.emails import layout
 
     body = (
-        f"<p>Hi {_esc(row['display_name'])},</p><p>{_esc(inviter)} invited you to join their family on "
+        f"<p>Hi {_esc(row['display_name'])},</p><p>{_esc(inviter)} invited you to help with the family plan on "
         f"Bunkcheck. You'll see {_esc(help_text)}.</p>" + layout.button("Accept the invite", url)
-        + f"<p style=\"color:{layout.MUTED};font-size:14px\">The link works for {INVITE_DAYS} days. Sign in with "
-        "this email address to accept. If you weren't expecting this, ignore it.</p>"
+        + f"<p style=\"color:{layout.MUTED};font-size:14px\">Sign in with this email address to accept. The link "
+        f"works for {INVITE_DAYS} days. If you weren't expecting this, ignore it.</p><p>Bunkcheck</p>"
     )
     html = layout.wrap(body, preheader=f"{inviter} invited you to help with the family plan.",
                        why=f"You get this because {inviter} entered this address on Bunkcheck.")

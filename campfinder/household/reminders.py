@@ -80,11 +80,13 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
         lines.append(f"\nStill open from before: {', '.join(t['title'] for t in overdue[:5])}")
         late = f"<p style='color:#b45309'>Still open from before: {_esc(', '.join(t['title'] for t in overdue[:5]))}</p>"
     link = _app_link()
+    done = "Mark it done" if len(tasks) == 1 else "Mark them done"
+    settings = "You can change or stop these reminders on the same page."
     text = (f"Hi {member['display_name']},\n\nYour family jobs for {label}, {day:%A %B %-d}:\n"
-            + "\n".join(lines) + f"\n\nMark them done: {link}\n\nChange or stop these reminders on that page.")
+            + "\n".join(lines) + f"\n\n{done}: {link}\n\nBunkcheck\n\n{settings}")
     body = (f"<p>Hi {_esc(member['display_name'])},</p><p>Your family jobs for {label}, {day:%A %B %-d}:</p>"
-            f"<ul style='padding-left:20px'>{''.join(items)}</ul>{late}" + layout.button("Mark them done", link)
-            + f"<p style='color:{layout.MUTED};font-size:14px'>Change or stop these reminders on that page.</p>")
+            f"<ul style='padding-left:20px'>{''.join(items)}</ul>{late}" + layout.button(done, link)
+            + f"<p>Bunkcheck</p><p style='color:{layout.MUTED};font-size:14px'>{settings}</p>")
     html = layout.wrap(body, preheader=f"Your family jobs for {label}: {tasks[0]['title']}",
                        why="You get this because you turned on job reminders in your family's plan on Bunkcheck.")
     return Email(to=member["email"], subject=subject, html=html, text=text, from_name=layout.BUNKCHECK)
@@ -97,24 +99,34 @@ def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str
         by_person.setdefault(names.get(str(t.get("assignee_id")), "Unassigned"), []).append(t)
     unassigned = by_person.pop("Unassigned", [])
     week_end = week_start + timedelta(days=6)
+    span = f"{week_start:%B %-d} to {week_end:%B %-d}"
     rows = [f"{name}: {len(ts)} job{'s' if len(ts) != 1 else ''}" for name, ts in sorted(by_person.items())]
-    text = [f"Hi {member['display_name']},", "", f"The week of {week_start:%B %-d} to {week_end:%B %-d}:", *[f"- {r}" for r in rows]]
-    html = [f"<p>Hi {_esc(member['display_name'])},</p><p>The week of {week_start:%B %-d} to {week_end:%B %-d}:</p>",
-            "<ul>" + "".join(f"<li>{_esc(r)}</li>" for r in rows) + "</ul>" if rows else "<p>No jobs assigned yet.</p>"]
+    link = _app_link()
+    text = [f"Hi {member['display_name']},", ""]
+    html = [f"<p>Hi {_esc(member['display_name'])},</p>"]
+    # What needs the parent comes first: jobs nobody has, then anything overdue, then who has what.
     if unassigned:
         titles = ", ".join(t["title"] for t in unassigned[:8])
-        text += ["", f"Nobody has these yet ({len(unassigned)}): {titles}"]
-        html.append(f"<p><strong>Nobody has these yet ({len(unassigned)}):</strong> {_esc(titles)}</p>")
+        lead = f"{len(unassigned)} job{'s' if len(unassigned) != 1 else ''} for {span} {'have' if len(unassigned) != 1 else 'has'} nobody yet"
+        text += [f"{lead}: {titles}", ""]
+        html.append(f"<p><strong>{_esc(lead)}:</strong> {_esc(titles)}</p>")
     if overdue:
         titles = ", ".join(t["title"] for t in overdue[:8])
-        text += ["", f"Overdue ({len(overdue)}): {titles}"]
+        text += [f"Overdue ({len(overdue)}): {titles}", ""]
         html.append(f"<p style='color:#b45309'><strong>Overdue ({len(overdue)}):</strong> {_esc(titles)}</p>")
-    link = _app_link()
-    text += ["", f"See the plan: {link}"]
-    html.append(layout.button("See the plan", link))
+    who = f"Who has what, {span}:"
+    if rows:
+        text += [who, *[f"- {r}" for r in rows]]
+        html.append(f"<p>{_esc(who)}</p><ul>" + "".join(f"<li>{_esc(r)}</li>" for r in rows) + "</ul>")
+    else:
+        text += [f"Nobody has a job for {span} yet."]
+        html.append(f"<p>Nobody has a job for {_esc(span)} yet.</p>")
+    action = ("Assign it" if len(unassigned) == 1 else "Assign them") if unassigned else "See the plan"
+    text += ["", f"{action}: {link}", "", "Bunkcheck"]
+    html.append(layout.button(action, link) + "<p>Bunkcheck</p>")
     subject = f"Your week ahead: {len(tasks)} job{'s' if len(tasks) != 1 else ''}" + (
         f", {len(unassigned)} unassigned" if unassigned else "")
-    email_html = layout.wrap("".join(html), preheader=f"The week of {week_start:%B %-d}: " + (rows[0] if rows else "no jobs assigned yet"),
+    email_html = layout.wrap("".join(html), preheader=(f"{lead}." if unassigned else f"The week of {span}: " + (rows[0] if rows else "nothing assigned yet")),
                              why="You get this because you get the weekly summary of your family's plan on Bunkcheck.")
     return Email(to=member["email"], subject=subject, html=email_html, text="\n".join(text), from_name=layout.BUNKCHECK)
 

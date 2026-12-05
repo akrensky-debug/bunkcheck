@@ -184,7 +184,7 @@ def test_one_email_per_address(client: TestClient, db: FakeSupabase, outbox: lis
     subscribe(client, outbox, url=f"/api/v1/camps/{OTHER_CAMP}/registration/alerts")
     outbox.clear()
     assert run(local(0, 12))["addresses_emailed"] == 1
-    assert outbox[-1].subject == "Camp registration: 2 updates"
+    assert outbox[-1].subject == "2 camp registration updates"
     assert "Riverside Soccer Camp" in outbox[-1].text and "Lakeside Arts" in outbox[-1].text
 
 
