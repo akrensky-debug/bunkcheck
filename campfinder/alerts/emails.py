@@ -59,9 +59,27 @@ def line(item: "Item", today: Any) -> str:
     return f"{what}: registration opens {when}. We'll email you again the day before and when it opens."
 
 
+def _soonest(items: list["Item"]) -> list["Item"]:
+    """Open now first, then by opening time: the order the parent has to act in."""
+    return sorted(items, key=lambda i: (i.kind != "open_now", i.opens_at))
+
+
+def _short(i: "Item", today: Any) -> str:
+    """'Lakeside Arts opens tomorrow', for a subject line: the camp and when, nothing else."""
+    if i.kind == "open_now":
+        return f"{i.camp['name']} is open now"
+    if i.kind == "opens_soon":
+        return f"{i.camp['name']} opens {_day(i.opens_at, today)}"
+    return f"{i.camp['name']} opens {_fmt_when(i.opens_at).split(' at ')[0].split(' ', 1)[1]}"
+
+
 def subject(items: list["Item"], today: Any) -> str:
+    """The news goes in the subject: which camp opens first, and when."""
     if len(items) > 1:
-        return f"{len(items)} camp registration updates"
+        soonest = _soonest(items)
+        if len(items) == 2:
+            return f"{_short(soonest[0], today)}. {_short(soonest[1], today)}."
+        return f"{_short(soonest[0], today)}, plus {len(items) - 1} more"
     i = items[0]
     if i.kind == "open_now":
         return f"Registration is open: {i.camp['name']}"
@@ -72,23 +90,28 @@ def subject(items: list["Item"], today: Any) -> str:
 
 def alert(to: str, items: list["Item"], now: datetime) -> Email:
     today = now.astimezone(local_tz()).date()
+    items = _soonest(items)
     site = _site()
     text_parts, html_parts = [], []
     for i in items:
         register = i.camp.get("registration_url") or i.source_url
         ready = f"{site}/register/{i.camp['id']}"
         stop = f"{site}/alerts/{i.alert['token']}"
+        # Register is the button only once registration is open; before that the camp's form is
+        # closed, so the button is getting forms ready and the camp's page is a quiet link.
+        register_now = bool(register) and i.kind == "open_now"
         text_parts.append("\n".join(filter(None, [
             f"- {line(i, today)}",
-            f"  Register on the camp's site: {register}" if register else None,
+            f"  Register on the camp's site: {register}" if register_now else None,
             f"  Get your forms ready: {ready}",
+            f"  The camp's registration page: {register}" if register and not register_now else None,
             f"  Stop alerts for {i.camp['name']}: {stop}",
         ])))
-        # Register is the button; forms and stop are quieter, so a parent can't tap stop by mistake.
-        action = (layout.button("Register on the camp's site", register) if register
+        action = (layout.button("Register on the camp's site", register) if register_now
                   else layout.button("Get your forms ready", ready))
         quiet = " &nbsp;·&nbsp; ".join(filter(None, [
-            layout.link("Get your forms ready", ready) if register else None,
+            layout.link("Get your forms ready", ready) if register_now else None,
+            layout.link("The camp's registration page", register) if register and not register_now else None,
             layout.link(f"Stop alerts for {i.camp['name']}", stop, quiet=True),
         ]))
         html_parts.append(layout.box(f"<p style='margin:0 0 8px'>{html.escape(line(i, today))}</p>{action}"
