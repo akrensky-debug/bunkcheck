@@ -87,7 +87,11 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
     body = (f"<p>Hi {_esc(member['display_name'])},</p><p>Your family jobs for {label}, {day:%A %B %-d}:</p>"
             f"<ul style='padding-left:20px'>{''.join(items)}</ul>{late}" + layout.button(done, link)
             + f"<p>Bunkcheck</p><p style='color:{layout.MUTED};font-size:14px'>{settings}</p>")
-    html = layout.wrap(body, preheader=f"Your family jobs for {label}: {tasks[0]['title']}",
+    first = tasks[0]
+    detail = ". ".join(x for x in (_when(first), first.get("notes")) if x)
+    preheader = (f"{detail}." if detail and len(tasks) == 1
+                 else f"First up: {' '.join(x for x in (_when(first), first['title']) if x)}")
+    html = layout.wrap(body, preheader=preheader,
                        why="You get this because you turned on job reminders in your family's plan on Bunkcheck.")
     return Email(to=member["email"], subject=subject, html=html, text=text, from_name=layout.BUNKCHECK)
 
@@ -124,8 +128,10 @@ def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str
     action = ("Assign it" if len(unassigned) == 1 else "Assign them") if unassigned else "See the plan"
     text += ["", f"{action}: {link}", "", "Bunkcheck"]
     html.append(layout.button(action, link) + "<p>Bunkcheck</p>")
-    subject = f"Your week ahead: {len(tasks)} job{'s' if len(tasks) != 1 else ''}" + (
-        f", {len(unassigned)} unassigned" if unassigned else "")
+    # The job that needs doing leads the subject; a week where everyone has a job just counts them.
+    subject = (f"{len(unassigned)} job{'s' if len(unassigned) != 1 else ''} next week "
+               f"{'have' if len(unassigned) != 1 else 'has'} nobody yet" if unassigned
+               else f"Your week ahead: {len(tasks)} job{'s' if len(tasks) != 1 else ''}")
     email_html = layout.wrap("".join(html), preheader=(f"{lead}." if unassigned else f"The week of {span}: " + (rows[0] if rows else "nothing assigned yet")),
                              why="You get this because you get the weekly summary of your family's plan on Bunkcheck.")
     return Email(to=member["email"], subject=subject, html=email_html, text="\n".join(text), from_name=layout.BUNKCHECK)

@@ -215,7 +215,7 @@ def invite_email(inviter: str, row: dict[str, Any], url: str) -> tuple[str, str,
         + f"<p style=\"color:{layout.MUTED};font-size:14px\">Sign in with this email address to accept. The link "
         f"works for {INVITE_DAYS} days. If you weren't expecting this, ignore it.</p><p>Bunkcheck</p>"
     )
-    html = layout.wrap(body, preheader=f"{inviter} invited you to help with the family plan.",
+    html = layout.wrap(body, preheader=f"You'll see {help_text}.",
                        why=f"You get this because {inviter} entered this address on Bunkcheck.")
     return subject, html, text
 

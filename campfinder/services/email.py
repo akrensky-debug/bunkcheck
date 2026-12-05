@@ -27,7 +27,7 @@ async def send_claim_verification_email(to_email: str, camp_id: str, camp_name: 
             f"Bunkcheck. Confirm it's you:</p>" + layout.button("Confirm my claim", page)
             + f"<p style='color:{layout.MUTED};font-size:14px'>If you didn't ask for this, ignore this email; "
             "nothing changes.</p><p>Bunkcheck</p>")
-    email_html = layout.wrap(body, preheader=f"Confirm your claim for {camp_name}.",
+    email_html = layout.wrap(body, preheader=f"You asked to claim the listing for {camp_name}. One button finishes it.",
                              why=f"You get this because someone asked to claim {camp_name} on Bunkcheck with this address.")
-    return await get_mailer().send(Email(to=to_email, subject=f"Verify your claim for {camp_name}", html=email_html,
+    return await get_mailer().send(Email(to=to_email, subject=f"Confirm your claim for {camp_name}", html=email_html,
                                          text=text, from_name=layout.BUNKCHECK))

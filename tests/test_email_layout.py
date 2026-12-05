@@ -71,8 +71,17 @@ def test_the_weekly_summary_leads_with_jobs_nobody_has() -> None:
     mom = {"display_name": "Mom", "email": "mom@example.com"}
     tasks = [{"title": "Drop off Maya", "assignee_id": None}, {"title": "Pack lunch", "assignee_id": "g"}]
     email = render_weekly(mom, date(2027, 7, 5), tasks, [], {"g": "Grandma"})
+    assert email.subject == "1 job next week has nobody yet"
     body = email.text.split("\n\n", 1)[1]
     assert body.startswith("1 job for July 5 to July 11 has nobody yet: Drop off Maya")
     assert "Assign it: " in email.text and "Assign it</a>" in email.html
     empty = render_weekly(mom, date(2027, 7, 5), [], [], {})
     assert "Nobody has a job for July 5 to July 11 yet." in empty.text and "See the plan" in empty.text
+    assert empty.subject == "Your week ahead: 0 jobs"
+
+
+def test_the_preview_line_starts_the_camps_answer() -> None:
+    from campfinder.inquiries.emails import reply_to_parent
+
+    email = reply_to_parent("p@example.com", "Riverside Soccer", "Yes, our nurse is on site daily. She also\nholds the meds.")
+    assert '<div style="display:none;max-height:0;overflow:hidden;opacity:0">Yes, our nurse is on site daily.</div>' in email.html

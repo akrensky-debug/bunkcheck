@@ -165,7 +165,7 @@ def listing_confirmed(to: str, camp_name: str) -> Email:
     body = (f"<p>Thank you. <strong>{_e(possessive(camp_name))}</strong> page now shows \"confirmed by the camp\" "
             f"with today's date.</p><p>If anything changes (a week fills up, a new session, a new price), reply to "
             f"any email from us and a person will update it.</p><p>Thanks,<br>{_signature_html()}</p>")
-    html = layout.wrap(body, preheader=f"{possessive(camp_name)} page now shows confirmed by the camp.",
+    html = layout.wrap(body, preheader="Parents now see \"confirmed by the camp\" on your page.",
                        why=WHY_REPLIED.format(camp=camp_name))
     return Email(to=to, subject=f"Confirmed: {camp_name}", html=html, text=text, reply_to=_reply_to(),
                  from_name=layout.BUNKCHECK)
@@ -384,7 +384,10 @@ def season_updated(to: str, camp: dict[str, Any], season: int, applied: dict[str
     )
     subject = (f"One question about your {season} dates: {camp['name']}" if question
                else f"Updated for {season}: {camp['name']}")
-    html = layout.wrap(html, preheader=intro, why=WHY_REPLIED.format(camp=camp["name"]))
+    preheader = (f"One question about your {season} dates. Reply yes, or send the right ones." if question
+                 else f"Your {season} listing is live on Bunkcheck. Reply if anything is wrong." if changed
+                 else intro)
+    html = layout.wrap(html, preheader=preheader, why=WHY_REPLIED.format(camp=camp["name"]))
     return Email(to=to, subject=subject, html=html, text=text, reply_to=_reply_to(), from_name=layout.BUNKCHECK)
 
 

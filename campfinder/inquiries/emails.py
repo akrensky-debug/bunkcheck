@@ -117,6 +117,14 @@ def _camp_words(text: str) -> str:
 _URL_IN_TEXT = re.compile(r"https?://[^\s<>\"']+[^\s<>\"'.,;:!?)]")
 
 
+def _first_sentence(text: str, limit: int = 110) -> str:
+    """The start of the camp's answer, for the inbox preview line."""
+    flat = " ".join(text.split())
+    m = re.match(r"(.+?[.!?])(\s|$)", flat)
+    first = m.group(1) if m else flat
+    return first if len(first) <= limit else first[:limit].rsplit(" ", 1)[0] + "…"
+
+
 def reply_to_parent(to: str, camp_name: str, reply: str, *, name: str | None = None,
                     question: str | None = None) -> Email:
     """Only sent when she chose to give the camp an email address, so the camp can also write to her.
@@ -130,7 +138,7 @@ def reply_to_parent(to: str, camp_name: str, reply: str, *, name: str | None = N
             + layout.box(_camp_words(reply))
             + (f"<p style='color:{layout.MUTED};font-size:14px'>You asked: {html.escape(question.strip())}</p>" if asked else "")
             + f"<p>{html.escape(direct)}</p><p>Bunkcheck</p>")
-    email_html = layout.wrap(body, preheader=f"{camp_name} answered your question.",
+    email_html = layout.wrap(body, preheader=_first_sentence(reply) or f"{camp_name} answered your question.",
                              why=f"You get this because you asked {camp_name} a question through Bunkcheck.")
     return Email(to=to, subject=f"{camp_name} answered your question", html=email_html, text=text,
                  from_name=layout.BUNKCHECK)
