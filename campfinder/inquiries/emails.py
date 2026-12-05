@@ -99,12 +99,38 @@ def to_camp(to: str, subject: str, text: str, reply_token: str) -> Email:
                  from_name=layout.BUNKCHECK)
 
 
-def reply_to_parent(to: str, camp_name: str, reply: str) -> Email:
-    """Only sent when she chose to give the camp an email address, so the camp can also write to her."""
-    text = (f"Hi,\n\n{camp_name} answered the question you sent through Bunkcheck:\n\n{reply.strip()}\n\n"
-            f"You shared your email address with {camp_name}, so they can also write to you directly.\n\n"
-            "Thanks,\nBunkcheck")
-    body = _html(text, preheader=f"{camp_name} answered the question you sent through Bunkcheck.",
-                 why=f"You get this because you asked {camp_name} a question through Bunkcheck.")
-    return Email(to=to, subject=f"{camp_name} answered your question", html=body, text=text,
+def _camp_words(text: str) -> str:
+    """The camp's own reply as HTML: escaped, with any web address behind a label (its short form).
+    It never goes through _paragraph, which turns Bunkcheck's own lines into buttons."""
+    out = []
+    for para in (p for p in text.strip().split("\n\n") if p.strip()):
+        pieces, last = [], 0
+        for m in _URL_IN_TEXT.finditer(para):
+            pieces.append(html.escape(para[last:m.start()]))
+            pieces.append(layout.link(layout.short_url(m.group(0)), m.group(0)))
+            last = m.end()
+        pieces.append(html.escape(para[last:]))
+        out.append("<p style='margin:0 0 10px'>" + "".join(pieces).replace("\n", "<br>") + "</p>")
+    return "".join(out)
+
+
+_URL_IN_TEXT = re.compile(r"https?://[^\s<>\"']+[^\s<>\"'.,;:!?)]")
+
+
+def reply_to_parent(to: str, camp_name: str, reply: str, *, name: str | None = None,
+                    question: str | None = None) -> Email:
+    """Only sent when she chose to give the camp an email address, so the camp can also write to her.
+    The answer leads; her own question follows, so she knows which one it answers."""
+    first = (name or "").split()[0] if (name or "").strip() else ""
+    hi = f"Hi {first}," if first else "Hi,"
+    asked = f"\n\nYou asked: {question.strip()}" if question and question.strip() else ""
+    direct = f"You shared your email address with {camp_name}, so they can also write to you directly."
+    text = (f"{hi}\n\n{camp_name} answered your question:\n\n{reply.strip()}{asked}\n\n{direct}\n\nBunkcheck")
+    body = (f"<p>{html.escape(hi)}</p><p>{html.escape(camp_name)} answered your question:</p>"
+            + layout.box(_camp_words(reply))
+            + (f"<p style='color:{layout.MUTED};font-size:14px'>You asked: {html.escape(question.strip())}</p>" if asked else "")
+            + f"<p>{html.escape(direct)}</p><p>Bunkcheck</p>")
+    email_html = layout.wrap(body, preheader=f"{camp_name} answered your question.",
+                             why=f"You get this because you asked {camp_name} a question through Bunkcheck.")
+    return Email(to=to, subject=f"{camp_name} answered your question", html=email_html, text=text,
                  from_name=layout.BUNKCHECK)
