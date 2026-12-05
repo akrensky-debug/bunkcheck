@@ -139,14 +139,14 @@ def render(items: list[Due]) -> Email:
     text_lines, html_items = [], []
     for it in items:
         link = f"{base}/register/{it.camp['id']}?registration={it.registration['id']}"
-        action = "Get ready" if it.kind == "opens" else "Open checklist"
+        action = "Get ready for registration day" if it.kind == "opens" else "Open your checklist"
         text_lines.append(f"- {it.line}\n  {action}: {link}")
         act = layout.button(action, link) if len(items) == 1 else layout.link(action, link)
         html_items.append(layout.box(f"{html.escape(it.line)}<br>{act}"))
     manage = f"{base}/registrations"
-    text = ("Hi,\n\nHere's what's coming up:\n\n" + "\n".join(text_lines)
-            + f"\n\nChange or stop these reminders: {manage}\n")
-    body = (f"<p>Hi,</p><p>Here's what's coming up:</p>{''.join(html_items)}"
+    text = ("Hi,\n\n" + "\n".join(text_lines)
+            + f"\n\nBunkcheck\n\nChange or stop these reminders: {manage}\n")
+    body = (f"<p>Hi,</p>{''.join(html_items)}<p>Bunkcheck</p>"
             f"<p style='font-size:14px'>{layout.link('Change or stop these reminders', manage, quiet=True)}</p>")
     email_html = layout.wrap(body, preheader=first.line,
                              why="You get this because you turned on registration reminders on Bunkcheck.")
