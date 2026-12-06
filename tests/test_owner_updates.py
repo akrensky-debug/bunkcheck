@@ -71,8 +71,8 @@ async def test_week_3_is_full_is_proposed_then_applied(listed, outbox):
     # Back to the owner: the change in full, every session as it stands, and how to reach a person.
     email = outbox[-1]
     assert email.to == OWNER and email.subject == "Updated: Riverside Soccer"
-    assert 'Week 3: open -> full   (you wrote: "Week 3 is full")' in email.text
-    assert "Week 1 · 2027-07-05 to 2027-07-09 · $300: open, 6 spots left" in email.text
+    assert 'Week 3: was open, now full   (you wrote: "Week 3 is full")' in email.text
+    assert "Week 1: Mon Jul 5 to Fri Jul 9, 2027, $300 (open, 6 spots left)" in email.text
     assert "Reply to this email and a person will fix it" in email.text and "Morgan" not in email.text
 
     with pytest.raises(updates.ConfirmationError, match="applied"):
