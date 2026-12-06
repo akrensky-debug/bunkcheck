@@ -85,3 +85,31 @@ def test_the_preview_line_starts_the_camps_answer() -> None:
 
     email = reply_to_parent("p@example.com", "Riverside Soccer", "Yes, our nurse is on site daily. She also\nholds the meds.")
     assert '<div style="display:none;max-height:0;overflow:hidden;opacity:0">Yes, our nurse is on site daily.</div>' in email.html
+
+
+# Issue #198: the camp emails.
+
+def test_a_camp_sees_the_parents_question_first() -> None:
+    from campfinder.inquiries.emails import camp_message
+
+    camp = {"name": "Riverside Soccer"}
+    q = "Do you take kids with a peanut allergy, and is there a nurse on site every day of the week?"
+    subject, text = camp_message(camp, None, q, kit=None, contact=None, reply_link="https://x.example/a",
+                                 can_reply_by_email=False)
+    assert subject == "A parent asks: Do you take kids with a peanut allergy, and is there a nurse on site…"
+    assert text.startswith(f"A parent using Bunkcheck asks Riverside Soccer:\n\n{q}\n")
+    short, _ = camp_message(camp, None, "Is lunch included?", kit=None, contact=None,
+                            reply_link="https://x.example/a", can_reply_by_email=False)
+    assert short == "A parent asks: Is lunch included?"
+
+
+def test_the_listing_letter_points_at_the_dates_above_it() -> None:
+    """The note about last season's dates comes after the session list, so it says 'above'."""
+    from campfinder.owners import emails
+
+    camp = {"id": "c1", "name": "Riverside Soccer Camp", "season_year": 2020}
+    snapshot = {"camp": {"name": "Riverside Soccer Camp"},
+                "sessions": [{"name": "Week 1", "start_date": "2020-07-06", "end_date": "2020-07-10", "price": 325.0}]}
+    text = emails.listing_confirmation("o@example.com", "Dana", camp, snapshot, "t").text
+    assert "Week 1: Mon Jul 6 to Fri Jul 10, 2020, $325" in text
+    assert text.index("Week 1: Mon Jul 6") < text.index("The dates above are from your 2020 season")
