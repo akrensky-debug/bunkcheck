@@ -184,8 +184,11 @@ def test_one_email_per_address(client: TestClient, db: FakeSupabase, outbox: lis
     subscribe(client, outbox, url=f"/api/v1/camps/{OTHER_CAMP}/registration/alerts")
     outbox.clear()
     assert run(local(0, 12))["addresses_emailed"] == 1
-    assert outbox[-1].subject == "Camp registration: 2 updates"
-    assert "Riverside Soccer Camp" in outbox[-1].text and "Lakeside Arts" in outbox[-1].text
+    later = local(10, 9)
+    # The news leads the subject: the camp that opens first, then the other one's day.
+    assert outbox[-1].subject == f"Lakeside Arts opens tomorrow. Riverside Soccer Camp opens {later:%b} {later.day}."
+    text = outbox[-1].text
+    assert text.index("Lakeside Arts") < text.index("Riverside Soccer Camp")  # the body follows the subject
 
 
 def test_stop(client: TestClient, db: FakeSupabase, outbox: list) -> None:
@@ -239,3 +242,20 @@ def test_not_on_mcp() -> None:
 @pytest.mark.parametrize("hour,kind", [(3, None), (8, "opens_soon")])
 def test_pick_kind_waits_for_morning(hour: int, kind: str | None) -> None:
     assert service.pick_kind(local(1, 9), None, local(0, hour)) == kind
+
+
+def test_the_register_button_waits_until_registration_opens(client: TestClient, db: FakeSupabase, outbox: list) -> None:
+    """Before it opens, the camp's form is closed, so the button is getting forms ready and the
+    camp's page is a quiet link. Once it is open, the button is Register."""
+    open_window(db, local(10, 9))
+    subscribe(client, outbox)  # Riverside Soccer Camp has a registration link (tests/booking/conftest.py)
+    outbox.clear()
+    run(local(0, 12))
+    before = outbox[-1]
+    assert "Get your forms ready</a></td>" in before.html and "Register on the camp&#x27;s site" not in before.html
+    assert ">The camp&#x27;s registration page</a>" in before.html
+    assert "Register on the camp's site:" not in before.text
+
+    outbox.clear()
+    run(local(10, 9, 30))  # registration is open now
+    assert "Register on the camp&#x27;s site</a></td>" in outbox[-1].html

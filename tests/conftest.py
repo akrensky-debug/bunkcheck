@@ -230,6 +230,8 @@ def email_problems(email: mailer.Email) -> list[str]:
     pre = _re.search(r'<div style="display:none[^"]*">(.*?)</div>', email.html, _re.S)
     if not pre or not pre.group(1).strip():
         problems.append("no preview line")
+    elif _html.unescape(pre.group(1)).strip().rstrip(".:") == email.subject.strip().rstrip(".:"):
+        problems.append("the preview line repeats the subject; give the inbox a second fact")
     if not email.text.strip():
         problems.append("no plain-text part")
     for part, value in (("subject", email.subject), ("html", email.html), ("text", email.text)):

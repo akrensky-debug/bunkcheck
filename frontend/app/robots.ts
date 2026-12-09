@@ -5,7 +5,7 @@ import { NOINDEX_HOSTS } from '@/lib/site-mode'
 
 // Pages whose address holds a private token, plus the UI kit. Nothing links to them, so this is
 // a second line behind the noindex headers in next.config.js.
-const PRIVATE = ['/alerts/', '/inquiries/', '/join/', '/share/', '/owners/', '/ui', '/admin']
+const PRIVATE = ['/alerts/', '/checks/', '/inquiries/', '/join/', '/share/', '/owners/', '/ui', '/admin']
 
 // Read per request: one build serves www (open to search) and the app's own Vercel addresses
 // (closed, see lib/site-mode.ts).

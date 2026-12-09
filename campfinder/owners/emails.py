@@ -74,12 +74,10 @@ def _rows(snapshot: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 def _session_line(s: dict[str, Any]) -> str:
-    when = f"{s['start_date']} to {s['end_date']}"
-    price = s.get("price")
-    if isinstance(price, float) and price.is_integer():
-        price = int(price)
-    bits = [b for b in (s.get("name"), when, f"${price}" if price is not None else None) if b]
-    return " · ".join(bits)
+    """'Week 1: Mon Jul 5 to Fri Jul 9, 2027, $300', the same way the season emails write it."""
+    from campfinder.owners.season import session_line  # season imports this module
+
+    return session_line(s)
 
 
 def _value_html(label: str, value: str) -> str:
@@ -118,7 +116,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
     old = camp.get("season_year") and int(camp["season_year"]) < season
     asked = (f" {waiting} {'family has' if waiting == 1 else 'families have'} asked us to tell them."
              if waiting else "")
-    old_note = (f"The dates below are from your {camp['season_year']} season, which is what your website "
+    old_note = (f"The dates above are from your {camp['season_year']} season, which is what your website "
                 f"shows now. Send {season} dates whenever you have them.") if old else ""
 
     text = "\n".join([
@@ -165,7 +163,7 @@ def listing_confirmed(to: str, camp_name: str) -> Email:
     body = (f"<p>Thank you. <strong>{_e(possessive(camp_name))}</strong> page now shows \"confirmed by the camp\" "
             f"with today's date.</p><p>If anything changes (a week fills up, a new session, a new price), reply to "
             f"any email from us and a person will update it.</p><p>Thanks,<br>{_signature_html()}</p>")
-    html = layout.wrap(body, preheader=f"{possessive(camp_name)} page now shows confirmed by the camp.",
+    html = layout.wrap(body, preheader="Parents now see \"confirmed by the camp\" on your page.",
                        why=WHY_REPLIED.format(camp=camp_name))
     return Email(to=to, subject=f"Confirmed: {camp_name}", html=html, text=text, reply_to=_reply_to(),
                  from_name=layout.BUNKCHECK)
@@ -202,9 +200,9 @@ def listing_updated(to: str, camp: dict[str, Any], changes: list[dict[str, Any]]
     text = "\n".join([
         "Hi,", "",
         f"We updated {possessive(camp['name'])} listing from your email:", "",
-        *[f"  {name}: {before} -> {after}   (you wrote: \"{quote}\")" for name, before, after, quote in changed], "",
+        *[f"  {name}: was {before}, now {after}   (you wrote: \"{quote}\")" for name, before, after, quote in changed], "",
         "Every session now shows:",
-        *[f"  {line}: {state}" for line, state in now], "",
+        *[f"  {line} ({state})" for line, state in now], "",
         f"See the page: {camp_url}", "",
         "Is anything wrong? Reply to this email and a person will fix it.", "",
         f"Thanks,\n{_signature()}",
@@ -212,11 +210,11 @@ def listing_updated(to: str, camp: dict[str, Any], changes: list[dict[str, Any]]
     body = (
         f"<p>Hi,</p><p>We updated <strong>{_e(possessive(camp['name']))}</strong> listing from your email:</p>"
         + layout.box("<ul style='margin:0;padding-left:18px'>" + "".join(
-            f"<li><strong>{_e(n)}</strong>: {_e(b)} &rarr; <strong>{_e(a)}</strong> "
+            f"<li><strong>{_e(n)}</strong>: was {_e(b)}, now <strong>{_e(a)}</strong> "
             f"<span style='color:{layout.MUTED}'>(you wrote: &ldquo;{_e(q)}&rdquo;)</span></li>" for n, b, a, q in changed)
             + "</ul>")
         + "<p style='margin-bottom:4px'><strong>Every session now shows</strong></p><ul style='margin-top:0'>"
-        + "".join(f"<li>{_e(line)}: {_e(state)}</li>" for line, state in now)
+        + "".join(f"<li>{_e(line)} ({_e(state)})</li>" for line, state in now)
         + "</ul>" + layout.button("See the page", camp_url)
         + f"<p><strong>Is anything wrong?</strong> Reply to this email and a person will fix it.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"
@@ -384,7 +382,10 @@ def season_updated(to: str, camp: dict[str, Any], season: int, applied: dict[str
     )
     subject = (f"One question about your {season} dates: {camp['name']}" if question
                else f"Updated for {season}: {camp['name']}")
-    html = layout.wrap(html, preheader=intro, why=WHY_REPLIED.format(camp=camp["name"]))
+    preheader = (f"One question about your {season} dates. Reply yes, or send the right ones." if question
+                 else f"Your {season} listing is live on Bunkcheck. Reply if anything is wrong." if changed
+                 else intro)
+    html = layout.wrap(html, preheader=preheader, why=WHY_REPLIED.format(camp=camp["name"]))
     return Email(to=to, subject=subject, html=html, text=text, reply_to=_reply_to(), from_name=layout.BUNKCHECK)
 
 

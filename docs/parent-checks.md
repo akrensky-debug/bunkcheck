@@ -1,8 +1,8 @@
 # Parent checks
 
-*Spec, 20 November 2026. Andrew said yes to the six decisions at the end that day. Step 1 of 4 is
-built: the tables, the routes and the command line. There is no page for parents yet, so nothing
-reaches a parent until step 2.*
+*Spec, 20 November 2026. Andrew said yes to the six decisions at the end that day. Steps 1 and 2 of 4
+are built: the tables, the routes and the command line (step 1), then the line on the camp page and
+the confirm page (step 2, 4 December 2026).*
 
 "Still right?" on the camp page. A parent who knows a camp tells us a fact is still right, or
 that it's wrong and what it is now. This is the first piece of the collective intelligence loop
@@ -202,8 +202,9 @@ Not stored: a name, a child, a family id, an IP address.
 - The POST answers `202 {"status": "received"}` whether the address is new, known or confirmed,
   as the alert sign-up does, so it can't be used to learn whose address we hold. An answer we
   can't take (an unknown fact, a "still right" with no address) is a 422 and stores nothing.
-- "Unknown" availability and a fact the listing doesn't hold are nothing to vouch for: a
-  "still right" on them is refused, and a report is welcome.
+- "Unknown" availability, a fact the listing doesn't hold, and a registration date no person has
+  checked are nothing to vouch for: a "still right" on them is refused, and a report is welcome.
+  On the page those rows carry one button, "I know this".
 - Past a camp's daily cap, reports are still stored but nothing more is emailed to the person
   that day.
 - The parent's text is data. In this version only a person reads it. It's never shown on a
@@ -245,7 +246,7 @@ Four PRs, each small enough to review in one sitting, each with a preview link.
 | | What | Done when |
 |---|---|---|
 | 1, built | Migration, service, routes, command line, tests. No page | A report sent with `curl` reaches the inbox, and each of the four outcomes is logged. A `right` counts only after confirm. Opening the confirm link changes nothing. A `right` for an old value doesn't count. Every limit holds. The export includes the account's own checks |
-| 2 | The camp page line and the confirm page | In a browser, on the Vercel preview: send a report, confirm a "still right", stop. Phone width too |
+| 2, built | The camp page line and the confirm page | In a browser, on the Vercel preview: send a report, confirm a "still right", stop. Phone width too |
 | 3 | The count on the page, "checking with the camp", and the email back to the parent | Two confirmed addresses show the count and one doesn't. The count goes when the value changes. Each of the three emails reads right in preview mode |
 | 4 | Ask when a parent knows: a "Did it open as listed?" line in the "open now" alert email, and the same question on a tracked registration | One tap from the email is a `right` from an address that's already confirmed |
 
@@ -267,7 +268,7 @@ reports once there are too many for a person.
 showing "a parent reported this may have changed" before a person looks. Under that, the person
 stays in front. The 70% is a starting line for Andrew to move, not a measured one.
 
-**Before PR 2**, five Providence parents try the preview on a camp they used last summer. What to
+**Before PR 2 merges**, five Providence parents try its preview on a camp they used last summer. What to
 watch: whether they find the line unprompted, whether they give an address, and what they try
 to say that isn't a fact.
 

@@ -29,17 +29,17 @@ def _what(camp: dict[str, Any], session: dict[str, Any] | None) -> str:
 def confirm(to: str, camp: dict[str, Any], session: dict[str, Any] | None, token: str) -> Email:
     link = f"{_site()}/alerts/{token}"
     what = _what(camp, session)
-    text = (f"Hi,\n\nSomeone (we hope you) asked Bunkcheck to email this address when registration opens "
-            f"for {what}.\n\nTo start, confirm here: {link}\n\n"
-            "If it wasn't you, ignore this email and we won't write again.\n\nThanks,\nBunkcheck")
-    body = (f"<p>Hi,</p><p>Someone (we hope you) asked Bunkcheck to email this address when registration "
-            f"opens for <strong>{html.escape(what)}</strong>.</p>"
-            + layout.button("Confirm and start the alerts", link)
-            + f"<p style='color:{layout.MUTED}'>If it wasn't you, ignore this email and we won't write again.</p>"
-            "<p>Thanks,<br>Bunkcheck</p>")
-    html_ = layout.wrap(body, preheader=f"Confirm to get registration alerts for {what}.",
+    text = (f"Hi,\n\nConfirm this address and we'll email you when registration opens for {what}.\n\n"
+            f"Confirm: {link}\n\n"
+            "If you didn't ask for this, ignore this email. We won't write again.\n\nBunkcheck")
+    body = (f"<p>Hi,</p><p>Confirm this address and we'll email you when registration opens for "
+            f"<strong>{html.escape(what)}</strong>.</p>"
+            + layout.button("Confirm my alerts", link)
+            + f"<p style='color:{layout.MUTED};font-size:14px'>If you didn't ask for this, ignore this email. "
+            "We won't write again.</p><p>Bunkcheck</p>")
+    html_ = layout.wrap(body, preheader=f"Confirm and we'll email you when registration opens for {what}.",
                         why="You get this because someone asked for registration alerts on Bunkcheck with this address.")
-    return Email(to=to, subject=f"Confirm: registration alerts for {camp['name']}", html=html_, text=text,
+    return Email(to=to, subject=f"Confirm your registration alerts for {camp['name']}", html=html_, text=text,
                  from_name=layout.BUNKCHECK)
 
 
@@ -59,9 +59,27 @@ def line(item: "Item", today: Any) -> str:
     return f"{what}: registration opens {when}. We'll email you again the day before and when it opens."
 
 
+def _soonest(items: list["Item"]) -> list["Item"]:
+    """Open now first, then by opening time: the order the parent has to act in."""
+    return sorted(items, key=lambda i: (i.kind != "open_now", i.opens_at))
+
+
+def _short(i: "Item", today: Any) -> str:
+    """'Lakeside Arts opens tomorrow', for a subject line: the camp and when, nothing else."""
+    if i.kind == "open_now":
+        return f"{i.camp['name']} is open now"
+    if i.kind == "opens_soon":
+        return f"{i.camp['name']} opens {_day(i.opens_at, today)}"
+    return f"{i.camp['name']} opens {_fmt_when(i.opens_at).split(' at ')[0].split(' ', 1)[1]}"
+
+
 def subject(items: list["Item"], today: Any) -> str:
+    """The news goes in the subject: which camp opens first, and when."""
     if len(items) > 1:
-        return f"Camp registration: {len(items)} updates"
+        soonest = _soonest(items)
+        if len(items) == 2:
+            return f"{_short(soonest[0], today)}. {_short(soonest[1], today)}."
+        return f"{_short(soonest[0], today)}, plus {len(items) - 1} more"
     i = items[0]
     if i.kind == "open_now":
         return f"Registration is open: {i.camp['name']}"
@@ -72,34 +90,38 @@ def subject(items: list["Item"], today: Any) -> str:
 
 def alert(to: str, items: list["Item"], now: datetime) -> Email:
     today = now.astimezone(local_tz()).date()
+    items = _soonest(items)
     site = _site()
     text_parts, html_parts = [], []
     for i in items:
         register = i.camp.get("registration_url") or i.source_url
         ready = f"{site}/register/{i.camp['id']}"
         stop = f"{site}/alerts/{i.alert['token']}"
+        # Register is the button only once registration is open; before that the camp's form is
+        # closed, so the button is getting forms ready and the camp's page is a quiet link.
+        register_now = bool(register) and i.kind == "open_now"
         text_parts.append("\n".join(filter(None, [
             f"- {line(i, today)}",
-            f"  Register on the camp's site: {register}" if register else None,
+            f"  Register on the camp's site: {register}" if register_now else None,
             f"  Get your forms ready: {ready}",
+            f"  The camp's registration page: {register}" if register and not register_now else None,
             f"  Stop alerts for {i.camp['name']}: {stop}",
         ])))
-        # Register is the button; forms and stop are quieter, so a parent can't tap stop by mistake.
-        action = (layout.button("Register on the camp's site", register) if register
+        action = (layout.button("Register on the camp's site", register) if register_now
                   else layout.button("Get your forms ready", ready))
         quiet = " &nbsp;·&nbsp; ".join(filter(None, [
-            layout.link("Get your forms ready", ready) if register else None,
+            layout.link("Get your forms ready", ready) if register_now else None,
+            layout.link("The camp's registration page", register) if register and not register_now else None,
             layout.link(f"Stop alerts for {i.camp['name']}", stop, quiet=True),
         ]))
         html_parts.append(layout.box(f"<p style='margin:0 0 8px'>{html.escape(line(i, today))}</p>{action}"
                                      f"<p style='margin:0;font-size:14px'>{quiet}</p>"))
-    text = ("Hi,\n\nYou asked us to tell you when camp registration opens.\n\n" + "\n\n".join(text_parts)
-            + "\n\nDates are checked by our team against the camp's own site. If anything looks off, the camp's "
-              "page is the final word.\n\nThanks,\nBunkcheck\n")
-    body = ("<p>Hi,</p><p>You asked us to tell you when camp registration opens.</p>"
-            + "".join(html_parts)
-            + f"<p style='color:{layout.MUTED};font-size:14px'>Dates are checked by our team against the camp's own "
-            "site. If anything looks off, the camp's page is the final word.</p><p>Thanks,<br>Bunkcheck</p>")
+    # The dates lead: the parent opened this to learn when to be ready.
+    checked = "We check these dates against each camp's own site. If they ever differ, the camp's site is right."
+    text = ("Hi,\n\n" + "\n\n".join(text_parts) + f"\n\n{checked}\n\nBunkcheck\n\n"
+            "You get this because you asked for registration alerts on Bunkcheck.\n")
+    body = ("<p>Hi,</p>" + "".join(html_parts)
+            + f"<p style='color:{layout.MUTED};font-size:14px'>{checked}</p><p>Bunkcheck</p>")
     html_ = layout.wrap(body, preheader=line(items[0], today),
                         why="You get this because you asked for registration alerts on Bunkcheck. Each camp above has its own stop link.")
     return Email(to=to, subject=subject(items, today), html=html_, text=text, from_name=layout.BUNKCHECK)

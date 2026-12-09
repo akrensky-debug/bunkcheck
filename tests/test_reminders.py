@@ -50,7 +50,7 @@ async def test_weekly_summary_for_owner(plan, outbox):
     sent = await run_reminders(date(2027, 7, 4), weekly=True)  # a Sunday
     weekly = next(o for o in sent if o.kind == "weekly")
     assert weekly.email.to == "mom@example.com"
-    assert "Grandma: 1 job" in weekly.email.text and "Nobody has these yet (2)" in weekly.email.text
+    assert "Grandma: 1 job" in weekly.email.text and "2 jobs for July 5 to July 11 have nobody yet" in weekly.email.text
     assert all(o.email.to != "grandma@example.com" for o in sent if o.kind == "weekly")
 
 
