@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -104,6 +105,22 @@ async def test_unknown_senders_go_to_a_person(listed, outbox, sender, contact, w
     assert row["status"] == "needs_person" and why in row["reason"]
     assert read.seen == {}   # never read, never applied
     assert session(listed, WEEK_3)["availability"] == "open" and outbox == []
+
+
+REFERENCE = Path(__file__).parent / "fixtures" / "camp_emails"
+
+
+@pytest.mark.parametrize("sender", ["staff@edgewoodsailing.org", "a.parent@example.com"])
+async def test_a_camps_announcement_to_its_list_goes_to_a_person(listed, outbox, sender):
+    """A real camp email (tests/fixtures/camp_emails): registration day, the season, ages per
+    class. From the camp's list address, or forwarded by a parent, nobody has confirmed a
+    listing, so nothing is read or changed and a person sees it."""
+    body = (REFERENCE / "edgewood-registration-opens.txt").read_text()
+    read = reader_saying(FULL_3)
+    row = await updates.receive(sender, body, subject="Registration Opens February 1!", reader=read)
+    assert row["status"] == "needs_person" and "isn't a contact" in row["reason"]
+    assert read.seen == {} and outbox == []
+    assert row["body"] == body   # kept whole for the person who reads it
 
 
 @pytest.mark.parametrize("read, why", [
