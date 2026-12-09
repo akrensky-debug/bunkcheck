@@ -36,15 +36,21 @@ def _session_line(session: dict[str, Any] | None) -> str | None:
     return f"{name}, {session['start_date']} to {session['end_date']}"
 
 
+def _subject_question(question: str, limit: int = 70) -> str:
+    """The parent's question, whole if it fits a subject line, else cut at a word."""
+    q = " ".join(question.split())
+    return q if len(q) <= limit else q[:limit].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
 def camp_message(camp: dict[str, Any], session: dict[str, Any] | None, question: str, *,
                  kit: dict[str, Any] | None, contact: dict[str, Any] | None,
                  reply_link: str, can_reply_by_email: bool) -> tuple[str, str]:
     """(subject, plain text) of what the camp receives."""
-    lines = [f"A parent has a question for {camp['name']}, sent through Bunkcheck.", ""]
+    # The question leads: it's what decides whether a camp answers (issue #198).
+    lines = [f"A parent using Bunkcheck asks {camp['name']}:", "", question.strip(), ""]
     when = _session_line(session)
     if when:
         lines += [f"About: {when}", ""]
-    lines += ["Their question:", "", question.strip(), ""]
     if kit:
         lines += [f"They shared their family info package with you ({kit['summary']}). The link expires "
                   f"{kit['expires_on']}, the family can withdraw it, and every open is logged:",
@@ -59,7 +65,7 @@ def camp_message(camp: dict[str, Any], session: dict[str, Any] | None, question:
               "Thanks,", "Bunkcheck", "",
               "You get questions like this because your camp is listed on Bunkcheck. "
               "Reply and a person will help with anything else."]
-    subject = f"A parent's question about {camp['name']}"
+    subject = f"A parent asks: {_subject_question(question)}"
     return subject, "\n".join(lines)
 
 
