@@ -118,7 +118,7 @@ that a reply reaches a person.
 
 | Variable | Default | Use |
 |---|---|---|
-| `OWNER_EMAIL_SIGNATURE` | `Bunkcheck` | Sign-off line |
+| `OWNER_EMAIL_SIGNATURE` | `Andrew, Founder and Parent` | Sign-off line; a newline starts a second line |
 | `OWNER_REPLY_TO` | none | Where owners' replies go: `owners@mail.bunkcheck.ai`, never a personal address |
 | `RESEND_WEBHOOK_SECRET` | none (endpoint off) | Signing secret of the Resend webhook for `email.received` |
 | `OWNER_FORWARD_TO` | none | The inbox a person reads; replies are forwarded there |
