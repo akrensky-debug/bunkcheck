@@ -31,8 +31,9 @@ def _e(v: Any) -> str:
 
 
 def _signature() -> str:
-    """Who signs the emails we start to camps. The listing email is written in Andrew's voice."""
-    return os.environ.get("OWNER_EMAIL_SIGNATURE", "Andrew\nBunkcheck")
+    """Who signs the camp emails. Andrew chose "Andrew, Founder and Parent" on 11 December 2026;
+    OWNER_EMAIL_SIGNATURE overrides it (a newline starts a second line)."""
+    return os.environ.get("OWNER_EMAIL_SIGNATURE", "Andrew, Founder and Parent")
 
 
 def _signature_html() -> str:

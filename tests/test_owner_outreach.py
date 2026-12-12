@@ -137,5 +137,5 @@ async def test_the_listing_email_introduces_us_as_new_and_says_who_is_behind_it(
         assert "PromptBridge, is building Bunkcheck to make camp planning and booking easier for parents" in part
         assert "We open to families in January, starting in Rhode Island." in part
         assert "Being listed is free" in part
-    assert "Thanks,\nAndrew\nBunkcheck" in email.text
-    assert "Thanks,<br>Andrew<br>Bunkcheck" in email.html
+    assert "Thanks,\nAndrew, Founder and Parent" in email.text
+    assert "Thanks,<br>Andrew, Founder and Parent" in email.html
