@@ -113,3 +113,22 @@ def test_the_listing_letter_points_at_the_dates_above_it() -> None:
     text = emails.listing_confirmation("o@example.com", "Dana", camp, snapshot, "t").text
     assert "Week 1: Mon Jul 6 to Fri Jul 10, 2020, $325" in text
     assert text.index("Week 1: Mon Jul 6") < text.index("The dates above are from your 2020 season")
+
+
+# Issue #199: the Supabase sign-in templates.
+
+def test_supabase_templates_match_the_layout_and_carry_the_link() -> None:
+    """The checked-in templates are what campfinder/emails/supabase.py builds, so a layout change
+    can't leave them behind. Each has Supabase's link variable in its one button."""
+    import html as _h
+    import re as _re
+
+    from campfinder.emails import supabase
+
+    for t in supabase.templates():
+        on_disk = (supabase.OUT / t.file).read_text()
+        assert on_disk == t.html + "\n", f"{t.file} is stale: run python -m campfinder.emails.supabase"
+        assert t.html.count('href="{{ .ConfirmationURL }}"') == 1
+        assert layout.MARK in t.html and "—" not in t.html and "–" not in t.html
+        visible = _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"<head>.*?</head>", "", t.html, flags=_re.S)))
+        assert "http" not in visible and "{{" not in visible
