@@ -94,6 +94,48 @@ def test_migration_files_are_numbered() -> None:
         assert prefix.isdigit() and len(prefix) == 4, name
 
 
+# Two numbers were used twice before this test existed. Both pairs are applied in production,
+# and the runner records each file by its full name, so renaming one would run it again.
+# Never add to this list: give the new file the next free number instead.
+KNOWN_SHARED_NUMBERS = {
+    "0031": {"0031_owner_review_link.sql", "0031_verify_wheeler_registration.sql"},
+    "0040": {"0040_camp_fees_november.sql", "0040_csp_reports.sql"},
+}
+
+
+def number_problems(names: list[str]) -> list[str]:
+    """What is wrong with these migration numbers: a number used twice, or a number skipped.
+    Each problem says which number is free, because the fix is always to take it."""
+    by_number: dict[str, set[str]] = {}
+    for name in names:
+        by_number.setdefault(name.split("_", 1)[0], set()).add(name)
+    numbers = sorted(int(n) for n in by_number)
+    free = f"{numbers[-1] + 1:04d}" if numbers else "0001"
+    problems = [f"{n} is used by {sorted(files)}; rename the new one to {free}"
+                for n, files in sorted(by_number.items())
+                if len(files) > 1 and files != KNOWN_SHARED_NUMBERS.get(n)]
+    problems += [f"{n:04d} is skipped" for n in range(numbers[0], numbers[-1]) if n not in set(numbers)] if numbers else []
+    return problems
+
+
+def test_migration_numbers_are_unique_and_unbroken() -> None:
+    """A PR whose number main has since taken goes red on CI, which runs on the merge with main."""
+    problems = number_problems([p.name for p in list_migration_files(Path(MIGRATIONS_DIR))])
+    assert not problems, "migration numbers: " + "; ".join(problems)
+
+
+def test_number_problems_names_the_free_number() -> None:
+    main = ["0053_parent_checks.sql", "0054_first_owner_batch_checked.sql"]
+    assert number_problems(main) == []
+    assert number_problems([*main, "0054_my_branch.sql"]) == [
+        "0054 is used by ['0054_first_owner_batch_checked.sql', '0054_my_branch.sql']; rename the new one to 0055"]
+    assert number_problems([*main, "0056_too_far.sql"]) == ["0055 is skipped"]
+    # The two historical pairs pass, but a third file on one of those numbers does not.
+    old = sorted(KNOWN_SHARED_NUMBERS["0031"])
+    assert number_problems(old) == []
+    assert number_problems([*old, "0031_another.sql"]) != []
+
+
 async def test_every_migration_is_safe_to_rerun(migrated: asyncpg.Connection) -> None:
     """The live database was built from the old schema_*.sql files before the runner existed,
     so its first run applies every migration on top of tables that are already there.
