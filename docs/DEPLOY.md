@@ -69,6 +69,14 @@ Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-ru
      `https://cdzzmyambonhkhsoltfw.supabase.co/auth/v1/callback`.
   3. Supabase, Authentication, Sign In / Providers, Google: paste the client ID and secret, Save.
 
+  A parent who already signs in by email and then uses Google with the same address reaches the
+  same account: Supabase links identities with the same verified email to one user
+  (https://supabase.com/docs/guides/auth/auth-identity-linking).
+
+- Apple sign-in (later, issue 203): `/signin` shows "Continue with Apple" greyed out with "Apple
+  sign-in is coming soon" until `NEXT_PUBLIC_APPLE_SIGNIN=on` is set on Vercel. Turn Apple on in
+  Supabase first, then set the variable and redeploy.
+
 - Authentication → Sign In / Providers: Email on.
 - Authentication → URL Configuration: Site URL is the Vercel address; add `<Vercel>/signin`
   and `http://localhost:3000/signin` to the redirect URLs.
