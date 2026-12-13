@@ -67,17 +67,12 @@ export default function SignInPage() {
               Continue with Google
             </Button>
           )}
-          {APPLE_SIGNIN_ON ? (
+          {APPLE_SIGNIN_ON && (
             <Button type="button" variant="secondary" size="lg" block disabled={busy} onClick={() => withProvider(signInWithApple)}>
               Continue with Apple
             </Button>
-          ) : (
-            <Button type="button" variant="secondary" size="lg" block disabled aria-describedby="apple-soon">
-              Continue with Apple
-            </Button>
           )}
-          {!APPLE_SIGNIN_ON && <p id="apple-soon" className="text-center text-small text-muted">Apple sign-in is coming soon.</p>}
-          <p className="text-center text-small text-muted">or we&rsquo;ll email you a link</p>
+          {(google || APPLE_SIGNIN_ON) && <p className="text-center text-small text-muted">or we&rsquo;ll email you a link</p>}
           <Input
             type="email"
             required
@@ -91,6 +86,8 @@ export default function SignInPage() {
             {busy ? 'Sending…' : 'Email me a sign-in link'}
           </Button>
           {error && <p className="text-small text-error">{error}</p>}
+          {/* Until Andrew's Apple Developer account exists (issue 203): a note, not a dead button. */}
+          {!APPLE_SIGNIN_ON && <p className="text-center text-small text-muted">Sign in with Apple is coming soon.</p>}
         </form>
       )}
     </Shell>
