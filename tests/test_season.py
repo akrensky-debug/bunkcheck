@@ -12,9 +12,10 @@ from campfinder.agent.tools import run_tool
 from campfinder.models.compare import CompareRequest
 from campfinder.services import camps, compare, summer_brief
 from campfinder.services.season import is_last_season, planning_year, season_note
+from tests import clock
 from campfinder.services.search import to_search_result
 
-THIS = planning_year()  # the summer being planned when the test runs
+THIS = planning_year(clock.TODAY)  # the summer being planned on the suite's fixed day
 OLD, NEW = "cccccccc-0000-0000-0000-000000000001", "cccccccc-0000-0000-0000-000000000002"
 
 
