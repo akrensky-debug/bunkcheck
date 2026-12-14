@@ -1,5 +1,6 @@
 'use client'
 
+import { AddToCalendar } from '@/components/AddToCalendar'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useSession } from '@/lib/auth'
@@ -553,8 +554,6 @@ function CopyLink({ label, url }: { label: string; url: string }) {
 function MySettings({ familyId, you, role, feed, act }: {
   familyId: string; you: Member; role: Role; feed: string | null; act: (fn: () => Promise<unknown>) => Promise<boolean>
 }) {
-  const webcal = feed?.replace(/^https?:/, 'webcal:')
-  const [copied, setCopied] = useState(false)
   return (
     <Section title="Your reminders and calendar" divided>
       <div className="space-y-4 text-small">
@@ -578,15 +577,11 @@ function MySettings({ familyId, you, role, feed, act }: {
             Sunday summary of the week ahead: who has what, and what nobody has yet
           </Checkbox>
         )}
-        {feed && webcal && (
-          <div className="border-t border-line pt-4">
+        {feed && (
+          <div className="space-y-1 border-t border-line pt-4">
             <p className="mb-2 text-muted">Your own calendar: the family plan plus your jobs.</p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 text-caption">
-              <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`} target="_blank" rel="noreferrer" className="font-semibold text-ink hover:underline underline-offset-4">Add to Google Calendar</a>
-              <a href={webcal} className="font-semibold text-ink hover:underline underline-offset-4">Apple or Outlook</a>
-              <Button variant="quiet" size="sm" onClick={() => { navigator.clipboard?.writeText(feed); setCopied(true) }}>{copied ? 'Link copied' : 'Copy private link'}</Button>
-              <Button variant="quiet" size="sm" onClick={() => confirm('Make a new link? The old one stops working.') && act(() => resetMyCalendar(familyId))}>Reset link</Button>
-            </div>
+            <AddToCalendar feed={feed} name="My camp plan (Bunkcheck)" privateLink compact />
+            <Button variant="quiet" size="sm" onClick={() => confirm('Make a new link? The old one stops working.') && act(() => resetMyCalendar(familyId))}>Reset link</Button>
           </div>
         )}
       </div>

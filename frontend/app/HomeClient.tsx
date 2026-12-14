@@ -13,6 +13,7 @@ import { getFamilyWeek, type FamilyWeek } from '@/lib/activities'
 import { Landing, Starters, useRotatingExample } from '@/components/home/Landing'
 import FirstVisit from '@/components/home/FirstVisit'
 import { Button, Composer, IconButton, cx } from '@/components/ui'
+import { AddToCalendar } from '@/components/AddToCalendar'
 import { canSpeak, readAloudOn, setReadAloud, speak, stopSpeaking } from '@/lib/speech'
 
 type Part =
@@ -329,13 +330,10 @@ function PanelSection({ title, action, children }: { title: string; action?: Rea
 function FamilyPanel({ family, onChange }: { family: Family; onChange: (f: Family) => void }) {
   const { profile, events } = family
   const feed = family.calendar_url
-  const webcal = feed?.replace(/^https?:/, 'webcal:')
-  const [copied, setCopied] = useState(false)
 
   async function resetLink() {
     if (!confirm('Anyone using the current calendar link will lose access. Make a new link?')) return
     onChange(await resetCalendarLink(family.id))
-    setCopied(false)
   }
 
   return (
@@ -364,15 +362,9 @@ function FamilyPanel({ family, onChange }: { family: Family; onChange: (f: Famil
       {events.length > 0 && (
         <PanelSection title="Family calendar">
           <CalendarList events={events} compact />
-          {feed && webcal && (
-            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-caption">
-              <a href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`} target="_blank" rel="noreferrer" onClick={() => Events.calendarSubscribed('google')} className="font-semibold text-ink hover:underline underline-offset-4">
-                Add to Google Calendar
-              </a>
-              <a href={webcal} onClick={() => Events.calendarSubscribed('webcal')} className="font-semibold text-ink hover:underline underline-offset-4">Apple or Outlook</a>
-              <Button variant="quiet" size="sm" onClick={() => { navigator.clipboard?.writeText(feed); setCopied(true); Events.calendarSubscribed('copy') }}>
-                {copied ? 'Link copied' : 'Copy private link'}
-              </Button>
+          {feed && (
+            <div className="mt-3 space-y-1">
+              <AddToCalendar feed={feed} name="Family camp plan (Bunkcheck)" privateLink compact track />
               <Button variant="quiet" size="sm" onClick={resetLink}>Reset link</Button>
             </div>
           )}

@@ -1,5 +1,6 @@
+import { AddToCalendar } from '@/components/AddToCalendar'
 import type { Metadata } from 'next'
-import { Button, Container, Heading, List, Meta, Notice, Section, StatusMark, Text, TextLink } from '@/components/ui'
+import { Container, Heading, List, Meta, Notice, Section, StatusMark, Text, TextLink } from '@/components/ui'
 import { SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
 import HeartButton from '@/components/HeartButton'
 import SavedCamps from './SavedCamps'
@@ -13,8 +14,7 @@ const API = process.env.NEXT_PUBLIC_API_URL
 const TZ = 'America/New_York'
 // Served from our own domain (next.config.js rewrites it to the API), so the subscription
 // survives an API move.
-const FEED = `${SITE_URL}/registration-dates.ics`.replace(/^https:/, 'webcal:')
-const GOOGLE = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(FEED)}`
+const FEED = `${SITE_URL}/registration-dates.ics`
 
 export const metadata: Metadata = {
   title: 'Summer camp registration dates 2027: Providence and Boston | Bunkcheck',
@@ -130,12 +130,9 @@ export default async function RegistrationDatesPage() {
           Summer 2027 registration dates for camps around Providence and Boston. Every date comes from
           the camp&rsquo;s own site, and we check it before it goes up here. Times are Eastern.
         </Text>
-        <div className="flex flex-wrap gap-3">
-          <Button href={GOOGLE} external variant="primary">Add to Google Calendar</Button>
-          <Button href={FEED} variant="secondary">Add to Apple or Outlook</Button>
-        </div>
+        <AddToCalendar feed={FEED} name="Camp registration dates (Bunkcheck)" />
         <Text variant="small" tone="muted">
-          The calendar updates itself as camps post new dates. Tap the heart on a camp and we&rsquo;ll email you when its date is posted, the day before it opens, and when it opens.
+          The calendar adds dates as camps post them. Tap the heart on a camp and we&rsquo;ll email you when its date is posted, the day before it opens, and when it opens.
         </Text>
       </header>
 
