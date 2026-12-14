@@ -33,7 +33,27 @@ jobs:
       # Known vulnerabilities in what a fresh install gets (requirements.txt sets minimums, so this
       # is also what Railway installs). Any finding fails the job; see docs/security.md.
       - run: pip install pip-audit && pip-audit -r requirements.txt --progress-spinner off
-      - run: python -m playwright install --with-deps chromium
+      # The browser comes from a cache keyed on the Playwright version. Its system packages come from
+      # apt on every run; a slow mirror failed that step on main on 9 December 2026 and hung a PR's
+      # run for 20 minutes on 4 December, so it gets a 10-minute limit and one retry.
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: python -m playwright install chromium
+      - name: Browser system packages, one retry
+        run: |
+          for attempt in 1 2; do
+            timeout 600 python -m playwright install-deps chromium && exit 0
+            echo "install-deps failed on attempt $attempt"
+            [ "$attempt" = 1 ] && sleep 30
+          done
+          exit 1
       - run: python -m compileall -q campfinder
       - run: python -m pytest -q
         env:
