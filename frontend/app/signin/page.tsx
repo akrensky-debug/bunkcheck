@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { googleEnabled, sendSignInLink, signInWithGoogle, supabase, useSession } from '@/lib/auth'
+import { APPLE_SIGNIN_ON, googleEnabled, sendSignInLink, signInWithApple, signInWithGoogle, supabase, useSession } from '@/lib/auth'
 import { loadFamily } from '@/lib/agent'
 import { Button, Container, Heading, Input, Text } from '@/components/ui'
 
@@ -17,14 +17,16 @@ export default function SignInPage() {
 
   useEffect(() => { googleEnabled().then(setGoogle) }, [])
 
-  async function withGoogle() {
+  async function withProvider(signIn: () => Promise<string | null>) {
     setBusy(true)
     setError('')
-    const err = await signInWithGoogle()
+    const err = await signIn()
     if (err) { setError(err); setBusy(false) }
   }
 
-  // Arriving back from the email link: save the guest family to the account, then go on.
+  // Arriving back signed in, whichever way (email link, Google, Apple): save the guest family to
+  // the account, then go on. Supabase links a Google or Apple sign-in to the account with the same
+  // verified email address, so an existing parent lands in their own account.
   useEffect(() => {
     if (!session) return
     loadFamily().then(() => router.replace('/kit')).catch(() => router.replace('/'))
@@ -61,13 +63,16 @@ export default function SignInPage() {
             No password. Your kids, plans and calendar are saved to your account, and your info kit stays locked to it.
           </Text>
           {google && (
-            <>
-              <Button type="button" variant="secondary" size="lg" block disabled={busy} onClick={withGoogle}>
-                Continue with Google
-              </Button>
-              <p className="text-center text-small text-muted">or we&rsquo;ll email you a link</p>
-            </>
+            <Button type="button" variant="secondary" size="lg" block disabled={busy} onClick={() => withProvider(signInWithGoogle)}>
+              Continue with Google
+            </Button>
           )}
+          {APPLE_SIGNIN_ON && (
+            <Button type="button" variant="secondary" size="lg" block disabled={busy} onClick={() => withProvider(signInWithApple)}>
+              Continue with Apple
+            </Button>
+          )}
+          {(google || APPLE_SIGNIN_ON) && <p className="text-center text-small text-muted">or we&rsquo;ll email you a link</p>}
           <Input
             type="email"
             required
@@ -81,6 +86,8 @@ export default function SignInPage() {
             {busy ? 'Sending…' : 'Email me a sign-in link'}
           </Button>
           {error && <p className="text-small text-error">{error}</p>}
+          {/* Until Andrew's Apple Developer account exists (issue 203): a note, not a dead button. */}
+          {!APPLE_SIGNIN_ON && <p className="text-center text-small text-muted">Sign in with Apple is coming soon.</p>}
         </form>
       )}
     </Shell>

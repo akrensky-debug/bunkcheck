@@ -51,6 +51,20 @@ export async function signInWithGoogle(returnPath = '/signin'): Promise<string |
   return error ? error.message : null
 }
 
+/** Sign in with Apple. Built, but off until Andrew's Apple Developer account exists (issue 203):
+ *  the button says "coming soon" until NEXT_PUBLIC_APPLE_SIGNIN=on is set on Vercel. */
+export const APPLE_SIGNIN_ON = process.env.NEXT_PUBLIC_APPLE_SIGNIN === 'on'
+
+export async function signInWithApple(returnPath = '/signin'): Promise<string | null> {
+  const sb = supabase()
+  if (!sb) return 'Sign-in is not set up yet.'
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'apple',
+    options: { redirectTo: `${window.location.origin}${returnPath}` },
+  })
+  return error ? error.message : null
+}
+
 /** Whether Google sign-in is switched on in Supabase (its public settings say so). The button
  *  appears by itself once it is, with no new deploy. */
 export async function googleEnabled(): Promise<boolean> {

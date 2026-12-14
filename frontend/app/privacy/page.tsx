@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/LegalPage'
-import { COMPANY, POLICY_UPDATED, SUPPORT_EMAIL } from '@/lib/site'
+import { COMPANY, PRIVACY_UPDATED, SUPPORT_EMAIL } from '@/lib/site'
 
 // DRAFT for founder and counsel review before the ChatGPT and Claude listings go live.
 // Check: the legal entity name, processors list, retention periods, whether request-info
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated={POLICY_UPDATED}>
+    <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
       <p>
         Bunkcheck is made by {COMPANY} (&quot;we&quot;). It helps parents find and plan kids&apos; summer
         camps. This policy explains what we collect, why, who we share it with, and the choices you have.
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
       <h2>On the Bunkcheck website</h2>
       <ul>
         <li><strong>Planning chat and family profile.</strong> What you tell the planner (your town, your kids&apos; first names, ages and interests, dates, budget and notes) is stored as your family profile and calendar so it can plan with you. Chat messages are processed by Anthropic&apos;s Claude model to produce answers.</li>
-        <li><strong>Account.</strong> If you sign in, we store your email address to send sign-in links and keep your family attached to your account.</li>
+        <li><strong>Account.</strong> You can sign in with a link we email you, or with Google. Either way we store your email address to keep your family attached to your account. If you use Google, Google tells us your name, your email address and your profile picture; we ask for nothing else from your Google account, and we can&apos;t see your Google password, contacts, calendar or email.</li>
         <li><strong>Info kit.</strong> Details you add to the info kit (contacts, pickups, insurance, medical notes) are encrypted before storage, are never sent to the AI model, and are shared only through links you create, which you can revoke. Every opening of a shared link is logged so you can see it.</li>
         <li><strong>The waiting list.</strong> If you join the line to hear when Bunkcheck opens in your state, we keep your email address, your state and, if you give them, your town and your kids&apos; ages. We use them to tell you when your state opens and to decide where to open next. Email us to be taken off.</li>
         <li><strong>Registration alerts.</strong> If you ask us to email you when a camp&apos;s registration opens, we keep your email address and which camp, nothing else. Nothing is sent until you confirm, and every email has a link to stop it.</li>
@@ -56,6 +56,7 @@ export default function PrivacyPage() {
       <p>We use service providers to run Bunkcheck, under contracts that limit their use of the data:</p>
       <ul>
         <li>Supabase (database and sign-in), Railway (servers) and Vercel (website hosting)</li>
+        <li>Google, if you choose to sign in with Google</li>
         <li>Anthropic (the AI model behind the planning chat)</li>
         <li>Resend (email)</li>
       </ul>
