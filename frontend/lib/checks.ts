@@ -28,6 +28,12 @@ export interface FactCheck {
   /** What the listing says now. null: not in the listing. */
   value: unknown
   shown: string
+  /** Parents who say the value listed now is still right. 0 until two agree. */
+  right_count: number
+  /** The date of the newest of those answers. */
+  latest_right: string | null
+  /** A person has looked at a report and is asking the camp. */
+  checking: boolean
 }
 
 export interface Answer {
@@ -54,6 +60,8 @@ export interface ReporterView {
   status: ReporterStatus
   email_hint: string | null
   answers: PendingAnswer[]
+  /** The link from an email back: it can stop, nothing else. */
+  stop_only?: boolean
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -116,3 +124,13 @@ export const isLink = (fact: FactCheck) =>
   (fact.field === 'website_url' || fact.field === 'registration_url') && typeof fact.value === 'string'
 
 export const factKey = (f: { field: string; session_id: string | null }) => `${f.field}:${f.session_id ?? ''}`
+
+/** What parents and our own checking say about one fact, for the camp page. Null: nothing to say yet. */
+export function factNote(fact: FactCheck): string | null {
+  if (fact.checking) return 'We\u2019re checking this with the camp.'
+  if (fact.right_count >= 2 && fact.latest_right) {
+    const when = new Date(fact.latest_right + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+    return `${fact.right_count} parents say this is still right, ${when}.`
+  }
+  return null
+}

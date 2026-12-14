@@ -412,6 +412,22 @@ def _must_hold(token: str) -> dict[str, Any]:
     return reporter
 
 
+def _reporter_by_stop(token: str | None) -> dict[str, Any] | None:
+    """The address behind the lasting link in the emails back. It can stop, and nothing else."""
+    if not token or len(token) > 64:
+        return None
+    rows = get_supabase().table("parent_reporters").select("*").eq("stop_token", token).execute().data
+    return rows[0] if rows else None
+
+
+def _stop_token(reporter: dict[str, Any]) -> str:
+    if reporter.get("stop_token"):
+        return reporter["stop_token"]
+    token = secrets.token_urlsafe(24)
+    get_supabase().table("parent_reporters").update({"stop_token": token}).eq("id", str(reporter["id"])).execute()
+    return token
+
+
 def _pending(reporter: dict[str, Any]) -> list[dict[str, Any]]:
     rows = [r for r in _checks(reporter_id=reporter["id"]) if not r.get("confirmed_at")]
     return sorted(rows, key=lambda r: str(r["created_at"]))
@@ -424,6 +440,9 @@ def _expired(reporter: dict[str, Any], now: datetime) -> bool:
 
 def view(token: str) -> ReporterView:
     """What the page behind the link shows. Looking changes nothing (mail scanners open links)."""
+    if (stopper := _reporter_by_stop(token)) is not None:
+        # The link from an email back: it shows whose address this is and offers Stop. No answers.
+        return ReporterView(status="on", email_hint=_hint(stopper["email"]), stop_only=True)
     reporter = _must_hold(token)
     pending = _pending(reporter)
     listings: dict[str, Listing] = {}
@@ -460,7 +479,7 @@ def confirm(token: str) -> ReporterView:
 
 def stop(token: str) -> ReporterView:
     """Delete the address. Proven answers stay, without it; unproven ones go."""
-    reporter = _must_hold(token)
+    reporter = _reporter_by_stop(token) or _must_hold(token)
     sb = get_supabase()
     for r in _checks(reporter_id=reporter["id"]):
         if r.get("confirmed_at"):
@@ -564,6 +583,45 @@ def close(ref: str, *, by: str, reason: str) -> dict[str, Any]:
         raise CheckError("Say why it's closed.")
     cleared = {"says": None, "evidence_url": None} if reason == "not_a_fact" else {}
     return _close(_waiting(ref), "closed", by, reason=reason, **cleared)
+
+
+# ---------------------------------------------------------------------------
+# The email back to the parent
+# ---------------------------------------------------------------------------
+
+TELLS = ("fixed", "as_listed", "asking_camp")
+
+
+def letter(row: dict[str, Any], status: str | None = None) -> emails.Email | None:
+    """The email that tells the parent what a person found, or None when there is nobody to tell.
+
+    Only a proven address hears back: one the parent confirmed, or an account's. A typed address
+    that never confirmed could be anyone's, so it gets nothing. Building the email sends nothing;
+    `preview` uses that. status: write it as if the report had this outcome."""
+    status = status or row["status"]
+    if status not in TELLS or not row.get("reporter_id") or not row.get("confirmed_at"):
+        return None
+    found = get_supabase().table("parent_reporters").select("*").eq("id", str(row["reporter_id"])).execute().data
+    if not found:
+        return None
+    camp = _camp_by_id(row["camp_id"])
+    return emails.outcome(found[0]["email"], camp, row, status, _stop_token(found[0]))
+
+
+async def tell_parent(row: dict[str, Any]) -> str:
+    """Send the email back, once per outcome. Returns a line for the person at the command line."""
+    if row["status"] not in TELLS:
+        return "No email goes to the parent for this outcome."
+    if row.get("told_status") == row["status"]:
+        return f"The parent was already told on {str(row.get('told_at'))[:10]}."
+    email = letter(row)
+    if email is None:
+        return "Nobody to tell: the parent left no address, or never confirmed it."
+    if not await get_mailer().send(email):
+        return "Not emailed: email is off here (EMAIL_MODE). Nothing was recorded as told."
+    get_supabase().table("parent_checks").update(
+        {"told_at": _iso(_now()), "told_status": row["status"]}).eq("id", str(row["id"])).execute()
+    return f"Emailed the parent: {email.subject}"
 
 
 # ---------------------------------------------------------------------------

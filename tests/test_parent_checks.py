@@ -242,7 +242,7 @@ def test_stop_deletes_the_address_and_keeps_proven_answers(client: TestClient, d
     token = confirmed(client, outbox, "mom@example.com", [right()])
     confirmed(client, outbox, "dad@example.com", [right()])
     send(client, [right("ages")], email="mom@example.com")      # typed again, never confirmed
-    assert client.post(f"/api/v1/checks/{token}/stop").json() == {"status": "stopped", "email_hint": None, "answers": []}
+    assert client.post(f"/api/v1/checks/{token}/stop").json() == {"status": "stopped", "email_hint": None, "answers": [], "stop_only": False}
     assert [r["email"] for r in rows(db, "parent_reporters")] == ["dad@example.com"]
     kept = rows(db)
     assert [r["field_name"] for r in kept] == ["price_per_week"] * 2           # the unproven answer went with her
@@ -358,6 +358,76 @@ def test_ask_camp_sends_nothing_and_shows_on_the_page_and_in_the_owner_queue(
     assert cli(["fixed", rid, "--by", "Andrew"]) == 0
     assert not fact(client, "session_availability", WEEK1)["checking"]
     assert rows(db, "field_sources") == []                                     # no page was read, so no source changes
+
+
+# ---------------------------------------------------------------------------
+# The email back to the parent
+# ---------------------------------------------------------------------------
+
+def stop_link(email: Any) -> str:
+    return re.search(r"Stop emails about my answers: \S+/checks/([\w-]+)", email.text).group(1)
+
+
+def test_a_parent_who_confirmed_hears_what_we_found_once_per_outcome(
+        client: TestClient, db: Any, camp: dict, outbox: Any, capsys: Any) -> None:
+    confirmed(client, outbox, "mom@example.com", [wrong(basis="registered")])
+    rid = report_id(db)
+    outbox.clear()
+
+    assert cli(["preview", rid, "ask-camp"]) == 0                              # reads right before anything is sent
+    out = capsys.readouterr().out
+    assert "To: mom@example.com" in out and "we're asking the camp" in out and "nothing recorded or sent" in out
+    assert outbox == [] and rows(db)[0]["status"] == "open" and rows(db)[0]["told_at"] is None
+
+    assert cli(["ask-camp", rid, "--by", "Andrew"]) == 0
+    (asking,) = outbox
+    assert asking.to == "mom@example.com" and "asking Riverside Soccer Camp" in asking.subject
+    assert "It's $360 a week now" in asking.text and "$340 a week" in asking.text
+    assert "Emailed the parent" in capsys.readouterr().out
+    assert cli(["ask-camp", rid, "--by", "Andrew"]) == 0 and len(outbox) == 1  # said once
+
+    db.table("camps").update({"price_per_week": 360}).eq("id", CAMP).execute()
+    assert cli(["fixed", rid, "--by", "Andrew"]) == 0
+    fixed = outbox[-1]
+    assert len(outbox) == 2 and fixed.subject == "You were right about Riverside Soccer Camp"
+    assert "It said: $340 a week" in fixed.text and "It says now: $360 a week" in fixed.text
+    assert rows(db)[0]["told_status"] == "fixed"
+
+    # The link in both emails is the same one, and all it can do is stop.
+    token = stop_link(fixed)
+    assert token == stop_link(asking)
+    seen = client.get(f"/api/v1/checks/{token}").json()
+    assert seen["stop_only"] and seen["answers"] == [] and seen["email_hint"].endswith("@example.com")
+    assert client.post(f"/api/v1/checks/{token}/confirm").status_code == 404
+    assert client.post(f"/api/v1/checks/{token}/stop").json()["status"] == "stopped"
+    assert rows(db, "parent_reporters") == [] and rows(db)[0]["reporter_id"] is None
+
+
+def test_as_listed_says_what_the_camps_page_says(client: TestClient, db: Any, camp: dict, outbox: Any,
+                                                 monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("OWNER_REPLY_TO", "people@bunkcheck.test")
+    confirmed(client, outbox, "mom@example.com", [wrong()])
+    outbox.clear()
+    assert cli(["as-listed", report_id(db), "--by", "Andrew"]) == 0
+    (email,) = outbox
+    assert "The camp's page says: $340 a week" in email.text and "https://riversidesoccer.org" in email.text
+    assert "reply and tell us where" in email.text and email.reply_to == "people@bunkcheck.test"
+    assert "mom@example.com" not in email.text + email.html                    # the address is only on the To line
+
+
+def test_only_a_proven_address_hears_back(client: TestClient, db: Any, camp: dict, outbox: Any, capsys: Any) -> None:
+    send(client, [wrong()])                                                    # no address
+    send(client, [wrong("ages", "It's 5 to 12")], email="typed@example.com")   # typed, never confirmed: could be anyone's
+    confirmed(client, outbox, "mom@example.com", [wrong("meals_included", "Lunch is included now")])
+    outbox.clear()
+    by = {r["field_name"]: str(r["id"]) for r in rows(db)}
+    for field in ("price_per_week", "ages"):
+        assert cli(["as-listed", by[field], "--by", "Andrew"]) == 0
+        assert "Nobody to tell" in capsys.readouterr().out
+    assert cli(["as-listed", by["meals_included"], "--by", "Andrew", "--no-email"]) == 0
+    assert "Not emailed: --no-email" in capsys.readouterr().out
+    assert outbox == []
+    assert cli(["close", by["price_per_week"], "--by", "Andrew", "--reason", "x"]) == 1   # already handled
 
 
 # ---------------------------------------------------------------------------

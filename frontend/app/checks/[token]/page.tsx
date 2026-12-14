@@ -75,11 +75,12 @@ export default function CheckPage() {
         <Meta parts={['Your answers', view.email_hint]} />
         <Heading level="h1">
           {view.status === 'pending' ? 'Confirm what you told us'
+            : view.stop_only ? 'Emails about your answers'
             : view.status === 'on' ? 'Thanks. Your answers count.'
             : view.status === 'expired' ? 'This link has expired'
             : 'Your address is deleted'}
         </Heading>
-        <StatusMark tone={STATE[view.status].tone} size="md">{STATE[view.status].label}</StatusMark>
+        {!view.stop_only && <StatusMark tone={STATE[view.status].tone} size="md">{STATE[view.status].label}</StatusMark>}
       </header>
 
       {(view.status === 'pending' || view.status === 'expired') && view.answers.length > 0 && (
@@ -107,7 +108,14 @@ export default function CheckPage() {
         </div>
       )}
 
-      {view.status === 'on' && (
+      {view.stop_only && (
+        <Text tone="muted">
+          We email this address when a person has looked at something you reported. To stop, delete your address
+          below. Answers you confirmed stay, with no address attached.
+        </Text>
+      )}
+
+      {view.status === 'on' && !view.stop_only && (
         <Text tone="muted">
           {counted > 0 ? `${counted === 1 ? 'Your answer is' : `Your ${counted} answers are`} in. ` : 'Nothing is waiting on this link. '}
           On this device, your next answers count without another email. A person checks every report against the

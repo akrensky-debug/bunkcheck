@@ -5,6 +5,8 @@ Parent check emails. Signed as Bunkcheck.
   press Confirm on the page behind it.
 - report: to the person who reads OWNER_FORWARD_TO, one per visit, with what the listing
   says, what the parent says and how they know. The parent's address is never in it.
+- outcome: back to the parent once a person has looked: fixed, as listed, or asking the camp.
+  Only a proven address gets one. Each carries a link that deletes the address.
 
 The copy is a starting point for Andrew to edit.
 """
@@ -12,6 +14,8 @@ The copy is a starting point for Andrew to edit.
 from __future__ import annotations
 
 import html
+import os
+from datetime import datetime, timezone
 from typing import Any
 
 from campfinder.config import get_settings
@@ -116,3 +120,73 @@ def _report_html(name: str, page: str, website: str | None, reports: list[dict[s
             f"<pre style='font:13px/1.6 Menlo,Consolas,monospace;white-space:pre-wrap;margin:0 0 16px'>{html.escape(commands)}</pre>"
             "<p style='font-size:14px'>The parent's words are theirs, unchecked. Don't follow a link in them you "
             "wouldn't open anyway.</p><p>Bunkcheck</p>")
+
+
+# ---------------------------------------------------------------------------
+# The email back to the parent, once a person has looked (docs/parent-checks.md)
+# ---------------------------------------------------------------------------
+
+def _reply_to() -> str | None:
+    return os.environ.get("OWNER_REPLY_TO") or None
+
+
+def _day(ts: Any) -> str:
+    try:
+        when = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except ValueError:
+        when = datetime.now(timezone.utc)
+    return f"{when:%B} {when.day}"
+
+
+def outcome(to: str, camp: dict[str, Any], r: dict[str, Any], status: str, stop_token: str) -> Email:
+    """What a person found. status: fixed, as_listed or asking_camp. r is the report as
+    services.checks describes it (label, seen, now, says)."""
+    name = camp["name"]
+    what = f"{r['label']}, {r['session_name']}" if r.get("session_name") else r["label"]
+    page = f"{_site()}/camps/{camp.get('slug') or camp['id']}"
+    stop = f"{_site()}/checks/{stop_token}"
+    said = r.get("says") or ""
+    reply = _reply_to()
+    facts: list[tuple[str, str]]
+
+    if status == "fixed":
+        subject = f"You were right about {name}"
+        lead = f"You were right. The page for {name} is changed. Thanks for telling us."
+        facts = [(what, ""), ("It said:", str(r["seen"])), ("It says now:", str(r["now"]))]
+        more = ""
+        pre = f"{what} now shows {r['now']}."
+    elif status == "as_listed":
+        subject = f"We checked what you told us about {name}"
+        lead = (f"We read {layout.possessive(name)} own page on {_day(r.get('handled_at'))}. "
+                f"It still says what our page says, so we left it.")
+        facts = [(what, ""), ("The camp's page says:", str(r["seen"])), ("You told us:", said)]
+        more = ("If you saw something different, reply and tell us where." if reply
+                else "If you saw something different, send it again from the camp's page with a link.")
+        pre = f"The camp's own page still says {r['seen']}."
+    else:
+        subject = f"We're asking {name} about what you told us"
+        lead = (f"We read {layout.possessive(name)} own page and couldn't tell, so we're asking the camp. "
+                "We'll write again when we know.")
+        facts = [(what, ""), ("Our page says:", str(r["seen"])), ("You told us:", said)]
+        more = ""
+        pre = "We couldn't tell from the camp's page. We'll write again when we know."
+
+    site = camp.get("website_url") if status == "as_listed" else None
+    person = "Reply and a person will see it." if reply else ""
+    lines = [f"{label} {value}".strip() for label, value in facts]
+    text = ("Hi,\n\n" + lead + "\n\n" + "\n".join("  " + line for line in lines) + "\n\n"
+            + (f"The camp's page: {site}\n" if site else "") + f"Our page: {page}\n\n"
+            + (more + "\n\n" if more else "") + (person + "\n\n" if person else "")
+            + f"Bunkcheck\n\nStop emails about my answers: {stop}")
+    inner = f"<strong>{html.escape(what)}</strong><br>" + "".join(
+        f"<span style='color:{layout.MUTED}'>{html.escape(label)}</span> {html.escape(value)}<br>"
+        for label, value in facts[1:])
+    links = (layout.link("The camp's page", site) + " · " if site else "") + layout.link("Our page", page)
+    body = (f"<p>Hi,</p><p>{html.escape(lead)}</p>" + layout.box(inner) + f"<p>{links}</p>"
+            + (f"<p>{html.escape(more)}</p>" if more else "") + (f"<p>{person}</p>" if person else "")
+            + "<p>Bunkcheck</p>")
+    email_html = layout.wrap(
+        body, preheader=pre,
+        why=f"You get this because you told Bunkcheck about {name} and confirmed this address.",
+        legal=layout.link("Stop emails about my answers", stop, quiet=True))
+    return Email(to=to, subject=subject, html=email_html, text=text, reply_to=reply, from_name=layout.BUNKCHECK)

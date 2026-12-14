@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import { useSession } from '@/lib/auth'
 import { track } from '@/lib/analytics'
 import {
-  BASIS, SAYS_MAX, factKey, factValue, getCampChecks, getReporter, heldToken, holdToken, isLink, sendChecks,
+  BASIS, SAYS_MAX, factKey, factNote, factValue, getCampChecks, getReporter, heldToken, holdToken, isLink, sendChecks,
   type Answer, type Basis, type FactCheck, type Verdict,
 } from '@/lib/checks'
 import { Button, ChoiceChip, Field, Input, Notice, Select, Text, TextLink, Textarea } from '@/components/ui'
@@ -28,14 +28,18 @@ export default function CheckFacts({ campId, campName }: { campId: string; campN
   const [error, setError] = useState('')
   const [sent, setSent] = useState<null | { emailed: boolean; reports: number }>(null)
 
+  // Loaded with the page, not on open: a count or "checking with the camp" shows without a tap.
   useEffect(() => {
-    if (!open || facts) return
     getCampChecks(campId).then(setFacts).catch(e => setError((e as Error).message))
+  }, [campId])
+
+  useEffect(() => {
+    if (!open) return
     // A token this browser kept from an earlier confirm. If the link has since been replaced or
     // stopped, forget it and ask for the address again.
     const held = heldToken()
     if (held) getReporter(held).then(v => (v.status === 'stopped' ? holdToken(null) : setToken(held))).catch(() => holdToken(null))
-  }, [open, facts, campId])
+  }, [open])
 
   const groups = useMemo(() => {
     const camp = (facts ?? []).filter(f => !f.session_id)
@@ -49,6 +53,7 @@ export default function CheckFacts({ campId, campName }: { campId: string; campN
     return { camp, sessions: [...sessions.values()] }
   }, [facts])
 
+  const noted = (facts ?? []).filter(f => factNote(f))
   const picked = (facts ?? []).filter(f => drafts[factKey(f)])
   const anyRight = picked.some(f => drafts[factKey(f)].verdict === 'right')
   const proven = !!session || !!token
@@ -109,6 +114,7 @@ export default function CheckFacts({ campId, campName }: { campId: string; campN
               : factValue(fact)}
           </span>
         </div>
+        {factNote(fact) && <Text variant="caption" tone="muted">{factNote(fact)}</Text>}
         <fieldset className="flex flex-wrap gap-2">
           <legend className="sr-only">{fact.session_name ? `${fact.session_name}: ` : ''}{fact.label}</legend>
           {listed && (
@@ -148,6 +154,20 @@ export default function CheckFacts({ campId, campName }: { campId: string; campN
 
   return (
     <section>
+      {/* What parents told us, apart from the trust mark and in muted text: it is their word, no stronger. */}
+      {noted.length > 0 && (
+        <div className="mb-6">
+          <h2 className="mb-2 text-small font-semibold text-ink">From parents</h2>
+          <ul className="space-y-1.5 text-muted">
+            {noted.map(f => (
+              <li key={factKey(f)}>
+                <span className="text-ink">{f.session_name ? `${f.session_name}, ${f.label.toLowerCase()}` : f.label}:</span>{' '}
+                {factNote(f)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <h2 className="mb-1 text-small font-semibold text-ink">Know this camp?</h2>
       <Button variant="link" className="whitespace-normal text-left" aria-expanded={open} aria-controls={panel}
         onClick={() => { setOpen(o => !o); setSent(null); if (!open) track('parent_check_opened', { camp_id: campId }) }}>
