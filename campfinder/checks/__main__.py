@@ -7,6 +7,7 @@ Parent reports, for the person who reads them (docs/parent-checks.md).
     python -m campfinder.checks as-listed <id> --by NAME     # the camp's page agrees with us
     python -m campfinder.checks ask-camp <id> --by NAME      # can't tell; shows "checking with the camp"
     python -m campfinder.checks close <id> --by NAME --reason "..."   # not_a_fact, spam, duplicate
+    python -m campfinder.checks preview <id> fixed|as-listed|ask-camp   # print the email back; records and sends nothing
 
 <id> is the report's id or the first characters of it, as the report email shows.
 
@@ -16,13 +17,18 @@ changed today (the camp's file in data/camps/ and the import, or `owners spots`)
 change log with the parent's words. --source is the camp's page you read; with it, the fact
 becomes "checked by our team" against that page.
 
-`ask-camp` sends nothing. The camp shows first in `python -m campfinder.owners queue`, and
+`fixed`, `as-listed` and `ask-camp` email the parent what you found, once each, when the parent
+confirmed an address. Add --no-email to record the outcome and tell nobody. `preview` prints
+that email first. `close` never emails.
+
+`ask-camp` sends nothing to the camp. The camp shows first in `python -m campfinder.owners queue`, and
 writing to it is Andrew's call. `close --reason not_a_fact` also clears the parent's text.
 """
 
 from __future__ import annotations
 
 import argparse
+import asyncio
 import sys
 
 from campfinder.checks.emails import report_lines
@@ -48,10 +54,15 @@ def main(argv: list[str] | None = None) -> int:
         s = sub.add_parser(name)
         s.add_argument("report")
         s.add_argument("--by", required=True, help="your name, for the record")
+        if name != "close":
+            s.add_argument("--no-email", action="store_true", help="record the outcome; don't email the parent")
         if name == "fixed":
             s.add_argument("--source", help="the camp's own page you read")
         if name == "close":
             s.add_argument("--reason", required=True, help="not_a_fact, spam, duplicate, or a few words")
+    pv = sub.add_parser("preview")
+    pv.add_argument("report")
+    pv.add_argument("outcome", choices=["fixed", "as-listed", "ask-camp"])
     args = p.parse_args(argv)
     try:
         if args.cmd == "inbox":
@@ -60,6 +71,15 @@ def main(argv: list[str] | None = None) -> int:
             for r in rows:
                 print()
                 _print(r)
+            return 0
+        if args.cmd == "preview":
+            status = {"fixed": "fixed", "as-listed": "as_listed", "ask-camp": "asking_camp"}[args.outcome]
+            email = service.letter(service.get_report(args.report), status)
+            if email is None:
+                print("Nobody to tell: the parent left no address, or never confirmed it.")
+                return 0
+            print(f"To: {email.to}\nSubject: {email.subject}\n\n{email.text}")
+            print("\n(preview only: nothing recorded or sent)")
             return 0
         if args.cmd == "show":
             row = service.get_report(args.report)
@@ -75,6 +95,8 @@ def main(argv: list[str] | None = None) -> int:
         print(e.detail, file=sys.stderr)
         return 1
     _print(row)
+    if args.cmd in ("fixed", "as-listed", "ask-camp"):
+        print("  " + ("Not emailed: --no-email." if args.no_email else asyncio.run(service.tell_parent(row))))
     return 0
 
 

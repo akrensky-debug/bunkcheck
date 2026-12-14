@@ -60,3 +60,4 @@ class ReporterView(BaseModel):
     status: Literal["pending", "on", "expired", "stopped"]
     email_hint: str | None = None
     answers: list[PendingAnswer] = []
+    stop_only: bool = Field(default=False, description="The link from an email back: it can stop, nothing else.")

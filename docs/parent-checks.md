@@ -1,8 +1,9 @@
 # Parent checks
 
-*Spec, 20 November 2026. Andrew said yes to the six decisions at the end that day. Steps 1 and 2 of 4
-are built: the tables, the routes and the command line (step 1), then the line on the camp page and
-the confirm page (step 2, 4 December 2026).*
+*Spec, 20 November 2026. Andrew said yes to the six decisions at the end that day. Steps 1 to 3 of 4
+are built: the tables, the routes and the command line (step 1), the line on the camp page and
+the confirm page (step 2, 4 December 2026), then the count on the page, "checking with the camp"
+and the email back to the parent (step 3, 14 December 2026).*
 
 "Still right?" on the camp page. A parent who knows a camp tells us a fact is still right, or
 that it's wrong and what it is now. This is the first piece of the collective intelligence loop
@@ -102,16 +103,23 @@ you what we found. We never show your address or share it with the camp."
 
 ### What comes back
 
-If they left an address, one email when a person has handled the report. Signed Bunkcheck, with
-"reply and a person will see it".
+If they left an address and confirmed it, one email for each thing a person finds. Signed
+Bunkcheck, with "reply and a person will see it" when `OWNER_REPLY_TO` is set. An address that was
+typed and never confirmed could be anyone's, so it hears nothing. A report closed as spam, a
+duplicate or not a fact sends nothing either.
 
 - **Fixed:** "You were right. Camp Hoffman's price now shows $360 a week. Thanks for telling us."
 - **As listed:** "We checked the camp's page on 20 November and it still says $340 a week. Here's
   the page. If you saw something different, reply and tell us where."
 - **Asking the camp:** "We couldn't tell from the camp's page, so we're asking the camp."
 
-Every email has "Stop emails about my checks", which deletes the address and keeps the answers
-without it.
+Every email has "Stop emails about my answers", which deletes the address and keeps the answers
+without it. That link is the same in every email and can do nothing else: it shows no answers and
+confirms none.
+
+The person sees each email before it goes with `python -m campfinder.checks preview <id> fixed`
+(or `as-listed`, `ask-camp`), which records and sends nothing. `--no-email` on an outcome records
+it and tells nobody.
 
 ## What the page shows
 
@@ -169,6 +177,7 @@ One migration, `0053_parent_checks.sql` (renumbered on 3 December 2026: main had
 |---|---|
 | `email` | Unique on `lower(email)` |
 | `confirm_token_hash` | sha256 of the link token; the token is never stored |
+| `stop_token` | The lasting link in the emails back (migration 0055). Kept in the clear, as an alert's token is, because every email carries the same one. It can only delete the address |
 | `confirm_sent_at`, `confirmed_at` | When the link went out; when they confirmed. "Stop" deletes the row |
 
 **`parent_checks`**: one row per answer.
@@ -185,6 +194,7 @@ One migration, `0053_parent_checks.sql` (renumbered on 3 December 2026: main had
 | `confirmed_at` | When the address behind this answer was proven. Null: it waits for the link |
 | `status` | `unconfirmed`, `counted` (for `right`); `open`, `asking_camp`, `fixed`, `as_listed`, `closed` (for `wrong`) |
 | `reason`, `handled_by`, `handled_at` | Who closed it and why |
+| `told_at`, `told_status` | When the parent was told, and which outcome, so each is said once (migration 0055) |
 | `listing_change_id` | The change this report led to, when `fixed` |
 
 One answer per address, per fact: a proven newer answer replaces the older one.
@@ -247,7 +257,7 @@ Four PRs, each small enough to review in one sitting, each with a preview link.
 |---|---|---|
 | 1, built | Migration, service, routes, command line, tests. No page | A report sent with `curl` reaches the inbox, and each of the four outcomes is logged. A `right` counts only after confirm. Opening the confirm link changes nothing. A `right` for an old value doesn't count. Every limit holds. The export includes the account's own checks |
 | 2, built | The camp page line and the confirm page | In a browser, on the Vercel preview: send a report, confirm a "still right", stop. Phone width too |
-| 3 | The count on the page, "checking with the camp", and the email back to the parent | Two confirmed addresses show the count and one doesn't. The count goes when the value changes. Each of the three emails reads right in preview mode |
+| 3, built | The count on the page, "checking with the camp", and the email back to the parent | Two confirmed addresses show the count and one doesn't. The count goes when the value changes. Each of the three emails reads right in preview mode |
 | 4 | Ask when a parent knows: a "Did it open as listed?" line in the "open now" alert email, and the same question on a tracked registration | One tap from the email is a `right` from an address that's already confirmed |
 
 Not in this spec, and each needs its own: tips in a fixed shape, the two-tap check-in after a
