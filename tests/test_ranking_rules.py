@@ -16,9 +16,10 @@ import pytest
 from campfinder.activity.programs import score_activity
 from campfinder.services.ranking import CAMP_FIELDS, SESSION_FIELDS, score_camp
 from campfinder.services.search import search_camps
+from tests import clock
 
-RECENT = (date.today() - timedelta(days=3)).isoformat()
-OLD = (date.today() - timedelta(days=200)).isoformat()
+RECENT = (clock.TODAY - timedelta(days=3)).isoformat()
+OLD = (clock.TODAY - timedelta(days=200)).isoformat()
 
 # Spread across distance, price, age, data and confirmation, so the order has real ties to break.
 CAMPS: list[dict[str, Any]] = [

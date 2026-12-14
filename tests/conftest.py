@@ -29,6 +29,7 @@ import campfinder.auth as auth
 import campfinder.database as database
 from campfinder import mailer
 from campfinder.migrate import apply_migrations
+from tests import clock
 from tests.fakes import FakeSupabase
 
 PG_BIN = Path("/usr/lib/postgresql/16/bin")
@@ -178,6 +179,16 @@ def join(client: TestClient, created: dict[str, Any], user: str) -> dict[str, An
     res = client.post(f"/api/v1/invites/{token}/accept", headers=h(user))
     assert res.status_code == 200, res.text
     return res.json()
+
+
+@pytest.fixture(autouse=True)
+def fixed_clock(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Every test starts on the same day, clock.FROZEN (see tests/clock.py for why)."""
+    clock.reset()
+    for module, name, fixed in clock.swaps():
+        monkeypatch.setattr(module, name, fixed)
+    yield
+    clock.reset()
 
 
 @pytest.fixture(autouse=True)
