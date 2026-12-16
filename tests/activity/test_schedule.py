@@ -33,6 +33,22 @@ def test_occurrences_skip_holidays_and_respect_bounds():
     assert clipped[0] == date(2026, 10, 6)
 
 
+@pytest.mark.parametrize("rrule, expected", [
+    # A Saturday swim class: the clocks go back on Sunday 7 November 2027, between two meetings.
+    ("FREQ=WEEKLY;BYDAY=SA", [date(2027, 10, 23), date(2027, 10, 30), date(2027, 11, 6),
+                             date(2027, 11, 13), date(2027, 11, 20)]),
+    # A Sunday class that meets on the day the clocks change.
+    ("FREQ=WEEKLY;BYDAY=SU", [date(2027, 10, 24), date(2027, 10, 31), date(2027, 11, 7),
+                             date(2027, 11, 14)]),
+    # Every other Tuesday, the kind of rule dateutil works out itself. The weeks count from the
+    # start week (Monday 18 October), whose Tuesday falls before the start, so 26 October is out.
+    ("FREQ=WEEKLY;INTERVAL=2;BYDAY=TU", [date(2027, 11, 2), date(2027, 11, 16)]),
+])
+def test_weekly_classes_keep_their_dates_across_the_november_clock_change(rrule, expected):
+    """Written for the python-dateutil 4 upgrade: these dates came out the same on 2.9 and 4.0."""
+    assert occurrences(date(2027, 10, 23), date(2027, 11, 20), rrule) == expected
+
+
 def test_occurrences_without_rrule_is_every_day():
     assert len(occurrences(date(2027, 7, 6), date(2027, 7, 10), None)) == 5
 
