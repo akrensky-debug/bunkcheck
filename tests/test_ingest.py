@@ -47,6 +47,37 @@ def test_read_local_html(tmp_path: Path) -> None:
     assert source.kind == "html" and source.title == "Riverbend Day Camp"
 
 
+def _pdf(pages: list[list[str]]) -> bytes:
+    """A small but real PDF: one Helvetica line of text per entry, one page per list."""
+    objects = ["<< /Type /Catalog /Pages 2 0 R >>", "", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    kids = []
+    for lines in pages:
+        ops = "".join(f"BT /F1 12 Tf 72 {720 - 20 * i} Td ({line}) Tj ET\n" for i, line in enumerate(lines))
+        objects.append(f"<< /Length {len(ops)} >>\nstream\n{ops}endstream")
+        objects.append(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+                       f"/Resources << /Font << /F1 3 0 R >> >> /Contents {len(objects)} 0 R >>")
+        kids.append(f"{len(objects)} 0 R")
+    objects[1] = f"<< /Type /Pages /Kids [{' '.join(kids)}] /Count {len(kids)} >>"
+    out, offsets = b"%PDF-1.4\n", []
+    for n, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += f"{n} 0 obj\n{body}\nendobj\n".encode()
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    out += "".join(f"{o:010d} 00000 n \n" for o in offsets).encode()
+    return out + f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+
+
+def test_read_local_pdf(tmp_path: Path) -> None:
+    """The brochure path: pypdf reads each page, and pages are joined by one blank line."""
+    p = tmp_path / "brochure.pdf"
+    p.write_bytes(_pdf([["Riverbend Day Camp", "Ages 6 to 12."],
+                        ["Week 1: June 21 to 25, 2027, $350"]]))
+    source = fetch.read_file(p)
+    assert source.kind == "pdf"
+    assert source.text == "Riverbend Day Camp\nAges 6 to 12.\n\nWeek 1: June 21 to 25, 2027, $350"
+
+
 def _source(text: str) -> fetch.Source:
     return fetch.Source(url="https://camp.example", kind="html", title=None, text=text)
 
