@@ -1,0 +1,171 @@
+{
+  "slug": "summer-at-st-andrews-barrington",
+  "name": "Summer at St. Andrew's",
+  "operator_name": "St. Andrew's School",
+  "website_url": "https://summeratsaintandrews.org/",
+  "registration_url": "http://sasri.campbrainregistration.com",
+  "phone": "401-246-1230",
+  "street_address": "63 Federal Road",
+  "city": "Barrington",
+  "state": "RI",
+  "zip": "02806",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "adventure",
+    "sports",
+    "arts",
+    "STEM",
+    "academic"
+  ],
+  "activities": [
+    "ropes course",
+    "paddle boarding",
+    "arts",
+    "robotics",
+    "sports",
+    "academic camps"
+  ],
+  "gender_policy": "coed",
+  "age_min": 3,
+  "age_max": 17,
+  "description_short": "Nondenominational day camp at St. Andrew's School in Barrington with themed traditional day camps (Rovers 3-4, Voyagers 5-10), adventure weeks with a high and low ropes course and paddling for ages 10-16, plus sports, arts, STEAM and academic camps.",
+  "price_per_week": 415,
+  "price_min": 255,
+  "price_max": 485,
+  "price_per": "week",
+  "season_year": 2027,
+  "sessions": [
+    {
+      "name": "Voyager: Summer Camp Time Machine",
+      "start_date": "2027-06-21",
+      "end_date": "2027-06-25",
+      "price": 415,
+      "availability": "unknown"
+    },
+    {
+      "name": "Voyager: Oceans Alive",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-02",
+      "price": 415,
+      "availability": "unknown"
+    },
+    {
+      "name": "Voyager: Party in the USA (no camp July 5)",
+      "start_date": "2027-07-06",
+      "end_date": "2027-07-09",
+      "price": 325,
+      "availability": "unknown"
+    },
+    {
+      "name": "Voyager: Messy Mayhem Science Week",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "price": 415,
+      "availability": "unknown"
+    },
+    {
+      "name": "Voyager: Animal Safari",
+      "start_date": "2027-07-19",
+      "end_date": "2027-07-23",
+      "price": 415,
+      "availability": "unknown"
+    },
+    {
+      "name": "Voyager: Fairytale Forest",
+      "start_date": "2027-07-26",
+      "end_date": "2027-07-30",
+      "price": 415,
+      "availability": "unknown"
+    },
+    {
+      "name": "Voyager: Under the Big Top",
+      "start_date": "2027-08-02",
+      "end_date": "2027-08-06",
+      "price": 415,
+      "availability": "unknown"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://summeratsaintandrews.org/",
+      "checked": "2026-10-02",
+      "fields": [
+        "website_url",
+        "name",
+        "registration_url",
+        "gender_policy",
+        "age_min",
+        "age_max",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories"
+      ],
+      "note": "Home page: nondenominational, co-ed day camp for ages 3 to 17."
+    },
+    {
+      "url": "https://summeratsaintandrews.org/programs/",
+      "checked": "2026-12-02",
+      "fields": [
+        "activities",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "sessions"
+      ],
+      "note": "Programs page labels the theme weeks '2027 CAMP THEME WEEKs'. Voyager (ages 5 to 10) $415/week, $325 for the week of July 5 (no camp July 5); Rovers (3 to 4) $255/week half day (+$130 afternoons), $205 for the July 4 week; Adventure (10 to 16) $485/week."
+    },
+    {
+      "url": "https://summeratsaintandrews.org/contact/",
+      "checked": "2026-10-02",
+      "fields": [
+        "operator_name",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip"
+      ]
+    },
+    {
+      "url": "https://summeratsaintandrews.org/contact/",
+      "checked": "2026-11-13",
+      "fields": [
+        "email"
+      ],
+      "note": "Contact pass: address as shown on this page."
+    }
+  ],
+  "email": "summer@standrews-ri.org",
+  "contacts": [
+    {
+      "email": "cpelissier@standrews-ri.org",
+      "name": "Charley Pelissier",
+      "role": "Director of Auxiliary Programs (FAQ: director of summer and auxiliary programs; camp director)",
+      "url": "https://summeratsaintandrews.org/contact/",
+      "checked": "2026-11-13"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-02",
+      "page_checked": "https://summeratsaintandrews.org/programs/",
+      "changes": [
+        "Voyager week rate $385 to $415 (six full weeks, price_per_week)",
+        "Voyager short week July 6 to 9, 2027 $305 to $325",
+        "Price max (Adventure) $455 to $485",
+        "Price min stays $255 (Rovers half day, unchanged)"
+      ],
+      "for_andrew": [
+        "The Rovers block now also prints '$205.00/week of July 4, No camp July 5' and afternoons '$100.00/week of July 3' (the 'July 3' looks like a typo). I kept price_min at the $255 full week Rovers rate, as before. Should price_min be the $205 short week rate instead?",
+        "Rechecked 21 December: the page no longer prints the $255 Rovers rate. Needs a fresh read before it goes in."
+      ]
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "ymca-camp-westwood-coventry",
+  "name": "YMCA Camp Westwood",
+  "operator_name": "YMCA of Pawtucket",
+  "website_url": "https://ymcapawtucket.org/camps/camp-westwood",
+  "registration_url": "https://ymcapawtucket.campbrainregistration.com/",
+  "email": "westwood@ymcapawt.org",
+  "phone": "(401) 397-7779",
+  "street_address": "2093 Harkney Hill Road",
+  "city": "Coventry",
+  "state": "RI",
+  "zip": "02816",
+  "camp_type": "day",
+  "primary_categories": [
+    "sports",
+    "nature"
+  ],
+  "description_short": "A YMCA camp on 87 lakefront acres in Coventry, RI. Campers are grouped by age and spend the day outdoors doing things like lake swimming, high ropes and crafts. Traditional, themed (immersive) and specialty programs are offered.",
+  "activities": [
+    "High ropes course",
+    "Canoeing",
+    "Kangaroo jumper",
+    "Waterfront/swimming",
+    "Sailing",
+    "Laser tag",
+    "Carpet ball",
+    "Soccer",
+    "Basketball",
+    "STEM",
+    "Team building",
+    "Playground",
+    "Gaga ball",
+    "Mini golf",
+    "Giant slingshot",
+    "Giant swing",
+    "Archery",
+    "Crafts"
+  ],
+  "swim_waterfront_notes": "Lakefront camp with lake swimming, canoeing and sailing. The page does not describe swim tests or lifeguard supervision.",
+  "season_year": 2027,
+  "sources": [
+    {
+      "url": "https://ymcapawtucket.org/camps/camp-westwood",
+      "checked": "2026-12-02",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "description_short",
+        "swim_waterfront_notes"
+      ],
+      "note": "Checked by Claude on 2026-12-02: home page says 'Register for Summer 2027!' and links '2027 Dates and Rates' to the day camp page."
+    },
+    {
+      "url": "https://ymcapawtucket.org/camps/camp-westwood/day-camp",
+      "checked": "2026-12-02",
+      "fields": [
+        "age_min",
+        "age_max",
+        "price_min",
+        "price_max",
+        "price_per_week",
+        "price_per",
+        "extended_care",
+        "transportation",
+        "meals_included",
+        "fees"
+      ],
+      "note": "Checked by Claude on 2026-12-02. The camp home page links this page as '2027 Dates and Rates' and says 'Register for Summer 2027!'. Pricing table: Traditional $395/week, Immersive $415, Specialty $415, LITs $415, Voyagers $415, Half Day (ages 4 to 6, 8:30 to 12:30) $295/week. Two program blurbs lower on the page (Survivor, Sports Medley) still say $375 per week. Thursday overnight $75 and swim lessons $70 for 5 days are also listed. No session dates are printed."
+    }
+  ],
+  "age_min": 4,
+  "age_max": 16,
+  "price_min": 295,
+  "price_max": 415,
+  "price_per_week": 395,
+  "price_per": "week",
+  "extended_care": true,
+  "transportation": true,
+  "meals_included": true,
+  "fees": [
+    {
+      "name": "Bussing",
+      "amount": 65,
+      "per": "week",
+      "required": false
+    },
+    {
+      "name": "Before care",
+      "amount": 30,
+      "per": "week",
+      "required": false
+    },
+    {
+      "name": "After care",
+      "amount": 30,
+      "per": "week",
+      "required": false
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-02",
+      "page_checked": "https://ymcapawtucket.org/camps/camp-westwood/day-camp",
+      "changes": [
+        "Season 2026 to 2027: the home page links the day camp page as '2027 Dates and Rates' (no sessions are listed, so no dates change)",
+        "Traditional week rate $355 to $395 (price_per_week)",
+        "Price min (Half Day, ages 4 to 6) $260 to $295",
+        "Price max (Immersive, Specialty, LIT, Voyagers) $375 to $415",
+        "Added fees printed per week: bussing $65, before care $30, after care $30 (all optional)"
+      ],
+      "for_andrew": [
+        "The pricing table says Immersive and Specialty camps are $415 a week, but the Survivor and Sports Medley blurbs on the same page still say $375 per week. I used the table ($415). Confirm, or hold until the page is consistent."
+      ]
+    }
+  }
+}

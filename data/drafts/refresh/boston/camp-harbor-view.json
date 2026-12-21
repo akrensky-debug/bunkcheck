@@ -1,0 +1,124 @@
+{
+  "slug": "camp-harbor-view",
+  "name": "Camp Harbor View",
+  "operator_name": "Camp Harbor View",
+  "website_url": "https://campharborview.org/summer-camp/summer-program-details/",
+  "email": "info@campharborview.org",
+  "phone": "617-379-5500",
+  "city": "Boston",
+  "state": "MA",
+  "zip": "02125",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "leadership"
+  ],
+  "activities": [
+    "talent shows",
+    "leadership challenges",
+    "theme days",
+    "relay race"
+  ],
+  "grade_min": 6,
+  "grade_max": 9,
+  "age_min": 11,
+  "age_max": 15,
+  "description_short": "Free day camp for Boston residents entering grades 6-9, held on Long Island in Boston Harbor; campers ride a bus from the Seaport and a ferry, and get breakfast, lunch and dinner.",
+  "indoor_outdoor": "outdoor",
+  "price_per_week": 0,
+  "price_min": 0,
+  "price_max": 0,
+  "price_per": "session",
+  "transportation": true,
+  "meals_included": true,
+  "special_needs_notes": "Camper support team with social workers offers emotional support, sensory tools and a break room.",
+  "season_year": 2027,
+  "sessions": [
+    {
+      "name": "Session 1",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-15",
+      "price": 0,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 2",
+      "start_date": "2027-07-19",
+      "end_date": "2027-08-05",
+      "price": 0,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 3",
+      "start_date": "2027-08-09",
+      "end_date": "2027-08-20",
+      "price": 0,
+      "availability": "unknown"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://campharborview.org/summer-camp/summer-program-details/",
+      "checked": "2026-12-02",
+      "fields": [
+        "name",
+        "website_url",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "grade_min",
+        "grade_max",
+        "age_min",
+        "age_max",
+        "description_short",
+        "indoor_outdoor",
+        "transportation",
+        "meals_included",
+        "special_needs_notes",
+        "sessions"
+      ],
+      "note": "Ages derived from grades 6 to 9 (entering). Eligibility: City of Boston residents. Hours about 7:30am to 5pm. 2027 sessions posted on this page (checked by Claude on 2026-12-02); availability not stated."
+    },
+    {
+      "url": "https://campharborview.org/summer-camp/how-to-apply/",
+      "checked": "2026-12-02",
+      "fields": [
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per"
+      ],
+      "note": "'free to attend'. Same 2027 session dates as the program details page."
+    },
+    {
+      "url": "https://campharborview.org/contact/",
+      "checked": "2026-10-02",
+      "fields": [
+        "operator_name",
+        "email",
+        "phone",
+        "city",
+        "state",
+        "zip"
+      ],
+      "note": "Camp is on Long Island in Boston Harbor (no street address); ZIP is the Camp & Leadership Academy mailing address, 135 Morrissey Blvd., Boston 02125."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-02",
+      "page_checked": "https://campharborview.org/summer-camp/summer-program-details/",
+      "changes": [
+        "Season 2026 to 2027: Session 1 June 28 to July 15, Session 2 July 19 to August 5, Session 3 August 9 to August 20, 2027 (program details and how to apply pages)",
+        "Price unchanged: free to attend (how to apply page), sessions stay at $0",
+        "Availability full to unknown for the 2027 sessions; dropped 'closed July 3' from the Session 1 name (2027 page names no closed day)"
+      ],
+      "for_andrew": []
+    }
+  }
+}
