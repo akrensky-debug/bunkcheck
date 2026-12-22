@@ -39,6 +39,7 @@ CONTENT: dict[str, str] = {
     "booking_attempts": "updated_at",
     "family_kits": "updated_at",
     "kit_shares": "created_at",
+    "plan_shares": "created_at",
     "registration_reminder_prefs": "updated_at",
     "family_audit_log": "created_at",
     "inquiries": "created_at",

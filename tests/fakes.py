@@ -31,6 +31,7 @@ DEFAULTS: dict[str, dict[str, Any]] = {
         "camp_id": None, "checklist": [], "created_by": None, "completed_by": None, "completed_at": None,
     },
     "plan_picks": {"session_id": None, "state": "idea", "note": None, "added_by": None},
+    "plan_shares": {"show_names": False, "revoked_at": None, "open_count": 0, "last_opened_at": None},
     "family_audit_log": {"via": "app", "target_type": None, "target_id": None, "detail": {}},
     "agent_conversations": {"messages": []},
     "reminder_sends": {"task_count": 0},

@@ -19,7 +19,7 @@ from campfinder.config import get_settings
 from campfinder.database import check_connection, close_pool, init_pool
 from campfinder.services.errors import NotFound
 from campfinder.mcp_server import VERSION as MCP_VERSION, servers as mcp_servers
-from campfinder.routers import activities, activity, agent, camps, household, kit, owners, compare, freshness, operators, planner, search, sessions
+from campfinder.routers import activities, activity, agent, camps, household, kit, owners, compare, freshness, operators, plan_share, planner, search, sessions
 from campfinder.routers import admin, alerts, board, booking, brief, checks, csp, hand_raisers, inquiries, jobs, watch
 from campfinder.inquiries.service import InquiryError
 
@@ -87,6 +87,7 @@ def create_app() -> FastAPI:
     app.include_router(agent.router, prefix=prefix, tags=["Agent"])
     app.include_router(brief.router, prefix=prefix, tags=["Summer brief"])
     app.include_router(board.router, prefix=prefix, tags=["Summer Board"])
+    app.include_router(plan_share.router, prefix=prefix, tags=["Summer Board"])
     app.include_router(kit.router, prefix=prefix, tags=["Info kit"])
     app.include_router(activities.router, prefix=prefix, tags=["Activities"])
     app.include_router(household.router, prefix=prefix, tags=["Household"])
