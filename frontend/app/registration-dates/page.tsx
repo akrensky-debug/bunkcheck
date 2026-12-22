@@ -6,7 +6,7 @@ import HeartButton from '@/components/HeartButton'
 import SavedCamps from './SavedCamps'
 
 // The public registration calendar. Server-rendered so search engines and a parent's first
-// visit see the dates; public on www (not in lib/site-mode.ts GATED). Only dates a person
+// visit see the dates; public on www (not in lib/site-mode.ts GATED). Only dates
 // checked against the camp's own site, the same rule as the alerts (docs/registration-alerts.md).
 
 const API = process.env.NEXT_PUBLIC_API_URL
