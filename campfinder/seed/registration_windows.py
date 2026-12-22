@@ -8,9 +8,10 @@ data/registration/windows.json holds one row per camp and season:
      "verified_by": null | "Andrew Krensky", "verified_on": null | "2026-11-14",
      "note": null | "anything a person should know"}
 
-"url" is the camp's own page and "quote" its exact words. Every row loads, but only rows a
-person verified (verified_by and verified_on set) load as verified, and only a verified row
-shows on the camp page or sends a parent alert (docs/registration-alerts.md). An unverified
+"url" is the camp's own page and "quote" its exact words. Every row loads, but only rows with
+verified_by and verified_on set load as verified, and only a verified row shows on the camp
+page or sends a parent alert. verified_by is the person who checked, or "Bunkcheck" when a
+session re-read the page and Andrew approved it by merging (docs/registration-alerts.md). An unverified
 date still shows to the camp's owner in the confirmation email as "(not checked)", so the
 owner can confirm it.
 
@@ -173,8 +174,8 @@ def main(argv: list[str] | None = None) -> int:
     verified = sum(1 for r in rows if r.get("verified_by"))
     print(f"{len(rows)} windows: {verified} verified, {len(rows) - verified} waiting for a person's check")
     if args.sql:
-        header = (f"-- Registration opening dates from each camp's own site ({len(rows)} camps, {verified} verified\n"
-                  "-- by a person). Generated from data/registration/windows.json by\n"
+        header = (f"-- Registration opening dates from each camp's own site ({len(rows)} camps, {verified} verified).\n"
+                  "-- Each row's notes say who verified it. Generated from data/registration/windows.json by\n"
                   "-- campfinder.seed.registration_windows. Safe to run again: owner-confirmed dates and\n"
                   "-- camps with another window for the season are left alone.\n\n")
         args.sql.write_text(header + "\n\n".join(to_sql(build_rows(rows))) + "\n")

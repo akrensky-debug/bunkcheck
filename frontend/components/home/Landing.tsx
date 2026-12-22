@@ -180,7 +180,7 @@ export function Promises() {
   )
 }
 
-/** Registration dates a person has checked, soonest first. Hidden when there are none. */
+/** Registration dates checked against the camp's own page, soonest first. Hidden when there are none. */
 function OpeningSoon() {
   const [openings, setOpenings] = useState<Opening[]>([])
 

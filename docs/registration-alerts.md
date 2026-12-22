@@ -77,8 +77,10 @@ Two places write `registration_windows`:
    verified, and their notes start "From the owner".
 2. **Us, from the camp's own site.** `data/registration/windows.json` has one row per camp and
    season, with the page URL, the page's exact words, and the date it was read. A row is
-   verified only when a person has checked it against the page and set `verified_by` and
-   `verified_on`.
+   verified in one of two ways, and its notes say which. A person checked it against the page:
+   `verified_by` is their name. Or a session re-read the page and Andrew approved it by merging:
+   `verified_by` is "Bunkcheck". Both set `verified_on`. Never put a person's name on a check
+   they didn't do.
 
 To load a change, regenerate it as a new migration. Railway applies it on the next deploy:
 
