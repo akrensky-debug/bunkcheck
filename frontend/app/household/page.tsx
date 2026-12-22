@@ -73,7 +73,7 @@ export default function HouseholdPage() {
               : `You're helping as ${ROLE_LABELS[household.role].toLowerCase()}. ${household.role === 'viewer' ? 'Here is the family calendar.' : 'Here is what is yours, and the family calendar.'}`}
           </Text>
         </div>
-        {fullPlan && <TextLink href="/" arrow className="text-small">Plan with the assistant</TextLink>}
+        {fullPlan && <TextLink href="/" arrow className="text-small" data-app-only>Plan with the assistant</TextLink>}
       </header>
 
       {error && <Notice tone="error">{error}</Notice>}

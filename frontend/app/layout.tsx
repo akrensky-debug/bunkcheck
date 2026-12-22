@@ -3,7 +3,7 @@ import localFont from 'next/font/local'
 import './fonts.css'
 import './globals.css'
 import AccountLink from '@/components/AccountLink'
-import { HANDRAISER_HOSTS } from '@/lib/site-mode'
+import { HANDRAISER_HOSTS, PLANNER_OPEN } from '@/lib/site-mode'
 import { SITE_URL } from '@/lib/site'
 
 // Figtree's Latin subset, served from the repo so the build never downloads fonts.
@@ -39,6 +39,11 @@ export const viewport: Viewport = {
 // Marks <html> on a hand-raiser host. The host list is fixed at build time.
 const HANDRAISER_SCRIPT = `(function(){if(${JSON.stringify(HANDRAISER_HOSTS)}.indexOf(location.hostname)>-1)document.documentElement.setAttribute('data-handraiser','')})()`
 
+// Links into the planner: hidden on a hand-raiser host only while the planner is closed there.
+const planner = PLANNER_OPEN ? {} : { 'data-app-only': '' }
+// "For camps" shows on phones only when it is the one link left.
+const publicNav = PLANNER_OPEN ? {} : { 'data-public-nav': '' }
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={figtree.variable}>
@@ -68,14 +73,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               />
             </a>
             <nav aria-label="Main" className="flex items-center gap-4 text-small font-semibold sm:gap-7">
-              <a href="/summer" data-app-only className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">Your summer</a>
-              <a href="/search" data-app-only className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">
+              <a href="/summer" {...planner} className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">Your summer</a>
+              <a href="/search" {...planner} className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">
                 <span className="sm:hidden">Camps</span>
                 <span className="hidden sm:inline">Browse camps</span>
               </a>
               <a href="/connect" data-app-only className="hidden py-3 text-muted transition-colors hover:text-ink whitespace-nowrap md:inline">Use in Claude</a>
-              <a href="/operators" data-public-nav className="hidden py-3 text-muted transition-colors hover:text-ink whitespace-nowrap sm:inline">For camps</a>
-              <span data-app-only><AccountLink /></span>
+              <a href="/operators" {...publicNav} className="hidden py-3 text-muted transition-colors hover:text-ink whitespace-nowrap sm:inline">For camps</a>
+              <span {...planner}><AccountLink /></span>
             </nav>
           </div>
         </header>
@@ -94,7 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="text-muted">The summer camp planner for busy parents.</p>
             </div>
             <div className="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3">
-              <FooterColumn appOnly title="Parents" links={[['/', 'Plan with the assistant'], ['/summer', 'Your summer'], ['/search', 'Browse camps'], ['/connect', 'Use Bunkcheck in Claude']]} />
+              <FooterColumn appOnly={!PLANNER_OPEN} title="Parents" links={[['/', PLANNER_OPEN ? 'Home' : 'Plan with the assistant'], ['/summer', 'Your summer'], ['/search', 'Browse camps'], ['/connect', 'Use Bunkcheck in Claude']]} />
               <FooterColumn title="Camps" links={[['/operators', 'For camps'], ['/operators/submit', 'List your camp'], ['/operators/claim', 'Claim your listing']]} />
               <FooterColumn title="Help" links={[['/support', 'Support'], ['/ranking', 'How we rank'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]} />
             </div>

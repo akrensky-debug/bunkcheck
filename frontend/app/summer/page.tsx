@@ -193,7 +193,7 @@ export default function SummerPage() {
         ) : (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-line py-4">
             <Text tone="muted">That&rsquo;s everything for now.</Text>
-            <TextLink href="/" arrow className="text-small">Ask the assistant</TextLink>
+            <TextLink href="/" arrow className="text-small" data-app-only>Ask the assistant</TextLink>
           </div>
         )}
         {brief.finish_later.length > 0 && (

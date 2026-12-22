@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { feeAmount, getCamp, spotsLine, type CampDetail } from '@/lib/api'
 import { NOT_LISTED, fieldLabel, listJoin } from '@/lib/format'
+import { PLANNER_OPEN } from '@/lib/site-mode'
 import { Events, captureAssistantArrival } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
@@ -103,9 +104,8 @@ export default function CampDetailPage() {
 
   return (
     <Container className="py-10 sm:py-14">
-      {/* Search isn't open on the hand-raiser host (lib/site-mode.ts), where this link bounced to the home page. */}
       {/* Back to the results they came from (with their town and filters), not an empty search. */}
-      <TextLink href="/search" tone="muted" className="mb-10 text-small" data-app-only onClick={backToResults}>
+      <TextLink href="/search" tone="muted" className="mb-10 text-small" {...(PLANNER_OPEN ? {} : { 'data-app-only': '' })} onClick={backToResults}>
         <Icon name="arrow-left" size={14} />Back to results
       </TextLink>
 

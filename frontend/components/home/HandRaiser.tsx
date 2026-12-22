@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react'
 import { raiseHand } from '@/lib/handraiser'
 import { track } from '@/lib/analytics'
+import { PLANNER_OPEN } from '@/lib/site-mode'
 import { US_STATES, stateName } from '@/lib/us-states'
 import { Button, Field, Input, Notice, Select, TextLink } from '@/components/ui'
 
@@ -43,7 +44,9 @@ export function HandRaiserForm() {
   if (done) {
     return (
       <Notice tone="success" className="max-w-measure">
-        Got it, you&rsquo;re in line. We&rsquo;ll email you as soon as Bunkcheck opens in {stateName(state)}.
+        {PLANNER_OPEN && state === 'RI'
+          ? <>Got it. Rhode Island is open now: <TextLink href="/summer">plan your summer</TextLink>.</>
+          : <>Got it, you&rsquo;re in line. We&rsquo;ll email you as soon as Bunkcheck opens in {stateName(state)}.</>}
       </Notice>
     )
   }
