@@ -120,7 +120,7 @@ One codebase and one Vercel project serve two addresses. The host decides what a
 
 | Address | What it shows |
 | --- | --- |
-| `www.bunkcheck.ai` | The hand-raiser page at `/`. The parent app's own pages (`/search`, `/summer`, `/household`, `/kit`, `/registrations`, `/signin`, `/activities`) send people back to `/`. |
+| `www.bunkcheck.ai` | The hand-raiser page at `/`. The planner works from the Rhode Island button (below). `/activities` and `/admin` send people back to `/`. |
 | `frontend-camp-finder.vercel.app`, every Vercel preview, localhost | The whole app. Search engines are told not to index it. |
 
 `frontend-camp-finder.vercel.app` is the project's own free Vercel address. It is where the app
@@ -148,6 +148,17 @@ turn it on:
 2. **DNS** for bunkcheck.ai: add the record Vercel shows, normally `CNAME dev cname.vercel-dns.com`.
 3. **Supabase**, Authentication, URL Configuration: add `https://dev.bunkcheck.ai/signin` to the
    redirect URLs, or sign-in links from dev bounce back to www.
+
+### Rhode Island first (22 December 2026)
+
+www keeps the waiting list at `/`, with a "Plan your summer" button for Rhode Island, and the
+planner's pages work there: `/summer`, `/search`, `/signin`, `/household`, `/kit` and
+`/registrations`. The assistant, `/activities` and `/admin` stay on the app's own address. Nothing
+checks where a parent lives. To close it again, set `NEXT_PUBLIC_PLANNER_OPEN=off` in Vercel and
+redeploy.
+
+Sign-in on www needs `https://www.bunkcheck.ai/signin` in Supabase, Authentication, URL
+Configuration, Redirect URLs. Without it the emailed link sends people to the Vercel address.
 
 ### Opening the app on www
 

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { HandRaiserForm } from '@/components/home/HandRaiser'
 import { ExampleSummer, Promises } from '@/components/home/Landing'
-import { Band, Text, TextLink } from '@/components/ui'
+import { PLANNER_OPEN } from '@/lib/site-mode'
+import { Band, Button, Text, TextLink } from '@/components/ui'
 
 // The public front door while the app itself lives on dev.bunkcheck.ai. On a hand-raiser host
 // (lib/site-mode.ts) the middleware serves this page at "/".
@@ -32,10 +33,16 @@ export default function HandRaiserPage() {
         </p>
         <p className="mt-4 max-w-measure text-small text-muted">
           <span className="font-semibold text-ink">Camps listed across New England</span> (CT, MA, ME, NH, RI and VT).
-          The planner opens state by state, starting here.
+          The planner opens state by state{PLANNER_OPEN ? '. Rhode Island is first.' : ', starting here.'}
         </p>
+        {PLANNER_OPEN && (
+          <div className="mt-8 space-y-3">
+            <p className="font-semibold text-ink">In Rhode Island? You&rsquo;re up. It&rsquo;s early, so tell us what&rsquo;s wrong.</p>
+            <Button href="/summer" size="lg">Plan your summer</Button>
+          </div>
+        )}
         <p className="mt-8 font-semibold text-ink">
-          Want a spot when we open in your state?
+          {PLANNER_OPEN ? 'Somewhere else? Save a spot for when we open in your state.' : 'Want a spot when we open in your state?'}
         </p>
         <div className="mt-4">
           <HandRaiserForm />
