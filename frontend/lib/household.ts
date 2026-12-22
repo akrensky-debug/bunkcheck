@@ -151,6 +151,7 @@ const AUDIT_TEXT: Record<string, string> = {
   member_removed: 'removed', left: 'left the household', tasks_created: 'added', tasks_assigned: 'assigned',
   tasks_unassigned: 'unassigned', tasks_deleted: 'deleted', task_completed: 'completed', task_skipped: 'skipped',
   task_reopened: 'reopened', task_updated: 'edited', kit_viewed: 'opened the info kit', kit_saved: 'updated the info kit',
+  plan_shared: 'made a friend link to the summer plan', plan_share_withdrawn: 'turned off the friend link',
   kit_shared: 'shared the info kit with', kit_share_withdrawn: 'withdrew an info kit share',
 }
 
