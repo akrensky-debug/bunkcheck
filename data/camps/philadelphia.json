@@ -1,6 +1,6 @@
 {
   "metro": "Philadelphia, PA",
-  "checked": "2026-11-27",
+  "checked": "2026-12-22",
   "notes": "Real listings from each camp's own website. Unverified until a camp confirms. Edit here and re-run: python -m campfinder.seed.import_real --check",
   "camps": [
     {
@@ -60,8 +60,8 @@
       "age_max": 13,
       "description_short": "Traditional day camp in West Chester, running since 1956, for boys and girls ages 4 to 13. Tuition covers door to door busing, lunch and snacks, daily swim lessons in four heated pools and dozens of activities from archery and boating on the camp lake to gymnastics, zip line and tennis.",
       "indoor_outdoor": "both",
-      "price_min": 4245,
-      "price_max": 6545,
+      "price_min": 4300,
+      "price_max": 6795,
       "price_per": "session",
       "extended_care": true,
       "transportation": true,
@@ -69,34 +69,34 @@
       "refund_policy_summary": "A $500 deposit holds a spot; all but $100 of it is refundable until March 15, 2027. Full tuition is due April 30, 2027.",
       "swim_waterfront_notes": "Each camper takes a swim test on day one and gets lessons in groups of 6 to 12 by ability across four heated pools, plus daily free swim; colored bands mark depth limits. The camp also has a man made fresh water lake for boating and fishing.",
       "season_year": 2027,
-      "notes": "2027 tuition: 8 weeks $6,545; 7 weeks $6,125; any 6 weeks $5,600; any 5 weeks $4,975; any 4 weeks $4,545; first or last 4 consecutive weeks $4,245. Horseback riding twice a week is extra ($350 to $450). These rates apply to deposits received before December 1, 2026; later deposits pay a higher Tier 2 rate that the page does not list. Tuition includes door to door transportation, lunch and snacks; families who drive (9:30 drop off, 3:00 pick up) get $100 a week off, and meeting at a bus stop takes $50 a week off. Extended day 7:30 to 5:30 at no extra cost. Sibling and referral discounts. Dates are tentative pending school snow days.",
+      "notes": "2027 tuition (deposits received after December 1, 2026): 8 weeks $6,795; 7 weeks $6,325; any 6 weeks $5,750; any 5 weeks $5,075; any 4 weeks $4,500; first or last 4 consecutive weeks $4,300. Horseback riding twice a week is extra ($350 to $450). Tuition includes door to door transportation, lunch and snacks; families who drive (9:30 drop off, 3:00 pick up) get $100 a week off, and meeting at a bus stop takes $50 a week off. Extended day 7:30 to 5:30 at no extra cost. Sibling and referral discounts. Dates are tentative pending school snow days. The page asks families to call about enrollment openings.",
       "sessions": [
         {
           "name": "Full summer, 8 weeks",
           "start_date": "2027-06-21",
           "end_date": "2027-08-13",
-          "price": 6545,
-          "availability": "open"
+          "price": 6795,
+          "availability": "unknown"
         },
         {
           "name": "First 4 weeks (F4)",
           "start_date": "2027-06-21",
           "end_date": "2027-07-16",
-          "price": 4245,
-          "availability": "open"
+          "price": 4300,
+          "availability": "unknown"
         },
         {
           "name": "Last 4 weeks (L4)",
           "start_date": "2027-07-19",
           "end_date": "2027-08-13",
-          "price": 4245,
-          "availability": "open"
+          "price": 4300,
+          "availability": "unknown"
         }
       ],
       "sources": [
         {
           "url": "https://arrowheaddaycamp.com/",
-          "checked": "2026-11-26",
+          "checked": "2026-12-22",
           "fields": [
             "name",
             "operator_name",
@@ -116,11 +116,11 @@
             "description_short",
             "indoor_outdoor"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-25, approved by Andrew Krensky"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-02, approved by Andrew Krensky"
         },
         {
           "url": "https://arrowheaddaycamp.com/parent-resources/dates-tuition/",
-          "checked": "2026-11-26",
+          "checked": "2026-12-22",
           "fields": [
             "registration_url",
             "price_min",
@@ -131,17 +131,17 @@
             "sessions",
             "fees"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-25, approved by Andrew Krensky"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-02, approved by Andrew Krensky"
         },
         {
           "url": "https://arrowheaddaycamp.com/prospective-campers/faq/",
-          "checked": "2026-11-26",
+          "checked": "2026-12-22",
           "fields": [
             "transportation",
             "meals_included",
             "swim_waterfront_notes"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-25, approved by Andrew Krensky"
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-02, approved by Andrew Krensky"
         }
       ],
       "fees": [
