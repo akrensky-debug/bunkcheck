@@ -106,8 +106,8 @@ def _sessions_html(sessions: list[Any], line: Any) -> str:
 # something Bunkcheck does today, and there is no booking fee (docs/PRODUCT.md).
 INTRO = ("I'm Andrew, a parent near Providence. I'm building Bunkcheck to help parents find camps and "
          "sign up on time. We open to families in January, starting in Rhode Island.")
-BENEFIT = ("Parents who find {camp} on Bunkcheck sign up with you directly, and we can email them when your "
-           "registration opens. There's no booking fee. I just want to be sure we have your facts right.")
+BENEFIT = ("Parents find {camp} on Bunkcheck and sign up with you directly. It's free, with no booking fee "
+           "and nothing for you to sign up for.")
 
 
 def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], snapshot: dict[str, Any],
@@ -134,8 +134,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         f"Is it right? One click tells us: {page}",
         "If anything's off, reply with the fix and I'll change it.", "",
         f"When does {season} registration open? Reply and we'll tell the parents who ask.{asked}", "",
-        "Being listed is free, and there's nothing to sign up for. If you'd rather not be listed, "
-        "the same link takes it down.", "",
+        "If you'd rather not be listed, the same link takes it down.", "",
         f"Thanks,\n{_signature()}",
     ]) + outreach.footer_text()
     body = (
@@ -151,8 +150,8 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         + f"<p>If anything's off, reply with the fix and I'll change it. {layout.link('See the page', camp_url)}.</p>"
         f"<p><strong>When does {season} registration open?</strong> Reply and we'll tell the parents who "
         f"ask.{_e(asked)}</p>"
-        f"<p style='color:{layout.MUTED}'>Being listed is free, and there's nothing to sign up for. If you'd rather "
-        f"not be listed, {layout.link('the same link takes it down', page, quiet=True)}.</p>"
+        f"<p style='color:{layout.MUTED}'>If you'd rather not be listed, "
+        f"{layout.link('the same link takes it down', page, quiet=True)}.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"
     )
     html = layout.wrap(body, preheader=f"We built a listing for {camp['name']} from your website. One click tells us it's right.",
