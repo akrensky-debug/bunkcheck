@@ -57,6 +57,7 @@ doing business as Bunkcheck. The name Invisible Industries is not used.
 | 14 | A written security program and breach plan, including kit key rotation | A session drafts | With counsel | [security-and-breach.md](security-and-breach.md) |
 | 15 | One retention schedule | A session drafts | With counsel | [retention.md](retention.md) |
 | 16 | A camp data sourcing memo, and a license clause in the camp agreement | Counsel | Drafting | License clause in [camp-agreement.md](camp-agreement.md) section 9 |
+| | Licenses of the code, fonts and images we ship | A session | Done 1 December 2026; CI checks every pull request | [licenses.md](licenses.md) |
 
 ## Gate 3: before any camp is billed
 

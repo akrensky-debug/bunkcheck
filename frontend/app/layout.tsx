@@ -7,7 +7,9 @@ import { HANDRAISER_HOSTS } from '@/lib/site-mode'
 import { SITE_URL } from '@/lib/site'
 
 // Figtree's Latin subset, served from the repo so the build never downloads fonts.
-// One variable file (weights 300 to 900, from Google Fonts v9); licence in app/fonts/OFL.txt.
+// One variable file (weights 300 to 900, from Google Fonts v9). Licence served at
+// /fonts/Figtree-OFL.txt: the subset keeps the copyright and the licence's address but not
+// its text, and OFL section 2 asks for the text with every copy.
 const figtree = localFont({
   src: './fonts/figtree-latin.woff2',
   weight: '700 800',

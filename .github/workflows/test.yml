@@ -29,6 +29,8 @@ jobs:
           python-version-file: .python-version  # the version Railway builds with too
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Licenses of every Python package we install (docs/legal/licenses.md)
+        run: python scripts/check_licenses.py --python
       # Known vulnerabilities in what a fresh install gets (requirements.txt sets minimums, so this
       # is also what Railway installs). Any finding fails the job; see docs/security.md.
       - run: pip install pip-audit && pip-audit -r requirements.txt --progress-spinner off
@@ -107,6 +109,8 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Licenses of every npm package in the lockfile (docs/legal/licenses.md)
+        run: python3 ../scripts/check_licenses.py --npm .
       # Fails on critical; prints high and lower. The PostCSS that Next bundles stays high until
       # Next 16 (docs/security.md, open gap 1), so a stricter level would fail every build.
       - run: npm audit --omit=dev --audit-level=critical
