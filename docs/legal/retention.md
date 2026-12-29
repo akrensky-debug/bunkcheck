@@ -48,6 +48,7 @@ that holds a copy.
 | Family profile | `families.profile` | Children's first names and ages, interests, town, summer dates | Until the family is deleted | On request | Delete after [24 months] with no sign-in, after two emailed warnings |
 | Info kit | `family_kits` | Encrypted contacts, pickups, insurance, medical and allergy notes | Until the family is deleted | On request | Same as the profile. Backups: see "Outside the database" |
 | Kit share links | `kit_shares` | Recipient, chosen fields, open count | Link expires in 1 to 365 days (default 30); row kept | Expiry enforced; row **None** | Delete the row [90 days] after it expires or is withdrawn |
+| Friend links to the summer plan | `plan_shares` | Whether names show, open count, last open. The camps are read from the plan when it is opened, not copied | Link expires in 90 days; row kept | Expiry enforced; row **None** | Same as kit share links |
 | Kit share opens | `kit_share_events` | Each open, with time | Until the family is deleted | On request | Delete with the share row |
 | Household members | `family_members` | Names, emails, roles, reminder settings | Until removed or the family is deleted | On request. Unaccepted invites expire in 7 days; the row stays | Delete an unaccepted invite [30 days] after it expires |
 | Calendar, tasks, Summer Board | `family_events`, `family_tasks`, `plan_picks` | Dates, camps, notes, children's names | Until deleted by the family | On request | Same as the profile |

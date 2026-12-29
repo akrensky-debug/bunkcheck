@@ -75,6 +75,8 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | Brief, board, picks, week, tasks, audit, household, members (22 routes under `/families/{id}/`) | Guest or member, by role; household and member routes need an account | None | None beyond the id |
 | `GET, POST /invites/{token}`, `/accept` | Link, 192 bits, hashed, 7 days; accept needs the invited email signed in | None | A forwarded invite is useless to anyone else |
 | Info kit: `GET, PUT /families/{id}/kit`, shares (4 routes) | Owner, or a co-parent the owner allowed; account required | None | None |
+| `GET, POST, DELETE /families/{id}/plan-share` | Owner and co-parents; account required | None | None. One live link per family: a new one ends the old |
+| `GET /plans/{token}` | Link, 192 bits, hashed, 90 days, can be turned off, opens counted | None | Guessing is infeasible. A forwarded link shows camps and weeks to whoever holds it, so it carries no names unless the parent adds them, and never ages, notes, the town or weeks away |
 | `GET /shares/{token}` | Link, 192 bits, hashed, expires, revocable, every open logged | None | Guessing is infeasible |
 
 ### Registration, booking, alerts, inquiries

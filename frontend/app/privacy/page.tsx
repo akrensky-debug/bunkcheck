@@ -39,6 +39,7 @@ export default function PrivacyPage() {
         <li><strong>Planning chat and family profile.</strong> What you tell the planner (your town, your kids&apos; first names, ages and interests, dates, budget and notes) is stored as your family profile and calendar so it can plan with you. Chat messages are processed by Anthropic&apos;s Claude model to produce answers.</li>
         <li><strong>Account.</strong> You can sign in with a link we email you, or with Google. Either way we store your email address to keep your family attached to your account. If you use Google, Google tells us your name, your email address and your profile picture; we ask for nothing else from your Google account, and we can&apos;t see your Google password, contacts, calendar or email.</li>
         <li><strong>Info kit.</strong> Details you add to the info kit (contacts, pickups, insurance, medical notes) are encrypted before storage, are never sent to the AI model, and are shared only through links you create, which you can revoke. Every opening of a shared link is logged so you can see it.</li>
+        <li><strong>Sharing your plan with friends.</strong> You can make a link that shows the camps and weeks on your summer plan. It leaves out your kids&apos; names unless you choose to show their first names, and never shows their ages, your town, your notes or the weeks you&apos;re away. Anyone with the link can open it, so share it with people you trust. It stops after 90 days, or when you turn it off.</li>
         <li><strong>The waiting list.</strong> If you join the line to hear when Bunkcheck opens in your state, we keep your email address, your state and, if you give them, your town and your kids&apos; ages. We use them to tell you when your state opens and to decide where to open next. Email us to be taken off.</li>
         <li><strong>Registration alerts.</strong> If you ask us to email you when a camp&apos;s registration opens, we keep your email address and which camp, nothing else. Nothing is sent until you confirm, and every email has a link to stop it.</li>
         <li><strong>Your location.</strong> If you tap &ldquo;Use my location&rdquo; on camp search, your browser asks first, then sends us your position rounded to about a kilometre. We turn it into the nearest town and search there. We don&apos;t store the position.</li>
@@ -70,7 +71,7 @@ export default function PrivacyPage() {
         <li>Download everything we hold about your family as one file, from the info kit page.</li>
         <li>Delete your family, calendar and info kit from your account page, or email us and we will delete them.</li>
         <li>Reset your private calendar link at any time; the old one stops working.</li>
-        <li>Revoke any info kit share link at any time.</li>
+        <li>Revoke any info kit share link, or turn off your friend link, at any time.</li>
         <li>Ask us what we hold about you, or ask us to correct it, at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</li>
       </ul>
 

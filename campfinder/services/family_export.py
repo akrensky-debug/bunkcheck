@@ -77,6 +77,7 @@ def export_family(family: dict[str, Any]) -> dict[str, Any]:
         "info_kit": load_kit(fid).model_dump(mode="json") if has_kit else None,
         "calendar_events": by_family("family_events", "start_date"),
         "summer_board_picks": by_family("plan_picks", "created_at"),
+        "summer_plan_links": by_family("plan_shares", "created_at"),
         "conversations": conversations,
         "household": {
             "members": members,

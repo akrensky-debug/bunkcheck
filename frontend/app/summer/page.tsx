@@ -9,6 +9,7 @@ import {
 } from '@/lib/summer'
 import { AnswerChips, QuestionCard, settled } from '@/components/summer/Questions'
 import { KidLines, SummerBoard } from '@/components/summer/Board'
+import { ShareWithFriends } from '@/components/summer/ShareWithFriends'
 import { Button, Container, Heading, Notice, Text, TextLink, cx } from '@/components/ui'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
@@ -224,6 +225,8 @@ export default function SummerPage() {
           <KidLines kids={board.kids} year={summerYear()} />
         </div>
       )}
+
+      {family.signed_in && showBoard && <ShareWithFriends familyId={family.id} />}
 
       {!family.signed_in && brief.chips.length > 0 && (
         <div className="max-w-narrow border-t border-line pt-6">
