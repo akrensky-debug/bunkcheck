@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
-import { countdown, fmtWhen } from '@/lib/booking'
+import { countdown, dayCountdown, fmtDayOnly, fmtWhen } from '@/lib/booking'
 import { ActionTile, Band, Button, Heading, Icon, List, ListRow, Meta, Section, Text, TextLink, cx, type IconName } from '@/components/ui'
 
 /** Starters name no town: the assistant asks, or already knows it from the family profile. */
@@ -63,24 +63,14 @@ export function Starters({ onPick, disabled }: { onPick: (text: string) => void;
 }
 
 // What we built, as things to do. The hint names the chore each one replaces. A tile opens a
-// short preview first; the button inside it either opens a page or, with `ask`, sends that
-// message to the assistant.
-type Action = { icon: IconName; title: string; hint: string; more: string; cta: string; href?: string; ask?: string }
+// short preview first; the button inside it opens a page. Weeks and registration emails have no
+// tile: the example board and the dates list above already show them.
+type Action = { icon: IconName; title: string; hint: string; more: string; cta: string; href: string }
 const ACTIONS: Action[] = [
   {
     icon: 'search', title: 'Compare camps', hint: 'Instead of twenty open tabs',
     more: 'Every camp laid out the same way: dates, hours, ages, weekly price and extended care. Search by town and age, then ask us to line up two or three side by side.',
     cta: 'Browse camps', href: '/search',
-  },
-  {
-    icon: 'bell', title: 'Get registration emails', hint: 'So you can stop setting alarms',
-    more: 'We check each opening date on the camp’s own site. Leave your email on a camp’s page and we’ll write when the date is announced, the day before, and the minute it opens. No account needed.',
-    cta: 'Ask when camps near me open', ask: 'When does registration open for camps near me?',
-  },
-  {
-    icon: 'board', title: 'See every week', hint: 'So no week sneaks up on you',
-    more: 'Your whole summer on one board: a row for each kid, a column for each week. You’ll spot gaps and overlaps before you pay a deposit.',
-    cta: 'Open your summer', href: '/summer',
   },
   {
     icon: 'lock', title: 'Save your forms once', hint: 'Not once per camp',
@@ -107,12 +97,12 @@ const PROMISES: React.ReactNode[] = [
 ]
 
 /** Everything under the hero for a parent who is new here. */
-export function Landing({ onAsk, disabled, className }: { onAsk: (text: string) => void; disabled: boolean; className?: string }) {
+export function Landing({ className }: { className?: string }) {
   // One preview open at a time.
   const [open, setOpen] = useState<string | null>(null)
   return (
     // The background changes only when the page's job does: paper to ask (the hero), tint to show
-    // the product, paper to explain, navy for the promises, paper to invite.
+    // the product, paper to explain, navy for the promises.
     <div className={cx('space-y-16', className)}>
       <Band tone="tint"><ExampleSummer /></Band>
 
@@ -131,9 +121,7 @@ export function Landing({ onAsk, disabled, className }: { onAsk: (text: string) 
               >
                 <p className="text-small text-ink">{a.more}</p>
                 <div className="mt-4">
-                  {a.ask
-                    ? <Button size="md" icon="arrow-right" onClick={() => onAsk(a.ask!)} disabled={disabled}>{a.cta}</Button>
-                    : <Button size="md" icon="arrow-right" href={a.href}>{a.cta}</Button>}
+                  <Button size="md" icon="arrow-right" href={a.href}>{a.cta}</Button>
                 </div>
               </ActionTile>
             </li>
@@ -142,13 +130,6 @@ export function Landing({ onAsk, disabled, className }: { onAsk: (text: string) 
       </Section>
 
       <Promises />
-
-      <section>
-        <Heading level="h2">Ten weeks to fill. Let&rsquo;s start with one sentence.</Heading>
-        <div className="mt-4">
-          <Button size="lg" icon="arrow-up" href="#start">Tell us about your summer</Button>
-        </div>
-      </section>
 
       <div className="space-y-2 border-t border-line pt-8">
         <Text variant="small" tone="muted">
@@ -201,10 +182,10 @@ function OpeningSoon() {
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
               <div>
                 <p className="font-semibold text-ink">{o.name}</p>
-                <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), countdown(o.opens_at)]} />
+                <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.has_time ? countdown(o.opens_at) : dayCountdown(o.opens_at)]} />
               </div>
               <span className="rounded-pill bg-highlight px-3 py-1 text-small font-semibold text-ink">
-                {fmtWhen(o.opens_at)}
+                {o.has_time ? fmtWhen(o.opens_at) : fmtDayOnly(o.opens_at)}
               </span>
             </div>
           </ListRow>
@@ -271,11 +252,11 @@ function rowSummary(blocks: Block[]) {
  * on the thing it names, no box and no legend, and one saturated color, spent on the one week
  * that needs her attention. Each row carries its own total.
  */
-export function ExampleSummer({ title = 'A whole summer on one page' }: { title?: string }) {
+export function ExampleSummer({ title = 'Leo still needs two weeks in August.' }: { title?: string }) {
   return (
     <section>
       <Heading level="h2">{title}</Heading>
-      <Text className="mt-2">Here&rsquo;s what that looks like for two kids: ten weeks, with two still open for Leo. Prices are per week.</Text>
+      <Text className="mt-2">An example summer for two kids. Prices are per week.</Text>
       {/* Wider than the text column on desktop, so it reads as a screen from the app. */}
       <SummerBoard className="mt-6 lg:-mx-16 lg:p-8" />
     </section>

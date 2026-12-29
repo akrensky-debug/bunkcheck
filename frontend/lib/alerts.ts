@@ -59,6 +59,8 @@ export interface Opening {
   city: string | null
   state: string | null
   opens_at: string
+  /** False when the camp gave a day and no time; opens_at is then midnight Eastern. */
+  has_time: boolean
   source_url: string | null
 }
 

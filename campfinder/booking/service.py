@@ -87,6 +87,12 @@ def camp_window(camp_id: str, session_id: str | None) -> dict[str, Any] | None:
     return (upcoming or past)[0]
 
 
+def has_time(opens_at: datetime) -> bool:
+    """Midnight local is how we store a day the camp gave without a time."""
+    local = opens_at.astimezone(local_tz())
+    return (local.hour, local.minute) != (0, 0)
+
+
 def upcoming_openings(limit: int = 6) -> list[dict[str, Any]]:
     """Registration openings still ahead, soonest first, one per camp. Only dates a person
     has checked against the camp's own site: the same rule the alerts follow."""
@@ -103,7 +109,8 @@ def upcoming_openings(limit: int = 6) -> list[dict[str, Any]]:
     by_id = {str(c["id"]): c for c in camps if c.get("is_active")}
     return [
         {"camp_id": cid, "slug": by_id[cid].get("slug"), "name": by_id[cid]["name"], "city": by_id[cid].get("city"),
-         "state": by_id[cid].get("state"), "opens_at": w["opens_at"], "source_url": w.get("source_url")}
+         "state": by_id[cid].get("state"), "opens_at": w["opens_at"],
+         "has_time": has_time(_parse_ts(w["opens_at"])), "source_url": w.get("source_url")}
         for cid, w in first.items() if cid in by_id
     ][:limit]
 

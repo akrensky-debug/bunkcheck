@@ -16,7 +16,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from campfinder.booking.service import local_tz
+from campfinder.booking.service import has_time, local_tz
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.services.calendar import ics_escape, ics_fold
@@ -45,12 +45,6 @@ def opens_for(notes: str | None) -> str | None:
     m = _FOR.search(notes or "")
     who = m.group(1).strip().rstrip(".") if m else ""
     return None if not who or who.lower() == "everyone" else who
-
-
-def has_time(opens_at: datetime) -> bool:
-    """Midnight local is how we store a day the camp gave without a time."""
-    local = opens_at.astimezone(local_tz())
-    return (local.hour, local.minute) != (0, 0)
 
 
 def openings(now: datetime | None = None, recent_days: int = RECENT_DAYS) -> list[dict[str, Any]]:

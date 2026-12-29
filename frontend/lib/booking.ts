@@ -228,6 +228,16 @@ export function countdown(ts: string, now = Date.now()): string {
   return hours ? `Opens in ${hours} h ${mins} min` : `Opens in ${mins} min`
 }
 
+/** A day the camp gave without a time (stored as midnight Eastern): "Sat, Jan 2". */
+export const fmtDayOnly = (ts: string) =>
+  new Date(ts).toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric' })
+
+/** Countdown to a day-only opening, in calendar days: midnight is not a real opening time. */
+export function dayCountdown(ts: string, now = Date.now()): string {
+  const days = Math.ceil((new Date(ts).getTime() - now) / 86_400_000)
+  return days <= 0 ? 'Opens today' : days === 1 ? 'Opens tomorrow' : `Opens in ${days} days`
+}
+
 /** A Google Calendar link for registration opening, so a parent can set her own alarm. */
 export function openingCalendarLink(camp: string, opensAt: string, url: string | null) {
   const start = new Date(opensAt)
