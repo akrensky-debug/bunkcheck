@@ -202,7 +202,7 @@ async def test_public_roles_reach_no_table(migrated: asyncpg.Connection) -> None
 
 
 async def test_a_family_delete_that_skips_the_backend_keeps_billing_records(migrated: asyncpg.Connection) -> None:
-    """A delivered inquiry is a camp's billing record (migration 0058, docs/legal/retention.md)."""
+    """A delivered inquiry is a camp's billing record (migration 0059, docs/legal/retention.md)."""
     tx = migrated.transaction()
     await tx.start()
     try:
