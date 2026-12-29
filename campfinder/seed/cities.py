@@ -767,14 +767,74 @@ def geocode_city(city: str, state: str) -> tuple[float, float] | None:
     return CITY_COORDS.get(key)
 
 
-def parse_location_string(location: str) -> tuple[float, float] | None:
+# How people write a state. Two-letter codes are matched separately.
+STATE_NAMES: dict[str, str] = {
+    "rhode island": "RI", "massachusetts": "MA", "mass": "MA", "connecticut": "CT", "conn": "CT",
+    "new hampshire": "NH", "maine": "ME", "vermont": "VT", "new york": "NY", "new jersey": "NJ",
+    "pennsylvania": "PA",
+}
+STATE_CODES = {code for _, code in CITY_COORDS}
+# With no state given, a town name several states share means ours first: Warwick is Warwick, RI.
+STATE_ORDER = ["RI", "MA", "CT", "NH", "ME", "VT", "NY", "NJ", "PA"]
+
+
+def _state(text: str) -> str | None:
+    t = " ".join(text.replace(".", "").lower().split())
+    if t.upper() in STATE_CODES:
+        return t.upper()
+    return STATE_NAMES.get(t)
+
+
+def place_label(city: str, state: str) -> str:
+    return f"{' '.join(w.capitalize() for w in city.split())}, {state}"
+
+
+def resolve_location(location: str) -> tuple[str, tuple[float, float]] | None:
     """
-    Parse a 'City, ST' string and return coordinates.
-    Returns None if the city is not in the lookup table.
+    A town as people type it, to ('City, ST', (lat, lng)), or None if we don't know it.
+
+    Takes 'South Kingstown, RI', 'south kingstown, rhode island', 'South Kingstown RI',
+    'South Kingstown, RI 02879' and plain 'South Kingstown'. With no state, a name several states
+    share resolves in STATE_ORDER, and the label says which one it chose.
     """
-    parts = location.strip().split(",")
-    if len(parts) < 2:
+    text = " ".join(location.replace(",", " , ").split())
+    # Drop a ZIP code: we place towns by name, not by ZIP.
+    words = [w for w in text.split() if not (w.isdigit() and len(w) == 5) and w != "usa"]
+    if "," in words:
+        i = words.index(",")
+        city, rest = " ".join(words[:i]), " ".join(w for w in words[i + 1:] if w != ",")
+        state = _state(rest) if rest else None
+        if rest and state is None:
+            return None
+    else:
+        city, state = " ".join(words), None
+        for k in (2, 1):  # "South Kingstown Rhode Island", "South Kingstown RI"
+            if len(words) > k and _state(" ".join(words[-k:])):
+                city, state = " ".join(words[:-k]), _state(" ".join(words[-k:]))
+                break
+    city = city.strip().lower()
+    if not city:
         return None
-    city = parts[0].strip()
-    state = parts[1].strip().upper()[:2]
-    return geocode_city(city, state)
+    for st in [state] if state else STATE_ORDER:
+        coords = CITY_COORDS.get((city, st))
+        if coords:
+            return place_label(city, st), coords
+    return None
+
+
+def suggest_places(prefix: str, limit: int = 8) -> list[str]:
+    """Known towns whose name, or a word in it, starts with what's typed: ours first, then A to Z."""
+    p = " ".join(prefix.lower().replace(",", " ").split())
+    if len(p) < 2:
+        return []
+    order = {st: i for i, st in enumerate(STATE_ORDER)}
+    hits = [(city, st) for city, st in CITY_COORDS
+            if city.startswith(p) or any(w.startswith(p) for w in city.split())]
+    hits.sort(key=lambda cs: (not cs[0].startswith(p), order.get(cs[1], 99), cs[0]))
+    return [place_label(c, s) for c, s in hits[:limit]]
+
+
+def parse_location_string(location: str) -> tuple[float, float] | None:
+    """Coordinates for a town as people type it (see resolve_location), or None."""
+    found = resolve_location(location)
+    return found[1] if found else None

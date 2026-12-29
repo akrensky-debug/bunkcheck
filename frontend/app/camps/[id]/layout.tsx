@@ -35,8 +35,9 @@ function clip(text: string, max = 160): string {
   return `${cut.slice(0, cut.lastIndexOf(' '))}…`
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const loaded = await loadCamp(params.id)
+// Next 15 hands params over as a promise.
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const loaded = await loadCamp((await params).id)
   if (loaded.state === 'missing') return { title: 'Camp not found | Bunkcheck', robots: { index: false } }
   if (loaded.state !== 'found') return {}
 
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default async function CampLayout({ children, params }: { children: React.ReactNode; params: { id: string } }) {
-  if ((await loadCamp(params.id)).state === 'missing') notFound()
+export default async function CampLayout({ children, params }: { children: React.ReactNode; params: Promise<{ id: string }> }) {
+  if ((await loadCamp((await params).id)).state === 'missing') notFound()
   return children
 }

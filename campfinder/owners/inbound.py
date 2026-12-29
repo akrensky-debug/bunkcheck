@@ -25,6 +25,7 @@ import time
 from email.utils import parseaddr
 from typing import Any, Awaitable, Callable
 
+from campfinder.emails import layout
 from campfinder.mailer import Email, get_mailer
 
 TOLERANCE_SECONDS = 5 * 60
@@ -92,14 +93,16 @@ def forwarded(msg: dict[str, Any], to: str, update: dict[str, Any] | None = None
     text = head + review + body + note
     original_html = msg.get("html")
     link = (update or {}).get("link")
-    button = (f"<p><a href='{html.escape(link, quote=True)}' style='display:inline-block;padding:10px 16px;"
-              f"background:#14213d;color:#ffffff;border-radius:8px;text-decoration:none;font-weight:600'>"
-              f"Review the update</a></p>") if link else ""
-    page = (f"<pre style='white-space:pre-wrap'>{html.escape(head + review)}</pre>" + button
-            + (original_html if original_html else f"<pre style='white-space:pre-wrap'>{html.escape(body)}</pre>")
-            + (f"<p>{html.escape(note.strip())}</p>" if note else ""))
+    button = layout.button("Review the update", link) if link else ""
+    original = original_html if original_html else f"<pre style='white-space:pre-wrap;font:inherit;margin:0'>{html.escape(body)}</pre>"
+    page = layout.wrap(
+        f'<pre style="white-space:pre-wrap;font:14px/1.55 {layout.FONT};margin:0 0 16px">{html.escape(head + review)}</pre>'
+        + button + layout.box(original) + (f"<p>{html.escape(note.strip())}</p>" if note else ""),
+        preheader=f"{sender}: {subject}",
+        why="You get this because this address reads replies to Bunkcheck's camp emails (OWNER_FORWARD_TO).")
     label = "Owner update" if (update or {}).get("status") == "proposed" else "Owner reply"
-    return Email(to=to, subject=f"{label}: {subject}", html=page, text=text, reply_to=parseaddr(sender)[1] or None)
+    return Email(to=to, subject=f"{label}: {subject}", html=page, text=text, reply_to=parseaddr(sender)[1] or None,
+                 from_name=layout.BUNKCHECK)
 
 
 async def _listing_update(msg: dict[str, Any], sender: str) -> dict[str, Any] | None:

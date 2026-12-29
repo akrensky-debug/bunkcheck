@@ -32,7 +32,7 @@ const SITE_HEADERS = [
 
 // Pages whose address holds a private token. Keep the token out of the Referer header a link on
 // the page would send, and keep the page out of search.
-const TOKEN_PAGES = ['/share/:path*', '/join/:path*', '/inquiries/:path*', '/alerts/:path*', '/owners/:path*']
+const TOKEN_PAGES = ['/share/:path*', '/plan/:path*', '/join/:path*', '/inquiries/:path*', '/alerts/:path*', '/checks/:path*', '/owners/:path*', '/operators/claim']
 const TOKEN_HEADERS = [
   { key: 'Referrer-Policy', value: 'no-referrer' },
   { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
@@ -66,6 +66,8 @@ const nextConfig = {
     return [
       { source: '/mcp', destination: `${MCP_UPSTREAM}/claude/mcp` },
       { source: '/chatgpt/mcp', destination: `${MCP_UPSTREAM}/chatgpt/mcp` },
+      // The registration calendar feed, so a parent's subscription points at our own domain.
+      { source: '/registration-dates.ics', destination: `${API_URL}/api/v1/registration/calendar.ics` },
       { source: '/.well-known/openai-apps-challenge', destination: `${MCP_UPSTREAM}/.well-known/openai-apps-challenge` },
       // Script policy reports, same origin so browsers send them without a CORS preflight.
       { source: '/csp-report', destination: `${API_URL}/api/v1/csp-report` },

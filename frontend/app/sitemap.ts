@@ -5,6 +5,7 @@ import { SITE_URL } from '@/lib/site'
 // API has no call that returns every camp's address. When it does, add them here.
 const PAGES: Array<[string, number]> = [
   ['/', 1],
+  ['/registration-dates', 0.8],
   ['/operators', 0.7],
   ['/operators/submit', 0.6],
   ['/operators/claim', 0.6],
