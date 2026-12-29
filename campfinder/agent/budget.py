@@ -62,6 +62,17 @@ FAMILY_LIMIT = ("You've reached today's assistant limit. It resets tomorrow. Sea
                 "and your calendar still work.")
 GLOBAL_LIMIT = ("Bunkcheck's assistant has reached its limit for today and will be back tomorrow. "
                 "Search, your plan and your calendar still work.")
+# Anthropic refused because our account reached its monthly spend limit (set in the Claude
+# Console, docs/security.md "Spend caps"). It may not lift tomorrow, so the message doesn't say so.
+VENDOR_LIMIT = ("Bunkcheck's assistant is paused for now. Search, your plan and your calendar still work.")
+
+
+def vendor_limit_reached(error: Exception) -> bool:
+    """True when Anthropic stopped us for spend, not for a bad request or a busy minute: a spend
+    limit we set (400, "reached your specified ... API usage limits") or our tier's monthly cap
+    (429, enforced_spend_limit_reached). Anthropic, "Rate limits" and "Errors", December 2026."""
+    text = str(getattr(error, "body", None) or error).lower()
+    return "usage limits" in text or "enforced_spend_limit_reached" in text
 
 
 class LimitReached(Exception):
