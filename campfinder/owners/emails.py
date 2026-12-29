@@ -105,7 +105,7 @@ def _sessions_html(sessions: list[Any], line: Any) -> str:
 # (decided by Andrew, 29 December 2026; the company is named only in the footer). Each benefit is
 # something Bunkcheck does today, and there is no booking fee (docs/PRODUCT.md).
 INTRO = ("I'm Andrew, a parent near Providence. I'm building Bunkcheck to help parents find camps and "
-         "sign up on time. We open to families in January, starting in Rhode Island.")
+         "sign up on time. We're just opening to families, starting in Rhode Island.")
 BENEFIT = ("Parents find {camp} on Bunkcheck and sign up with you directly. It's free, with no booking fee "
            "and nothing for you to sign up for.")
 

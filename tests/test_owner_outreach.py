@@ -136,7 +136,7 @@ async def test_the_listing_email_introduces_us_as_new_and_says_whats_in_it_for_t
         assert "I'm Andrew, a parent near Providence" in part.replace("&#x27;", "'")
         assert f"Parents find {checked['name']} on Bunkcheck and sign up with you directly" in part
         assert part.count("PromptBridge") == 1   # the footer only
-        assert "We open to families in January, starting in Rhode Island." in part
+        assert "just opening to families, starting in Rhode Island." in part
         assert part.count("free") == 1           # said once, up front
     assert email.text.index("no booking fee") < email.text.index("We built a listing for")   # before the ask
     assert "Thanks,\nAndrew, Founder and Parent" in email.text
