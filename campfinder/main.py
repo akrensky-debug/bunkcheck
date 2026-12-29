@@ -19,8 +19,8 @@ from campfinder.config import get_settings
 from campfinder.database import check_connection, close_pool, init_pool
 from campfinder.services.errors import NotFound
 from campfinder.mcp_server import VERSION as MCP_VERSION, servers as mcp_servers
-from campfinder.routers import activities, activity, agent, camps, household, kit, owners, compare, freshness, operators, planner, search, sessions
-from campfinder.routers import alerts, board, booking, brief, csp, hand_raisers, inquiries, jobs
+from campfinder.routers import activities, activity, agent, camps, household, kit, owners, compare, freshness, operators, plan_share, planner, search, sessions
+from campfinder.routers import admin, alerts, board, booking, brief, checks, csp, hand_raisers, inquiries, jobs, watch
 from campfinder.inquiries.service import InquiryError
 
 # Streamable HTTP MCP endpoints, one per host (see mcp_server.py). Stateless JSON
@@ -87,6 +87,7 @@ def create_app() -> FastAPI:
     app.include_router(agent.router, prefix=prefix, tags=["Agent"])
     app.include_router(brief.router, prefix=prefix, tags=["Summer brief"])
     app.include_router(board.router, prefix=prefix, tags=["Summer Board"])
+    app.include_router(plan_share.router, prefix=prefix, tags=["Summer Board"])
     app.include_router(kit.router, prefix=prefix, tags=["Info kit"])
     app.include_router(activities.router, prefix=prefix, tags=["Activities"])
     app.include_router(household.router, prefix=prefix, tags=["Household"])
@@ -95,8 +96,11 @@ def create_app() -> FastAPI:
     app.include_router(alerts.router, prefix=prefix, tags=["Registration alerts"])
     app.include_router(inquiries.router, prefix=prefix, tags=["Inquiries"])
     app.include_router(hand_raisers.router, prefix=prefix, tags=["Hand-raisers"])
+    app.include_router(checks.router, prefix=prefix, tags=["Parent checks"])
     app.include_router(jobs.router, prefix=prefix)
+    app.include_router(admin.router, prefix=prefix)
     app.include_router(csp.router, prefix=prefix)
+    app.include_router(watch.router, prefix=prefix, tags=["Registration dates"])
     app.include_router(activity.router)
 
     for path, mcp_app in mcp_apps.items():

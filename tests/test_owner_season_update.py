@@ -89,7 +89,7 @@ async def test_preview_shows_2026_labeled_and_asks_three_things(camp, db, outbox
     assert "Week 1: Mon Jun 29 to Fri Jul 3, 2026, $325" in out
     assert "/owners/update/" in out and "reply to this email in your own words" in out.lower()
     assert "(preview only: nothing recorded or sent" in out
-    assert "Thanks,\nAndrew\nBunkcheck" in out and "Morgan" not in out   # signed by Andrew; never the operator
+    assert "Thanks,\nAndrew, Founder and Parent" in out and "Morgan" not in out   # signed by Andrew; never the operator
     assert "—" not in out and "–" not in out                     # house style: no dashes
     assert not db.tables.get("listing_confirmations") and outbox == []
 

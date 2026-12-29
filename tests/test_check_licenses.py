@@ -39,6 +39,8 @@ def test_an_exception_holds_only_for_the_license_we_agreed_to():
     assert v("certifi", "MPL-2.0") is None
     assert "changed" in v("certifi", "GPL-3.0-only")
     assert v("caniuse-lite", "CC-BY-4.0") is None
+    assert v("@img/sharp-libvips-linux-x64", "LGPL-3.0-or-later") is None
+    assert "changed" in v("@img/sharp-libvips-linux-x64", "GPL-3.0-only")
 
 
 def test_npm_reads_installed_manifests_and_skips_absent_platform_builds(tmp_path):

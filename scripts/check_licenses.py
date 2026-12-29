@@ -34,6 +34,14 @@ EXCEPTIONS = {
                            "files we change and distribute; we change none and distribute none"),
     "caniuse-lite": ("CC-BY-4.0", "Browser-support data used by the build. Attribution is in "
                                   "docs/legal/licenses.md"),
+    # Added 29 December 2026: Next.js 15.5 brought these in.
+    **{name: (lic, "sharp and libvips, an optional extra of Next.js, installed unmodified. No page uses "
+                   "next/image, it runs only on the server, and nothing of it is sent to visitors")
+       for name, lic in {
+           "@img/sharp-libvips-linux-x64": "LGPL-3.0-or-later",
+           "@img/sharp-libvips-linuxmusl-x64": "LGPL-3.0-or-later",
+           "@img/sharp-wasm32": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+       }.items()},
 }
 
 # Free-text names packages use, mapped to SPDX ids.

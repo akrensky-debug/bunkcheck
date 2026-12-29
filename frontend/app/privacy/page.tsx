@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { LegalPage } from '@/components/LegalPage'
-import { COMPANY, POLICY_UPDATED, SUPPORT_EMAIL } from '@/lib/site'
+import { COMPANY, PRIVACY_UPDATED, SUPPORT_EMAIL } from '@/lib/site'
 
 // DRAFT for founder and counsel review before the ChatGPT and Claude listings go live.
 // Check: the legal entity name, processors list, retention periods, whether request-info
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated={POLICY_UPDATED}>
+    <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
       <p>
         Bunkcheck is made by {COMPANY} (&quot;we&quot;). It helps parents find and plan kids&apos; summer
         camps. This policy explains what we collect, why, who we share it with, and the choices you have.
@@ -37,8 +37,9 @@ export default function PrivacyPage() {
       <h2>On the Bunkcheck website</h2>
       <ul>
         <li><strong>Planning chat and family profile.</strong> What you tell the planner (your town, your kids&apos; first names, ages and interests, dates, budget and notes) is stored as your family profile and calendar so it can plan with you. Chat messages are processed by Anthropic&apos;s Claude model to produce answers.</li>
-        <li><strong>Account.</strong> If you sign in, we store your email address to send sign-in links and keep your family attached to your account.</li>
+        <li><strong>Account.</strong> You can sign in with a link we email you, or with Google. Either way we store your email address to keep your family attached to your account. If you use Google, Google tells us your name, your email address and your profile picture; we ask for nothing else from your Google account, and we can&apos;t see your Google password, contacts, calendar or email.</li>
         <li><strong>Info kit.</strong> Details you add to the info kit (contacts, pickups, insurance, medical notes) are encrypted before storage, are never sent to the AI model, and are shared only through links you create, which you can revoke. Every opening of a shared link is logged so you can see it.</li>
+        <li><strong>Sharing your plan with friends.</strong> You can make a link that shows the camps and weeks on your summer plan. It leaves out your kids&apos; names unless you choose to show their first names, and never shows their ages, your town, your notes or the weeks you&apos;re away. Anyone with the link can open it, so share it with people you trust. It stops after 90 days, or when you turn it off.</li>
         <li><strong>The waiting list.</strong> If you join the line to hear when Bunkcheck opens in your state, we keep your email address, your state and, if you give them, your town and your kids&apos; ages. We use them to tell you when your state opens and to decide where to open next. Email us to be taken off.</li>
         <li><strong>Registration alerts.</strong> If you ask us to email you when a camp&apos;s registration opens, we keep your email address and which camp, nothing else. Nothing is sent until you confirm, and every email has a link to stop it.</li>
         <li><strong>Your location.</strong> If you tap &ldquo;Use my location&rdquo; on camp search, your browser asks first, then sends us your position rounded to about a kilometre. We turn it into the nearest town and search there. We don&apos;t store the position.</li>
@@ -56,6 +57,7 @@ export default function PrivacyPage() {
       <p>We use service providers to run Bunkcheck, under contracts that limit their use of the data:</p>
       <ul>
         <li>Supabase (database and sign-in), Railway (servers) and Vercel (website hosting)</li>
+        <li>Google, if you choose to sign in with Google</li>
         <li>Anthropic (the AI model behind the planning chat)</li>
         <li>Resend (email)</li>
       </ul>
@@ -67,9 +69,10 @@ export default function PrivacyPage() {
       <h2>Your choices</h2>
       <ul>
         <li>Download everything we hold about your family as one file, from the info kit page.</li>
-        <li>Delete your family, calendar and info kit from your account page, or email us and we will delete them.</li>
+        <li>Delete everything from the info kit page, or email us and we will do it. That removes your family profile, calendar, conversations, info kit, registration alerts and sign-in account. If you also belong to another family&apos;s household, your account and alerts stay so you can keep using Bunkcheck.</li>
+        <li>If a camp already received a question you sent through Bunkcheck, we keep a record that it arrived, for the camp&apos;s billing, without your question, your name or your contact details.</li>
         <li>Reset your private calendar link at any time; the old one stops working.</li>
-        <li>Revoke any info kit share link at any time.</li>
+        <li>Revoke any info kit share link, or turn off your friend link, at any time.</li>
         <li>Ask us what we hold about you, or ask us to correct it, at <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.</li>
       </ul>
 
@@ -77,7 +80,8 @@ export default function PrivacyPage() {
       <p>
         Data is encrypted in transit, and info kits are also encrypted at rest with a key held separately
         from the database. We keep family information while your family exists on Bunkcheck and delete
-        it when you delete it. Anonymous search statistics and server logs are kept to run and improve the service.
+        it when you delete it. A family that was never saved to an account is removed after 30 days
+        without activity, or after one day if nothing was added to it. Anonymous search statistics and server logs are kept to run and improve the service.
       </p>
 
       <h2>Changes and contact</h2>

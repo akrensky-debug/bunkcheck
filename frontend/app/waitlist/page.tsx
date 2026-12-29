@@ -49,6 +49,9 @@ export default function HandRaiserPage() {
             <Text variant="small" tone="muted">
               Run a camp? <TextLink href="/operators">Listing is free</TextLink>
             </Text>
+            <Text variant="small" tone="muted" className="mt-2">
+              Summer 2027 registration dates: <TextLink href="/registration-dates">see the calendar</TextLink>
+            </Text>
           </div>
         </div>
       </div>

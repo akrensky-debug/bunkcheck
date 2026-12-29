@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Mondays: a new advisory against a package we already use shows up even with no PR open.
+  schedule:
+    - cron: "17 11 * * 1"
 
 jobs:
   api:
@@ -21,15 +24,38 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version-file: .python-version  # the version Railway builds with too
           cache: pip
       - run: pip install -r requirements.txt
       - name: Licenses of every Python package we install (docs/legal/licenses.md)
         run: python scripts/check_licenses.py --python
-      - run: python -m playwright install --with-deps chromium
+      # Known vulnerabilities in what a fresh install gets (requirements.txt sets minimums, so this
+      # is also what Railway installs). Any finding fails the job; see docs/security.md.
+      - run: pip install pip-audit && pip-audit -r requirements.txt --progress-spinner off
+      # The browser comes from a cache keyed on the Playwright version. Its system packages come from
+      # apt on every run; a slow mirror failed that step on main on 9 December 2026 and hung a PR's
+      # run for 20 minutes on 4 December, so it gets a 10-minute limit and one retry.
+      - name: Playwright version
+        id: pw
+        run: echo "version=$(python -c 'import importlib.metadata as m; print(m.version("playwright"))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: pw-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: python -m playwright install chromium
+      - name: Browser system packages, one retry
+        run: |
+          for attempt in 1 2; do
+            timeout 600 python -m playwright install-deps chromium && exit 0
+            echo "install-deps failed on attempt $attempt"
+            [ "$attempt" = 1 ] && sleep 30
+          done
+          exit 1
       - run: python -m compileall -q campfinder
       - run: python -m pytest -q
         env:
@@ -42,7 +68,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -51,6 +77,9 @@ jobs:
       - run: npm ci
       - name: Licenses of every npm package in the lockfile (docs/legal/licenses.md)
         run: python3 ../scripts/check_licenses.py --npm .
+      # Fails on critical; prints high and lower. The PostCSS that Next bundles stays high until
+      # Next 16 (docs/security.md, open gap 1), so a stricter level would fail every build.
+      - run: npm audit --omit=dev --audit-level=critical
       - run: npx tsc --noEmit
       - run: npm run check:ui
       - run: node scripts/check-public-env.test.mjs
