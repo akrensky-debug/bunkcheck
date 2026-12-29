@@ -63,7 +63,7 @@ that holds a copy.
 | --- | --- | --- | --- | --- | --- |
 | Unconfirmed inquiry | `inquiries`, status `pending` | Question, channel | Expires after 72 hours; deleted 30 days later | **Enforced** (`inquiries/service.py`, hourly tick) | Keep |
 | Delivered inquiry | `inquiries` | Question, replies, contact if she added it, kit link token | 365 days, then text, replies, contact and links removed; date, camp, source and billing kept | **Enforced** (`RETENTION_DAYS = 365`) | Keep 365 days for the text. Keep the billing fields as long as billing records (below) |
-| Inquiry on family delete | `inquiries.family_id ON DELETE SET NULL` (migration 0058) | Billing fields only | Redacted with the family; unsent ones deleted | **Enforced** (`inquiries.service.forget_family`, tested) | Built 1 December 2026 as decided. See "Inquiries when a family is deleted" below |
+| Inquiry on family delete | `inquiries.family_id ON DELETE SET NULL` (migration 0059) | Billing fields only | Redacted with the family; unsent ones deleted | **Enforced** (`inquiries.service.forget_family`, tested) | Built 1 December 2026 as decided. See "Inquiries when a family is deleted" below |
 | Search appearances | `result_appearances` | Channel, endpoint, program ids. No query, no family | Forever | **None** | [24 months]. Holds no personal data |
 | Camp billing setting | `camp_inquiry_settings` | Opt-in, cap, who changed it | Until the camp is removed | n/a | Keep while the agreement runs, then as billing records |
 
@@ -148,7 +148,7 @@ may be billed again for the same camp. That is rare and is credited under the di
 
 ## After a family is deleted
 
-Checked 1 December 2026 against `main` plus migration 0058, and against a local Supabase stack
+Checked 1 December 2026 against `main` plus migration 0059, and against a local Supabase stack
 (CLI 3.2.0) for what Supabase Auth keeps. Everything that cascades from `families` is gone:
 profile, kit, shares and their opens, members, events, tasks, picks, registrations and their
 reminders, booking attempts, conversations, the activity log and the family's spend row.
