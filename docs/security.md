@@ -115,7 +115,7 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 
 | Route | Auth | Limit | Abuse case |
 | --- | --- | --- | --- |
-| `POST /search`, `/compare`, `/plan`; `GET /camps/...`, `/activities/...`, `/schools`, `/kit/fields`, `/places`, `POST /places/nearest` | None | None; `/places/nearest`: 30 per 10 minutes per IP | Scraping public data; database load. `/places/nearest` takes a position in the body (so it stays out of request logs), rounds it to about 1 km on arrival, refuses anything but two finite numbers without echoing them, and returns a town; it stores nothing. The site sends `Permissions-Policy: geolocation=(self)` |
+| `POST /search`, `/compare`, `/plan`; `GET /camps/...`, `/sitemap/camps`, `/activities/...`, `/schools`, `/kit/fields`, `/places`, `POST /places/nearest` | None | None; `/places/nearest`: 30 per 10 minutes per IP | Scraping public data; database load. `/places/nearest` takes a position in the body (so it stays out of request logs), rounds it to about 1 km on arrival, refuses anything but two finite numbers without echoing them, and returns a town; it stores nothing. The site sends `Permissions-Policy: geolocation=(self)` |
 | `/mcp`, `/chatgpt/mcp`, `/claude/mcp` | None | 600 a minute per IP (*fixed:* now the real IP) | Scraping; runaway assistant loops |
 | `/api/activity/v1/*` (10 routes) | Partner key, except the schema and session `.ics` | 120 a minute per key by default | A leaked key; revoke it in `api_clients` |
 | `GET /docs`, `/redoc`, `/openapi.json`, `/health` | None | None | Shows our route list; public by choice for an agent-first API |
@@ -188,7 +188,8 @@ multiplies.
 ### Gap 4: guest families reached by id
 
 Checked, holds. Ids come from `gen_random_uuid()` (122 random bits). They live in the browser's
-local storage, not in page URLs, and analytics records only the home page. They do appear in API
+local storage, not in page URLs. Page views are recorded only for a named list of pages, none
+with an id or a token in its address except camp pages (`frontend/lib/page-path.js`). Ids do appear in API
 paths, so they are in Railway's HTTP logs, which only we can read. Every family route goes
 through `family_access` or `authorize_family`.
 

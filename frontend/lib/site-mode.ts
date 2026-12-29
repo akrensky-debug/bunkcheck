@@ -1,9 +1,9 @@
 // Which hosts show the hand-raiser page in place of the parent app.
 //
-// Today www.bunkcheck.ai shows the hand-raiser. The whole app runs at the project's own Vercel
-// address, frontend-camp-finder.vercel.app, and on every Vercel preview. dev.bunkcheck.ai will do
-// the same once that domain is added. To open the app on www, set NEXT_PUBLIC_HANDRAISER_HOSTS=none in Vercel
-// and redeploy. Nothing else changes. See docs/DEPLOY.md.
+// www.bunkcheck.ai has run the whole app since 29 December 2026: NEXT_PUBLIC_HANDRAISER_HOSTS=none
+// is set in Vercel (Production). Remove the variable and redeploy, and www shows the hand-raiser
+// again, because that is the default below. frontend-camp-finder.vercel.app and every Vercel
+// preview always run the whole app. See docs/DEPLOY.md.
 //
 // "Keep the plumbing": on a hand-raiser host, only the parent app's own pages are replaced.
 // Camp pages, the links we have already emailed to camps and parents (/owners, /alerts, /checks,

@@ -117,6 +117,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run check:ui
       - run: node scripts/check-public-env.test.mjs
+      - run: node scripts/page-path.test.mjs
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000

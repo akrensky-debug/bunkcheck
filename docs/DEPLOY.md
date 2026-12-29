@@ -85,8 +85,8 @@ Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-ru
 
 `/admin` on the app's own address (`frontend-camp-finder.vercel.app/admin`) shows what has come
 in: the waitlist, camp submissions, listing claims, registration alerts and a week of usage. It
-only reads. On www it sends people to the home page, because nobody can sign in there while www
-is the hand-raiser.
+only reads. While www is the hand-raiser it sends people to the home page there, because nobody can
+sign in.
 
 An account is an admin when Supabase says so. The person signs in on the app once, so the
 account exists, then in Supabase, SQL Editor:
@@ -115,6 +115,10 @@ shipped:
 Do not run `python -m campfinder.seed.generate` against this database: it inserts fake camps.
 
 ## The hand-raiser on www, the app at its Vercel address (added 18 November 2026)
+
+**www is open since 29 December 2026.** `NEXT_PUBLIC_HANDRAISER_HOSTS=none` is set in Vercel
+(Production), so www runs the whole app. The rest of this section describes www with that variable
+removed, which is how you close it again.
 
 One codebase and one Vercel project serve two addresses. The host decides what a visitor sees.
 
@@ -152,5 +156,18 @@ turn it on:
 ### Opening the app on www
 
 Set `NEXT_PUBLIC_HANDRAISER_HOSTS=none` in Vercel (Production) and redeploy. www then runs the
-whole app. To put the hand-raiser back, remove the variable. `NEXT_PUBLIC_NOINDEX_HOSTS` lists
-the hosts search engines should skip.
+whole app. To put the hand-raiser back, remove the variable and redeploy.
+`NEXT_PUBLIC_NOINDEX_HOSTS` lists the hosts search engines should skip.
+
+Sign-in needs one more thing: in **Supabase**, Authentication, URL Configuration, add
+`https://www.bunkcheck.ai/signin` to the redirect URLs and set the Site URL to
+`https://www.bunkcheck.ai`. Without it, sign-in links sent from www land on the Vercel address.
+
+### Search engines and page views
+
+- `www.bunkcheck.ai/sitemap.xml` lists the public pages and every listed camp. The camps come from
+  `GET /api/v1/sitemap/camps`, and the file is rebuilt at most every ten minutes. Submit it once in
+  Google Search Console; Google rereads it on its own.
+- Page views go to `analytics_events` as `page_view`, with the path and the host. Count real traffic
+  with `properties->>'host' = 'www.bunkcheck.ai'`; previews write to the same table. Which pages
+  count is a named list, `frontend/lib/page-path.js`, so no private link is ever recorded.

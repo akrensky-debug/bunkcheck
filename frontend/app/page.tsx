@@ -1,5 +1,9 @@
+import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import HomeClient from './HomeClient'
+
+// Title and description come from app/layout.tsx.
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 // The home page reads the visitor's rough location from Vercel's request headers (derived from
 // their IP address) and hands it, rounded to about a kilometer, to their own browser. The browser
