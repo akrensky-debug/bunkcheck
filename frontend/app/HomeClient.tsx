@@ -189,19 +189,19 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
             <span className="marker whitespace-nowrap">all winter.</span>
             </h1>
             <p className="mt-5 max-w-measure text-lead text-muted">
-              More than 450 summer camps, with dates, hours and prices, in one place. Tell us who you&rsquo;re planning for and we&rsquo;ll lay out the summer week by week, gaps and all.
+              Find camps, fill the weeks, and hear from us before registration opens.
             </p>
-            {/* "More than 450" above and where we have camps below, said before anyone types. Counted
-                in the live database on 16 and 19 November 2026: 457 camps in CT, MA, ME, NH, RI and VT. */}
+            {/* How many camps and where, said before anyone types. Counted in the live database on
+                29 December 2026: 790 active camps in CT, MA, ME, NH, NJ, NY, PA, RI and VT. */}
             <p className="mt-4 max-w-measure text-small text-muted">
-              <span className="font-semibold text-ink">Now in New England:</span> CT, MA, ME, NH, RI and VT, with more added every day. Most are around Boston and Providence.
+              More than 750 camps, from Maine to Pennsylvania.
             </p>
             <FirstVisit near={near} family={family} />
             <p className="mt-12 font-semibold text-ink">
-              Or tell us in your own words
+              Or just tell us
             </p>
             <p className="mt-1 text-small text-muted">
-              Type, or tap the microphone and talk. Who&rsquo;s going, their school and grade, the weeks you need.
+              Who&rsquo;s going, what grade, which weeks.
             </p>
             {/* The example changes every few seconds until the parent clicks into the box. */}
             <div id="start" className="mt-3 scroll-mt-24" onFocus={() => setInBox(true)} onBlur={() => setInBox(false)}>
@@ -224,7 +224,7 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
             {familyError && (
               <p className="mt-6 text-small text-error">We couldn&rsquo;t connect. A refresh usually fixes it.</p>
             )}
-            {!side && <Landing onAsk={send} disabled={!family} className="mt-16 sm:mt-24" />}
+            {!side && <Landing className="mt-16 sm:mt-24" />}
           </div>
         ) : (
           <>
