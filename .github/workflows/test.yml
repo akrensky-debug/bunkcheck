@@ -16,7 +16,6 @@ jobs:
         image: postgis/postgis:16-3.4
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: campfinder_test
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres"
@@ -54,6 +53,9 @@ jobs:
             [ "$attempt" = 1 ] && sleep 30
           done
           exit 1
+      # The image puts PostGIS in "public" of its own database. A new one starts clean, so the
+      # migrations install PostGIS themselves (migration 0000).
+      - run: psql postgresql://postgres:postgres@localhost:5432/postgres -c "CREATE DATABASE campfinder_test"
       - run: python -m compileall -q campfinder
       - run: python -m pytest -q
         env:
