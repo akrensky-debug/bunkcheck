@@ -133,6 +133,13 @@ class CampDetail(BaseModel):
     detail_url: str | None = None
 
 
+class CampAddress(BaseModel):
+    """One camp page for the sitemap."""
+
+    ref: str = Field(description="The camp's slug, or its id when it has none: /camps/{ref}.")
+    updated: datetime | None = Field(default=None, description="When the listing last changed.")
+
+
 class CampSearchResult(BaseModel):
     """Slimmer representation used in search results."""
 

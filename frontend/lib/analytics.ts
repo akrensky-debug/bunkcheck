@@ -3,6 +3,8 @@
  * Fires events to /api/v1/events and persists a session_id in sessionStorage.
  */
 
+import { countedPath } from './page-path'
+
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
 function getSessionId(): string {
@@ -38,7 +40,11 @@ export function captureAssistantArrival(params: URLSearchParams, prefilled = fal
   track('assistant_handoff', { source, campaign: params.get('utm_campaign'), prefilled })
 }
 
-export function track(event: string, properties?: Record<string, unknown>): void {
+function pathNow(): string {
+  return typeof window === 'undefined' ? '' : window.location.pathname
+}
+
+export function track(event: string, properties?: Record<string, unknown>, page = pathNow()): void {
   if (typeof window === 'undefined') return
   const source = arrivalSource()
   fetch(`${API}/api/v1/events`, {
@@ -47,7 +53,7 @@ export function track(event: string, properties?: Record<string, unknown>): void
     body: JSON.stringify({
       event,
       session_id: getSessionId(),
-      page: window.location.pathname,
+      page,
       properties: source ? { ...properties, arrival_source: source } : properties,
     }),
     keepalive: true,
@@ -56,7 +62,6 @@ export function track(event: string, properties?: Record<string, unknown>): void
 
 // Typed event helpers -- keeps call sites clean
 export const Events = {
-  pageView:               (page: string) => track('page_view', { page }),
   searchSubmitted:        (p: Record<string, unknown>) => track('search_submitted', p),
   resultsViewed:          (p: Record<string, unknown>) => track('results_viewed', p),
   campDetailViewed:       (id: string) => track('camp_detail_viewed', { camp_id: id }),
@@ -67,4 +72,13 @@ export const Events = {
   claimFlowStarted:       (id: string) => track('claim_flow_started', { camp_id: id }),
   familySaved:            () => track('family_saved'),
   calendarSubscribed:     (how: string) => track('calendar_subscribed', { how }),
+}
+
+/** One page view, for the pages in lib/page-path.js only. The host tells www from our own previews. */
+export function trackPageView(pathname: string): void {
+  const page = countedPath(pathname)
+  if (!page) return
+  try {
+    track('page_view', { host: window.location.hostname }, page)
+  } catch {} // a browser that blocks storage still gets its page
 }
