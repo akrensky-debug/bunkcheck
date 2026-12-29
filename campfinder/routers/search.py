@@ -12,6 +12,7 @@ from campfinder.limits import SlidingWindow
 
 from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.services.errors import NotFound
+from campfinder.seed.cities import suggest_places
 from campfinder.services.geo import nearest_place
 from campfinder.services.search import run_search
 
@@ -76,3 +77,9 @@ def _read_position(raw: bytes) -> Position:
         return Position.model_validate(json.loads(raw, parse_constant=_no_constant))
     except (ValueError, ValidationError):
         raise HTTPException(status_code=422, detail="Send a latitude and a longitude as numbers.") from None
+
+
+@router.get("/places", response_model=list[str], summary="Towns we know, for the Where box")
+async def places(q: str = "") -> list[str]:
+    """Up to 8 towns whose name, or a word in it, starts with q: ours first. Search takes any of them."""
+    return suggest_places(q[:60])

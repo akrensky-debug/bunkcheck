@@ -1,0 +1,122 @@
+{
+  "slug": "chelsea-piers-athletic-club-stamford-summer-camps-stamford",
+  "name": "Chelsea Piers Athletic Club Stamford Summer Camps",
+  "operator_name": "Chelsea Piers",
+  "website_url": "https://www.chelseapiers.com/athleticclub-stamford/summer-camps",
+  "city": "Stamford",
+  "state": "CT",
+  "zip": "06902",
+  "camp_type": "day",
+  "primary_categories": [
+    "sports"
+  ],
+  "age_min": 3,
+  "age_max": 18,
+  "description_short": "Weekly sports day camps at Chelsea Piers' Athletic Club in Stamford: a general multi-sport camp (Camp Chelsea) and single-sport camps such as hockey, gymnastics, tennis, squash, soccer and ninja/parkour. Full-day camps for ages 5-13 run 8:45am-3:45pm with lunch included; preschool camps for ages 3-5 run 9am-12pm or 9am-2pm. You can enroll one week at a time.",
+  "activities": [
+    "soccer",
+    "basketball",
+    "volleyball",
+    "tennis",
+    "baseball",
+    "wiffleball",
+    "floor hockey",
+    "dodgeball",
+    "pickleball",
+    "gymnastics",
+    "ninja/parkour",
+    "ice hockey",
+    "hockey goaltending",
+    "ice skating",
+    "rock climbing",
+    "swimming",
+    "arts and crafts",
+    "dance"
+  ],
+  "extended_care": true,
+  "swim_waterfront_notes": "Indoor pool. Preschool Gymnastics + Swimming and Preschool Tennis + Swimming camps (ages 3-5) spend the afternoon in a \"warm water pool\" working on basic swim technique and pool safety.",
+  "season_year": 2026,
+  "sources": [
+    {
+      "url": "https://www.chelseapiers.com/athleticclub-stamford/summer-camps",
+      "checked": "2026-12-02",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "extended_care",
+        "swim_waterfront_notes",
+        "price_per_week",
+        "price_per",
+        "fees"
+      ],
+      "note": "Non-member price is the first of the two prices printed for each camp; the second is the 15% member price. Rechecked by Claude on 2 December 2026."
+    },
+    {
+      "url": "https://www.chelseapiers.com/athleticclub-stamford/summer-camps?page=2",
+      "checked": "2026-12-02",
+      "fields": [
+        "price_min"
+      ],
+      "note": "Non-member price is the first of the two prices printed for each camp; the second is the 15% member price. Rechecked by Claude on 2 December 2026."
+    },
+    {
+      "url": "https://www.chelseapiers.com/athleticclub-stamford/summer-camps?page=3",
+      "checked": "2026-12-02",
+      "fields": [
+        "price_max"
+      ],
+      "note": "Non-member price is the first of the two prices printed for each camp; the second is the 15% member price. Rechecked by Claude on 2 December 2026."
+    },
+    {
+      "url": "https://www.chelseapiers.com/athleticclub-stamford",
+      "checked": "2026-11-13",
+      "fields": [
+        "street_address",
+        "zip"
+      ],
+      "note": "Drafted by the listing tool, checked against this page by Claude (BunkcheckBot fetch) on 2026-11-13, approved by Andrew"
+    }
+  ],
+  "street_address": "1 Blachley Rd",
+  "price_per_week": 953.41,
+  "price_min": 529.0,
+  "price_max": 999.29,
+  "price_per": "week",
+  "fees": [
+    {
+      "name": "Aftercare",
+      "amount": 125,
+      "per": "week",
+      "required": false,
+      "note": "or $25 a day; preschool aftercare to 4:00 pm, full day to 5:30 pm"
+    }
+  ],
+  "notes": "Prices are non-member weekly rates; Chelsea Piers members get 15% off (Camp Chelsea $953.41, members $810.40; Squash Camp half day $529.00, members $449.65; Total Skills Hockey Camp full day $999.29, members $849.40).",
+  "review": {
+    "status": "needs_andrew",
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-02",
+      "page_checked": "https://www.chelseapiers.com/athleticclub-stamford/summer-camps",
+      "changes": [
+        "price_per_week $810.40 to $953.41 (Camp Chelsea, non-member; $810.40 is the member price)",
+        "price_min $449.65 to $529.00 (half day Squash Camp, page 2, non-member)",
+        "price_max $849.40 to $999.29 (Total Skills Hockey Camp, page 3, non-member)",
+        "Added aftercare fee: $125 a week or $25 a day (main page FAQ)",
+        "Notes added with the 15% member prices"
+      ],
+      "for_andrew": [
+        "Each camp card prints two prices then '15% off Members discount available' (e.g. $953.41 then $810.40, which is exactly 15% less). The published listing used the second (member) price; the draft switches to the first (non-member) price per the 22 Nov rule. Confirm this reading. The prices carry no year; season stays 2026."
+      ]
+    }
+  }
+}

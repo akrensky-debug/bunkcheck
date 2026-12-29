@@ -172,7 +172,12 @@ def confirm(token: str) -> dict[str, Any]:
         now = _iso(_now())
         get_supabase().table("registration_alerts").update({"confirmed_at": now, "updated_at": now}) \
             .eq("id", str(row["id"])).execute()
-    return view(token)  # a stopped alert stays stopped: confirming an old email doesn't undo a stop
+    result = view(token)  # a stopped alert stays stopped: confirming an old email doesn't undo a stop
+    if result["status"] == "on":
+        # The address is proven: this browser can heart more camps without another email (hearts.py).
+        from campfinder.alerts import hearts
+        result["heart_key"] = hearts.issue_key(row["email"])
+    return result
 
 
 def stop(token: str) -> dict[str, Any]:

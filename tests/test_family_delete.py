@@ -44,6 +44,14 @@ def test_alerts_under_a_different_case_still_go(client, db, family):
     assert emails_with_alerts(db) == set()
 
 
+def test_heart_keys_on_the_account_email_go_with_the_alerts(client, db, family):
+    """A surviving key could add new confirmed alerts for an address that asked to be deleted."""
+    db.table("heart_keys").insert([{"email": "mom@example.com", "key_hash": "k1"},
+                                   {"email": "neighbour@example.com", "key_hash": "k2"}]).execute()
+    assert client.delete(f"/api/v1/families/{family['id']}", headers=h(OWNER)).status_code == 204
+    assert [k["email"] for k in db.tables["heart_keys"]] == ["neighbour@example.com"]
+
+
 def test_an_owner_who_is_in_another_household_keeps_her_account(client, db, family):
     """Deleting the account would also remove her from grandma's household."""
     gma = client.post("/api/v1/families").json()

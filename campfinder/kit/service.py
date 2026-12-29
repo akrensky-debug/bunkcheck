@@ -208,6 +208,8 @@ def delete_family_data(family_id: str) -> dict[str, Any]:
             if emails:
                 out["alerts_deleted"] = len(
                     sb.table("registration_alerts").delete().in_("email", sorted(emails)).execute().data or [])
+                # A browser's heart key would let it add new alerts for this address with no confirm email.
+                sb.table("heart_keys").delete().in_("email", sorted(emails)).execute()
 
     out["inquiries"] = forget_family(family_id)
     sb.table("families").delete().eq("id", family_id).execute()

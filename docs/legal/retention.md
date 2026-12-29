@@ -11,7 +11,9 @@ that holds a copy.
 ## What this shows
 
 1. **Almost nothing is deleted on a schedule.** Two limits run in code, both on the unmerged
-   inquiry branch. Everything else is kept until a parent deletes her family, or forever.
+   inquiry branch. Since 1 December 2026 a third removes guest families nobody is using (the
+   first row of "Families" below). Everything else is kept until a parent deletes her family,
+   or forever.
 2. **Conversations with the assistant have no limit.** `agent_conversations.messages` keeps
    every turn, including tool results, for as long as the family exists. Each turn is also sent
    to Anthropic.
@@ -38,6 +40,7 @@ that holds a copy.
 | Data | Where | What it holds | Limit today | Enforced? | Proposed |
 | --- | --- | --- | --- | --- | --- |
 | Sign-in account | Supabase Auth `auth.users` | Email, sign-in times | Until the family is deleted | **On request** for the owner, unless she belongs to another household (`test_family_delete.py`). Co-parents keep theirs | Delete with the family, and when a person leaves a household and has no other |
+| Guest family (never saved to an account) | `families` with no owner and no members, and everything that cascades from it | Whatever a visitor did before signing in: a profile, a conversation, picks. Most hold nothing: every visit to an app page creates one | Nothing in it: 24 hours after it was created. Something in it: 30 days after its last activity. Kept if it holds an inquiry that reached a camp | **Enforced** (`services/guest_cleanup.py`, hourly tick, `tests/test_guest_cleanup.py`). Decided by Andrew on 27 November 2026 | Keep |
 | Family profile | `families.profile` | Children's first names and ages, interests, town, summer dates | Until the family is deleted | On request | Delete after [24 months] with no sign-in, after two emailed warnings |
 | Info kit | `family_kits` | Encrypted contacts, pickups, insurance, medical and allergy notes | Until the family is deleted | On request | Same as the profile. Backups: see "Outside the database" |
 | Kit share links | `kit_shares` | Recipient, chosen fields, open count | Link expires in 1 to 365 days (default 30); row kept | Expiry enforced; row **None** | Delete the row [90 days] after it expires or is withdrawn |
@@ -51,6 +54,7 @@ that holds a copy.
 | **Assistant conversations** | `agent_conversations.messages` | Every turn the parent typed and every tool result, including camp details and calendar items | **Forever while the family exists** | On request | Delete [12 months] after the last message. Let a parent delete one conversation |
 | Registration alerts | `registration_alerts` | Email, camp, session, confirm and unsubscribe times | Forever, including after unsubscribe | **On request**: alerts on the owner's account email go with the family, unless she belongs to another household. Otherwise none | Unconfirmed: delete after [30 days]. Unsubscribed: keep only the email and date as a do-not-send list. Active: until unsubscribed or [2 seasons] |
 | Alert sends | `registration_alert_sends` | Which alert emails went out | Forever | **None** | [12 months] |
+| Parent checks | `parent_reporters`, `parent_checks` (migration 0053, written 20 November 2026) | An email address; per answer: camp, fact, "right" or "wrong", up to 280 characters and a link | Forever. "Stop" deletes the address and keeps proven answers without it | **None** on a schedule. Not deleted with the family | Unconfirmed addresses and their answers: delete after [30 days]. A report's free text: clear [12 months] after it's handled. The answer itself: keep, without the address |
 
 ### Inquiries
 
@@ -58,7 +62,7 @@ that holds a copy.
 | --- | --- | --- | --- | --- | --- |
 | Unconfirmed inquiry | `inquiries`, status `pending` | Question, channel | Expires after 72 hours; deleted 30 days later | **Enforced** (`inquiries/service.py`, hourly tick) | Keep |
 | Delivered inquiry | `inquiries` | Question, replies, contact if she added it, kit link token | 365 days, then text, replies, contact and links removed; date, camp, source and billing kept | **Enforced** (`RETENTION_DAYS = 365`) | Keep 365 days for the text. Keep the billing fields as long as billing records (below) |
-| Inquiry on family delete | `inquiries.family_id ON DELETE SET NULL` (migration 0048) | Billing fields only | Redacted with the family; unsent ones deleted | **Enforced** (`inquiries.service.forget_family`, tested) | Built 1 December 2026 as decided. See "Inquiries when a family is deleted" below |
+| Inquiry on family delete | `inquiries.family_id ON DELETE SET NULL` (migration 0058) | Billing fields only | Redacted with the family; unsent ones deleted | **Enforced** (`inquiries.service.forget_family`, tested) | Built 1 December 2026 as decided. See "Inquiries when a family is deleted" below |
 | Search appearances | `result_appearances` | Channel, endpoint, program ids. No query, no family | Forever | **None** | [24 months]. Holds no personal data |
 | Camp billing setting | `camp_inquiry_settings` | Opt-in, cap, who changed it | Until the camp is removed | n/a | Keep while the agreement runs, then as billing records |
 
@@ -143,7 +147,7 @@ may be billed again for the same camp. That is rare and is credited under the di
 
 ## After a family is deleted
 
-Checked 1 December 2026 against `main` plus migration 0048, and against a local Supabase stack
+Checked 1 December 2026 against `main` plus migration 0058, and against a local Supabase stack
 (CLI 3.2.0) for what Supabase Auth keeps. Everything that cascades from `families` is gone:
 profile, kit, shares and their opens, members, events, tasks, picks, registrations and their
 reminders, booking attempts, conversations, the activity log and the family's spend row.
@@ -157,6 +161,7 @@ reminders, booking attempts, conversations, the activity log and the family's sp
 | Alerts signed up under an address other than the account email | Alerts are keyed by email; we only know the account's | Partly | Say so in the privacy policy; each alert email has its stop link |
 | `auth.audit_log_entries`: sign-up, sign-in and the deletion itself, with the email in the payload | Supabase Auth writes these and keeps them after the account goes. Seen on the local stack: 3 rows survive | **No.** Not in this schedule before | Turn off "audit logs in the database" in Supabase Auth settings if our plan offers it, or ask Supabase for the period. Andrew, dashboard |
 | Redacted delivered inquiries | Camp billing, decided | Yes | As decided |
+| `parent_reporters` (parent checks), if they answered one | Keyed by email, like the waiting list. Added to `main` after this check; reviewed 29 December 2026 | **No.** "Stop emails about my answers" deletes the address; deleting the family does not | Delete the address with the family and keep the answers without it. Andrew to decide |
 | `hand_raisers` (waiting list), if she joined it | A separate sign-up by email, made before the family | **No.** The table is newer than this schedule | Delete with the family when the email matches the account, or keep and state it. Decide before launch |
 | `analytics_events` | Browser session id and pages. No family id or email in the rows (`frontend/lib/analytics.ts`) | Yes ([13 months] proposed) | As proposed |
 | `activity_demand`, `result_appearances`, `ai_spend_daily` totals, `csp_reports` | No family, email or account in the rows | Yes | As proposed |
@@ -170,7 +175,8 @@ share. We can't recall it. The privacy policy should say so.
 
 In order of risk. None of this is in this PR.
 
-1. Done 1 December 2026: family deletion takes the owner's account and alerts.
+1. Done 1 December 2026: family deletion takes the owner's account and alerts. Since 29 December
+   2026 it also takes the heart keys on that email.
 2. Done 1 December 2026: inquiries are redacted on family delete and keep their billing fields.
 3. A conversation limit for `agent_conversations`, run on the hourly tick next to the inquiry
    retention job.

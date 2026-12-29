@@ -29,7 +29,10 @@ registrations. There is no shortlist, and no view a co-parent can look over.
 ## Principles
 
 1. **The board grows; it never starts empty.** A blank 22-cell grid reads as 22 things not
-   done. The board starts as one line per kid and adds weeks once we know the dates.
+   done. The board starts as one line per kid and adds weeks once the parent says which weeks
+   need camp. Until then a board would mark every week open on a guess. The questions that
+   shape the summer (kids through interests) stay open one after another; only the later ones
+   wait on one line above the board.
 2. **Show progress, not gaps.** "5 of 11 weeks planned", with open weeks in a neutral tone and
    "Plan this week" on them. The warning color is for real problems only: a camp's hours
    don't cover the workday, a deadline is close.
@@ -118,6 +121,10 @@ Not every week needs camp, and not every camp week is the same kind of week.
 - Each week shows hours fit (does camp plus extended care cover the care hours?) and, once
   chosen, price. The board header shows the summer total, split into paid and still due.
 - The board suggests one open week at a time ("Start with July 6"), not every gap at once.
+- A week with fewer than three weekdays of summer is named by its days ("Fri, Jun 18 only",
+  "Jun 16 to 18") and is never the week we suggest starting with. Camps sell whole weeks.
+- A chosen session that runs more than a week marks each of its weeks ("Picked, week 2 of 2")
+  and shows its price as sold ("$1,375 for 2 weeks"), counted once in the total.
 - Shortlist from anywhere: camp cards in chat, `/search`, `/camps/[id]` get "Add to Week of …".
 - **Look over** view for the co-parent (existing co-parent role): for each open week, the
   shortlisted options side by side with what's different, and Approve. Approving makes the

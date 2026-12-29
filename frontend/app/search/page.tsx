@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { nearestPlace, searchCamps, type CampSearchResult } from '@/lib/api'
+import { nearestPlace, placeSuggestions, searchCamps, type CampSearchResult } from '@/lib/api'
 import { Events } from '@/lib/analytics'
 import CampCard from '@/components/CampCard'
 import { Button, ChoiceChip, Container, EmptyState, List, SearchBar, SearchField, Skeleton, Text, TextLink } from '@/components/ui'
@@ -22,6 +22,10 @@ function SearchResults() {
   const nearest    = params.get('sort') === 'distance'
 
   const [results, setResults]     = useState<CampSearchResult[]>([])
+  // The town as the API understood it ("South Kingstown, RI"), and whether it knew it at all.
+  const [place, setPlace]         = useState(location)
+  const [placeFound, setPlaceFound] = useState(true)
+  const [towns, setTowns]         = useState<string[]>([])
   const [loading, setLoading]     = useState(!!location)
   const [error, setError]         = useState('')
   const [locating, setLocating]   = useState(false)
@@ -52,11 +56,21 @@ function SearchResults() {
     })
       .then(data => {
         setResults(data.results)
+        setPlace(data.location)
+        setPlaceFound(data.location_found !== false)
+        if (data.location_found !== false) setLoc(data.location)
         Events.resultsViewed({ count: data.total, location })
       })
       .catch(() => setError('Search failed. Please try again.'))
       .finally(() => setLoading(false))
   }, [location, age, camp_type, category, nearest, limit])
+
+  // Known towns for the Where box, a beat after typing stops.
+  useEffect(() => {
+    if (loc === place) return
+    const t = setTimeout(() => { placeSuggestions(loc).then(setTowns) }, 150)
+    return () => clearTimeout(t)
+  }, [loc, place])
 
   // A new search starts back at the first 20.
   useEffect(() => { setLimit(PAGE); setResults([]) }, [location, age, camp_type, category, nearest])
@@ -118,7 +132,8 @@ function SearchResults() {
           grow
           value={loc}
           onChange={e => setLoc(e.target.value)}
-          placeholder="Town or ZIP"
+          placeholder="Town, like Providence"
+          list="known-towns"
           autoComplete="address-level2"
         />
         <SearchField
@@ -132,6 +147,7 @@ function SearchResults() {
           max={18}
         />
       </SearchBar>
+      <datalist id="known-towns">{towns.map(t => <option key={t} value={t} />)}</datalist>
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 px-2">
         <Button variant="link" size="sm" leadingIcon="near-me" onClick={nearMe} disabled={locating}>
           {locating ? 'Finding your town\u2026' : 'Use my location'}
@@ -141,18 +157,27 @@ function SearchResults() {
 
       <div className="mt-10">
         {!location && !loading && (
+          // Start from where they are: one tap, the browser asks first. Typing a town still works.
           <EmptyState
             title="Where should we look?"
-            description="Type your town, or use your location."
+            description="Use your location, or type your town."
+            action={<Button leadingIcon="near-me" onClick={nearMe} disabled={locating}>{locating ? 'Finding your town\u2026' : 'Use my location'}</Button>}
           />
         )}
         {loading && results.length === 0 && <Skeleton rows={4} />}
 
         {!loading && error && <p className="py-16 text-center text-small text-error">{error}</p>}
 
-        {location && !loading && !error && results.length === 0 && (
+        {location && !loading && !error && !placeFound && (
           <EmptyState
-            title={`No camps found near ${location}.`}
+            title={`We don\u2019t know \u201c${location}\u201d yet.`}
+            description="Pick a town from the list as you type, or use your location. We cover New England for now."
+            action={<Button leadingIcon="near-me" variant="secondary" onClick={nearMe} disabled={locating}>Use my location</Button>}
+          />
+        )}
+        {location && placeFound && !loading && !error && results.length === 0 && (
+          <EmptyState
+            title={`No camps found near ${place}.`}
             description="Try a nearby town, or leave the age blank."
           />
         )}
@@ -163,8 +188,8 @@ function SearchResults() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
               <p className="text-small text-muted">
                 {results.length === limit
-                  ? `The ${results.length} ${nearest ? 'nearest camps to' : 'best matches near'} ${location}`
-                  : `${results.length} camp${results.length !== 1 ? 's' : ''} near ${location}`}
+                  ? `The ${results.length} ${nearest ? 'nearest camps to' : 'best matches near'} ${place}`
+                  : `${results.length} camp${results.length !== 1 ? 's' : ''} near ${place}`}
                 {age ? ` for age ${age}` : ''}
               </p>
               <div className="flex gap-2" role="radiogroup" aria-label="Order">

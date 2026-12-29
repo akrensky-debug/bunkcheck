@@ -64,7 +64,7 @@ class ActivityQuery:
     term: str | None = None
     skill_level: str | None = None
     include_full: bool = False
-    today: date = field(default_factory=date.today)
+    today: date = field(default_factory=lambda: date.today())  # read when built, not at import
 
 
 # ---------------------------------------------------------------------------

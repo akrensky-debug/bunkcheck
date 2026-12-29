@@ -19,6 +19,20 @@
 4. Every email has "Stop alerts for {camp}". Stopping is final for that link; signing up
    again on the camp page starts over with a new confirm email.
 
+## Hearts (2 December 2026)
+
+The heart on a camp page and on the [registration calendar](../frontend/app/registration-dates/page.tsx)
+is the same alert with less typing (`campfinder/alerts/hearts.py`):
+
+1. The first heart on a device asks for an email and sends the normal confirm email.
+2. Confirming returns a key (`heart_key`) that the confirm page keeps in the browser. We keep only
+   its SHA-256 in `heart_keys` (migration 0049).
+3. With the key, a heart is one tap: `PUT /hearts/{camp_id}` makes a confirmed alert for that
+   address, `DELETE` stops it, `GET /hearts` lists them. The emails, limits and stop links are the
+   alert job's, unchanged, and each email links to `/register/{camp}` to get ready.
+
+A key in another browser does nothing for this one: a new device starts with one confirm email.
+
 ## Trust rules
 
 - Only dates from a **verified** `registration_windows` row trigger an alert, and only
@@ -63,8 +77,10 @@ Two places write `registration_windows`:
    verified, and their notes start "From the owner".
 2. **Us, from the camp's own site.** `data/registration/windows.json` has one row per camp and
    season, with the page URL, the page's exact words, and the date it was read. A row is
-   verified only when a person has checked it against the page and set `verified_by` and
-   `verified_on`.
+   verified in one of two ways, and its notes say which. A person checked it against the page:
+   `verified_by` is their name. Or a session re-read the page and Andrew approved it by merging:
+   `verified_by` is "Bunkcheck". Both set `verified_on`. Never put a person's name on a check
+   they didn't do.
 
 To load a change, regenerate it as a new migration. Railway applies it on the next deploy:
 
