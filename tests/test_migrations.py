@@ -60,12 +60,80 @@ async def test_row_level_security_is_on_for_every_table(migrated: asyncpg.Connec
     assert not rows, f"tables without row-level security: {[r['relname'] for r in rows]}"
 
 
+async def test_guest_cleanup_reads_columns_that_exist(migrated: asyncpg.Connection) -> None:
+    """The cleanup runs against the real schema every hour; its tests run against a fake."""
+    from campfinder.services.guest_cleanup import CONTENT
+
+    wanted = {(t, c) for t, c in CONTENT.items()} | {("inquiries", "status"), ("family_members", "family_id")}
+    wanted |= {("families", c) for c in ("id", "profile", "created_at", "updated_at", "owner_user_id")}
+    wanted |= {(t, "family_id") for t in CONTENT}
+    have = {(r["table_name"], r["column_name"]) for r in await migrated.fetch(
+        "SELECT table_name, column_name FROM information_schema.columns WHERE table_schema = 'public'")}
+    assert not wanted - have, f"guest cleanup reads columns that don't exist: {sorted(wanted - have)}"
+
+
+async def test_guest_cleanup_knows_every_table_a_family_owns(migrated: asyncpg.Connection) -> None:
+    """A new table that hangs off families must be weighed by the cleanup: add it to CONTENT
+    (its rows mean the family is in use) or to the short list here (they don't)."""
+    from campfinder.services.guest_cleanup import CONTENT
+
+    not_content = {"family_members",   # marks a claimed family, checked on its own
+                   "ai_spend_daily"}   # bookkeeping, exists only where a conversation does
+    owned = {r["relname"] for r in await migrated.fetch(
+        "SELECT DISTINCT cl.relname FROM pg_constraint con JOIN pg_class cl ON cl.oid = con.conrelid "
+        "WHERE con.contype = 'f' AND con.confrelid = 'public.families'::regclass")}
+    assert owned == set(CONTENT) | not_content, (
+        f"new: {sorted(owned - set(CONTENT) - not_content)}; gone: {sorted((set(CONTENT) | not_content) - owned)}")
+
+
 def test_migration_files_are_numbered() -> None:
     names = [p.name for p in list_migration_files(Path(MIGRATIONS_DIR))]
     assert names, "no migrations found"
     for name in names:
         prefix = name.split("_", 1)[0]
         assert prefix.isdigit() and len(prefix) == 4, name
+
+
+# Two numbers were used twice before this test existed. Both pairs are applied in production,
+# and the runner records each file by its full name, so renaming one would run it again.
+# Never add to this list: give the new file the next free number instead.
+KNOWN_SHARED_NUMBERS = {
+    "0031": {"0031_owner_review_link.sql", "0031_verify_wheeler_registration.sql"},
+    "0040": {"0040_camp_fees_november.sql", "0040_csp_reports.sql"},
+}
+
+
+def number_problems(names: list[str]) -> list[str]:
+    """What is wrong with these migration numbers: a number used twice, or a number skipped.
+    Each problem says which number is free, because the fix is always to take it."""
+    by_number: dict[str, set[str]] = {}
+    for name in names:
+        by_number.setdefault(name.split("_", 1)[0], set()).add(name)
+    numbers = sorted(int(n) for n in by_number)
+    free = f"{numbers[-1] + 1:04d}" if numbers else "0001"
+    problems = [f"{n} is used by {sorted(files)}; rename the new one to {free}"
+                for n, files in sorted(by_number.items())
+                if len(files) > 1 and files != KNOWN_SHARED_NUMBERS.get(n)]
+    problems += [f"{n:04d} is skipped" for n in range(numbers[0], numbers[-1]) if n not in set(numbers)] if numbers else []
+    return problems
+
+
+def test_migration_numbers_are_unique_and_unbroken() -> None:
+    """A PR whose number main has since taken goes red on CI, which runs on the merge with main."""
+    problems = number_problems([p.name for p in list_migration_files(Path(MIGRATIONS_DIR))])
+    assert not problems, "migration numbers: " + "; ".join(problems)
+
+
+def test_number_problems_names_the_free_number() -> None:
+    main = ["0053_parent_checks.sql", "0054_first_owner_batch_checked.sql"]
+    assert number_problems(main) == []
+    assert number_problems([*main, "0054_my_branch.sql"]) == [
+        "0054 is used by ['0054_first_owner_batch_checked.sql', '0054_my_branch.sql']; rename the new one to 0055"]
+    assert number_problems([*main, "0056_too_far.sql"]) == ["0055 is skipped"]
+    # The two historical pairs pass, but a third file on one of those numbers does not.
+    old = sorted(KNOWN_SHARED_NUMBERS["0031"])
+    assert number_problems(old) == []
+    assert number_problems([*old, "0031_another.sql"]) != []
 
 
 async def test_every_migration_is_safe_to_rerun(migrated: asyncpg.Connection) -> None:
@@ -131,3 +199,23 @@ async def test_public_roles_reach_no_table(migrated: asyncpg.Connection) -> None
         SELECT table_name, grantee, privilege_type FROM information_schema.role_table_grants
         WHERE table_schema = 'public' AND grantee IN ('anon', 'authenticated')""")
     assert not rows, f"public roles still have table privileges: {[tuple(r) for r in rows][:10]}"
+
+
+async def test_a_family_delete_that_skips_the_backend_keeps_billing_records(migrated: asyncpg.Connection) -> None:
+    """A delivered inquiry is a camp's billing record (migration 0059, docs/legal/retention.md)."""
+    tx = migrated.transaction()
+    await tx.start()
+    try:
+        camp = await migrated.fetchval(
+            "INSERT INTO camps (name, city, state, zip, camp_type, location) VALUES "
+            "('Billed Camp', 'Providence', 'RI', '02906', 'day', ST_GeogFromText('POINT(-71.4 41.8)')) RETURNING id")
+        family = await migrated.fetchval("INSERT INTO families DEFAULT VALUES RETURNING id")
+        inquiry = await migrated.fetchval(
+            "INSERT INTO inquiries (camp_id, channel, family_id, token_hash, confirm_token_hash, expires_at, "
+            "status, delivered_at, billable, price_cents) VALUES "
+            "($1, 'site', $2, 'a', 'b', now(), 'delivered', now(), true, 500) RETURNING id", camp, family)
+        await migrated.execute("DELETE FROM families WHERE id = $1", family)
+        row = await migrated.fetchrow("SELECT family_id, billable, price_cents FROM inquiries WHERE id = $1", inquiry)
+        assert row is not None and row["family_id"] is None and row["billable"] and row["price_cents"] == 500
+    finally:
+        await tx.rollback()

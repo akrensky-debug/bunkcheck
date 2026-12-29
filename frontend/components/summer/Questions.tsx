@@ -2,9 +2,9 @@
 
 import { useState, type ReactNode } from 'react'
 import type { FamilyProfile } from '@/lib/agent'
-import type { BriefField, BriefKid, BriefUpdate, Chip, Question } from '@/lib/summer'
-import { fmtDay } from '@/lib/summer'
-import { Button, ChoiceChip, Field, Heading, Input, Stack, StatusDot, Text, cx } from '@/components/ui'
+import type { BriefField, BriefKid, BriefUpdate, Chip, Question, Week } from '@/lib/summer'
+import { weekName } from '@/lib/summer'
+import { Button, ChoiceChip, Field, Heading, Input, Select, Stack, StatusDot, Text, cx } from '@/components/ui'
 
 const INTERESTS = ['Sports', 'Swimming', 'Arts', 'Music', 'Theater', 'Science', 'Coding', 'Nature', 'Cooking', 'Dance']
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
@@ -41,7 +41,7 @@ export const settled = (c: Chip) => c.source === 'said' || c.source === 'looked_
 export function QuestionCard({ question, profile, weeks, schools, busy, canGoBack, onAnswer, onSkip, onBack, onDone, unsettled, onConfirm }: {
   question: Question
   profile: FamilyProfile & Record<string, unknown>
-  weeks: string[]
+  weeks: Week[]
   schools: string[]
   busy: boolean
   canGoBack: boolean
@@ -90,7 +90,7 @@ function Save({ busy, disabled, children = 'Save' }: { busy: boolean; disabled?:
 function Editor({ field, profile, weeks, schools, busy, onAnswer }: {
   field: BriefField
   profile: FamilyProfile & Record<string, unknown>
-  weeks: string[]
+  weeks: Week[]
   schools: string[]
   busy: boolean
   onAnswer: (u: BriefUpdate) => void
@@ -115,13 +115,26 @@ function Editor({ field, profile, weeks, schools, busy, onAnswer }: {
   }
 }
 
+// Pre-K through 12th. A grade alone is enough: the API estimates the age from it.
+const GRADES: Array<[number, string]> = [[-1, 'Pre-K'], [0, 'K'],
+  ...Array.from({ length: 12 }, (_, i): [number, string] => [i + 1, `${i + 1}${['st', 'nd', 'rd'][i] ?? 'th'}`])]
+
+type KidRowDraft = { name: string; age: string; grade: string; rest: BriefKid }
+
 function KidsEditor({ kids, busy, onAnswer }: { kids: BriefKid[]; busy: boolean; onAnswer: (u: BriefUpdate) => void }) {
-  const [rows, setRows] = useState<Array<{ name: string; age: string; rest: BriefKid }>>(
-    kids.length ? kids.map(k => ({ name: k.name ?? '', age: k.age != null ? String(k.age) : '', rest: k }))
-      : [{ name: '', age: '', rest: {} }],
+  const blank: KidRowDraft = { name: '', age: '', grade: '', rest: {} }
+  const [rows, setRows] = useState<KidRowDraft[]>(
+    kids.length ? kids.map(k => ({
+      name: k.name ?? '', age: k.age != null ? String(k.age) : '', grade: k.grade != null ? String(k.grade) : '', rest: k,
+    })) : [blank],
   )
-  const set = (i: number, patch: Partial<{ name: string; age: string }>) =>
-    setRows(rs => rs.map((r, j) => (j === i ? { ...r, ...patch } : r)))
+  const set = (i: number, patch: Partial<KidRowDraft>) => setRows(rs => rs.map((r, j) => {
+    if (j !== i) return r
+    const next = { ...r, ...patch }
+    // A new grade replaces an age we only estimated from the old one.
+    if (patch.grade !== undefined && r.rest.age_estimated && r.age === String(r.rest.age ?? '')) next.age = ''
+    return next
+  }))
   const valid = rows.filter(r => r.name.trim())
   return (
     <form className="space-y-4" onSubmit={e => {
@@ -129,17 +142,26 @@ function KidsEditor({ kids, busy, onAnswer }: { kids: BriefKid[]; busy: boolean;
       // An age typed or changed here was told to us; an untouched estimate stays an estimate.
       onAnswer({ kids: valid.map(r => {
         const age = r.age === '' ? null : Number(r.age)
-        return { ...r.rest, name: r.name.trim(), age, age_estimated: !!r.rest.age_estimated && age === r.rest.age }
+        const grade = r.grade === '' ? null : Number(r.grade)
+        return { ...r.rest, name: r.name.trim(), age, grade, age_estimated: !!r.rest.age_estimated && age === r.rest.age }
       }) })
     }}>
       {rows.map((r, i) => (
-        <div key={i} className="flex items-end gap-3">
-          <Field label="First name" className="flex-1">
+        <div key={i} className="flex flex-wrap items-end gap-3">
+          <Field label="First name" className="w-full sm:w-auto sm:flex-1">
             {id => <Input id={id} value={r.name} autoComplete="off" onChange={e => set(i, { name: e.target.value })} />}
           </Field>
           <Field label="Age" className="w-24">
             {id => <Input id={id} type="number" min={0} max={19} inputMode="numeric" value={r.age}
               onChange={e => set(i, { age: e.target.value })} />}
+          </Field>
+          <Field label="Grade" className="w-28">
+            {id => (
+              <Select id={id} value={r.grade} onChange={e => set(i, { grade: e.target.value })}>
+                <option value="">Not sure</option>
+                {GRADES.map(([g, label]) => <option key={g} value={String(g)}>{label}</option>)}
+              </Select>
+            )}
           </Field>
           {rows.length > 1 && (
             <Button variant="danger" onClick={() => setRows(rs => rs.filter((_, j) => j !== i))}>Remove</Button>
@@ -148,7 +170,7 @@ function KidsEditor({ kids, busy, onAnswer }: { kids: BriefKid[]; busy: boolean;
       ))}
       <Stack row gap={4} align="center" wrap>
         <Save busy={busy} disabled={!valid.length} />
-        <Button variant="link" leadingIcon="plus" onClick={() => setRows(rs => [...rs, { name: '', age: '', rest: {} }])}>
+        <Button variant="link" leadingIcon="plus" onClick={() => setRows(rs => [...rs, blank])}>
           Add another
         </Button>
       </Stack>
@@ -225,9 +247,11 @@ function awayWeeks(profile: FamilyProfile, weeks: string[]) {
   return new Set(weeks.filter(w => trips.some(a => a.start_date <= addDays(w, 4) && a.end_date >= w)))
 }
 
-function CampWeeksEditor({ profile, weeks, busy, onAnswer }: {
-  profile: FamilyProfile & Record<string, unknown>; weeks: string[]; busy: boolean; onAnswer: (u: BriefUpdate) => void
+function CampWeeksEditor({ profile, weeks: summerWeeks, busy, onAnswer }: {
+  profile: FamilyProfile & Record<string, unknown>; weeks: Week[]; busy: boolean; onAnswer: (u: BriefUpdate) => void
 }) {
+  const weeks = summerWeeks.map(w => w.week_of)
+  const byWeek = new Map(summerWeeks.map(w => [w.week_of, w]))
   const saved = profile.camp_weeks
   const [picked, setPicked] = useState<Set<string>>(() => {
     if (saved) return new Set(saved)
@@ -251,7 +275,7 @@ function CampWeeksEditor({ profile, weeks, busy, onAnswer }: {
     }}>
       <div className="flex flex-wrap gap-2">
         {weeks.map(w => (
-          <ChoiceChip key={w} checked={picked.has(w)} onChange={() => toggle(w)}>Week of {fmtDay(w)}</ChoiceChip>
+          <ChoiceChip key={w} checked={picked.has(w)} onChange={() => toggle(w)}>{weekName(byWeek.get(w), w)}</ChoiceChip>
         ))}
       </div>
       <Stack row gap={4} align="center" wrap>

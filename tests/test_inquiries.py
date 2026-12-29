@@ -444,13 +444,41 @@ def test_site_form_is_limited_per_ip(client) -> None:
 
 
 async def test_inquiries_are_in_the_family_export_and_go_when_the_family_is_deleted(client, db, family, outbox) -> None:
-    await _sent(client, family["id"], contact={"email": "dana@example.com"})
+    """Retention rule decided 13 November 2026: what a camp received keeps its billing fields;
+    the words, the contact and every link go. What it never received goes entirely."""
+    opt_in(db)
+    sent = dict(await _sent(client, family["id"], contact={"email": "dana@example.com"}))
+    reply_token = re.search(r"/owners/inquiries/(\S+)", outbox[0].text).group(1)
+    waiting = await run_tool("send_inquiry", {"program_id": CAMP, "question": "Is there a bus from Cranston?"},
+                             family_id=family["id"], channel="claude")
     export = client.get(f"/api/v1/families/{family['id']}/export", headers=h(OWNER)).json()
-    [row] = export["inquiries"]
+    row = next(r for r in export["inquiries"] if r["id"] == sent["id"])
     assert row["question"] == QUESTION and row["contact"] == {"email": "dana@example.com"}
     assert not {"token_hash", "confirm_token_hash", "reply_token_hash", "kit_token", "family_key"} & set(row)
-    db.table("families").delete().eq("id", family["id"]).execute()
+    assert client.get(f"/api/v1/owners/inquiries/{reply_token}").status_code == 200
+
+    assert client.delete(f"/api/v1/families/{family['id']}", headers=h(OWNER)).status_code == 204
+    [kept] = db.tables["inquiries"]
+    assert kept["id"] == sent["id"] and waiting.content["inquiry_id"] != kept["id"]   # the unsent one is gone
+    assert kept["question"] is None and kept["contact"] is None and kept["replies"] == []
+    assert kept["family_id"] is None and kept["family_key"] is None and kept["kit_token"] is None
+    assert kept["redacted_at"]
+    for col in ("status", "delivered_at", "billable", "bill_reason", "price_cents", "camp_id", "channel"):
+        assert kept[col] == sent[col], col                                              # the camp's invoice
+    assert kept["billable"] is True
+    assert client.get(f"/api/v1/owners/inquiries/{reply_token}").status_code == 404     # the camp's link is dead
+    for col in ("token_hash", "confirm_token_hash", "reply_token_hash"):
+        assert kept[col] != sent[col]
+
+
+async def test_a_confirmed_inquiry_not_yet_sent_goes_with_the_family(client, db, family, outbox) -> None:
+    """Otherwise the hourly retry would deliver an empty question to the camp."""
+    row = await _sent(client, family["id"])
+    db.table("inquiries").update({"status": "confirmed", "delivered_at": None, "reply_token_hash": None}) \
+        .eq("id", row["id"]).execute()
+    client.delete(f"/api/v1/families/{family['id']}", headers=h(OWNER))
     assert db.tables["inquiries"] == []
+    assert (await service.run_scheduled())["retried"] == 0
 
 
 async def test_retention_expires_deletes_and_redacts(client, db, family, outbox) -> None:

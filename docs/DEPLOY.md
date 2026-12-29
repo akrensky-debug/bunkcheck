@@ -25,6 +25,7 @@ The database and sign-in are the Supabase project `cdzzmyambonhkhsoltfw` (us-eas
 | `EMAIL_FROM` | With `EMAIL_MODE=resend`: the sender, on a domain verified in Resend. Default `Bunkcheck <hello@mail.bunkcheck.ai>` | All email |
 | `OWNER_EMAIL_SIGNATURE`, `OWNER_REPLY_TO` | Optional. Sign-off and reply address for camp owner emails | Owner confirmation |
 | `RESEND_WEBHOOK_SECRET`, `OWNER_FORWARD_TO`, `OWNER_UPDATES_FROM_MAIL` | Optional. Receive owners' replies through Resend and forward them to a person (`docs/owner-confirmation.md`) | Owner replies |
+| `OWNER_OUTREACH_SECRET` | Optional. A long random string; turns on `POST /api/v1/internal/owners/outreach`, which previews and sends batches of owner emails (`docs/owner-confirmation.md`, "From a session"). Not the cron secret | Emails to camps |
 | `OWNER_POSTAL_ADDRESS`, `OWNER_OUTREACH_DAILY_CAP` | The postal address in the footer of emails we start to camps (none go out without it), and the most of them in 24 hours (default 20) | Emails to camps |
 | `OWNER_INBOUND_SECRET`, `OWNER_UPDATES_AUTO_APPLY` | Optional. Turn on the inbound hook for owners' emails; auto-apply stays off until Andrew says | Listing updates by email (`docs/owner-confirmation.md`) |
 | `OPENAI_APPS_CHALLENGE`, `CHATGPT_WIDGET_DOMAIN` | From the OpenAI dashboard, when submitting the ChatGPT app | ChatGPT app review |
@@ -52,17 +53,50 @@ One Railway cron service (`cron`, image `curlimages/curl`, schedule `5 * * * *`)
     POST https://api-production-4a03.up.railway.app/api/v1/internal/cron/tick
     X-Cron-Secret: ${{api.BOOKING_CRON_SECRET}}
 
-every hour. The API decides what is due (`campfinder/jobs/tick.py`): registration alerts every
-hour; registration reminders and household morning digests at 7am, household evening
-reminders at 6pm, in `REMINDER_TZ` (default America/New_York). Every job records what it sent,
+every hour. The API decides what is due (`campfinder/jobs/tick.py`): registration alerts and the
+removal of unused guest families (`campfinder/services/guest_cleanup.py`) every hour; registration reminders and household morning digests at 7am, household evening
+reminders at 6pm, in `REMINDER_TZ` (default America/New_York). On Monday and Tuesday mornings (5 to 11am) each tick also re-reads the next 40 camps' own pages for the date registration opens (`campfinder/watch`; regions in `WATCH_REGIONS`, default `Providence, RI;Boston, MA`). When the day's pass is done, one email to `OWNER_FORWARD_TO` lists the dates found, each with a link to put it on the calendar. It needs `ANTHROPIC_API_KEY`. Every job records what it sent,
 so a repeated tick sends nothing twice. Nothing is emailed while `EMAIL_MODE=log`.
 Try it by hand with `?dry_run=true`, or `python -m campfinder.jobs.tick --dry-run`.
 
 ## Supabase settings
 
+- Google sign-in (optional): the "Continue with Google" button appears on `/signin` by itself
+  once Google is on in Supabase; nothing to deploy. To turn it on:
+  1. Google Cloud Console, APIs & Services: set up the OAuth consent screen (app name
+     Bunkcheck, support email, scopes `openid`, `email`, `profile` only).
+  2. Credentials, Create credentials, OAuth client ID, Web application. Authorized redirect URI:
+     `https://cdzzmyambonhkhsoltfw.supabase.co/auth/v1/callback`.
+  3. Supabase, Authentication, Sign In / Providers, Google: paste the client ID and secret, Save.
+
+  A parent who already signs in by email and then uses Google with the same address reaches the
+  same account: Supabase links identities with the same verified email to one user
+  (https://supabase.com/docs/guides/auth/auth-identity-linking).
+
+- Apple sign-in (later, issue 203): `/signin` shows "Continue with Apple" greyed out with "Apple
+  sign-in is coming soon" until `NEXT_PUBLIC_APPLE_SIGNIN=on` is set on Vercel. Turn Apple on in
+  Supabase first, then set the variable and redeploy.
+
 - Authentication → Sign In / Providers: Email on.
 - Authentication → URL Configuration: Site URL is the Vercel address; add `<Vercel>/signin`
   and `http://localhost:3000/signin` to the redirect URLs.
+
+## The admin page
+
+`/admin` on the app's own address (`frontend-camp-finder.vercel.app/admin`) shows what has come
+in: the waitlist, camp submissions, listing claims, registration alerts and a week of usage. It
+only reads. On www it sends people to the home page, because nobody can sign in there while www
+is the hand-raiser.
+
+An account is an admin when Supabase says so. The person signs in on the app once, so the
+account exists, then in Supabase, SQL Editor:
+
+    update auth.users
+    set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"bunkcheck_admin": true}'::jsonb
+    where email = 'the-address@example.com';
+
+To take it away, run the same with `false`. Both take effect on the next page load. Nothing in
+Railway or Vercel changes. Rules and the route's entry are in `docs/security.md`.
 
 ## Check a deploy
 

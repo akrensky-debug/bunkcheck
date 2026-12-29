@@ -100,24 +100,16 @@ html[data-handraiser] [data-public-nav] { display: inline; }
   to { background-size: 100% 100%; }
 }
 
-/* The example summer on the home and waitlist pages: its weeks fill in once, column by column,
-   when it first scrolls into view (useFillIn in components/home/Landing.tsx). Blocks are only
-   hidden after the script arms the board, so without it they simply show. */
-.summer-board[data-armed] .summer-block {
-  opacity: 0;
+/* The example summer on the home and waitlist pages is drawn whole from the start: a link
+   preview, a screenshot or a fast scroll all see every week. When it first scrolls into view,
+   the open weeks lift once, so the gap is what she notices (useGapPulse in
+   components/home/Landing.tsx). Nothing moves for people who ask for reduced motion. */
+.summer-board[data-play] .summer-block[data-open] {
+  animation: gap-lift 700ms cubic-bezier(0.2, 0, 0, 1) 250ms both;
 }
-/* Printed, the page never scrolls the board into view: show it whole. */
-@media print {
-  .summer-board .summer-block { opacity: 1; animation: none; }
-}
-.summer-board[data-play] .summer-block {
-  transform-origin: left center;
-  animation: block-in 420ms cubic-bezier(0.2, 0, 0, 1) both;
-  animation-delay: calc(var(--step) * 55ms);
-}
-@keyframes block-in {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: none; }
+@keyframes gap-lift {
+  0%, 100% { transform: none; }
+  45% { transform: scale(1.06); }
 }
 
 /* --- Feel, after Apple's design guidance (.claude/skills/apple-design) ---------------------- */

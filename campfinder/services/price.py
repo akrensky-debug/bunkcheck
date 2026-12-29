@@ -12,6 +12,7 @@ a swapped range all read as "not posted" or get put in order, never raise.
 from __future__ import annotations
 
 import math
+from datetime import date, timedelta
 from typing import Any
 
 NOT_POSTED = "Price not posted"
@@ -81,3 +82,47 @@ def price_label(camp: dict[str, Any]) -> str:
     if unit == "week":
         return f"{amount}/week"
     return f"{amount} per {unit}" if unit else f"{amount} (weekly price not posted)"
+
+
+# ---------------------------------------------------------------------------
+# A session: one price for however many weeks it runs
+# ---------------------------------------------------------------------------
+
+def session_weeks(start: date | None, end: date | None) -> int:
+    """How many weeks a session runs, counting each Monday-to-Friday week it has a weekday in.
+    Jun 21 to Jul 2 is 2; Tuesday Jul 6 to Friday Jul 16 is 2; no dates is 1."""
+    if not start or not end or end < start:
+        return 1
+    weeks = set()
+    day = start
+    while day <= end:
+        if day.weekday() < 5:
+            weeks.add(day - timedelta(days=day.weekday()))
+        day += timedelta(days=1)
+    return max(len(weeks), 1)
+
+
+def session_price(session: dict[str, Any] | None, camp: dict[str, Any]) -> tuple[float | None, int]:
+    """What a pick costs, and for how many weeks: the session's own price when it has one, else
+    the camp's weekly price for one week. A session price is never divided into a weekly one."""
+    weeks = session_weeks(_day((session or {}).get("start_date")), _day((session or {}).get("end_date")))
+    price = as_price((session or {}).get("price"))
+    if price is not None:
+        return price, weeks
+    return weekly_price(camp), 1
+
+
+def session_price_label(price: float | None, weeks: int) -> str | None:
+    """'$1,375 for 2 weeks', '$350/week', 'Free', or None when there's no price to show."""
+    if price is None:
+        return None
+    if price == 0:
+        return FREE
+    return f"{_money(price)} for {weeks} weeks" if weeks > 1 else f"{_money(price)}/week"
+
+
+def _day(v: Any) -> date | None:
+    try:
+        return v if isinstance(v, date) else date.fromisoformat(str(v)[:10]) if v else None
+    except ValueError:
+        return None

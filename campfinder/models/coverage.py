@@ -31,6 +31,16 @@ class AwayRange(BaseModel):
     )
 
 
+class SummerWeek(BaseModel):
+    """One Monday-to-Sunday week of the summer, and the part of it that is summer."""
+
+    week_of: date = Field(description="The Monday.")
+    week_end: date = Field(description="The Sunday.")
+    first_day: date = Field(description="The first weekday of the week that is summer.")
+    last_day: date = Field(description="The last weekday of the week that is summer.")
+    days: int = Field(description="Weekdays of summer in the week: 5 for a full week, 1 for the Friday after school ends.")
+
+
 class CoverageOption(BaseModel):
     camp_id: UUID
     name: str
@@ -39,6 +49,8 @@ class CoverageOption(BaseModel):
     extended_care: bool | None = None
     transportation: bool | None = None
     price_per_week: float | None = None
+    price_label: str | None = Field(default=None, description="The offered session's price: '$1,375 for 2 weeks', "
+                                    "'$350/week'. Never a session price written as weekly.")
     session_id: UUID
     session_name: str | None = None
     start_date: date

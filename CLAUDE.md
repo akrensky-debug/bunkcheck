@@ -68,6 +68,7 @@ older docs keep the working name CampFinder; don't rename them.
 `docs/DEPLOY.md`, `docs/household.md`, `docs/activity-api.md`, `docs/chatgpt-app.md`,
 `docs/claude-connector.md`, `docs/ingest-test-set.md`, `docs/owner-confirmation.md`,
 `docs/booking-strategy.md`, `docs/registration-alerts.md`, `docs/inquiries.md`,
+`docs/parent-checks.md` (parents confirm or report a fact; steps 1 to 3 of 4 built: the camp page line, `/checks/[token]`, counts, and the email back),
 `docs/security.md` (threat model, every public route with its auth and limits, open gaps).
 
 ## Order of work
@@ -75,9 +76,20 @@ older docs keep the working name CampFinder; don't rename them.
 Done: household sharing, real camp data, year-round activities, owner confirmation with the
 listing change log, registration day, registration alerts, camp logic moved into services, Phase 1 removals
 (Pro plan, email gate, lead capture), listing fields (slug, spots), family data export, one
-shared test fake, `leads` and the Pro columns dropped (migration 0013).
+shared test fake, `leads` and the Pro columns dropped (migration 0013). Since then: listing
+updates by email (#88; off unless `OWNER_UPDATES_FROM_MAIL=1`, and a person applies each one),
+inquiries, the registration calendar and hearts (#190 to #194), parent checks step 1 (#135),
+owner email batches through the API (#210), Google sign-in (#201; the button shows once Google
+is on in Supabase), the admin page (#178), and Next.js 15.5 (#206).
 
-1. Next build (ROADMAP Phase 2): listing updates by email ("Week 3 is full"), once Andrew says go.
+The backlog is GitHub issues labelled `ready`; Andrew applies the label. Updated 4 December 2026:
+
+1. Emails: one shared layout, then the wording, then the Supabase sign-in emails (#196 to #199).
+2. ROADMAP Phase 3, request a spot: plan first, on top of the inquiry flow (`docs/inquiries.md`).
+   Sending a child's details to a camp waits on counsel (trust rule 2).
+3. Sign in with Apple (#202, #203) and calendar subscriptions (#204).
+4. The legal workstream (#205) is Andrew's to lead; sessions keep the policy and terms true to
+   the product and note each change in `docs/legal/README.md`.
 
 ## Where code goes
 
@@ -96,6 +108,9 @@ shared test fake, `leads` and the Pro columns dropped (migration 0013).
 - `npm run check:ui` (also in CI) fails on hex colors, arbitrary values, emoji and uppercase
   labels outside `components/ui`. Every primitive renders at `/ui`; rules in
   `components/ui/README.md`. `/kit` is the family info kit, not the UI kit.
+- Repo skills in `.claude/skills`: `apple-design`; `improve-ui`, a read-only audit of one page
+  against the kit's own rules; `fixing-metadata`, for titles, descriptions and share previews
+  on a new page. The last two are pinned copies from `ui-skills` 0.2.4, with our notes on top.
 
 ## Schema
 

@@ -11,7 +11,7 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field, ValidationError
 
 from campfinder.database import get_supabase
-from campfinder.owners import inbound, season, service, updates
+from campfinder.owners import batch, inbound, season, service, updates
 
 router = APIRouter()
 
@@ -223,3 +223,26 @@ async def act_on_review(token: str, body: ReviewAction) -> ReviewView:
     except service.ConfirmationError as e:
         raise HTTPException(status_code=409, detail=str(e)) from e
     return _review_view(updates.get_message(msg["id"]))
+
+
+class OutreachRequest(BaseModel):
+    by: str = Field(min_length=1, max_length=80, description="Who is sending, for the change log")
+    update: bool = Field(default=False, description="The season update email, not the listing email")
+    limit: int = Field(default=10, ge=1, le=batch.MAX_PER_CALL)
+    send: bool = Field(default=False, description="False: only list who is ready. True: send to camp_ids")
+    camp_ids: list[str] = Field(default_factory=list, max_length=batch.MAX_PER_CALL)
+
+
+@router.post("/internal/owners/outreach", include_in_schema=False)
+async def owner_outreach(req: OutreachRequest, x_outreach_secret: str | None = Header(default=None)) -> dict[str, Any]:
+    """Preview or send a batch of owner emails (owners/batch.py). Its own secret, so the cron key
+    can't email camps; off when OWNER_OUTREACH_SECRET is unset."""
+    secret = os.environ.get("OWNER_OUTREACH_SECRET", "")
+    if not secret or not x_outreach_secret or not hmac.compare_digest(secret, x_outreach_secret):
+        raise HTTPException(status_code=401, detail="Not allowed")
+    if not req.send:
+        return batch.preview(update=req.update, limit=req.limit)
+    try:
+        return await batch.send(req.camp_ids, by=req.by, update=req.update)
+    except batch.BatchError as e:
+        raise HTTPException(status_code=e.status, detail=e.detail)
