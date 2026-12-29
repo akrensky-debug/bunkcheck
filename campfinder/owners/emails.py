@@ -101,11 +101,13 @@ def _sessions_html(sessions: list[Any], line: Any) -> str:
             + "".join(f"<li>{_e(line(s))}</li>" for s in sessions) + "</ul>")
 
 
-# How the listing email introduces us: honestly new, and who is behind it (decided by Andrew,
-# 27 November 2026). Written to stay true for a camp in any state we list.
-INTRO = ("I'm Andrew, a parent near Providence. My company, PromptBridge, is building Bunkcheck to make "
-         "camp planning and booking easier for parents. We open to families in January, starting in "
-         "Rhode Island.")
+# How the listing email opens: who is writing and that we're new, then plainly what the camp gets
+# (decided by Andrew, 29 December 2026; the company is named only in the footer). Each benefit is
+# something Bunkcheck does today, and there is no booking fee (docs/PRODUCT.md).
+INTRO = ("I'm Andrew, a parent near Providence. I'm building Bunkcheck to help parents find camps and "
+         "sign up on time. We open to families in January, starting in Rhode Island.")
+BENEFIT = ("Parents who find {camp} on Bunkcheck sign up with you directly, and we can email them when your "
+           "registration opens. There's no booking fee. I just want to be sure we have your facts right.")
 
 
 def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], snapshot: dict[str, Any],
@@ -123,6 +125,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
     text = "\n".join([
         f"Hi {first_name or 'there'},", "",
         INTRO, "",
+        BENEFIT.format(camp=camp["name"]), "",
         f"We built a listing for {camp['name']} from your website. Here's what it says:", "",
         *[f"  {k}: {v}" for k, v in rows],
         *(["", "  Sessions:", *[f"    {_session_line(s)}" for s in sessions]] if sessions else []),
@@ -138,6 +141,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
     body = (
         f"<p>Hi {_e(first_name or 'there')},</p>"
         f"<p>{_e(INTRO)}</p>"
+        f"<p>{_e(BENEFIT.format(camp=camp['name']))}</p>"
         f"<p>We built a listing for <strong>{_e(camp['name'])}</strong> from your website. "
         f"Here's what it says:</p>"
         + layout.box(_facts_html(rows) + _sessions_html(sessions, _session_line))

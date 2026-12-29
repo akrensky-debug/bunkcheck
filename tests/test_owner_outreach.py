@@ -128,14 +128,16 @@ def test_a_stop_reply_goes_on_the_list_and_still_reaches_a_person(webhook, clien
     assert "They asked us to stop emailing" in outbox[-1].text and "/owners/review/" not in outbox[-1].text
 
 
-async def test_the_listing_email_introduces_us_as_new_and_says_who_is_behind_it(checked, outbox) -> None:
+async def test_the_listing_email_introduces_us_as_new_and_says_whats_in_it_for_the_camp(checked, outbox) -> None:
     await service.send(checked, sent_by="Andrew")
     email = outbox[-1]
     assert email.subject == f"Is our listing for {checked['name']} right?"
     for part in (email.text, email.html):
         assert "I'm Andrew, a parent near Providence" in part.replace("&#x27;", "'")
-        assert "PromptBridge, is building Bunkcheck to make camp planning and booking easier for parents" in part
+        assert f"Parents who find {checked['name']} on Bunkcheck sign up with you directly" in part
+        assert part.count("PromptBridge") == 1   # the footer only
         assert "We open to families in January, starting in Rhode Island." in part
         assert "Being listed is free" in part
+    assert email.text.index("There's no booking fee") < email.text.index("We built a listing for")   # before the ask
     assert "Thanks,\nAndrew, Founder and Parent" in email.text
     assert "Thanks,<br>Andrew, Founder and Parent" in email.html
