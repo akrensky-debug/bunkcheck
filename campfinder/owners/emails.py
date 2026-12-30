@@ -118,9 +118,11 @@ def _opening_day(opens_at: datetime) -> str:
     return f"{day} at {at:%I:%M %p}".replace(" at 0", " at ") if has_time(at) else day
 
 
-def _registration(season: int, opens_at: datetime | None, asked: str) -> tuple[str, str]:
+def _registration(season: int, opens_at: datetime | None, open_now: bool, asked: str) -> tuple[str, str]:
     """(lead, rest). A date we already checked on the camp's site is shown for the owner to
-    correct; we only ask when we don't have one."""
+    correct. With no date but a session taking sign-ups, we say it's open. Otherwise we ask."""
+    if opens_at is None and open_now:
+        return f"We list {season} registration as open now.", "If that's wrong, reply and I'll change it."
     if opens_at is None:
         return f"When does {season} registration open?", f"Reply and we'll tell the parents who ask.{asked}"
     verb = "open since" if opens_at <= datetime.now(opens_at.tzinfo) else "opening"
@@ -136,7 +138,9 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
     old = camp.get("season_year") and int(camp["season_year"]) < season
     asked = (f" {waiting} {'family has' if waiting == 1 else 'families have'} asked us to tell them."
              if waiting else "")
-    reg_lead, reg_rest = _registration(season, opens_at, asked)
+    reg_lead, reg_rest = _registration(
+        season, opens_at, any(s.get("availability") == "open" and str(s["start_date"]).startswith(str(season))
+                              for s in sessions), asked)
     old_note = (f"The dates above are from your {camp['season_year']} season, which is what your website "
                 f"shows now. Send {season} dates whenever you have them.") if old else ""
 
