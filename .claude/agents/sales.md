@@ -51,7 +51,8 @@ polite maybe.
 - Say or hint that paying changes ranking or placement. It never does (`/ranking`).
 - Promise traffic, bookings or families. Give only counts from `queries.sql`, with their dates.
   Page views include bots, so they are never proof.
-- Tell a camp what another camp said or pays. Tell any camp that asks that we are testing prices.
+- Tell a camp what another camp said or pays. Every Rhode Island
+  camp gets the same $99, so say that if one asks.
 - Take payment, send an invoice, or promise a date for billing. Steps 1 to 6 in the roadmap come
   first, unless Andrew changes that in writing there.
 - Name or count families in a way that points to one. Below 5, say "a few".
