@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Button, Container, Heading, Notice, Text } from '@/components/ui'
 
@@ -16,6 +16,8 @@ interface View {
   city: string | null
   snapshot: Snapshot
   changed_since_sent: boolean
+  /** Which version is on screen; sent back with the answer. */
+  version?: string
 }
 
 const LABELS: Record<string, string> = {
@@ -39,26 +41,36 @@ export default function ConfirmListingPage() {
   const { token } = useParams<{ token: string }>()
   const [view, setView] = useState<View | null>(null)
   const [error, setError] = useState('')
-  const [done, setDone] = useState<'confirmed' | 'removed' | 'changed' | null>(null)
+  const [done, setDone] = useState<'confirmed' | 'removed' | null>(null)
+  const [justChanged, setJustChanged] = useState(false)
   const [busy, setBusy] = useState(false)
   const [confirmRemove, setConfirmRemove] = useState(false)
 
-  useEffect(() => {
+  const load = useCallback(() => (
     fetch(`${API}/api/v1/owners/confirm/${token}`, { cache: 'no-store' })
       .then(async r => (r.ok ? setView(await r.json()) : setError((await r.json().catch(() => ({}))).detail || 'This link has expired or was already used.')))
       .catch(() => setError('We could not load this page. Please try again.'))
-  }, [token])
+  ), [token])
+
+  useEffect(() => { load() }, [load])
 
   async function answer(a: 'confirm' | 'remove') {
     setBusy(true)
     setError('')
     try {
       const r = await fetch(`${API}/api/v1/owners/confirm/${token}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answer: a }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answer: a, version: view?.version }),
       })
       const body = await r.json().catch(() => ({}))
       if (!r.ok) throw new Error(body.detail || 'Something went wrong.')
-      setDone(body.outcome)
+      if (body.outcome === 'changed') {
+        // The listing moved while this page was open: show the new version and let them answer again.
+        await load()
+        setJustChanged(true)
+        window.scrollTo({ top: 0 })
+      } else {
+        setDone(body.outcome)
+      }
     } catch (e) {
       setError((e as Error).message)
     } finally {
@@ -80,11 +92,6 @@ export default function ConfirmListingPage() {
           will put it back.
         </Message>
       )}
-      {done === 'changed' && (
-        <Message title="The listing changed after we emailed you.">
-          So we can&rsquo;t mark it confirmed from this link. We&rsquo;ll send you the updated version to check.
-        </Message>
-      )}
 
       {!done && !view && (
         <Message title={error ? 'This link no longer works' : 'Loading…'}>{error}</Message>
@@ -100,10 +107,11 @@ export default function ConfirmListingPage() {
             </Text>
           </header>
 
-          {view.changed_since_sent && (
+          {(justChanged || view.changed_since_sent) && (
             <Notice tone="warn">
-              We changed this listing after emailing you, so this link can&rsquo;t confirm it. Reply to the email and
-              we&rsquo;ll send the current version.
+              {justChanged
+                ? 'This listing changed while you had the page open, so nothing is confirmed yet. Here’s the new version. Is it right?'
+                : 'We updated this listing after we emailed you. This is the current version.'}
             </Notice>
           )}
 
@@ -131,7 +139,7 @@ export default function ConfirmListingPage() {
             )}
           </section>
 
-          {!view.changed_since_sent && (
+          {(view.version || !view.changed_since_sent) && (
             <div className="space-y-3">
               <Button onClick={() => answer('confirm')} disabled={busy} size="lg" block>
                 {busy ? 'Saving…' : 'Looks right'}

@@ -21,8 +21,10 @@ confirms its own listing, nothing we serve (site, agent, MCP) can say "confirmed
    - **Take it down:** the camp goes off the site (`is_active = false`). Search skips it and its
      page returns 404.
    - **Something's wrong:** they reply to the email, and a person fixes it.
-5. If the listing changed after the email went out, "looks right" is refused and the team sends
-   a fresh one.
+5. The page always shows the listing as it is now. If we changed it after the email went out, it
+   says so, and "looks right" confirms the current version. If it changes while the page is open,
+   nothing is confirmed: the page shows the new version and asks again. `snapshot` keeps what the
+   owner said yes to; the change log keeps what we emailed.
 
 `python -m campfinder.owners status <camp>` shows the emails, answers and the change log.
 
@@ -212,16 +214,24 @@ A session can send a batch without a shell on the server, through
 `POST /api/v1/internal/owners/outreach` (`campfinder/owners/batch.py`). It takes the header
 `X-Outreach-Secret` (`OWNER_OUTREACH_SECRET` on the API; off when unset, and not the cron secret).
 
-1. **Preview:** `{"by": "Claude for Andrew", "limit": 10}` lists who is ready, in order, how many
+The key alone can't email a camp. A batch also takes a one-time code that only Andrew gets
+(`campfinder/owners/approval.py`), because every session in the environment shares the key.
+
+1. **Preview:** `{"by": "<this session's title>", "limit": 10}` lists who is ready, in order, how many
    aren't and why, whether email is on, and today's count against the cap. Sends nothing.
-2. **Send:** `{"by": "...", "send": true, "camp_ids": [...]}` with ids from the preview. If any named
-   camp isn't ready any more, nothing is sent. If email is off (`EMAIL_MODE` isn't `resend`), nothing
-   is sent or recorded. Otherwise each camp goes through the same send as the command line (hand
+2. **Ask:** `{"by": "...", "send": true, "camp_ids": [...]}` with ids from the preview. This emails
+   Andrew (`OWNER_FORWARD_TO`) who would get it, one full email, and the code. No camp is emailed. If
+   any named camp isn't ready any more, or the batch is over today's cap, he isn't asked either.
+3. **Send:** the same call plus `"code": "ABCD-EFGH"`, once Andrew gives it to you. The code works
+   once, for those camps and that wording, for 24 hours; five wrong tries end it. If a listing
+   changed since he was asked, ask again. If email is off (`EMAIL_MODE` isn't `resend`), nothing is
+   sent or recorded. Otherwise each camp goes through the same send as the command line (hand
    check, do-not-contact list, daily cap, postal address) and the batch stops at the first one
    that can't go out.
 
-Add `"update": true` for the season update email. Answers never include an owner's link. Andrew
-approves each batch before a session sends it (CLAUDE.md: email to a camp needs Andrew).
+Add `"update": true` for the season update email. Answers never include an owner's link. Put
+the session's title in `by`, so the log says who asked. Never read the code from Andrew's inbox:
+him handing it over is the approval. `python -m campfinder.owners send` on the server needs no code.
 
 ## Claims
 

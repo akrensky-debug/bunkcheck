@@ -17,6 +17,7 @@ Year one, every camp is checked by a person against its source before an owner i
 from __future__ import annotations
 
 import hashlib
+import json
 import secrets
 import uuid
 from dataclasses import dataclass
@@ -318,15 +319,22 @@ class Pending:
     city: str | None
     snapshot: dict[str, Any]
     changed_since_sent: bool
+    version: str
+
+
+def version_of(snapshot: dict[str, Any]) -> str:
+    """A short fingerprint of a listing, so an answer can say which version it is about."""
+    return hashlib.sha256(json.dumps(snapshot, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
 
 def look_up(token: str) -> Pending | None:
-    """What the owner's link points at. Changes nothing."""
+    """What the owner's link points at: the listing as it is now, even if we changed it after the
+    email went out. Changes nothing."""
     row = _open(token)
     if row is None:
         return None
     camp, now = current_snapshot(row["camp_id"])
-    return Pending(camp["name"], camp.get("city"), row["snapshot"], now != row["snapshot"])
+    return Pending(camp["name"], camp.get("city"), now, now != row["snapshot"], version_of(now))
 
 
 def _claim(row: dict[str, Any], status: str) -> bool:
@@ -367,12 +375,17 @@ def _verify_contact(camp_id: str, email: str) -> None:
         }).execute()
 
 
-async def respond(token: str, answer: Literal["confirm", "remove"]) -> tuple[Outcome, str | None]:
+async def respond(token: str, answer: Literal["confirm", "remove"], version: str | None = None,
+                  ) -> tuple[Outcome, str | None]:
     """Apply the owner's answer.
 
     confirm: the camp and every fact in the snapshot become confirmed by the camp today, and the
              owner becomes a verified contact (the link only reached their inbox).
     remove:  the camp comes off the site.
+
+    `version` is the one the owner had on screen. If the listing has changed since, nothing is
+    confirmed and the link keeps working, so the page can show the new version and ask again.
+    Without it (a page loaded before this existed), the emailed version is the one that counts.
     """
     row = _open(token)
     if row is None:
@@ -389,10 +402,8 @@ async def respond(token: str, answer: Literal["confirm", "remove"]) -> tuple[Out
         await get_mailer().send(emails.listing_removed(owner, camp["name"]))
         return "removed", camp["name"]
 
-    if now_snapshot != row["snapshot"]:
-        if _claim(row, "superseded"):
-            record_change(camp["id"], "owner_confirmation", "owner_web", owner,
-                          new_value={"refused": "the listing changed after the email was sent"}, raw_message=why)
+    shown = version or version_of(row["snapshot"])
+    if shown != version_of(now_snapshot):
         return "changed", camp["name"]
 
     if not _claim(row, "confirmed"):
@@ -400,7 +411,11 @@ async def respond(token: str, answer: Literal["confirm", "remove"]) -> tuple[Out
     get_supabase().table("camps").update({
         "verification_status": "camp_verified", "last_reviewed_date": _now().isoformat(),
     }).eq("id", camp["id"]).execute()
-    _mark_fields_confirmed(camp["id"], row["snapshot"], owner)
+    if now_snapshot != row["snapshot"]:   # keep what they said yes to; the change log keeps what we emailed
+        get_supabase().table("listing_confirmations").update({"snapshot": now_snapshot}).eq("id", row["id"]).execute()
+        record_change(camp["id"], "owner_confirmation", "owner_web", owner, old_value={"emailed": row["snapshot"]},
+                      new_value={"confirmed": now_snapshot}, raw_message=why)
+    _mark_fields_confirmed(camp["id"], now_snapshot, owner)
     _verify_contact(camp["id"], owner)
     record_change(camp["id"], "verification_status", "owner_web", owner,
                   old_value=camp["verification_status"], new_value="camp_verified", raw_message=why)
