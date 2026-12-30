@@ -10,8 +10,9 @@ import {
 import { AgentBlock, AgentText, CalendarList } from '@/components/agent/AgentBlocks'
 import { WeekView } from '@/components/agent/ActivityBlocks'
 import { getFamilyWeek, type FamilyWeek } from '@/lib/activities'
-import { Landing, Starters, useRotatingExample } from '@/components/home/Landing'
-import FirstVisit from '@/components/home/FirstVisit'
+import { Landing } from '@/components/home/Landing'
+import FirstPlan from '@/components/home/FirstPlan'
+import type { FirstLook } from '@/lib/first-look'
 import { Button, Composer, IconButton, cx } from '@/components/ui'
 import { AddToCalendar } from '@/components/AddToCalendar'
 import { canSpeak, readAloudOn, setReadAloud, speak, stopSpeaking } from '@/lib/speech'
@@ -32,7 +33,10 @@ function hasProfile(f: Family | null) {
   return !!(f && (f.profile.kids?.length || f.profile.home_location))
 }
 
-export default function AgentHome({ near = null }: { near?: { lat: number; lng: number } | null }) {
+export default function AgentHome({ near = null, example = null }: {
+  near?: { lat: number; lng: number } | null
+  example?: FirstLook | null
+}) {
   const [family, setFamily] = useState<Family | null>(null)
   const [familyError, setFamilyError] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
@@ -40,14 +44,17 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [panelOpen, setPanelOpen] = useState(false)
-  const [inBox, setInBox] = useState(false)
-  const example = useRotatingExample(inBox)
+  // The assistant waits behind one button until there's a plan to ask about, or the parent came to ask.
+  const [hasPlan, setHasPlan] = useState(false)
+  const [asking, setAsking] = useState(false)
+  const [cameToAsk, setCameToAsk] = useState(false)
   const lastAskRef = useRef<HTMLDivElement>(null)
   const [aloud, setAloud] = useState(false)
-  const [speechOk, setSpeechOk] = useState(false)
+  // Offered to someone who talks to it, or who already turned it on.
+  const [offerAloud, setOfferAloud] = useState(false)
   const wasBusy = useRef(false)
 
-  useEffect(() => { setSpeechOk(canSpeak()); setAloud(readAloudOn()) }, [])
+  useEffect(() => { setAloud(readAloudOn()); setOfferAloud(readAloudOn()) }, [])
 
   // When an answer finishes and "Read answers aloud" is on, read its words.
   useEffect(() => {
@@ -80,7 +87,14 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
     const params = new URLSearchParams(window.location.search)
     const q = params.get('q')
     if (q) setInput(q.slice(0, 1000))
+    // /#ask is how the other pages send someone to the assistant.
+    const toAsk = () => { setAsking(true); setCameToAsk(true) }
+    const hash = () => { if (window.location.hash === '#ask') { toAsk(); window.scrollTo({ top: 0 }) } }
+    if (q) toAsk()
+    hash()
+    window.addEventListener('hashchange', hash)
     captureAssistantArrival(params, !!q)
+    return () => window.removeEventListener('hashchange', hash)
   }, [])
 
   // When the parent sends a message, bring it to the top of the view, once. The answer then grows
@@ -162,6 +176,27 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
   const empty = messages.length === 0
   const side = !!family && (hasProfile(family) || family.events.length > 0)
 
+  const readAloud = offerAloud && canSpeak() && <ReadAloud on={aloud} onToggle={toggleAloud} />
+
+  const ask = (
+    <div id="ask" className="scroll-mt-24">
+      <Composer
+        size="hero"
+        value={input}
+        onChange={setInput}
+        onSubmit={() => send(input)}
+        canSend={!!family}
+        busy={busy}
+        placeholder="Ask about any camp"
+        label="Ask a question about camps"
+        autoFocus={asking}
+        voice
+        onTalk={() => setOfferAloud(true)}
+      />
+      {readAloud}
+    </div>
+  )
+
   return (
     <div className="mx-auto flex max-w-wide gap-16 px-4 sm:px-6">
       {/* Conversation */}
@@ -183,44 +218,22 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
         {empty ? (
           <div className="mx-auto flex w-full max-w-narrow flex-1 flex-col pb-16 pt-8 sm:pt-20 lg:pt-24">
             <h1 className="font-display text-display text-ink">
-            {/* Three lines, broken where the sentence turns. Only a phone narrower than 360px wraps one. */}
-            <span className="block">Planning summer</span>
-            <span className="block">shouldn&rsquo;t take</span>
-            <span className="marker whitespace-nowrap">all winter.</span>
+              <span className="block">Figure out</span>
+              <span className="block">summer camp,</span>
+              <span className="marker whitespace-nowrap">week by week.</span>
             </h1>
-            <p className="mt-5 max-w-measure text-lead text-muted">
-              Find camps, fill the weeks, and hear from us before registration opens.
+            <p className="mb-8 mt-5 max-w-measure text-lead text-muted">
+              Put in your town and see real camps near you, with dates and prices.
             </p>
-            {/* How many camps and where, said before anyone types. Counted in the live database on
-                29 December 2026: 790 active camps in CT, MA, ME, NH, NJ, NY, PA, RI and VT. */}
-            <p className="mt-4 max-w-measure text-small text-muted">
-              More than 750 camps, from Maine to Pennsylvania.
-            </p>
-            <FirstVisit near={near} family={family} />
-            <p className="mt-12 font-semibold text-ink">
-              Or just tell us
-            </p>
-            <p className="mt-1 text-small text-muted">
-              Who&rsquo;s going, what grade, which weeks.
-            </p>
-            {/* The example changes every few seconds until the parent clicks into the box. */}
-            <div id="start" className="mt-3 scroll-mt-24" onFocus={() => setInBox(true)} onBlur={() => setInBox(false)}>
-              <Composer
-                size="hero"
-                value={input}
-                onChange={setInput}
-                onSubmit={() => send(input)}
-                canSend={!!family}
-                busy={busy}
-                placeholder={example}
-                label="So, who do you need to plan for?"
-                voice
-              />
-              {speechOk && <ReadAloud on={aloud} onToggle={toggleAloud} />}
-            </div>
-            <div className="mt-5">
-              <Starters onPick={send} disabled={!family} />
-            </div>
+            {cameToAsk && <div className="mb-8">{ask}</div>}
+            <FirstPlan near={near} family={family} example={example} onPlan={() => setHasPlan(true)} />
+            {hasPlan && !cameToAsk && (
+              <div className="mt-8">
+                {asking ? ask : (
+                  <Button variant="secondary" size="lg" leadingIcon="chat" onClick={() => setAsking(true)}>Ask a question</Button>
+                )}
+              </div>
+            )}
             {familyError && (
               <p className="mt-6 text-small text-error">We couldn&rsquo;t connect. A refresh usually fixes it.</p>
             )}
@@ -251,8 +264,9 @@ export default function AgentHome({ near = null }: { near?: { lat: number; lng: 
                   busy={busy}
                   placeholder="Reply"
                   voice
+                  onTalk={() => setOfferAloud(true)}
                 />
-                {speechOk && <ReadAloud on={aloud} onToggle={toggleAloud} />}
+                {readAloud}
               </div>
             </div>
           </>

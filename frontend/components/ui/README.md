@@ -19,7 +19,7 @@ all rendered at `/ui` (not linked from the site, `noindex`).
   every shape at 3:1 on bg, surface, tint and the tone's soft fill.
 - **Motion:** color and background transitions (150 ms), the page fade, and press feedback.
   Nothing lifts, slides or staggers, with two exceptions that each tell part of the story and
-  play once: the home headline's highlighter draws across, and the example summer's weeks fill
+  play once: the home headline's highlighter draws across, and the waitlist page's example summer weeks fill
   in left to right when it scrolls into view, open weeks last. `prefers-reduced-motion` turns
   it all off (globals.css).
 - **Press feedback:** a control answers on press, not on release. Buttons, round buttons, chips
