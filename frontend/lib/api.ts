@@ -124,6 +124,8 @@ export interface CampDetail extends CampSearchResult {
   fees?: Fee[]
   /** The camp posts no tuition and says families should ask for rates. */
   price_on_request?: boolean
+  /** A current state youth camp license we matched. Missing means not matched, never "unlicensed". */
+  license?: { state: string; number: string; expires: string } | null
   special_needs_notes: string | null
   swim_waterfront_notes: string | null
   aca_source_url: string | null

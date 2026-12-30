@@ -101,11 +101,13 @@ def _sessions_html(sessions: list[Any], line: Any) -> str:
             + "".join(f"<li>{_e(line(s))}</li>" for s in sessions) + "</ul>")
 
 
-# How the listing email introduces us: honestly new, and who is behind it (decided by Andrew,
-# 27 November 2026). Written to stay true for a camp in any state we list.
-INTRO = ("I'm Andrew, a parent near Providence. My company, PromptBridge, is building Bunkcheck to make "
-         "camp planning and booking easier for parents. We open to families in January, starting in "
-         "Rhode Island.")
+# How the listing email opens: who is writing and that we're new, then plainly what the camp gets
+# (decided by Andrew, 29 December 2026; the company is named only in the footer). Each benefit is
+# something Bunkcheck does today, and there is no booking fee (docs/PRODUCT.md).
+INTRO = ("I'm Andrew, a parent near Providence. I'm building Bunkcheck to help parents find camps and "
+         "sign up on time. We're just opening to families, starting in Rhode Island.")
+BENEFIT = ("Parents find {camp} on Bunkcheck and sign up with you directly. It's free, with no booking fee "
+           "and nothing for you to sign up for.")
 
 
 def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], snapshot: dict[str, Any],
@@ -123,6 +125,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
     text = "\n".join([
         f"Hi {first_name or 'there'},", "",
         INTRO, "",
+        BENEFIT.format(camp=camp["name"]), "",
         f"We built a listing for {camp['name']} from your website. Here's what it says:", "",
         *[f"  {k}: {v}" for k, v in rows],
         *(["", "  Sessions:", *[f"    {_session_line(s)}" for s in sessions]] if sessions else []),
@@ -131,13 +134,13 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         f"Is it right? One click tells us: {page}",
         "If anything's off, reply with the fix and I'll change it.", "",
         f"When does {season} registration open? Reply and we'll tell the parents who ask.{asked}", "",
-        "Being listed is free, and there's nothing to sign up for. If you'd rather not be listed, "
-        "the same link takes it down.", "",
+        "If you'd rather not be listed, the same link takes it down.", "",
         f"Thanks,\n{_signature()}",
     ]) + outreach.footer_text()
     body = (
         f"<p>Hi {_e(first_name or 'there')},</p>"
         f"<p>{_e(INTRO)}</p>"
+        f"<p>{_e(BENEFIT.format(camp=camp['name']))}</p>"
         f"<p>We built a listing for <strong>{_e(camp['name'])}</strong> from your website. "
         f"Here's what it says:</p>"
         + layout.box(_facts_html(rows) + _sessions_html(sessions, _session_line))
@@ -147,8 +150,8 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         + f"<p>If anything's off, reply with the fix and I'll change it. {layout.link('See the page', camp_url)}.</p>"
         f"<p><strong>When does {season} registration open?</strong> Reply and we'll tell the parents who "
         f"ask.{_e(asked)}</p>"
-        f"<p style='color:{layout.MUTED}'>Being listed is free, and there's nothing to sign up for. If you'd rather "
-        f"not be listed, {layout.link('the same link takes it down', page, quiet=True)}.</p>"
+        f"<p style='color:{layout.MUTED}'>If you'd rather not be listed, "
+        f"{layout.link('the same link takes it down', page, quiet=True)}.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"
     )
     html = layout.wrap(body, preheader=f"We built a listing for {camp['name']} from your website. One click tells us it's right.",

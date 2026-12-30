@@ -60,6 +60,8 @@ CATEGORIES = {
     "outdoor", "academic", "sailing", "swimming", "adventure", "leadership", "faith",
     "special_needs",
 }
+LICENSE_KEYS = {"state", "number", "expires"}
+JSON_FIELDS = ("fees", "license")
 FEE_PER = ("once", "year", "summer", "session", "week", "day", "hour")
 FEE_KEYS = {"name", "amount", "per", "required", "note", "source_url"}
 TRI_STATE = ("extended_care", "transportation", "meals_included", "financial_aid", "aca_accredited")
@@ -74,7 +76,7 @@ CAMP_FIELDS = (
     "price_min", "price_max", "price_per_week", "price_per",
     "extended_care", "transportation", "meals_included", "financial_aid",
     "refund_policy_summary", "special_needs_notes", "swim_waterfront_notes",
-    "aca_accredited", "aca_source_url", "season_year", "fees", "price_on_request",
+    "aca_accredited", "aca_source_url", "season_year", "fees", "price_on_request", "license",
 )
 REQUIRED = ("name", "website_url", "city", "state", "zip", "camp_type", "season_year")
 # Derived or bookkeeping fields that don't need their own source row.
@@ -138,6 +140,17 @@ def validate(records: list[tuple[str, dict[str, Any]]]) -> list[str]:
             err("price_on_request must be true or left out")
         elif c.get("price_on_request") and any(_is_filled(c.get(f)) for f in ("price_min", "price_max", "price_per_week")):
             err("price_on_request is for a camp that posts no price; this one has a price")
+        lic = c.get("license")
+        if lic is not None:
+            if not isinstance(lic, dict) or set(lic) != LICENSE_KEYS or not all(isinstance(v, str) and v for v in lic.values()):
+                err(f"license must be an object with {sorted(LICENSE_KEYS)}")
+            else:
+                try:
+                    date.fromisoformat(lic["expires"])
+                except ValueError:
+                    err("license expires must be YYYY-MM-DD")
+                if lic["state"] != c.get("state"):
+                    err("license state must be the camp's state")
         for i, fee in enumerate(c.get("fees") or []):
             if not isinstance(fee, dict) or set(fee) - FEE_KEYS:
                 err(f"fees[{i}] must be an object with {sorted(FEE_KEYS)}")
@@ -329,7 +342,7 @@ def _insert(table: str, rows: list[dict], conflict: str, chunk: int = 50) -> lis
         values = ",\n".join(
             "(" + ", ".join(
                 f"ST_GeogFromText({_lit(r[c])})" if c == "location"
-                else "'" + json.dumps(r[c] or []).replace("'", "''") + "'::jsonb" if c == "fees"
+                else "'" + json.dumps(r[c]).replace("'", "''") + "'::jsonb" if c in JSON_FIELDS and r[c] is not None
                 else _lit(r[c]) for c in cols
             ) + ")"
             for r in rows[i:i + chunk]
