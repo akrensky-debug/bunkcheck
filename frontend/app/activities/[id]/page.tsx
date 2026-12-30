@@ -131,7 +131,7 @@ export default function ActivityPage() {
 
         {a.verification.status === 'unverified' && (
           <Notice tone="warn">
-            We gathered these details from the provider&rsquo;s own website and haven&rsquo;t confirmed them with the
+            We gathered these details from the provider&rsquo;s website and haven&rsquo;t confirmed them with the
             provider yet. Schedules and prices change by term, so check with them before you register.
             {a.verification.fields_missing.length > 0 && (
               <> Not published: {listJoin(a.verification.fields_missing.map(fieldLabel))}.</>

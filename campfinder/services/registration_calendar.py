@@ -20,24 +20,17 @@ from campfinder.booking.service import has_time, local_tz
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.services.calendar import ics_escape, ics_fold
+from campfinder.services.last_checked import checked_on, for_windows
 from campfinder.services.season import planning_year
 
 RECENT_DAYS = 14
 
-# When the page was read, and when a person last checked the date against it.
-_CHECKED = re.compile(r"(?:checked|verified by [^;]*? on) (\d{4}-\d{2}-\d{2})")
 _FOR = re.compile(r"date is for ([^;(]+)")
 _OWNER = re.compile(r"^From the owner")
 
 
 def _ts(value: Any) -> datetime:
     return value if isinstance(value, datetime) else datetime.fromisoformat(str(value).replace("Z", "+00:00"))
-
-
-def checked_on(notes: str | None) -> str | None:
-    """The latest day anyone checked the date on the camp's site: a person's later check wins
-    over the day the page was first read."""
-    return max(_CHECKED.findall(notes or ""), default=None)
 
 
 def opens_for(notes: str | None) -> str | None:
@@ -67,6 +60,7 @@ def openings(now: datetime | None = None, recent_days: int = RECENT_DAYS) -> lis
              .in_("id", list(per_camp)).execute().data or [])
     live = {str(c["id"]): c for c in camps if c.get("is_active")}
     out = []
+    checks = dict(zip(per_camp, for_windows(list(per_camp.values()))))
     for cid, w in per_camp.items():
         camp = live.get(cid)
         if not camp:
@@ -77,7 +71,8 @@ def openings(now: datetime | None = None, recent_days: int = RECENT_DAYS) -> lis
             "city": camp.get("city"), "state": camp.get("state"),
             "opens_at": at.isoformat(), "has_time": has_time(at), "status": "open" if at < now else "upcoming",
             "opens_for": opens_for(w.get("notes")), "source_url": w.get("source_url"),
-            "checked_on": checked_on(w.get("notes")), "from_owner": bool(_OWNER.match(w.get("notes") or "")),
+            "checked_on": checked_on(w.get("notes")), "last_checked": checks.get(cid),
+            "from_owner": bool(_OWNER.match(w.get("notes") or "")),
         })
     return sorted(out, key=lambda o: o["opens_at"])
 
@@ -128,7 +123,7 @@ def build_ics(rows: list[dict[str, Any]]) -> str:
         place = ", ".join(x for x in (o.get("city"), o.get("state")) if x)
         notes = [f"Registration opens for {o['name']}{who}.", f"Bunkcheck: {_camp_url(o)}"]
         if o.get("source_url"):
-            notes.append(f"The camp's own page: {o['source_url']}")
+            notes.append(f"From the camp's website: {o['source_url']}")
         lines += [
             "BEGIN:VEVENT", f"UID:registration-{o['id']}@bunkcheck", f"DTSTAMP:{stamp}", *when,
             f"SUMMARY:{ics_escape('Registration opens: ' + o['name'])}",

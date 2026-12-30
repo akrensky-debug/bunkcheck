@@ -94,7 +94,7 @@ export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
       )}
       <p className="text-small text-muted">
         {showTotal && sum.cost > 0 && sum.unpriced > 0 && `The total leaves out ${sum.unpriced === 1 ? 'one camp that hasn\u2019t' : `${sum.unpriced} camps that haven\u2019t`} posted a weekly price. `}
-        Dates and prices come from each camp&rsquo;s own website{look.updated_from && look.updated_to && (
+        Dates and prices come from each camp&rsquo;s website{look.updated_from && look.updated_to && (
           <>, last updated {look.updated_from === look.updated_to
             ? day(look.updated_to, { month: 'long', day: 'numeric' })
             : `${day(look.updated_from)} to ${day(look.updated_to)}`}</>

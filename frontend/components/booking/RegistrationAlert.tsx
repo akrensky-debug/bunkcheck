@@ -1,5 +1,6 @@
 'use client'
 
+import { LastChecked } from '@/components/camp/LastChecked'
 import { useEffect, useState } from 'react'
 import { getCampRegistration, signUpForAlerts, type CampRegistration } from '@/lib/alerts'
 import { fmtWhen, isSoon } from '@/lib/booking'
@@ -48,18 +49,20 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
       {!looked ? (
         <Skeleton className="h-6 w-1/2" />
       ) : looked === 'failed' ? (
-        <p className="max-w-measure text-body text-ink">We couldn&rsquo;t look up the registration date just now. Check the camp&rsquo;s own site.</p>
+        <p className="max-w-measure text-body text-ink">We couldn&rsquo;t look up the registration date just now. Check the camp&rsquo;s website.</p>
       ) : isOpen ? (
         <div className="max-w-measure space-y-1">
           <StatusMark tone={isSoon(reg!.closes_at, now) ? 'caution' : 'go'} size="md">
             {isSoon(reg!.closes_at, now) ? 'Open, closing soon' : 'Open now'}
           </StatusMark>
           <p className="text-body text-ink">Registration is open now.{closes ? ` It closes ${fmtWhen(reg!.closes_at!)}.` : ''}</p>
+          {reg!.last_checked && <LastChecked check={reg!.last_checked} />}
         </div>
       ) : opens && opens > now ? (
         <div className="max-w-measure space-y-1">
           <StatusMark tone="caution" size="md">{isSoon(reg!.opens_at, now) ? 'Opens soon' : `${season} date posted`}</StatusMark>
-          <p className="text-body text-ink">Registration opens <strong>{fmtWhen(reg!.opens_at!)}</strong>. Checked against the camp&rsquo;s own site.</p>
+          <p className="text-body text-ink">Registration opens <strong>{fmtWhen(reg!.opens_at!)}</strong>.</p>
+          {reg!.last_checked && <LastChecked check={reg!.last_checked} />}
         </div>
       ) : closed ? (
         <div className="max-w-measure space-y-1">
