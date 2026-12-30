@@ -165,7 +165,7 @@ function ClaimFlow() {
           </div>
 
           <form onSubmit={handleClaim} className="space-y-5">
-            <Field label="Your email" hint="Use the address on your listing or one on your camp’s own website domain. The code goes only there.">
+            <Field label="Your email" hint="Use the address on your listing or one on your camp’s website domain. The code goes only there.">
               {id => <Input id={id} type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="director@yourcamp.com" />}
             </Field>
             <Field label="Your name" optional>

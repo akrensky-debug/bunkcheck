@@ -217,13 +217,21 @@ export default function AgentHome({ near = null, example = null }: {
 
         {empty ? (
           <div className="mx-auto flex w-full max-w-narrow flex-1 flex-col pb-16 pt-8 sm:pt-20 lg:pt-24">
+            {/* Andrew's line, 30 December 2026. The marker sits on the promise the page then keeps:
+                the weeks laid out below. */}
             <h1 className="font-display text-display text-ink">
-              <span className="block">Figure out</span>
-              <span className="block">summer camp,</span>
-              <span className="marker whitespace-nowrap">week by week.</span>
+              <span className="block">We&rsquo;ll figure out</span>
+              {/* Broken after "camp" at every width: the text column is narrow enough on a laptop
+                  too that "you." would otherwise sit alone. */}
+              <span className="block">summer camp</span>
+              <span className="block">for you.</span>
+              <span className="marker whitespace-nowrap">Week by week.</span>
             </h1>
+            {/* Andrew's subhead, 30 December 2026. */}
             <p className="mb-8 mt-5 max-w-measure text-lead text-muted">
-              Put in your town and see real camps near you, with dates and prices.
+              Parents finally have some help. We&rsquo;ll make it easier to plan, schedule and book your
+              family&rsquo;s summer. Enter your town to see real camps near you, with dates and prices all in
+              one place.
             </p>
             {cameToAsk && <div className="mb-8">{ask}</div>}
             <FirstPlan near={near} family={family} example={example} onPlan={() => setHasPlan(true)} />

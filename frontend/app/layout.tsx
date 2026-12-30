@@ -58,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PageViews />
         <header className="chrome sticky top-0 z-50 border-b bg-bg/90 backdrop-blur">
           <div className="mx-auto flex h-16 max-w-wide items-center justify-between gap-4 px-4 sm:px-6">
-            <a href="/" className="flex shrink-0 items-center" aria-label="Bunkcheck home">
+            <a href="/" className="hit flex shrink-0 items-center" aria-label="Bunkcheck home">
               {/* Phones get the mark alone: the full lockup and three links need about 423px. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/bunkcheck-icon.svg" alt="Bunkcheck" width={28} height={28} className="h-7 w-7 sm:hidden" />
@@ -83,7 +83,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </div>
         </header>
-        <main className="flex-1 animate-fade">{children}</main>
+        {/* At least a screen tall, so a page that's still loading never pulls the footer up into
+            view and then shoves it off again when its content arrives. */}
+        <main className="min-h-page flex-1 animate-fade">{children}</main>
         <footer className="mt-24 border-t border-line">
           <div className="mx-auto flex max-w-wide flex-col gap-10 px-4 py-12 text-small sm:px-6 md:flex-row md:justify-between">
             <div>
@@ -111,10 +113,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 function FooterColumn({ title, links, appOnly = false }: { title: string; links: Array<[string, string]>; appOnly?: boolean }) {
   return (
-    <div className="space-y-2" {...(appOnly ? { 'data-app-only': '' } : {})}>
-      <p className="font-semibold text-ink">{title}</p>
+    <div className="flex flex-col" {...(appOnly ? { 'data-app-only': '' } : {})}>
+      <p className="mb-1 font-semibold text-ink">{title}</p>
+      {/* 44px rows, Apple's minimum tap target: stacked 22px apart, a thumb hit the neighbour. */}
       {links.map(([href, label]) => (
-        <a key={href} href={href} className="block text-muted transition-colors hover:text-ink">{label}</a>
+        <a key={href} href={href} className="flex min-h-11 items-center text-muted transition-colors hover:text-ink">{label}</a>
       ))}
     </div>
   )

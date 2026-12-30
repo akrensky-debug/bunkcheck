@@ -181,14 +181,14 @@ export default function CheckFacts({ campId, campName }: { campId: string; campN
               {sent.emailed
                 ? <>Check your email for a link to confirm. Your answers count once you press Confirm on that page.</>
                 : <>Thanks. Your answers about {campName} are in.</>}
-              {sent.reports > 0 && <> A person checks every report against the camp&rsquo;s own page within two working days. Nothing on this page changes until they have.</>}
+              {sent.reports > 0 && <> A person checks every report on the camp&rsquo;s website within two working days. Nothing on this page changes until they have.</>}
             </Notice>
           ) : !facts ? (
             error ? <Notice tone="error">{error}</Notice> : <Text variant="small" tone="muted">Loading…</Text>
           ) : (
             <form onSubmit={send} className="space-y-4">
               <Text variant="small" tone="muted">
-                Answer only what you know. A report goes to a person, who checks the camp&rsquo;s own page.
+                Answer only what you know. A report goes to a person, who checks the camp&rsquo;s website.
               </Text>
               <ul className="divide-y divide-line border-y border-line">{groups.camp.map(row)}</ul>
               {groups.sessions.map((g, i) => (

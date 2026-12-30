@@ -141,3 +141,27 @@ async def test_the_listing_email_introduces_us_as_new_and_says_whats_in_it_for_t
     assert email.text.index("no booking fee") < email.text.index("We built a listing for")   # before the ask
     assert "Thanks,\nAndrew, Founder and Parent" in email.text
     assert "Thanks,<br>Andrew, Founder and Parent" in email.html
+
+
+@pytest.mark.parametrize("opens, verified, says", [
+    ("2027-03-01T00:00:00-05:00", True, "We list 2027 registration as opening March 1, 2027. If that's wrong"),
+    ("2027-01-13T09:00:00-05:00", True, "We list 2027 registration as opening January 13, 2027 at 9:00 AM."),
+    ("2026-09-15T00:00:00-04:00", True, "We list 2027 registration as open since September 15, 2026."),
+    ("2027-03-01T00:00:00-05:00", False, "When does 2027 registration open? Reply"),   # not checked yet
+    ("2026-01-15T00:00:00-05:00", True, "When does 2027 registration open? Reply"),    # last season's
+])
+def test_the_listing_email_shows_a_date_we_have_and_asks_only_when_we_dont(
+        checked, db, monkeypatch, opens, verified, says) -> None:
+    from datetime import datetime, timezone
+
+    class Now(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2027, 1, 5, 15, tzinfo=timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(emails, "datetime", Now)
+    monkeypatch.setattr(emails, "upcoming_season", lambda today=None: 2027)
+    db.table("registration_windows").insert({"camp_id": checked["id"], "opens_at": opens, "verified": verified}).execute()
+    email = service.prepare(checked).email
+    assert says in email.text
+    assert ("When does" in email.html) == ("When does" in says)

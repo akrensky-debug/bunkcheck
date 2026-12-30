@@ -1,5 +1,6 @@
 'use client'
 
+import { lastCheckedWhen } from '@/components/camp/LastChecked'
 import { useEffect, useRef, useState } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
 import { countdown, dayCountdown, fmtDayOnly, fmtWhen } from '@/lib/booking'
@@ -26,7 +27,7 @@ export function Landing({ className }: { className?: string }) {
       <OpeningSoon />
       <Section divided title="You can also">
         <ul className="space-y-2">
-          {ALSO.map(a => <li key={a.href}><TextLink href={a.href}>{a.label}</TextLink></li>)}
+          {ALSO.map(a => <li key={a.href}><TextLink href={a.href} className="min-h-11">{a.label}</TextLink></li>)}
         </ul>
       </Section>
       <div className="border-t border-line pt-8">
@@ -60,7 +61,7 @@ export function Promises() {
   )
 }
 
-/** Registration dates checked against the camp's own page, soonest first. Hidden when there are none. */
+/** Registration dates a person checked on the camp's website, soonest first. Hidden when there are none. */
 function OpeningSoon() {
   const [openings, setOpenings] = useState<Opening[]>([])
 
@@ -73,7 +74,7 @@ function OpeningSoon() {
     <section className="border-t border-line pt-8">
       <Heading level="h2">Registration opening soon</Heading>
       <Text tone="muted" variant="small" className="mt-2">
-        We check every date on the camp&rsquo;s own site. Pick one and we&rsquo;ll give you a heads-up before it opens.
+        Every date here is from the camp&rsquo;s website. Pick one and we&rsquo;ll give you a heads-up before it opens.
       </Text>
       <List className="mt-4">
         {openings.map(o => (
@@ -81,7 +82,8 @@ function OpeningSoon() {
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
               <div>
                 <p className="font-semibold text-ink">{o.name}</p>
-                <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.has_time ? countdown(o.opens_at) : dayCountdown(o.opens_at)]} />
+                <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.has_time ? countdown(o.opens_at) : dayCountdown(o.opens_at),
+                  o.last_checked && `Last checked ${lastCheckedWhen(o.last_checked)}`]} />
               </div>
               <Flag>{o.has_time ? fmtWhen(o.opens_at) : fmtDayOnly(o.opens_at)}</Flag>
             </div>

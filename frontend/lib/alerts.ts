@@ -2,6 +2,12 @@
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
+/**
+ * When we last checked a registration date on the camp's website, and the page we read
+ * (campfinder/services/last_checked.py). With has_time false, `at` is a day ("2026-12-03").
+ */
+export interface LastChecked { at: string; has_time: boolean; url: string | null }
+
 export interface CampRegistration {
   camp_id: string
   registration_url: string | null
@@ -9,6 +15,7 @@ export interface CampRegistration {
   closes_at: string | null
   verified: boolean
   source_url: string | null
+  last_checked: LastChecked | null
   alerts_waiting: number
 }
 
@@ -51,7 +58,7 @@ export const confirmAlert = (token: string) =>
 export const stopAlert = (token: string) =>
   call<AlertView>(`/registration-alerts/${encodeURIComponent(token)}/stop`, { method: 'POST' })
 
-/** A registration opening a person has checked against the camp's own site. */
+/** A registration opening a person has checked on the camp's website. */
 export interface Opening {
   camp_id: string
   slug: string | null
@@ -62,6 +69,7 @@ export interface Opening {
   /** False when the camp gave a day and no time; opens_at is then midnight Eastern. */
   has_time: boolean
   source_url: string | null
+  last_checked: LastChecked | null
 }
 
 export const getUpcomingOpenings = (limit = 5) =>

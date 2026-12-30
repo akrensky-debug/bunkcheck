@@ -10,9 +10,10 @@ Copy is a starting point for Andrew to edit; the facts table is what matters.
 from __future__ import annotations
 
 import os
-from datetime import date
+from datetime import date, datetime
 from typing import Any
 
+from campfinder.booking.service import has_time, local_tz
 from campfinder.config import get_settings
 from campfinder.emails import layout
 from campfinder.emails.layout import possessive
@@ -110,8 +111,24 @@ BENEFIT = ("Parents find {camp} on Bunkcheck and sign up with you directly. It's
            "and nothing for you to sign up for.")
 
 
+def _opening_day(opens_at: datetime) -> str:
+    """"March 1, 2027", with the time only when the camp gave one."""
+    at = opens_at.astimezone(local_tz())
+    day = f"{at:%B} {at.day}, {at.year}"
+    return f"{day} at {at:%I:%M %p}".replace(" at 0", " at ") if has_time(at) else day
+
+
+def _registration(season: int, opens_at: datetime | None, asked: str) -> tuple[str, str]:
+    """(lead, rest). A date we already checked on the camp's site is shown for the owner to
+    correct; we only ask when we don't have one."""
+    if opens_at is None:
+        return f"When does {season} registration open?", f"Reply and we'll tell the parents who ask.{asked}"
+    verb = "open since" if opens_at <= datetime.now(opens_at.tzinfo) else "opening"
+    return f"We list {season} registration as {verb} {_opening_day(opens_at)}.", "If that's wrong, reply with the right date."
+
+
 def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], snapshot: dict[str, Any],
-                         token: str, waiting: int = 0) -> Email:
+                         token: str, waiting: int = 0, opens_at: datetime | None = None) -> Email:
     page = f"{_site()}/owners/confirm/{token}"
     camp_url = f"{_site()}/camps/{camp['id']}"
     season = upcoming_season()
@@ -119,6 +136,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
     old = camp.get("season_year") and int(camp["season_year"]) < season
     asked = (f" {waiting} {'family has' if waiting == 1 else 'families have'} asked us to tell them."
              if waiting else "")
+    reg_lead, reg_rest = _registration(season, opens_at, asked)
     old_note = (f"The dates above are from your {camp['season_year']} season, which is what your website "
                 f"shows now. Send {season} dates whenever you have them.") if old else ""
 
@@ -133,7 +151,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         f"See the page: {camp_url}", "",
         f"Is it right? One click tells us: {page}",
         "If anything's off, reply with the fix and I'll change it.", "",
-        f"When does {season} registration open? Reply and we'll tell the parents who ask.{asked}", "",
+        f"{reg_lead} {reg_rest}", "",
         "If you'd rather not be listed, the same link takes it down.", "",
         f"Thanks,\n{_signature()}",
     ]) + outreach.footer_text()
@@ -148,8 +166,7 @@ def listing_confirmation(to: str, first_name: str | None, camp: dict[str, Any], 
         + f"<p><strong>Is it right?</strong> One click tells us.</p>"
         + layout.button("Yes, it's right", page)
         + f"<p>If anything's off, reply with the fix and I'll change it. {layout.link('See the page', camp_url)}.</p>"
-        f"<p><strong>When does {season} registration open?</strong> Reply and we'll tell the parents who "
-        f"ask.{_e(asked)}</p>"
+        f"<p><strong>{_e(reg_lead)}</strong> {_e(reg_rest)}</p>"
         f"<p style='color:{layout.MUTED}'>If you'd rather not be listed, "
         f"{layout.link('the same link takes it down', page, quiet=True)}.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"

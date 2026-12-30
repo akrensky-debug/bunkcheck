@@ -1,3 +1,5 @@
+import { lastCheckedWhen } from '@/components/camp/LastChecked'
+import type { LastChecked as LastCheckedData } from '@/lib/alerts'
 import { AddToCalendar } from '@/components/AddToCalendar'
 import type { Metadata } from 'next'
 import { Container, Flag, Heading, List, Meta, Notice, Section, StatusMark, Text, TextLink } from '@/components/ui'
@@ -7,7 +9,7 @@ import SavedCamps from './SavedCamps'
 
 // The public registration calendar. Server-rendered so search engines and a parent's first
 // visit see the dates; public on www (not in lib/site-mode.ts GATED). Only dates
-// checked against the camp's own site, the same rule as the alerts (docs/registration-alerts.md).
+// a person checked on the camp's website, the same rule as the alerts (docs/registration-alerts.md).
 
 const API = process.env.NEXT_PUBLIC_API_URL
   || (process.env.VERCEL ? 'https://api-production-4a03.up.railway.app' : 'http://localhost:8000')
@@ -19,7 +21,7 @@ const FEED = `${SITE_URL}/registration-dates.ics`
 export const metadata: Metadata = {
   title: 'Summer camp registration dates 2027: Providence and Boston | Bunkcheck',
   description: 'When registration opens for summer 2027 at camps around Providence and Boston. Every date '
-    + 'is from the camp’s own site. Add them all to your calendar.',
+    + 'is from the camp’s website. Add them all to your calendar.',
   alternates: { canonical: '/registration-dates' },
 }
 
@@ -41,6 +43,7 @@ interface Opening {
   opens_for: string | null
   source_url: string | null
   checked_on: string | null
+  last_checked: LastCheckedData | null
   from_owner: boolean
 }
 
@@ -68,7 +71,6 @@ const DAY = fmt({ weekday: 'short', month: 'short', day: 'numeric' })
 const TIME = fmt({ hour: 'numeric', minute: '2-digit' })
 const MONTH = fmt({ month: 'long', year: 'numeric' })
 // "2026-11-13" is a calendar day, not an instant: format it at noon UTC so no zone moves it.
-const CHECKED = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })
 
 function when(o: Opening) {
   const d = new Date(o.opens_at)
@@ -89,9 +91,9 @@ function byMonth(rows: Opening[]) {
 function Row({ o }: { o: Opening }) {
   const source = o.from_owner
     ? 'Confirmed by the camp'
-    : o.checked_on
-      ? `Checked ${CHECKED.format(new Date(`${o.checked_on}T12:00:00Z`))} on the camp’s site`
-      : 'From the camp’s site'
+    : o.last_checked
+      ? `Last checked ${lastCheckedWhen(o.last_checked)}`
+      : 'From the camp’s website'
   return (
     <li className="flex items-start gap-2">
       <a href={`/camps/${o.slug || o.camp_id}`} className="block min-w-0 flex-1 rounded-md px-3 py-5 transition-colors duration-150 hover:bg-tint active:bg-tint">
@@ -128,7 +130,7 @@ export default async function RegistrationDatesPage() {
         <Heading level="h1">When camp registration opens</Heading>
         <Text tone="muted">
           Summer 2027 registration dates for camps around Providence and Boston. Every date comes from
-          the camp&rsquo;s own site, and we check it before it goes up here. Times are Eastern.
+          the camp&rsquo;s website, and a person checks it before it goes up here. Times are Eastern.
         </Text>
         <AddToCalendar feed={FEED} name="Camp registration dates (Bunkcheck)" />
         <Text variant="small" tone="muted">
@@ -165,7 +167,7 @@ export default async function RegistrationDatesPage() {
       )}
 
       {open.length > 0 && (
-        <Section title="Open for registration now" description={'These opened in the last two weeks. Register on the camp\u2019s own site.'}>
+        <Section title="Open for registration now" description={'These opened in the last two weeks. Register on the camp\u2019s website.'}>
           <List>{open.map(o => <Row key={o.id} o={o} />)}</List>
         </Section>
       )}

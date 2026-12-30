@@ -198,7 +198,7 @@ function SearchResults() {
               </div>
             </div>
             <Text variant="small" tone="muted" className="mb-2">
-              Details come from each camp&rsquo;s own site. A check mark means the camp confirmed them.
+              Details come from each camp&rsquo;s website. A check mark means the camp confirmed them.
             </Text>
             <List>
               {results.map((camp, i) => <CampCard key={camp.id} camp={camp} rank={i + 1} />)}

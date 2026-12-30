@@ -115,7 +115,7 @@ function Register() {
             </Button>
           )}
         </div>
-        <p className="text-caption text-muted">You register and pay on the camp&rsquo;s own site. Bunkcheck never submits forms or payments for you.</p>
+        <p className="text-caption text-muted">You register and pay on the camp&rsquo;s website. Bunkcheck never submits forms or payments for you.</p>
       </section>
 
       <Section title="Checklist" divided>

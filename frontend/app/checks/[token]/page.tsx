@@ -118,8 +118,8 @@ export default function CheckPage() {
       {view.status === 'on' && !view.stop_only && (
         <Text tone="muted">
           {counted > 0 ? `${counted === 1 ? 'Your answer is' : `Your ${counted} answers are`} in. ` : 'Nothing is waiting on this link. '}
-          On this device, your next answers count without another email. A person checks every report against the
-          camp&rsquo;s own page within two working days.
+          On this device, your next answers count without another email. A person checks every report on the
+          camp&rsquo;s website within two working days.
         </Text>
       )}
 
