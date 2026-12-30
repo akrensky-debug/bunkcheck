@@ -1,4 +1,4 @@
-"""Migration 0057 on a real Postgres: the ticked dates load, once per camp, and two stay unticked."""
+"""Migrations 0057 and later on a real Postgres: the dates load, once per camp, and two stay unticked."""
 
 from __future__ import annotations
 
@@ -9,7 +9,10 @@ import asyncpg
 from campfinder.seed import import_real
 from campfinder.seed.registration_windows import load_windows
 
-MIGRATION = Path(__file__).resolve().parents[1] / "migrations" / "0057_registration_windows_checked.sql"
+MIGRATIONS_DIR = Path(__file__).resolve().parents[1] / "migrations"
+# 0057 and every later reload of data/registration/windows.json, in order: each regenerates the
+# whole file, so together they load every date the file holds today.
+MIGRATIONS = sorted(p for p in MIGRATIONS_DIR.glob("*_registration_windows*.sql") if int(p.name[:4]) >= 57)
 UNCONFIRMED = {"camp-jack", "kidstock-creative-theater-summerstage-winchester"}
 
 
@@ -22,7 +25,8 @@ async def test_the_december_check_ticks_every_date_but_two(migrated: asyncpg.Con
         records = [r for r in import_real.load_dataset(import_real.DATA_DIR) if r[1]["slug"] in wanted]
         for statement in import_real.to_sql(*import_real.build_rows(records)):
             await migrated.execute(statement)
-        await migrated.execute(MIGRATION.read_text())
+        for migration in MIGRATIONS:
+            await migrated.execute(migration.read_text())
         rows = await migrated.fetch(
             "SELECT c.slug, w.verified, w.notes FROM registration_windows w JOIN camps c ON c.id = w.camp_id "
             "WHERE w.session_id IS NULL")
