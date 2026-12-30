@@ -62,8 +62,15 @@ def test_each_kid_gets_a_camp_that_takes_their_age_and_one_camp_when_it_takes_bo
 def test_good_camps_take_turns(db, client) -> None:
     for n in range(4):
         _camp(db, f"Camp{n}", MONDAYS)
+    # Camps that rank higher but don't run in these weeks don't get in the way of taking turns.
     names = _names(_look(client))
-    assert None not in names and len(set(names)) > 1
+    assert None not in names and len(set(names)) == 4 and max(names.count(n) for n in names) <= 3
+
+
+def test_a_posted_price_goes_first_and_an_unpriced_camp_still_fills_the_week(db, client) -> None:
+    _camp(db, "Unpriced", MONDAYS, price_per_week=None, description_short="Fuller listing", aca_accredited=True)
+    _camp(db, "Priced", MONDAYS[:4])
+    assert _names(_look(client)) == ["Priced"] * 4 + ["Unpriced"] * 4
 
 
 def test_an_open_week_says_how_many_ran_last_year(db, client) -> None:

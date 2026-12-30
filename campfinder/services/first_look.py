@@ -18,7 +18,8 @@ from campfinder.services.season import planning_year
 
 WEEKS = 8
 RADIUS_MILES = 25.0
-# A camp already used moves down the list by this many places, so eight weeks aren't one camp.
+# Each week a kid has already had a camp moves it down that week's list by this many places, so
+# eight weeks aren't one camp.
 REPEAT = 3
 # Shorter than this isn't a week of camp. Four days still is: July 4 falls in one of them.
 MIN_DAYS = 4
@@ -72,16 +73,18 @@ async def first_look(req: LookRequest) -> FirstLook:
     used: dict[tuple[int, str], int] = {}
     weeks = []
     for monday in mondays:
-        running = [(rank, c, s) for rank, c in enumerate(camps) if (s := _runs(c, monday))]
+        running = [(c, s) for c in camps if (s := _runs(c, monday))]
         last_year = monday - timedelta(weeks=52)
         cells: list[LookKid] = []
         for k, age in enumerate(ages):
-            mine = [r for r in running if _fits(r[1], age)]
+            mine = [r for r in running if _fits(r[0], age)]
             siblings = {str(cell.camp.camp_id) for cell in cells if cell.camp}
-            # One drop-off beats two, then the best match this kid hasn't had much of.
-            mine.sort(key=lambda r: (str(r[1]["id"]) not in siblings, r[0] + REPEAT * used.get((k, str(r[1]["id"])), 0)))
             if mine:
-                _, camp, session = mine[0]
+                # One drop-off beats two. A posted price beats none, since the page says what weeks
+                # cost. Then the best match this kid hasn't had much of.
+                _, (camp, session) = min(enumerate(mine), key=lambda r: (
+                    str(r[1][0]["id"]) not in siblings, session_price(r[1][1], r[1][0])[0] is None,
+                    r[0] + REPEAT * used.get((k, str(r[1][0]["id"])), 0)))
                 used[(k, str(camp["id"]))] = used.get((k, str(camp["id"])), 0) + 1
                 cells.append(LookKid(age=age, camp=_camp(camp, session), others=len(mine) - 1))
             else:
