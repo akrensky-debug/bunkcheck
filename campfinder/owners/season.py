@@ -38,6 +38,7 @@ from campfinder.owners.service import (
     CONFIRMATION_TTL, CONFIRMED_FIELDS, ConfirmationError, Prepared, Queue, _hash, _now, _sessions,
     _verify_contact, current_snapshot, primary_contact, record_change,
 )
+from campfinder.services.pages import every_row
 from campfinder.services.season import planning_year
 
 KIND = "season_update"
@@ -577,7 +578,7 @@ def owner_confirmed(season: int) -> set[str]:
         sessions = (c.get("snapshot") or {}).get("sessions") or []
         if sessions and all(str(s["start_date"]).startswith(str(season)) for s in sessions):
             done.add(str(c["camp_id"]))
-    camps = {str(c["id"]): c for c in sb.table("camps").select("*").execute().data or []}
+    camps = {str(c["id"]): c for c in every_row(lambda: sb.table("camps").select("*"))}
     return {cid for cid in done if cid in camps and camps[cid].get("season_year") == season}
 
 
@@ -604,7 +605,7 @@ def count(region: str = PROVIDENCE, season: int | None = None, now: datetime | N
     season = season or target_season()
     now = now or _now()
     sb = get_supabase()
-    live = [c for c in sb.table("camps").select("*").execute().data or []
+    live = [c for c in every_row(lambda: sb.table("camps").select("*"))
             if c.get("is_active") is not False and (c.get("region") or "") == region]
     ids = {str(c["id"]) for c in live}
     links = [r for r in sb.table("listing_confirmations").select("*").eq("kind", KIND).execute().data or []
@@ -642,7 +643,7 @@ def queue(season: int | None = None, now: datetime | None = None, region: str | 
         contacts.setdefault(str(c["camp_id"]), []).append(c)
 
     ready, waiting = [], []
-    for camp in sorted(sb.table("camps").select("*").execute().data or [], key=lambda c: c["name"].lower()):
+    for camp in sorted(every_row(lambda: sb.table("camps").select("*")), key=lambda c: c["name"].lower()):
         cid = str(camp["id"])
         if camp.get("is_active") is False or cid in done:
             continue

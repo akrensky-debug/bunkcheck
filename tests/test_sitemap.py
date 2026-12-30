@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from campfinder.services import sitemap
+from campfinder.services import pages, sitemap
 
 
 def _camps(db, n: int) -> None:
@@ -13,7 +13,7 @@ def _camps(db, n: int) -> None:
 
 
 def test_lists_every_live_camp_once_across_pages(db, monkeypatch) -> None:
-    monkeypatch.setattr(sitemap, "PAGE", 2)
+    monkeypatch.setattr(pages, "PAGE", 2)
     _camps(db, 7)
     assert [c["ref"] for c in sitemap.camp_addresses()] == [f"camp-{i}" for i in (1, 3, 4, 5, 6, 7)]
 

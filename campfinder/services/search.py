@@ -2,8 +2,8 @@
 Core search logic: fetch camps via Supabase REST API, apply geo + attribute
 filters in Python, score, and return ranked results.
 
-This approach is correct for the current data size (50–500 camps). When the
-dataset grows, replace the full-table fetch with a PostGIS RPC function
+Rows come a page at a time (services/pages.py), because Supabase stops at 1,000. When the
+dataset outgrows this, replace the full-table fetch with a PostGIS RPC function
 (see services/geo.py for the SQL to add).
 """
 
@@ -19,6 +19,7 @@ from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.services.camps import camp_url, listing_fact
 from campfinder.seed.cities import resolve_location
 from campfinder.services.geo import geocode_location, haversine_miles
+from campfinder.services.pages import every_row, rows_for
 from campfinder.services.price import as_price, price_label, weekly_price
 from campfinder.services.ranking import score_camp
 from campfinder.services.season import is_last_season
@@ -52,37 +53,28 @@ async def search_camps(
         return []
     ref_lat, ref_lng = coords
 
-    # Fetch all active camps (REST API — no raw SQL needed)
-    query = client.table("camps").select("*").eq("is_active", True)
+    def active() -> Any:
+        """Every active camp, less what the server can rule out."""
+        query = client.table("camps").select("*").eq("is_active", True)
+        if camp_type:
+            query = query.eq("camp_type", camp_type)
+        elif day_only:
+            query = query.neq("camp_type", "sleepaway")
+        if requires_transport:
+            query = query.eq("transportation", True)
+        if requires_extended_care:
+            query = query.eq("extended_care", True)
+        if requires_meals:
+            query = query.eq("meals_included", True)
+        if requires_financial_aid:
+            query = query.eq("financial_aid", True)
+        if requires_accreditation:
+            query = query.eq("aca_accredited", True)
+        return query
 
-    # Push simple equality filters to the server to reduce payload
-    if camp_type:
-        query = query.eq("camp_type", camp_type)
-    elif day_only:
-        query = query.neq("camp_type", "sleepaway")
-    if requires_transport:
-        query = query.eq("transportation", True)
-    if requires_extended_care:
-        query = query.eq("extended_care", True)
-    if requires_meals:
-        query = query.eq("meals_included", True)
-    if requires_financial_aid:
-        query = query.eq("financial_aid", True)
-    if requires_accreditation:
-        query = query.eq("aca_accredited", True)
+    fits: list[tuple[dict[str, Any], float]] = []
 
-    response = query.execute()
-    all_camps: list[dict[str, Any]] = response.data or []
-
-    # Fetch sessions for all camps in one call
-    session_response = client.table("sessions").select("*").execute()
-    sessions_by_camp: dict[str, list[dict[str, Any]]] = {}
-    for s in session_response.data or []:
-        sessions_by_camp.setdefault(s["camp_id"], []).append(s)
-
-    results: list[dict[str, Any]] = []
-
-    for camp in all_camps:
+    for camp in every_row(active):
         # --- Geo filter ---
         camp_coords = geocode_location(f"{camp['city']}, {camp['state']}")
         if camp_coords is None:
@@ -112,8 +104,16 @@ async def search_camps(
             if not any(cat.lower() in camp_cats for cat in categories):
                 continue
 
-        camp_sessions = sessions_by_camp.get(camp["id"], [])
+        fits.append((camp, distance))
 
+    # Sessions only for the camps that fit, so a search reads a few hundred rows, not every one.
+    sessions: dict[str, list[dict[str, Any]]] = {}
+    for s in rows_for(client, "sessions", "camp_id", [str(c["id"]) for c, _ in fits]):
+        sessions.setdefault(str(s["camp_id"]), []).append(s)
+
+    results: list[dict[str, Any]] = []
+    for camp, distance in fits:
+        camp_sessions = sorted(sessions.get(str(camp["id"]), []), key=lambda s: str(s["start_date"]))
         score, reasons = score_camp(
             camp,
             camp_sessions,

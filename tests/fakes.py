@@ -91,6 +91,9 @@ SERIAL = {"csp_reports", "family_audit_log", "reminder_sends", "kit_share_events
           "registration_alert_sends", "result_appearances"}
 
 
+MAX_ROWS = 1000
+
+
 class Result:
     def __init__(self, data: list[dict[str, Any]], count: int | None = None):
         self.data, self.count = data, count
@@ -234,8 +237,8 @@ class Query:
             col, desc = self._order
             matched = sorted(matched, key=lambda r: str(r.get(col) or ""), reverse=desc)
         total = len(matched)   # count="exact" counts every match, whatever the limit
-        if self._limit is not None:
-            matched = matched[: self._limit]
+        # Supabase answers at most 1,000 rows a request, and doesn't say so when it leaves some out.
+        matched = matched[: MAX_ROWS if self._limit is None else min(self._limit, MAX_ROWS)]
         return Result(copy.deepcopy(matched), total if self._count else None)
 
 
