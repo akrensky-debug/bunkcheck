@@ -1,6 +1,6 @@
 ---
 name: bunkcheckdesign
-description: Bunkcheck's design rules, covering color meanings, type, layout, components, motion, copy and the checks that enforce them. Use before designing, building, restyling or reviewing anything a parent or camp sees under the Bunkcheck name, such as a page, screen, component, email, mockup, artifact, chart, social image or slide. Also use when asked about the UX toolkit, UI kit, brand colors or palette. Not for PromptBridge or other brands.
+description: Bunkcheck's design rules, covering color meanings, type, layout, components, motion, a nice and helpful voice, and the checks that enforce them. Use before designing, building, restyling or reviewing anything a parent or camp sees under the Bunkcheck name, such as a page, screen, component, email, mockup, artifact, chart, social image or slide. Also use when asked about the UX toolkit, UI kit, brand colors or palette. Not for PromptBridge or other brands.
 ---
 
 # Bunkcheck design
@@ -67,6 +67,26 @@ Show only dates checked against the camp's own site. Label made-up examples as e
 Press feedback and short color changes. The headline marker draws once and the open weeks lift
 once. Nothing else moves by itself, and nothing moves for people who ask for reduced motion.
 
+## Nice and helpful
+
+Bunkcheck is nice and helpful, everywhere: every screen, email and error. It sounds like a friend
+who has done this before and has a minute for you.
+
+- **Nice:** be on her side. Never blame her, rush her or make her feel behind. An open week is a
+  week to fill, not a failure. No guilt, no countdown pressure, no "Are you sure you want to miss
+  out?"
+- **Helpful:** every message leaves her with a next step she can take. A dead end offers the
+  nearest useful thing: another town, a reminder, the camp's own page.
+- **Show it, don't announce it.** Kindness is saving her a step, remembering her answer and
+  telling the truth about a date. It isn't exclamation points, "Oops!" or cheerleading.
+
+| Instead of | Write |
+| --- | --- |
+| Invalid email address. | That email looks like it's missing something. Check it and try again. |
+| No results found. | No camps for that week near Barrington. Try a wider area, or see the week after. |
+| You have 3 unplanned weeks! | Three weeks left to fill. Want to start with July 12? |
+| Registration date unavailable. | This camp hasn't posted its 2027 date yet. Tap the heart and we'll email you when it does. |
+
 ## Words
 
 Short sentences, plain verbs, sentence case. No emoji, no all-caps labels, no dashes in prose.
@@ -87,7 +107,8 @@ to do next. For anything longer than a label, load Andrew's `writing` skill if i
 2. Look at it at 390 px and at desktop width, and once in simulated red-green color blindness
    (Chromium: `Emulation.setEmulatedVisionDeficiency`, `deuteranopia`).
 3. Ask of every yellow thing: what does she need to do about this? No answer, no yellow.
-4. Give Andrew a link that opens the change (`CLAUDE.md`, "Every review gets a preview link").
+4. Read every message as a tired parent at 10 p.m. Is it kind, and does it say what to do next?
+5. Give Andrew a link that opens the change (`CLAUDE.md`, "Every review gets a preview link").
 
 ## Changing these rules
 
