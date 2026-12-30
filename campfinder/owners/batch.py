@@ -2,10 +2,12 @@
 Sending a batch of listing (or season update) emails from the API, so a session can do it
 without a shell on the server. POST /api/v1/internal/owners/outreach (routers/owners.py).
 
-Two steps, on purpose:
+Three steps, on purpose:
 
   preview(...)   who is ready right now, in order, and why the rest aren't. Sends nothing.
-  send(...)      the camps named, by id, taken from a preview. Every one must still be ready;
+  send(...)      without a code: checks the camps named and emails Andrew the list and a
+                 one-time code (owners/approval.py). Sends nothing to a camp.
+  send(code=)    the camps named, by id, taken from a preview. Every one must still be ready;
                  if any isn't, nothing is sent. Then each goes through the same send as
                  `python -m campfinder.owners send`: the hand check, the do-not-contact list,
                  the daily cap and the postal address all still apply, and it stops at the
@@ -21,7 +23,7 @@ from collections import Counter
 from typing import Any
 
 from campfinder.mailer import LogMailer, OffMailer, get_mailer
-from campfinder.owners import outreach, season, service
+from campfinder.owners import approval, outreach, season, service
 
 MAX_PER_CALL = 20
 
@@ -64,7 +66,7 @@ def preview(update: bool = False, limit: int = 10) -> dict[str, Any]:
     }
 
 
-async def send(camp_ids: list[str], by: str, update: bool = False) -> dict[str, Any]:
+async def send(camp_ids: list[str], by: str, update: bool = False, code: str | None = None) -> dict[str, Any]:
     ids = [str(i) for i in camp_ids]
     if not ids:
         raise BatchError("Name the camps to send to, by id, from a preview.", 422)
@@ -80,16 +82,32 @@ async def send(camp_ids: list[str], by: str, update: bool = False) -> dict[str, 
     if not_ready:
         raise BatchError(f"Nothing sent: not ready now: {', '.join(not_ready)}. Preview again.")
 
+    kind = "season_update" if update else "listing"
+    try:
+        prepared = [(season if update else service).prepare(ready[i][0]) for i in ids]
+        if not code:
+            left = outreach.daily_cap() - outreach.sent_in_window()
+            if len(ids) > left:
+                raise BatchError(f"Nothing sent: {len(ids)} camps, but only {max(0, left)} left under today's cap.")
+            expires = await approval.ask(kind, prepared, by)
+            return {"needs_code": True, "asked": "Andrew, by email", "code_expires": expires.isoformat(),
+                    "camps": [_row(p.camp, p.email.to) for p in prepared], "sent": [], **_allowance()}
+        approval.use(code, kind, prepared)
+    except approval.ApprovalError as e:
+        raise BatchError(e.detail, e.status) from e
+    except service.ConfirmationError as e:
+        raise BatchError(f"Nothing sent: {e}") from e
+
     do_send = season.send if update else service.send
     sent: list[dict[str, Any]] = []
     stopped = None
     for cid in ids:
         camp, _ = ready[cid]
         try:
-            prepared = await do_send(camp, sent_by=by)
+            done = await do_send(camp, sent_by=f"{by} (approved by code)")
         except service.ConfirmationError as e:   # today's cap, the do-not-contact list, no postal address
             stopped = f"Stopped at {camp['name']}: {e}"
             break
-        sent.append(_row(camp, prepared.email.to))
+        sent.append(_row(camp, done.email.to))
     return {"sent": sent, "stopped": stopped, "not_sent": [i for i in ids if i not in {s["camp_id"] for s in sent}],
             **_allowance()}

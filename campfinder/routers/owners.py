@@ -21,12 +21,14 @@ GONE = "This link has expired or was already used. Reply to the email and a pers
 class ConfirmationView(BaseModel):
     camp_name: str
     city: str | None = None
-    snapshot: dict[str, Any]
+    snapshot: dict[str, Any] = Field(description="The listing as it is now, which is what a yes confirms")
     changed_since_sent: bool
+    version: str = Field(description="Send it back with the answer, so a yes counts only for what was on screen")
 
 
 class Answer(BaseModel):
     answer: Literal["confirm", "remove"]
+    version: str | None = Field(default=None, max_length=64)
 
 
 class AnswerResult(BaseModel):
@@ -41,12 +43,12 @@ async def view_confirmation(token: str) -> ConfirmationView:
     if pending is None:
         raise HTTPException(status_code=404, detail=GONE)
     return ConfirmationView(camp_name=pending.camp_name, city=pending.city, snapshot=pending.snapshot,
-                            changed_since_sent=pending.changed_since_sent)
+                            changed_since_sent=pending.changed_since_sent, version=pending.version)
 
 
 @router.post("/owners/confirm/{token}", response_model=AnswerResult, summary="The owner's answer")
 async def answer_confirmation(token: str, body: Answer) -> AnswerResult:
-    outcome, name = await service.respond(token, body.answer)
+    outcome, name = await service.respond(token, body.answer, body.version)
     if outcome == "invalid" or name is None:
         raise HTTPException(status_code=404, detail=GONE)
     return AnswerResult(outcome=outcome, camp_name=name)
@@ -231,18 +233,21 @@ class OutreachRequest(BaseModel):
     limit: int = Field(default=10, ge=1, le=batch.MAX_PER_CALL)
     send: bool = Field(default=False, description="False: only list who is ready. True: send to camp_ids")
     camp_ids: list[str] = Field(default_factory=list, max_length=batch.MAX_PER_CALL)
+    code: str | None = Field(default=None, max_length=40, description="The one-time code Andrew got by email. "
+                             "Without it, send only emails him the list and a code")
 
 
 @router.post("/internal/owners/outreach", include_in_schema=False)
 async def owner_outreach(req: OutreachRequest, x_outreach_secret: str | None = Header(default=None)) -> dict[str, Any]:
     """Preview or send a batch of owner emails (owners/batch.py). Its own secret, so the cron key
-    can't email camps; off when OWNER_OUTREACH_SECRET is unset."""
+    can't email camps; off when OWNER_OUTREACH_SECRET is unset. The secret alone never emails a camp:
+    that also takes the code Andrew gets for this exact batch (owners/approval.py)."""
     secret = os.environ.get("OWNER_OUTREACH_SECRET", "")
     if not secret or not x_outreach_secret or not hmac.compare_digest(secret, x_outreach_secret):
         raise HTTPException(status_code=401, detail="Not allowed")
     if not req.send:
         return batch.preview(update=req.update, limit=req.limit)
     try:
-        return await batch.send(req.camp_ids, by=req.by, update=req.update)
+        return await batch.send(req.camp_ids, by=req.by, update=req.update, code=req.code)
     except batch.BatchError as e:
         raise HTTPException(status_code=e.status, detail=e.detail)
