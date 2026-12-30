@@ -1,4 +1,4 @@
-"""Migration 0062 on a real Postgres: the first owner batch, re-read on 30 December, applied twice."""
+"""The recheck migration on a real Postgres: the first owner batch, re-read on 30 December, applied twice."""
 
 from __future__ import annotations
 
