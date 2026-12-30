@@ -31,13 +31,17 @@ export default function CampCard({ camp }: Props) {
     <ListRow href={`/camps/${camp.slug || camp.id}`} onClick={() => Events.campDetailViewed(camp.id)}>
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-display text-h3 text-ink min-w-0">{camp.name}</h3>
-        {camp.price_per_week ? (
-          // Last summer's price says so in words under it, instead of a bare year in front.
+        {camp.price_per_week && camp.last_season && camp.season_year ? (
+          // Last summer's price is a placeholder: muted, with its year, never the card's headline.
+          <span className="flex shrink-0 flex-col items-end text-right">
+            <span className="whitespace-nowrap text-small text-muted">
+              ${Math.round(camp.price_per_week).toLocaleString()}/wk
+            </span>
+            <span className="text-caption text-muted">{camp.season_year} price, for reference</span>
+          </span>
+        ) : camp.price_per_week ? (
           <span className="flex shrink-0 flex-col items-end">
             <Price amount={camp.price_per_week} unit="/wk" />
-            {camp.last_season && camp.season_year && (
-              <span className="text-caption text-muted">{camp.season_year} price</span>
-            )}
           </span>
         ) : camp.price_label ? (
           <span className="shrink-0 whitespace-nowrap text-small text-muted">{camp.price_label}</span>

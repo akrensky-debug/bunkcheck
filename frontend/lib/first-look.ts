@@ -30,7 +30,9 @@ export interface FirstLook {
 /** The API takes at most this many kids. */
 export const MAX_KIDS = 4
 
-export const EXAMPLE = { location: 'Providence, RI', ages: [6, 9] }
+// The example a visitor sees before telling us anything: camps near Providence for any age. It
+// names no kids, so the page never says "both kids" to someone who hasn't said they have two.
+export const EXAMPLE: { location: string; ages: number[] } = { location: 'Providence, RI', ages: [] }
 
 async function ask(location: string, ages: number[], init: RequestInit): Promise<FirstLook> {
   const res = await fetch(`${API}/api/v1/summer/first-look`, {

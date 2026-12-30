@@ -273,7 +273,7 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
                   <Meta parts={[
                     p.city,
                     p.price_label,
-                    p.last_season ? 'price from last summer' : null,
+                    p.last_season ? `${seasonOf(p.start_date)} price, for reference` : null,
                   ]} />
                   <div className="flex gap-4">
                     {p.state !== 'chosen' && <Button variant="link" size="sm" disabled={busy} onClick={() => onChoose(p)}>Pick this one</Button>}
@@ -297,7 +297,7 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
                       miles(o.distance_miles),
                       o.price_label,
                       o.extended_care ? 'extended care' : null,
-                      o.last_season ? 'dates from last summer' : null,
+                      o.last_season ? `${seasonOf(o.start_date)} dates, for reference` : null,
                     ]} />
                     <div className="flex gap-4">
                       <Button variant="link" size="sm" disabled={busy} onClick={() => onAdd(kid.name, cell.week_of, o, false)}>Add idea</Button>
@@ -320,4 +320,9 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
       )}
     </div>
   )
+}
+
+/** The year a last-season date or price is from, for "2026 price, for reference". */
+function seasonOf(day: string | null | undefined): string {
+  return day && /^\d{4}/.test(day) ? day.slice(0, 4) : 'Last year\u2019s'
 }

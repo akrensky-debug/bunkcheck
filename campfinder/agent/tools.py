@@ -249,7 +249,8 @@ def search_note(camps: list[dict[str, Any]], budget: float | None) -> str | None
     old = sum(1 for c in camps if c.get("last_season") and c.get("price_label") not in (NOT_POSTED, ON_REQUEST))
     if old:
         notes.append(f"{old} of these show last season's prices (last_season); {planning_year()} prices "
-                     "aren't posted yet. Say so when you mention a price.")
+                     "aren't posted yet. Say so when you mention a price: last season's is a reference only and "
+                     "likely to change.")
     if any(not_listed(c) for c in camps):
         notes.append(NOT_LISTED_LIST_NOTE)
     return " ".join(notes) or None
@@ -302,7 +303,8 @@ async def find_sessions_tool(inp: FindSessionsInput) -> ToolOutput:
     old = sum(1 for r in rows if r.get("last_season"))
     note = (_empty_note(inp.location, "Nothing open in that window.") if not rows else
             f"{old} of these are last season's dates and prices for the same week (last_season); "
-            f"{planning_year()} dates aren't posted yet. Say so; the camp's page can alert them when they're out."
+            f"{planning_year()} dates aren't posted yet. Say so, and that these are a reference only and likely to "
+            "change; the camp's page can alert them when they're out."
             if old else None)
     ui_sessions = [
         {

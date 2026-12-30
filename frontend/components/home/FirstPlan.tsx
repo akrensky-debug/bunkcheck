@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react'
 import { nearestPlace, placeSuggestions } from '@/lib/api'
-import { EXAMPLE, MAX_KIDS, firstLook, type FirstLook } from '@/lib/first-look'
+import { MAX_KIDS, firstLook, type FirstLook } from '@/lib/first-look'
 import { answerBrief } from '@/lib/summer'
 import { track } from '@/lib/analytics'
 import type { Family } from '@/lib/agent'
@@ -115,7 +115,7 @@ export default function FirstPlan({ near, family, example, onPlan }: {
   }
 
   const shown = look ?? example
-  const labels = !look ? called(EXAMPLE.ages) : named ? kids.map(k => k.name as string) : called(ages)
+  const labels = !look ? [] : named ? kids.map(k => k.name as string) : called(ages)
 
   return (
     <section aria-labelledby="weeks" className="rounded-lg border border-line bg-surface p-4 shadow-soft sm:p-6">
@@ -152,7 +152,7 @@ export default function FirstPlan({ near, family, example, onPlan }: {
           <Text variant="small" tone="muted" className="mb-2 mt-1">
             {look
               ? `We picked one camp a week, out of ${look.camps_nearby} nearby. Check with the camp that there\u2019s still room.`
-              : 'Real camps for a 6-year-old and a 9-year-old. Put in your town to see yours.'}
+              : 'Real camps near Providence, one a week. Put in your town, then your kids\u2019 ages, to see yours.'}
           </Text>
           <SummerWeeks look={shown} kids={labels} busy={busy} showTotal={!!look} />
           {look && (

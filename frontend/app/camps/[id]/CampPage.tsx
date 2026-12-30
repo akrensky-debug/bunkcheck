@@ -12,7 +12,7 @@ import CheckFacts from '@/components/camp/CheckFacts'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
 import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
-  Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink,
+  Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink, cx,
   type StatusTone,
 } from '@/components/ui'
 
@@ -100,6 +100,10 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
     value == null ? <span className="text-muted">{NOT_LISTED}</span> : value ? yes : 'No'
 
   const sessions = camp.sessions ?? []
+  // Last season's details are a placeholder until the camp posts the summer parents are planning.
+  const oldPrice = !!(camp.last_season && camp.season_year && camp.price_per_week)
+  const now = new Date()
+  const planYear = now.getMonth() < 6 ? now.getFullYear() : now.getFullYear() + 1
   const sharedPrice = shared(sessions.map(s => (s.price ? Math.round(s.price) : null)))
   const sharedAvail = shared(sessions.map(s => (AVAILABILITY[s.availability] ? s.availability : 'unknown')))
   const sessionsLine = [
@@ -124,11 +128,17 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
           </div>
           {/* What a parent asks first, under the name on every screen. On a phone the quick facts
               come last, so ages, price and extended care can't wait there. */}
-          <p className="mb-4 text-body font-semibold text-ink">{[
+          {/* Last season's price is a placeholder: it stays out of this bold line and sits under it, muted. */}
+          <p className={cx('text-body font-semibold text-ink', oldPrice ? 'mb-1' : 'mb-4')}>{[
             camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
-            camp.price_per_week ? `$${Math.round(camp.price_per_week)} a week${camp.last_season && camp.season_year ? ` (${camp.season_year})` : ''}` : null,
+            camp.price_per_week && !oldPrice ? `$${Math.round(camp.price_per_week)} a week` : null,
             camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>
+          {oldPrice && (
+            <p className="mb-4 text-small text-muted">
+              {camp.season_year} price, for reference: ${Math.round(camp.price_per_week!)} a week. {planYear} not posted yet.
+            </p>
+          )}
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {/* From the state's own register. Nothing shows when we haven't matched one: some camps are exempt. */}
           {camp.license && LICENSED[camp.license.state] && (
@@ -179,10 +189,10 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
           )}
 
           {camp.sessions && camp.sessions.length > 0 && (
-            <Section title={camp.season_year ? `${camp.season_year} sessions` : 'Sessions'}>
+            <Section title={camp.last_season ? 'Last summer\u2019s weeks' : camp.season_year ? `${camp.season_year} sessions` : 'Sessions'}>
               {camp.season_note && <Notice className="mb-4">{camp.season_note}</Notice>}
               {(sessionsLine || sharedAvail) && (
-                <p className="mb-3 flex flex-wrap items-baseline gap-x-2 text-body text-ink">
+                <p className={cx('mb-3 flex flex-wrap items-baseline gap-x-2 text-body', camp.last_season ? 'text-muted' : 'text-ink')}>
                   {sessionsLine && <span>{sessionsLine}</span>}
                   {sharedAvail && (
                     <StatusMark tone={AVAILABILITY[sharedAvail].tone} size="md" weight="regular">{ALL_SAME[sharedAvail]}</StatusMark>
@@ -191,13 +201,14 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
               )}
               {mySummer && <SessionsFitLine board={mySummer} sessions={camp.sessions} />}
               {mySummer && <CampCalendar board={mySummer} sessions={camp.sessions} />}
+              <OldWeeks show={!!camp.last_season} count={sessions.length} year={camp.season_year}>
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
                   return (
                     <li key={s.id} className="flex items-start justify-between gap-4 py-4">
                       <div className="min-w-0">
-                        <p className="text-body font-semibold text-ink">{s.name || 'Session'}</p>
+                        <p className={cx('text-body font-semibold', camp.last_season ? 'text-muted' : 'text-ink')}>{s.name || 'Session'}</p>
                         <p className="text-small text-muted">
                           {new Date(s.start_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                           {' – '}
@@ -218,6 +229,7 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
                   )
                 })}
               </ul>
+              </OldWeeks>
             </Section>
           )}
 
@@ -240,7 +252,7 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
               {camp.age_min != null && camp.age_max != null && <Fact label="Ages">{camp.age_min}–{camp.age_max}</Fact>}
               {camp.price_per_week && (
                 <Fact label="Price">
-                  ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` in ${camp.season_year}` : ''}
+                  ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` (${camp.season_year} price, for reference)` : ''}
                 </Fact>
               )}
               {!camp.price_per_week && camp.price_on_request && (
@@ -319,5 +331,23 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
         </aside>
       </div>
     </Container>
+  )
+}
+
+/** Last summer's weeks, folded away: there for reference, never ahead of this summer's facts. */
+function OldWeeks({ show, count, year, children }: {
+  show: boolean
+  count: number
+  year?: number | null
+  children: React.ReactNode
+}) {
+  if (!show) return <>{children}</>
+  return (
+    <details>
+      <summary className="cursor-pointer text-small font-semibold text-ink">
+        {year ?? 'Last year\u2019s'} dates, for reference: see {count === 1 ? 'the week' : `all ${count} weeks`}
+      </summary>
+      <div className="mt-3">{children}</div>
+    </details>
   )
 }
