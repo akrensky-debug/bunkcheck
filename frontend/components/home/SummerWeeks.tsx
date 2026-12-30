@@ -32,11 +32,13 @@ function total(look: FirstLook) {
  * The summer, one line a week: the date, the camp, the town, the price. No boxes and no legend.
  * Color goes only on a week with no camp yet, because that's the one a parent has to deal with.
  */
-export function SummerWeeks({ look, kids, busy = false }: {
+export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
   look: FirstLook
   /** What to call each kid, in the order of the ages asked for: "Maya", "Your 6-year-old". Empty for any age. */
   kids: string[]
   busy?: boolean
+  /** Show what the summer adds up to. Off on the example a visitor first sees: a total belongs to their own plan. */
+  showTotal?: boolean
 }) {
   const sum = total(look)
   const everyone = kids.length === 2 ? 'Both kids' : 'All ' + kids.length
@@ -85,13 +87,13 @@ export function SummerWeeks({ look, kids, busy = false }: {
       {sum.any && (
         <div className="flex items-baseline justify-between gap-4 border-t border-ink py-3 font-semibold text-ink">
           <p>{sum.open ? `${sum.open} ${sum.open === 1 ? 'week' : 'weeks'} still open` : 'Every week covered'}</p>
-          {sum.cost > 0 && (
+          {showTotal && sum.cost > 0 && (
             <p className="shrink-0 tabular-nums">{dollars(sum.cost)}</p>
           )}
         </div>
       )}
       <p className="text-small text-muted">
-        {sum.cost > 0 && sum.unpriced > 0 && `The total leaves out ${sum.unpriced === 1 ? 'one camp that hasn\u2019t' : `${sum.unpriced} camps that haven\u2019t`} posted a weekly price. `}
+        {showTotal && sum.cost > 0 && sum.unpriced > 0 && `The total leaves out ${sum.unpriced === 1 ? 'one camp that hasn\u2019t' : `${sum.unpriced} camps that haven\u2019t`} posted a weekly price. `}
         Dates and prices come from each camp&rsquo;s own website{look.updated_from && look.updated_to && (
           <>, last updated {look.updated_from === look.updated_to
             ? day(look.updated_to, { month: 'long', day: 'numeric' })
