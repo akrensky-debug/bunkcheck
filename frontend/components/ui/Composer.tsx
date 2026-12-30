@@ -24,7 +24,7 @@ function recognizer(): Recognition | null {
   const R = w.SpeechRecognition || w.webkitSpeechRecognition
   return R ? new R() : null
 }
-export function Composer({ value, onChange, onSubmit, placeholder, disabled = false, canSend = true, busy = false, size = 'dock', autoFocus, label = 'Message', voice = false }: {
+export function Composer({ value, onChange, onSubmit, placeholder, disabled = false, canSend = true, busy = false, size = 'dock', autoFocus, label = 'Message', voice = false, onTalk }: {
   value: string
   onChange: (v: string) => void
   onSubmit: () => void
@@ -39,6 +39,8 @@ export function Composer({ value, onChange, onSubmit, placeholder, disabled = fa
   label?: string
   /** Offer a microphone where the browser supports speech to text. */
   voice?: boolean
+  /** Called when the parent starts talking. */
+  onTalk?: () => void
 }) {
   const ref = useRef<HTMLTextAreaElement>(null)
   const rec = useRef<Recognition | null>(null)
@@ -66,6 +68,7 @@ export function Composer({ value, onChange, onSubmit, placeholder, disabled = fa
     rec.current = r
     setHeard('')
     setListening(true)
+    onTalk?.()
     r.start()
   }
 

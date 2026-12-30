@@ -3,91 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
 import { countdown, dayCountdown, fmtDayOnly, fmtWhen } from '@/lib/booking'
-import { ActionTile, Band, Button, Flag, Heading, Icon, List, ListRow, Meta, NEEDS_FILL, Section, Text, TextLink, cx, type IconName } from '@/components/ui'
-
-/** Starters name no town: the assistant asks, or already knows it from the family profile. */
-export const STARTERS = [
-  'Plan our whole summer',
-  'Cover two kids for all of July',
-  'A STEM day camp for my 8-year-old',
-  'When does registration open near me?',
-]
-
-/**
- * Example answers to "So, who do you need to plan for?", shown one at a time in the chat bar.
- * Different family shapes, in the words parents use, at schools we have dates for, so copying
- * one works. Each follows the helper above the box (name, age, grade, school), then one need.
- * Each fits two lines on a 360px phone; a third line is cut off, so check before adding.
- */
-export const EXAMPLES = [
-  'Maya, 8, in 3rd grade, and Leo, 5, in kindergarten. Both at Wheeler.',
-  'Sam, 10, in 5th grade at Gordon. Loves coding. No swim camps.',
-  'Ella and Max, 7, in 2nd grade in Providence. We work till 6.',
-  'Ava, 12, in 7th grade at Lincoln. Open to two weeks of sleepaway.',
-  'Noah, 6, in 1st grade in Barrington. Away one week in July.',
-  'Three kids, 5, 9 and 13, in Cranston schools. Full days.',
-]
-
-const EXAMPLE_MS = 4000
-
-/**
- * The example to show now. It changes every few seconds, and holds still while `paused` (the
- * parent is in the box) and for anyone who asked for reduced motion.
- */
-export function useRotatingExample(paused: boolean): string {
-  const [i, setI] = useState(0)
-  const [still, setStill] = useState(true)  // still until we know reduced motion is off
-  useEffect(() => {
-    setStill(!!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-  }, [])
-  useEffect(() => {
-    if (paused || still) return
-    const t = window.setInterval(() => setI(n => (n + 1) % EXAMPLES.length), EXAMPLE_MS)
-    return () => window.clearInterval(t)
-  }, [paused, still])
-  return EXAMPLES[i]
-}
-
-/** Suggested first messages, as buttons. */
-export function Starters({ onPick, disabled }: { onPick: (text: string) => void; disabled: boolean }) {
-  return (
-    <ul aria-label="Or start with one of these" className="flex flex-wrap gap-2">
-      {STARTERS.map(s => (
-        <li key={s} className="max-w-full">
-          {/* On the narrowest phones the longest starter wraps instead of pushing the page sideways. */}
-          <Button variant="secondary" size="lg" onClick={() => onPick(s)} disabled={disabled} className="h-auto max-w-full whitespace-normal py-3 text-left">{s}</Button>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
-// What we built, as things to do. The hint names the chore each one replaces. A tile opens a
-// short preview first; the button inside it opens a page. Weeks and registration emails have no
-// tile: the example board and the dates list above already show them.
-type Action = { icon: IconName; title: string; hint: string; more: string; cta: string; href: string }
-const ACTIONS: Action[] = [
-  {
-    icon: 'search', title: 'Compare camps', hint: 'Instead of twenty open tabs',
-    more: 'Every camp laid out the same way: dates, hours, ages, weekly price and extended care. Search by town and age, then ask us to line up two or three side by side.',
-    cta: 'Browse camps', href: '/search',
-  },
-  {
-    icon: 'lock', title: 'Save your forms once', hint: 'Not once per camp',
-    more: 'Allergies, pickup people, insurance: put them in your info kit once. It’s encrypted and never shown to the AI, and a camp only sees it when you say so.',
-    cta: 'Open your info kit', href: '/kit',
-  },
-  {
-    icon: 'users', title: 'Share one calendar', hint: 'So nobody has to text you',
-    more: 'One family calendar your partner, the grandparents and the sitter can all see. It shows up in Google, Apple or Outlook too.',
-    cta: 'Set up your household', href: '/household',
-  },
-  {
-    icon: 'chat', title: 'Ask from Claude', hint: 'If you already use Claude',
-    more: 'Add Bunkcheck to Claude and ask about camps right there. You’ll get the same camp cards: dates, weekly prices, extended care and open weeks.',
-    cta: 'See how to add it', href: '/connect',
-  },
-]
+import { Band, Flag, Heading, Icon, List, ListRow, Meta, NEEDS_FILL, Section, Text, TextLink, cx } from '@/components/ui'
 
 const PROMISES: React.ReactNode[] = [
   'It’s free for parents. No ads.',
@@ -96,44 +12,27 @@ const PROMISES: React.ReactNode[] = [
   'Your family’s data is yours. We never sell it.',
 ]
 
-/** Everything under the hero for a parent who is new here. */
+const ALSO: Array<{ label: string; href: string }> = [
+  { label: 'Compare camps side by side', href: '/search' },
+  { label: 'Get an email before registration opens', href: '/registration-dates' },
+  { label: 'Keep allergies and pickup people in one place', href: '/kit' },
+  { label: 'Share the calendar with your partner or the grandparents', href: '/household' },
+]
+
+/** Everything under the plan for a parent who is new here. Short on purpose: the plan is the pitch. */
 export function Landing({ className }: { className?: string }) {
-  // One preview open at a time.
-  const [open, setOpen] = useState<string | null>(null)
   return (
-    // The background changes only when the page's job does: paper to ask (the hero), tint to show
-    // the product, paper to explain, navy for the promises.
-    <div className={cx('space-y-16', className)}>
-      <Band tone="tint"><ExampleSummer /></Band>
-
+    <div className={cx('space-y-12', className)}>
       <OpeningSoon />
-
-      <Section title="What we wish we’d had last summer">
-        <ul className="grid items-start gap-3 sm:grid-cols-2">
-          {ACTIONS.map(a => (
-            <li key={a.title}>
-              <ActionTile
-                icon={a.icon}
-                title={a.title}
-                hint={a.hint}
-                expanded={open === a.title}
-                onToggle={() => setOpen(o => (o === a.title ? null : a.title))}
-              >
-                <p className="text-small text-ink">{a.more}</p>
-                <div className="mt-4">
-                  <Button size="md" icon="arrow-right" href={a.href}>{a.cta}</Button>
-                </div>
-              </ActionTile>
-            </li>
-          ))}
+      <Section divided title="You can also">
+        <ul className="space-y-2">
+          {ALSO.map(a => <li key={a.href}><TextLink href={a.href}>{a.label}</TextLink></li>)}
         </ul>
       </Section>
-
-      <Promises />
-
-      <div className="space-y-2 border-t border-line pt-8">
+      <div className="border-t border-line pt-8">
         <Text variant="small" tone="muted">
-          Run a camp? <TextLink href="/operators">Listing is free</TextLink>
+          Free for parents. No ads. Camps can&rsquo;t pay to rank higher. <TextLink href="/ranking">How we rank</TextLink>.
+          Run a camp? <TextLink href="/operators">Listing is free</TextLink>.
         </Text>
       </div>
     </div>

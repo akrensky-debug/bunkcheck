@@ -102,7 +102,7 @@ html[data-handraiser] [data-public-nav] { display: inline; }
   to { background-size: 100% 100%; }
 }
 
-/* The example summer on the home and waitlist pages is drawn whole from the start: a link
+/* The example summer on the waitlist page is drawn whole from the start: a link
    preview, a screenshot or a fast scroll all see every week. When it first scrolls into view,
    the open weeks lift once, so the gap is what she notices (useGapPulse in
    components/home/Landing.tsx). Nothing moves for people who ask for reduced motion. */
