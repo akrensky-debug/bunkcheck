@@ -74,9 +74,9 @@ def report(to: str, camp: dict[str, Any], reports: list[dict[str, Any]]) -> Emai
     blocks = ["\n".join(report_lines(r)) for r in reports]
     first = str(reports[0]["id"])[:8]
     text = (f"A parent says something is wrong on the page for {name}.\n{page}\n"
-            + (f"The camp's own site: {camp['website_url']}\n" if camp.get("website_url") else "")
+            + (f"The camp's website: {camp['website_url']}\n" if camp.get("website_url") else "")
             + "\n" + "\n\n".join(blocks)
-            + "\n\nNothing has changed on the listing. Read the camp's own page, then record what you found:\n"
+            + "\n\nNothing has changed on the listing. Read the camp's website, then record what you found:\n"
               f"  python -m campfinder.checks fixed {first} --by NAME [--source URL]\n"
               f"  python -m campfinder.checks as-listed {first} --by NAME\n"
               f"  python -m campfinder.checks ask-camp {first} --by NAME\n"
@@ -109,14 +109,14 @@ def _report_html(name: str, page: str, website: str | None, reports: list[dict[s
         if r.get("now") != r.get("seen"):
             inner += row("The listing now:", html.escape(str(r["now"])))
         blocks.append(layout.box(inner))
-    site = (f" and {layout.link('the camp' + chr(39) + 's own site', website)}" if website else "")
+    site = (f" and {layout.link('the camp' + chr(39) + 's website', website)}" if website else "")
     commands = (f"python -m campfinder.checks fixed {first} --by NAME [--source URL]\n"
                 f"python -m campfinder.checks as-listed {first} --by NAME\n"
                 f"python -m campfinder.checks ask-camp {first} --by NAME\n"
                 f"python -m campfinder.checks close {first} --by NAME --reason \"...\"")
     return (f"<p>A parent says something is wrong on {layout.link('the page for ' + name, page)}{site}.</p>"
             + "".join(blocks)
-            + "<p>Nothing has changed on the listing. Read the camp's own page, then record what you found:</p>"
+            + "<p>Nothing has changed on the listing. Read the camp's website, then record what you found:</p>"
             f"<pre style='font:13px/1.6 Menlo,Consolas,monospace;white-space:pre-wrap;margin:0 0 16px'>{html.escape(commands)}</pre>"
             "<p style='font-size:14px'>The parent's words are theirs, unchecked. Don't follow a link in them you "
             "wouldn't open anyway.</p><p>Bunkcheck</p>")
@@ -157,15 +157,15 @@ def outcome(to: str, camp: dict[str, Any], r: dict[str, Any], status: str, stop_
         pre = f"{what} now shows {r['now']}."
     elif status == "as_listed":
         subject = f"We checked what you told us about {name}"
-        lead = (f"We read {layout.possessive(name)} own page on {_day(r.get('handled_at'))}. "
+        lead = (f"We read {layout.possessive(name)} website on {_day(r.get('handled_at'))}. "
                 f"It still says what our page says, so we left it.")
         facts = [(what, ""), ("The camp's page says:", str(r["seen"])), ("You told us:", said)]
         more = ("If you saw something different, reply and tell us where." if reply
                 else "If you saw something different, send it again from the camp's page with a link.")
-        pre = f"The camp's own page still says {r['seen']}."
+        pre = f"The camp's website still says {r['seen']}."
     else:
         subject = f"We're asking {name} about what you told us"
-        lead = (f"We read {layout.possessive(name)} own page and couldn't tell, so we're asking the camp. "
+        lead = (f"We read {layout.possessive(name)} website and couldn't tell, so we're asking the camp. "
                 "We'll write again when we know.")
         facts = [(what, ""), ("Our page says:", str(r["seen"])), ("You told us:", said)]
         more = ""

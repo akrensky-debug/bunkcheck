@@ -23,7 +23,7 @@ from campfinder.booking.models import (
     RegistrationFormView, RegistrationUpdate, ReminderPreview, ReminderPrefs,
 )
 from campfinder.config import get_settings
-from campfinder.services import registration_calendar
+from campfinder.services import last_checked, registration_calendar
 
 router = APIRouter()
 
@@ -44,6 +44,8 @@ async def camp_registration(camp_id: UUID, session_id: UUID | None = None) -> di
         "closes_at": window.get("closes_at") if window else None,
         "verified": bool(window and window.get("verified")),
         "source_url": window.get("source_url") if window else None,
+        # "Last checked Dec 8, 11:08 a.m." and the page we read; only for a date a person checked.
+        "last_checked": last_checked.for_windows([window])[0] if window and window.get("verified") else None,
         "alerts_waiting": alerts.waiting_count(str(camp_id)),  # parents who asked to hear when it opens
         "form": form.model_dump(mode="json"),
     }

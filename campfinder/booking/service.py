@@ -95,9 +95,9 @@ def has_time(opens_at: datetime) -> bool:
 
 def upcoming_openings(limit: int = 6) -> list[dict[str, Any]]:
     """Registration openings still ahead, soonest first, one per camp. Only dates a person
-    has checked against the camp's own site: the same rule the alerts follow."""
+    has checked on the camp's website: the same rule the alerts follow."""
     db = get_supabase()
-    windows = (db.table("registration_windows").select("camp_id,opens_at,source_url")
+    windows = (db.table("registration_windows").select("camp_id,opens_at,source_url,notes")
                .eq("verified", True).gte("opens_at", _now()).order("opens_at").limit(limit * 4).execute().data or [])
     first: dict[str, dict[str, Any]] = {}
     for w in windows:
@@ -107,12 +107,15 @@ def upcoming_openings(limit: int = 6) -> list[dict[str, Any]]:
     camps = (db.table("camps").select("id,slug,name,city,state,is_active")
              .in_("id", list(first)).execute().data or [])
     by_id = {str(c["id"]): c for c in camps if c.get("is_active")}
+    from campfinder.services.last_checked import for_windows  # services import this module
+    shown = [(cid, w) for cid, w in first.items() if cid in by_id][:limit]
+    checks = for_windows([w for _, w in shown])
     return [
         {"camp_id": cid, "slug": by_id[cid].get("slug"), "name": by_id[cid]["name"], "city": by_id[cid].get("city"),
          "state": by_id[cid].get("state"), "opens_at": w["opens_at"],
-         "has_time": has_time(_parse_ts(w["opens_at"])), "source_url": w.get("source_url")}
-        for cid, w in first.items() if cid in by_id
-    ][:limit]
+         "has_time": has_time(_parse_ts(w["opens_at"])), "source_url": w.get("source_url"), "last_checked": check}
+        for (cid, w), check in zip(shown, checks)
+    ]
 
 
 def resolve_opens(row: dict[str, Any]) -> tuple[datetime | None, str | None, datetime | None]:
