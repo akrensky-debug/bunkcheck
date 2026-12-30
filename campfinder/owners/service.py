@@ -196,6 +196,16 @@ class Prepared:
     token: str
 
 
+def checked_opening(camp_id: str) -> datetime | None:
+    """The day registration opens (or opened) for the coming season, when we have checked it on the
+    camp's own site. Per-session dates and last season's don't count."""
+    since = datetime(emails.upcoming_season() - 1, 7, 1, tzinfo=timezone.utc)
+    rows = (get_supabase().table("registration_windows").select("*")
+            .eq("camp_id", camp_id).eq("verified", True).execute().data or [])
+    days = [datetime.fromisoformat(str(r["opens_at"]).replace("Z", "+00:00")) for r in rows if not r.get("session_id")]
+    return min((d for d in days if d >= since), default=None)
+
+
 def prepare(camp: dict[str, Any], *, to: str | None = None) -> Prepared:
     """Build the email without recording or sending anything, for a person to read first."""
     if camp.get("is_active") is False:
@@ -211,7 +221,7 @@ def prepare(camp: dict[str, Any], *, to: str | None = None) -> Prepared:
     token = secrets.token_urlsafe(24)
     waiting = alerts.waiting_count(camp["id"])
     return Prepared(camp, snapshot, emails.listing_confirmation(recipient, first_name, camp, snapshot, token,
-                                                                waiting=waiting), token)
+                                                                waiting=waiting, opens_at=checked_opening(camp["id"])), token)
 
 
 async def send(camp: dict[str, Any], *, sent_by: str, to: str | None = None) -> Prepared:
