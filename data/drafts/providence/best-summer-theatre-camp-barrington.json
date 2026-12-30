@@ -1,0 +1,121 @@
+{
+  "slug": "best-summer-theatre-camp-barrington",
+  "name": "BEST Summer Theatre Camp",
+  "operator_name": "Town of Barrington Recreation Department",
+  "website_url": "https://www.barrington.ri.gov/414/Camps",
+  "registration_url": "https://secure.rec1.com/RI/barrington-ri/catalog",
+  "phone": "401-247-1900",
+  "street_address": "261 Middle Highway",
+  "city": "Barrington",
+  "state": "RI",
+  "zip": "02806",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "performing_arts"
+  ],
+  "activities": [
+    "theater workshops",
+    "theater games",
+    "performance",
+    "technical theater"
+  ],
+  "age_min": 8,
+  "age_max": 18,
+  "description_short": "Town theater camp at Barrington Middle School for ages 8 to 18. Each week covers a different part of putting on a show and ends with a small performance in camp; the three week run ends with a staged show at Barrington Public Library.",
+  "price_per_week": 250,
+  "price_min": 215,
+  "price_max": 250,
+  "price_per": "week",
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Classic Program Week 1 (short week)",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-03",
+      "price": 215,
+      "availability": "unknown"
+    },
+    {
+      "name": "Classic Program Week 2",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-10",
+      "price": 250,
+      "availability": "unknown"
+    },
+    {
+      "name": "Classic Program Week 3",
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-17",
+      "price": 250,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Campers can take one, two or all three weeks; all three cost $650, and only campers in all three are cast in the final show on the evening of July 17. The page says the price includes a $15 non-refundable fee. No resident or non-resident rate is posted.",
+  "sources": [
+    {
+      "url": "https://www.barrington.ri.gov/414/Camps",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "phone",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. 2026 section for the BEST Classic Program: weeks, ages 8 to 18, prices and location (Barrington Middle School)."
+    },
+    {
+      "url": "https://barringtonmiddle.org/o/middle-school",
+      "checked": "2026-12-30",
+      "fields": [
+        "street_address",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. The camp page names Barrington Middle School as the site; address and ZIP from the school's own website."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://www.barrington.ri.gov/414/Camps",
+      "kind": "html",
+      "title": "Camps | Barrington, RI"
+    },
+    "warnings": [
+      "Sits beside our published listing barrington-recreation-cool-kids-camp-endeavor, which is on the same page but does not cover this camp.",
+      "The heading says June 29 to July 31, 2026, but the three weeks listed end on July 17. The weeks are recorded.",
+      "Week 1 is printed as June 29 to July 3 and as a shortened week; the page does not say which day is off.",
+      "The Advanced Program (ages 12 to 18, by audition) still shows 2025 dates and price, so it is left out."
+    ],
+    "unknowns": [
+      "Daily hours",
+      "Advanced Program 2026 dates and price",
+      "Refund policy",
+      "Whether non-residents pay more"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://www.barrington.ri.gov/414/Camps",
+      "changes": [
+        "New camp, researched from https://www.barrington.ri.gov/414/Camps"
+      ],
+      "for_andrew": []
+    }
+  }
+}

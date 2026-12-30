@@ -1,0 +1,135 @@
+{
+  "slug": "uri-computer-science-camp-kingston",
+  "name": "URI Computer Science Camp (Grades 4 to 8)",
+  "operator_name": "University of Rhode Island",
+  "website_url": "https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8",
+  "registration_url": "https://uri.estore.flywire.com/products?storeCatalog=26264",
+  "phone": "401-874-7292",
+  "city": "Kingston",
+  "state": "RI",
+  "zip": "02881",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "technology"
+  ],
+  "secondary_categories": [
+    "STEM"
+  ],
+  "activities": [
+    "coding",
+    "game design",
+    "3D design",
+    "virtual reality",
+    "artificial intelligence",
+    "cybersecurity",
+    "music production"
+  ],
+  "age_min": 9,
+  "age_max": 14,
+  "grade_min": 4,
+  "grade_max": 8,
+  "description_short": "Week long computer camps on the University of Rhode Island campus in Kingston for students entering grades 4 to 8. One camp covers coding, game design, AI and virtual reality, and the other uses software to make music. No experience is needed.",
+  "price_per_week": 500,
+  "price_min": 500,
+  "price_max": 500,
+  "price_per": "week",
+  "extended_care": true,
+  "financial_aid": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Week 1: Digital Frontier Camp",
+      "start_date": "2026-07-27",
+      "end_date": "2026-07-31",
+      "price": 500,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2: Digital Frontier Camp",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-07",
+      "price": 500,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2: Computer Assisted Music Production",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-07",
+      "price": 500,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Price shown is the regular $500. The registration store shows both week 2 camps on sale at $350. Teaching ends at 3:30, and campers can stay for activities until 4:15, with last pick up by 4:30. A service fee applies to credit cards but not to electronic checks. Limited financial aid is available. The page sets no residency or school requirement.",
+  "sources": [
+    {
+      "url": "https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "phone",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "grade_min",
+        "grade_max",
+        "description_short",
+        "extended_care",
+        "financial_aid"
+      ],
+      "note": "Researched by Claude from this page. Summer 2026 camp description, grades, hours, aid. Ages derived from grades 4 to 8. ZIP from the university address on the page",
+      "checked": "2026-12-30"
+    },
+    {
+      "url": "https://uri.estore.flywire.com/products?storeCatalog=26264",
+      "fields": [
+        "sessions",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per"
+      ],
+      "note": "Researched by Claude from this page. University registration store linked from the event page: weeks and prices",
+      "checked": "2026-12-30"
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8",
+      "kind": "html",
+      "title": "Computer Science Camp, Students Entering Grades 4 to 8 (Summer 2026)"
+    },
+    "warnings": [
+      "The registration store prints the week dates without a year. The university event page that links to it says Summer 2026.",
+      "The event page is headed July 31, 2026 8:30 am to August 1, 2026 4:30 am, which does not match a week long camp. The store's week dates are used.",
+      "The event page says students can take both weeks of the music camp; the store lists only week 2.",
+      "The contact email is a staff member's own address, so it is left out."
+    ],
+    "unknowns": [
+      "Street address",
+      "Lunch",
+      "2027 dates"
+    ],
+    "low_confidence": [
+      "sessions"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8",
+      "changes": [
+        "New camp, researched from https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8"
+      ],
+      "for_andrew": []
+    }
+  }
+}
