@@ -41,7 +41,7 @@ export default function AccountLink() {
   // While the session loads, hold the space of the initial so the nav doesn't jump.
   if (session === undefined) return <span aria-hidden="true" className="block h-8 w-8" />
   if (!session) {
-    return <a href="/signin" className="py-3 text-small font-semibold text-ink hover:text-muted transition-colors whitespace-nowrap">Sign in</a>
+    return <a href="/signin" className="hit py-3 text-small font-semibold text-ink hover:text-muted transition-colors whitespace-nowrap">Sign in</a>
   }
 
   const name = accountName(session)

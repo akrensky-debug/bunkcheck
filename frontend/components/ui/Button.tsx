@@ -5,8 +5,9 @@ import { Icon, type IconName } from './Icon'
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'quiet' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
+// `hit`: at least a 44px tap area, whatever the drawn size (globals.css).
 const BASE =
-  'inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors duration-150 ' +
+  'hit inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors duration-150 ' +
   'disabled:opacity-40 disabled:pointer-events-none aria-disabled:opacity-40 aria-disabled:pointer-events-none'
 
 const VARIANTS: Record<ButtonVariant, string> = {
@@ -107,7 +108,7 @@ export function IconButton({ icon, label, variant = 'ghost', size = 'md', classN
       aria-label={label}
       title={label}
       className={cx(
-        'press inline-flex shrink-0 items-center justify-center rounded-pill transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none',
+        'press hit inline-flex shrink-0 items-center justify-center rounded-pill transition-colors duration-150 disabled:opacity-40 disabled:pointer-events-none',
         ICON_SIZES[size], ICON_VARIANTS[variant], className,
       )}
       {...rest}
