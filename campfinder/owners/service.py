@@ -27,6 +27,7 @@ from campfinder.alerts import service as alerts
 from campfinder.database import get_supabase
 from campfinder.mailer import Email, get_mailer
 from campfinder.owners import emails, outreach
+from campfinder.services.pages import every_row
 
 CONFIRMATION_TTL = timedelta(days=30)
 
@@ -77,7 +78,7 @@ def find_camp(ref: str) -> dict[str, Any]:
     if not rows and ids[0] != ref:
         rows = sb.table("camps").select("*").eq("slug", ref.lower()).execute().data or []
     if not rows:
-        rows = [c for c in sb.table("camps").select("*").execute().data or []
+        rows = [c for c in every_row(lambda: sb.table("camps").select("*"))
                 if c["name"].strip().lower() == ref.lower()]
     if not rows:
         raise ConfirmationError(f"No camp matches {ref!r} (use its id, dataset slug or exact name)")
@@ -261,7 +262,7 @@ def queue(now: datetime | None = None) -> Queue:
         contacts.setdefault(str(c["camp_id"]), []).append(c)
 
     ready, waiting = [], []
-    for camp in sorted(sb.table("camps").select("*").execute().data or [], key=lambda c: c["name"].lower()):
+    for camp in sorted(every_row(lambda: sb.table("camps").select("*")), key=lambda c: c["name"].lower()):
         cid = str(camp["id"])
         people = sorted(contacts.get(cid, []), key=lambda r: (not r.get("is_primary"), r.get("verified_at") is None))
         email = ((people[0]["email"] if people else None) or camp.get("email") or "").strip().lower()
