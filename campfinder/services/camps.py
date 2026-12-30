@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 from uuid import UUID
 
@@ -39,6 +40,14 @@ NOT_LISTED_NOTE = ("The listing doesn't say whether this camp has {facts}. That 
 # For a list of camps: what an assistant must do with each camp's not_listed.
 NOT_LISTED_LIST_NOTE = ("Facts named in a camp's not_listed aren't in its listing. That is not a no: never say the "
                         "camp doesn't offer them; say the listing doesn't say and suggest asking the camp.")
+
+
+def current_license(camp: dict[str, Any], today: date | None = None) -> dict[str, Any] | None:
+    """The camp's state license while it runs. Past its date we say nothing until the register is read again."""
+    lic = camp.get("license")
+    if not lic or date.fromisoformat(lic["expires"]) < (today or date.today()):
+        return None
+    return lic
 
 
 def listing_fact(value: Any) -> bool | None:
@@ -153,6 +162,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         price_per=camp.get("price_per"),
         fees=camp.get("fees") or [],
         price_on_request=camp.get("price_on_request") is True,
+        license=current_license(camp),
         deposit_required=camp.get("deposit_required"),
         financial_aid=listing_fact(camp.get("financial_aid")),
         extended_care=listing_fact(camp.get("extended_care")),
