@@ -138,6 +138,7 @@ async def test_log_mode_records_that_nothing_was_emailed(camp, db):
 
 
 async def test_email_counts_families_waiting_for_registration(camp, db, outbox):
+    db.table("sessions").update({"availability": "unknown"}).eq("camp_id", CAMP_ID).execute()   # not open yet
     db.table("registration_alerts").insert([
         {"camp_id": CAMP_ID, "email": "a@example.com", "token": "t1", "confirmed_at": "2026-10-01T00:00:00+00:00"},
         {"camp_id": CAMP_ID, "email": "b@example.com", "token": "t2", "confirmed_at": "2026-10-01T00:00:00+00:00"},
