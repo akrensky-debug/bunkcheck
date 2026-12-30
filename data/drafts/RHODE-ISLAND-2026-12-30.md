@@ -1,16 +1,12 @@
 # New Rhode Island camps, drafted on 30 December 2026
 
-60 drafts from the 56 camps on the Rhode Island list that our reader could open. 50 are ready (22 for 2027, 28 for 2026) and 10 need an answer from Andrew. Some entries became more than one draft because the sites or age groups are different.
+58 drafts from the 56 camps on the Rhode Island list that our reader could open. 52 are ready (22 for 2027, 30 for 2026) and 6 need an answer from Andrew. Camp Yawgoog's overnight camp and the Block Island Club are left out: camps must be open to the general public (Andrew, 30 December 2026). Some entries became more than one draft because the sites or age groups are different.
 
 ## Needs an answer
 
 | Camp | Question |
 | --- | --- |
-| [Camp Invention at Waddington](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/camp-invention-waddington-elementary-riverside.json) | Only students in East Providence public elementary schools can enroll. It's free. List it? |
-| [Camp Yawgoog](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/camp-yawgoog-hopkinton.json) | Only registered Scouts can enroll, with their troop or on their own in a provisional unit. List it? |
-| [Block Island Club Kids Programs](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/block-island-club-kids-programs-new-shoreham.json) | It looks like the family has to join the club first ($525 for one week, up to $1,750 for the summer). Anyone can join. No page says outright that membership is required. List it? |
-| [Bike Newport Summer Bike Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/bike-newport-summer-bike-camp-newport.json) | The application says it's for Newport children. It's free. List it as a camp for Newport children? It also has no ZIP yet: the Census lookup can't find 20 Sunset Blvd. |
-| [Scituate Recreation Summer Program](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/scituate-recreation-summer-program-scituate.json) | Only children who live in Scituate, Foster or Glocester can enroll. List it? |
+| [Bike Newport Summer Bike Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/bike-newport-summer-bike-camp-newport.json) | Listing it for Newport children is settled. Can we use ZIP 02840? Bike Newport prints it for its office at 62 Broadway, but prints 20 Sunset Blvd, where camp runs, without one. |
 | [Save The Bay BayCamp (Wickford)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/save-the-bay-baycamp-wickford-north-kingstown.json) | Anyone can enroll. The page doesn't say where campers meet, so there's no ZIP. Ask Save The Bay? |
 | [Aldersgate Day Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/aldersgate-day-camp-north-scituate.json) | Anyone ages 5 to 13 can enroll. The camp prints a Sunday start for two weeks, but says camp runs Monday to Friday. Ask the camp? |
 | [Rhode Island Surf Summer Camp (Cranston)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/rhode-island-surf-summer-camp-cranston.json) | Anyone ages 5 to 15 can enroll. The club names the Chafee Complex but gives no address. Can we use 450 Hope Road, 02921, from the Nike camp's page for the same fields? |
@@ -82,6 +78,8 @@
 | [Meadowbrook Summer Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/meadowbrook-summer-camp-west-kingston.json) | West Kingston | 2026 |
 | [Phoenix Collective Summer Theatre Camp at The Arctic Playhouse](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/phoenix-collective-summer-theatre-camp-west-warwick.json) | West Warwick | 2026 |
 | [Rhode Island Surf Summer Camp (West Warwick)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/rhode-island-surf-summer-camp-west-warwick.json) | West Warwick | 2026 |
+| [Camp Invention at Waddington](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/camp-invention-waddington-elementary-riverside.json) | East Providence | 2026 |
+| [Scituate Recreation Summer Program](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/scituate-recreation-summer-program-scituate.json) | Scituate | 2026 |
 
 ## Left out
 
@@ -89,6 +87,10 @@
 - Newport Contemporary Ballet
 - Newport Recreation tennis (the year is only in the file name)
 - Boys & Girls Clubs of Northern Rhode Island art camps
+
+**Not open to the general public (2).** Andrew's call, 30 December 2026.
+- Camp Yawgoog overnight camp: registered Scouts only. Its Adventure Day Camp is open to everyone and stays.
+- Block Island Club kids programs: the family appears to need a club membership.
 
 **Refused our reader this time (2).** Nothing was taken from them.
 - Paddle Surf RI

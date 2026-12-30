@@ -18,7 +18,7 @@ Rules:
 - No price posted: if the page tells families to ask for rates, set price_on_request true sourced to that page. Otherwise leave price out and still list it, status ready, "price" in unknowns.
 - Fees: each cost beyond tuition with a printed amount and unit. Unit not printed: leave it out. A deposit toward tuition is not a fee; if unclear, leave it out and say so in warnings.
 - Street address only from the camp's own page. Missing ZIP: `python scripts/drafting/zip_lookup.py <file> --write`.
-- Residents-only, invitation-only, hospital, or one organization's own members only: status needs_andrew and say who can enroll. Scout camps for troops only: no listing ("troops only") unless individual campers can register.
+- Camps must be open to the general public (Andrew, 30 December 2026). One organization's own members only, such as Scouts or a club: no listing ("members only"). Limited to a town's residents or a school district's students: list it, and say who can enroll in description_short. Invitation-only or hospital: status needs_andrew and say who can enroll. Scout camps for troops only: no listing ("troops only") unless individual campers can register.
 - Several camps at one site with different dates or ages: one listing unless each has its own page, dates and price.
 - One-day clinics, school-year programs, closed camps: no listing.
 - No personal names of staff. Plain words, no dashes as punctuation in prose fields, no marketing adjectives.
