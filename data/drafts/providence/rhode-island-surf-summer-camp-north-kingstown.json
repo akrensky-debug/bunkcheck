@@ -1,0 +1,134 @@
+{
+  "slug": "rhode-island-surf-summer-camp-north-kingstown",
+  "name": "Rhode Island Surf Summer Camp (North Kingstown)",
+  "operator_name": "Rhode Island Surf Soccer Club",
+  "website_url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+  "email": "info@rhodeislandsurfsoccer.com",
+  "city": "North Kingstown",
+  "state": "RI",
+  "street_address": "Wide World of Indoor Sports, 1610 Davisville Rd",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "sports"
+  ],
+  "activities": [
+    "soccer"
+  ],
+  "age_min": 5,
+  "age_max": 15,
+  "description_short": "Week long soccer camp run by the Rhode Island Surf club at Wide World of Indoor Sports in North Kingstown, for ages 5 to 15. Players are grouped by age and then ability, and the camp is open to children who do not play for the club.",
+  "price_per_week": 350,
+  "price_min": 270,
+  "price_max": 350,
+  "price_per": "week",
+  "meals_included": false,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Week of August 10, full day",
+      "start_date": "2026-08-10",
+      "end_date": "2026-08-14",
+      "price": 350,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week of August 10, half day",
+      "start_date": "2026-08-10",
+      "end_date": "2026-08-14",
+      "price": 270,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week of August 17, full day",
+      "start_date": "2026-08-17",
+      "end_date": "2026-08-21",
+      "price": 350,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week of August 17, half day",
+      "start_date": "2026-08-17",
+      "end_date": "2026-08-21",
+      "price": 270,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Prices shown are for players outside the club: $350 for the full day (9 to 3) and $270 for the half day (9 to 12). Surf players pay $300 full day or $250 half day. Bring a ball, cleats, shin guards, water, a snack, and lunch if staying the full day.",
+  "sources": [
+    {
+      "url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. 2026 camp dates, places, ages, hours and prices",
+      "checked": "2026-12-30"
+    },
+    {
+      "url": "https://rhodeislandsurfsoccer.com/",
+      "fields": [
+        "email"
+      ],
+      "note": "Researched by Claude from this page. Club home page, general contact address",
+      "checked": "2026-12-30"
+    },
+    {
+      "url": "https://rhodeislandsurfsoccer.com/technical-clinics/",
+      "fields": [
+        "street_address"
+      ],
+      "note": "Researched by Claude from this page. Club clinics page: Wide World of Indoor Sports, 1610 Davisville Rd, North Kingstown, RI",
+      "checked": "2026-12-30"
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=Wide+World+of+Indoor+Sports%2C+1610+Davisville+Rd%2C+North+Kingstown%2C+RI&benchmark=Public_AR_Current&format=json",
+      "checked": "2026-12-30",
+      "fields": [
+        "zip"
+      ],
+      "note": "ZIP looked up with the Census geocoder; matched 1610 DAVISVILLE RD, NORTH KINGSTOWN, RI, 02852"
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+      "kind": "html",
+      "title": "Rhode Island Surf Summer Camps (Summer 2026)"
+    },
+    "warnings": [
+      "The itinerary linked from this page is headed 2027 and gives $250 for the half day for players outside the club, but it has no 2027 dates, so this listing keeps the 2026 dates and prices."
+    ],
+    "unknowns": [
+      "Extended care (the page says to contact the club about early drop off)",
+      "2027 dates"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://rhodeislandsurfsoccer.com/summer-camps/",
+      "changes": [
+        "New camp, researched from https://rhodeislandsurfsoccer.com/summer-camps/"
+      ],
+      "for_andrew": []
+    }
+  },
+  "zip": "02852"
+}
