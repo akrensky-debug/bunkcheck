@@ -83,7 +83,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </nav>
           </div>
         </header>
-        <main className="flex-1 animate-fade">{children}</main>
+        {/* At least a screen tall, so a page that's still loading never pulls the footer up into
+            view and then shoves it off again when its content arrives. */}
+        <main className="min-h-page flex-1 animate-fade">{children}</main>
         <footer className="mt-24 border-t border-line">
           <div className="mx-auto flex max-w-wide flex-col gap-10 px-4 py-12 text-small sm:px-6 md:flex-row md:justify-between">
             <div>
