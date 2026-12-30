@@ -69,7 +69,7 @@ const FEE_UNIT: Record<Fee['per'], string> = {
 
 /** "$125 a year" */
 export function feeAmount(fee: Pick<Fee, 'amount' | 'per'>): string {
-  return `$${Math.round(fee.amount).toLocaleString()} ${FEE_UNIT[fee.per]}`
+  return `$${Math.round(fee.amount).toLocaleString('en-US')} ${FEE_UNIT[fee.per]}`
 }
 
 export interface SessionSummary {
@@ -93,7 +93,7 @@ export function spotsLine(s: SessionSummary): string | null {
   const what = n === 0 ? 'No spots left' : `${n} spot${n === 1 ? '' : 's'} left`
   const who = s.spots_source === 'owner' ? 'from the camp' : s.spots_source === 'team' ? 'checked by our team' : null
   const when = s.spots_updated_at
-    ? new Date(s.spots_updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : null
+    ? new Date(s.spots_updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : null
   return [what, [who, when].filter(Boolean).join(', ')].filter(Boolean).join(' · ')
 }
 
@@ -175,7 +175,7 @@ export async function searchCamps(params: {
 
 export async function getCamp(id: string): Promise<CampDetail> {
   const res = await fetch(`${API}/api/v1/camps/${encodeURIComponent(id)}`, { cache: 'no-store' })
-  if (!res.ok) throw new Error('Camp not found')
+  if (!res.ok) throw Object.assign(new Error('Camp not found'), { status: res.status })
   return res.json()
 }
 

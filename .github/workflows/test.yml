@@ -121,3 +121,5 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8000
+      # The built camp page must carry the listing in its HTML, for crawlers that don't run scripts.
+      - run: node scripts/camp-html.test.mjs

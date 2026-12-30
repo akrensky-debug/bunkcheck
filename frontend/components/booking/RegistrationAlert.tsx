@@ -3,18 +3,19 @@
 import { useEffect, useState } from 'react'
 import { getCampRegistration, signUpForAlerts, type CampRegistration } from '@/lib/alerts'
 import { fmtWhen, isSoon } from '@/lib/booking'
-import { Button, Input, Notice, Section, StatusMark } from '@/components/ui'
+import { Button, Input, Notice, Section, Skeleton, StatusMark } from '@/components/ui'
 
 /** "Email me when registration opens", on a camp's page. No account needed. */
 export default function RegistrationAlert({ campId, campName }: { campId: string; campName: string }) {
   const [reg, setReg] = useState<CampRegistration | null>(null)
+  const [looked, setLooked] = useState<'yes' | 'failed' | null>(null)
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
-    getCampRegistration(campId).then(setReg).catch(() => setReg(null))
+    getCampRegistration(campId).then(r => { setReg(r); setLooked('yes') }).catch(() => { setReg(null); setLooked('failed') })
   }, [campId])
 
   const now = Date.now()
@@ -42,7 +43,13 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
 
   return (
     <Section title="Registration" divided>
-      {isOpen ? (
+      {/* Until we've looked, say nothing: "not posted yet" in the page's HTML would be read by
+          search engines as a fact about a camp whose date we do have. */}
+      {!looked ? (
+        <Skeleton className="h-6 w-1/2" />
+      ) : looked === 'failed' ? (
+        <p className="max-w-measure text-body text-ink">We couldn&rsquo;t look up the registration date just now. Check the camp&rsquo;s own site.</p>
+      ) : isOpen ? (
         <div className="max-w-measure space-y-1">
           <StatusMark tone={isSoon(reg!.closes_at, now) ? 'caution' : 'go'} size="md">
             {isSoon(reg!.closes_at, now) ? 'Open, closing soon' : 'Open now'}
@@ -68,7 +75,7 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
         </div>
       )}
 
-      {!isOpen && (sent ? (
+      {looked && !isOpen && (sent ? (
         <Notice tone="success" className="mt-4 max-w-measure">
           Check your email for a link to confirm. Nothing else comes until you click it.
         </Notice>
