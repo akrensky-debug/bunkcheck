@@ -136,7 +136,7 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
           ].filter(Boolean).join(' \u00b7 ')}</p>
           {oldPrice && (
             <p className="mb-4 text-small text-muted">
-              ${Math.round(camp.price_per_week!)} a week in {camp.season_year}, for reference. {planYear} price not posted yet.
+              {camp.season_year} price, for reference: ${Math.round(camp.price_per_week!)} a week. {planYear} not posted yet.
             </p>
           )}
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
@@ -252,7 +252,7 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
               {camp.age_min != null && camp.age_max != null && <Fact label="Ages">{camp.age_min}–{camp.age_max}</Fact>}
               {camp.price_per_week && (
                 <Fact label="Price">
-                  ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` in ${camp.season_year}` : ''}
+                  ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` (${camp.season_year} price, for reference)` : ''}
                 </Fact>
               )}
               {!camp.price_per_week && camp.price_on_request && (
@@ -345,7 +345,7 @@ function OldWeeks({ show, count, year, children }: {
   return (
     <details>
       <summary className="cursor-pointer text-small font-semibold text-ink">
-        See the {count} {count === 1 ? 'week' : 'weeks'}{year ? ` from ${year}` : ''} (for reference)
+        {year ?? 'Last year\u2019s'} dates, for reference: see {count === 1 ? 'the week' : `all ${count} weeks`}
       </summary>
       <div className="mt-3">{children}</div>
     </details>

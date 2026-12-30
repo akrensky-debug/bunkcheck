@@ -35,9 +35,9 @@ export default function CampCard({ camp }: Props) {
           // Last summer's price is a placeholder: muted, with its year, never the card's headline.
           <span className="flex shrink-0 flex-col items-end text-right">
             <span className="whitespace-nowrap text-small text-muted">
-              ${Math.round(camp.price_per_week).toLocaleString()}/wk in {camp.season_year}
+              ${Math.round(camp.price_per_week).toLocaleString()}/wk
             </span>
-            <span className="text-caption text-muted">may change</span>
+            <span className="text-caption text-muted">{camp.season_year} price, for reference</span>
           </span>
         ) : camp.price_per_week ? (
           <span className="flex shrink-0 flex-col items-end">
