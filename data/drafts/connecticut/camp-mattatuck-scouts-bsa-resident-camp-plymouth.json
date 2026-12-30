@@ -1,0 +1,117 @@
+{
+  "slug": "camp-mattatuck-scouts-bsa-resident-camp-plymouth",
+  "name": "Camp Mattatuck Scouts BSA Resident Camp",
+  "operator_name": "Connecticut Rivers Council, Scouting America",
+  "website_url": "https://www.campmattatuck.org/scouts-bsa",
+  "registration_url": "https://scoutingevent.com/066-118965",
+  "phone": "860-283-9577",
+  "street_address": "221 Mt. Tobe Rd.",
+  "city": "Plymouth",
+  "state": "CT",
+  "zip": "06782",
+  "camp_type": "sleepaway",
+  "primary_categories": [
+    "outdoor",
+    "adventure"
+  ],
+  "secondary_categories": [
+    "STEM",
+    "nature",
+    "leadership"
+  ],
+  "activities": [
+    "merit badges",
+    "stem",
+    "crafts",
+    "nature",
+    "waterfront",
+    "wheels",
+    "scoutcraft",
+    "range and target activities"
+  ],
+  "description_short": "A Scouts BSA sleepaway camp at Mattatuck Scout Reservation in Plymouth, with three one week sessions. Scouts choose from dozens of merit badges in eight program areas and come with a troop or on their own.",
+  "season_year": 2027,
+  "notes": "For Scouts BSA members. A Scout can come alone through the Trailblazer program, which forms a unit led by a Scoutmaster on staff. A second week costs less.",
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2027-07-18",
+      "end_date": "2027-07-24",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2",
+      "start_date": "2027-07-25",
+      "end_date": "2027-07-31",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 3",
+      "start_date": "2027-08-01",
+      "end_date": "2027-08-07",
+      "availability": "unknown"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.campmattatuck.org/scouts-bsa",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "description_short",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. From the list headed 2027 Program Dates"
+    },
+    {
+      "url": "https://www.campmattatuck.org/register",
+      "checked": "2026-12-30",
+      "fields": [
+        "registration_url"
+      ],
+      "note": "Researched by Claude from this page"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.campmattatuck.org/scouts-bsa",
+      "kind": "html",
+      "title": "Scouts BSA | Mattatuck Scout Reservation"
+    },
+    "warnings": [
+      "The camp's home page says four weeks of resident camp, but its 2027 dates list three."
+    ],
+    "unknowns": [
+      "2027 price",
+      "Ages (not stated on the pages read; the parent guide is over the fetch cap)",
+      "Refund policy",
+      "Financial aid"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://www.campmattatuck.org/scouts-bsa",
+      "license": "YCYC.00241",
+      "changes": [
+        "New camp, researched from https://www.campmattatuck.org/scouts-bsa"
+      ],
+      "for_andrew": [
+        "Who can enroll: Scouts BSA members, with a troop or alone through Trailblazer. Do we list Scout camps that take individual Scouts?"
+      ]
+    }
+  }
+}

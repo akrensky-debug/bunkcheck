@@ -1,0 +1,116 @@
+{
+  "slug": "camp-pyquag-wethersfield",
+  "name": "Camp Pyquag",
+  "operator_name": "YMCA of Greater Hartford (Tri-Town YMCA)",
+  "website_url": "https://ghymca.org/locations/camp/day-camp/camp-pyquag/",
+  "phone": "860-633-6548",
+  "street_address": "50 Francis Street",
+  "city": "Wethersfield",
+  "state": "CT",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "arts",
+    "sports",
+    "nature",
+    "STEM"
+  ],
+  "activities": [
+    "arts and crafts",
+    "basketball",
+    "large group games",
+    "sports",
+    "STEM",
+    "team building",
+    "songs and skits"
+  ],
+  "indoor_outdoor": "both",
+  "description_short": "A YMCA day camp at Hanmer Elementary School in Wethersfield, Connecticut. Each week has a theme, with crafts, group games, sports, nature and STEM activities, and field trips or guests during the summer.",
+  "price_per_week": 250,
+  "price_min": 250,
+  "price_max": 250,
+  "price_per": "week",
+  "extended_care": true,
+  "meals_included": false,
+  "financial_aid": true,
+  "refund_policy_summary": "Deposits are not refundable and can only be moved within the same camp year. No refunds for cancellations within 4 weeks of a session. Paid fees can move to another week on written request if there is space.",
+  "season_year": 2027,
+  "notes": "The camp lists eight themed weeks for 2027 but has not posted dates. Registration is marked as opening soon. Camp days are 9:00 am to 4:00 pm, with care from 7:00 am and until 6:00 pm.",
+  "sources": [
+    {
+      "url": "https://ghymca.org/locations/camp/day-camp/camp-pyquag/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "indoor_outdoor",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "extended_care",
+        "meals_included",
+        "financial_aid",
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=50+Francis+Street%2C+Wethersfield%2C+CT&benchmark=Public_AR_Current&format=json",
+      "checked": "2026-12-30",
+      "fields": [
+        "zip"
+      ],
+      "note": "ZIP looked up with the Census geocoder; matched 50 FRANCIS ST, WETHERSFIELD, CT, 06109"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://ghymca.org/locations/camp/day-camp/camp-pyquag/",
+      "kind": "html",
+      "title": "Tri-Town YMCA: Camp Pyquag"
+    },
+    "warnings": [
+      "The $250 weekly price sits beside 'Summer 2027 Registration Opening Soon!' and the themes are headed 2027, but the text under the themes still says 2026. Check the rate again once registration opens.",
+      "The page says before and after care is at no additional cost, and also prints $30 a day for each. The fee is left out because the two conflict.",
+      "The page prints a one time registration fee of $100 per child 'to reserve your spot' and does not say if it goes toward tuition, so it is left out."
+    ],
+    "unknowns": [
+      "2027 week dates",
+      "Ages or grades",
+      "Before and after care cost",
+      "Registration link",
+      "Transportation"
+    ],
+    "low_confidence": [
+      "price_per_week"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://ghymca.org/locations/camp/day-camp/camp-pyquag/",
+      "license": "YCYC.00207",
+      "changes": [
+        "New camp, researched from https://ghymca.org/locations/camp/day-camp/camp-pyquag/"
+      ],
+      "for_andrew": [
+        "The page mixes 2026 and 2027 text and posts no dates. Hold until registration opens, or list now with $250 a week?"
+      ]
+    }
+  },
+  "zip": "06109"
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "academy-camps-suffield",
+  "name": "Academy Camps",
+  "website_url": "https://academycamps.com/",
+  "registration_url": "https://academycamps.campintouch.com/ui/forms/application/camper/App",
+  "email": "info@academycamps.com",
+  "phone": "203-442-9780",
+  "street_address": "185 N Main St",
+  "city": "Suffield",
+  "state": "CT",
+  "zip": "06078",
+  "camp_type": "sleepaway",
+  "primary_categories": [
+    "sports"
+  ],
+  "activities": [
+    "baseball",
+    "basketball",
+    "football",
+    "soccer",
+    "squash",
+    "swimming",
+    "tennis",
+    "volleyball"
+  ],
+  "gender_policy": "coed",
+  "age_min": 10,
+  "age_max": 16,
+  "description_short": "An overnight sports camp on the Suffield Academy campus in Suffield, CT, for ages 10 to 16. Each camper picks one of eight sports to train in twice a day and joins electives and evening programs. Campers sleep in dorm rooms.",
+  "indoor_outdoor": "both",
+  "transportation": true,
+  "meals_included": true,
+  "financial_aid": true,
+  "refund_policy_summary": "Families who buy the $250 Camper Refund Plan with the deposit are covered if they start a withdrawal by March 15. No refunds after that date.",
+  "season_year": 2027,
+  "notes": "The 2027 page prints $2,250 for each added session after the first, but no first session price in the page text. It also lists a $175 gear pack, a $750 bridge weekend between sessions ($400 for Bridge B), and optional transportation. Paying in full by January 15 takes 3% off.",
+  "sources": [
+    {
+      "url": "https://academycamps.com/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "website_url",
+        "registration_url",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short"
+      ],
+      "note": "Researched by Claude from this page. Home page: ages 10 to 16 choose one of 8 sports at Suffield Academy."
+    },
+    {
+      "url": "https://academycamps.com/dates-fees",
+      "checked": "2026-12-30",
+      "fields": [
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "transportation",
+        "financial_aid",
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page. 2027 dates and fees page."
+    },
+    {
+      "url": "https://academycamps.com/parents/faqs",
+      "checked": "2026-12-30",
+      "fields": [
+        "gender_policy",
+        "meals_included"
+      ],
+      "note": "Researched by Claude from this page. FAQ: training mixes single gender and coed groups; dorms are single gender; dining hall meals."
+    },
+    {
+      "url": "https://academycamps.com/locations/suffield-academy",
+      "checked": "2026-12-30",
+      "fields": [
+        "indoor_outdoor"
+      ],
+      "note": "Researched by Claude from this page. Turf and grass fields, courts, field house and indoor pool."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://academycamps.com/",
+      "kind": "html",
+      "title": "Academy Camps"
+    },
+    "warnings": [
+      "The 2027 dates and fees page shows no session dates and no first session price in its text.",
+      "The added session price differs across the camp’s own pages: $2,250 on dates and fees, $2,000 in the FAQ and on the soccer page.",
+      "The gear pack, bridge weekend and refund plan have no printed unit we can record, so they are in the notes, not fees.",
+      "The FAQ describes campers as having finished grades 4 to 9."
+    ],
+    "unknowns": [
+      "price",
+      "session dates"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://academycamps.com/",
+      "license": "YCYC.01576",
+      "changes": [
+        "New camp, researched from https://academycamps.com/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

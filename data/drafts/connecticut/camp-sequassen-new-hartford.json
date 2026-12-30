@@ -1,0 +1,158 @@
+{
+  "slug": "camp-sequassen-new-hartford",
+  "name": "Camp Sequassen",
+  "operator_name": "Connecticut Yankee Council, Scouting America",
+  "website_url": "https://www.sequassen.org/summer-camp/",
+  "registration_url": "https://www.sequassen.org/summer-camp/registration/",
+  "email": "camp.sequassen@ctyankee.org",
+  "phone": "860-379-2009",
+  "street_address": "791 West Hill Rd",
+  "city": "New Hartford",
+  "state": "CT",
+  "zip": "06057",
+  "camp_type": "sleepaway",
+  "primary_categories": [
+    "outdoor",
+    "adventure"
+  ],
+  "secondary_categories": [
+    "swimming",
+    "STEM",
+    "leadership"
+  ],
+  "activities": [
+    "aquatics",
+    "archery",
+    "rifle and shotgun shooting",
+    "climbing tower",
+    "high ropes",
+    "zipline",
+    "bmx",
+    "river tubing",
+    "handicrafts",
+    "ecology",
+    "stem",
+    "merit badges"
+  ],
+  "description_short": "A Scouts BSA sleepaway camp on 600 acres along West Hill Pond in New Hartford, with seven one week sessions. Scouts work on merit badges and do aquatics, climbing, range sports and crafts. They come with a troop or on their own.",
+  "indoor_outdoor": "outdoor",
+  "financial_aid": true,
+  "season_year": 2027,
+  "notes": "For Scouts BSA members. A Scout whose troop is not coming can sign up alone as a provisional Scout. The only fees posted when checked were for 2026.",
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2027-06-27",
+      "end_date": "2027-07-03",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2",
+      "start_date": "2027-07-04",
+      "end_date": "2027-07-10",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 3",
+      "start_date": "2027-07-11",
+      "end_date": "2027-07-17",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 4",
+      "start_date": "2027-07-18",
+      "end_date": "2027-07-24",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 5",
+      "start_date": "2027-07-25",
+      "end_date": "2027-07-31",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 6",
+      "start_date": "2027-08-01",
+      "end_date": "2027-08-07",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 7",
+      "start_date": "2027-08-08",
+      "end_date": "2027-08-14",
+      "availability": "unknown"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sequassen.org/summer-camp/registration/",
+      "checked": "2026-12-30",
+      "fields": [
+        "registration_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "operator_name",
+        "financial_aid"
+      ],
+      "note": "Researched by Claude from this page. Provisional registration lets individual Scouts attend without their troop"
+    },
+    {
+      "url": "https://www.sequassen.org/summer-camp/",
+      "checked": "2026-12-30",
+      "fields": [
+        "website_url",
+        "sessions",
+        "camp_type"
+      ],
+      "note": "Researched by Claude from this page. From the list headed 2027 Summer Camp Dates"
+    },
+    {
+      "url": "https://www.sequassen.org/about/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "activities",
+        "primary_categories",
+        "secondary_categories",
+        "description_short",
+        "indoor_outdoor"
+      ],
+      "note": "Researched by Claude from this page"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.sequassen.org/summer-camp/registration/",
+      "kind": "html",
+      "title": "Camp Sequassen Registration | Sign Up for Summer Camp"
+    },
+    "warnings": [
+      "One page says provisional registration is live and another says it is coming soon.",
+      "The camp's Webelos and Arrow of Light program is separate, needs a parent or den, and has only 2026 dates."
+    ],
+    "unknowns": [
+      "2027 price (the 2026 base fee was $725)",
+      "Ages (not stated on the pages read; the leader guide is over the fetch cap)",
+      "2027 refund policy"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://www.sequassen.org/summer-camp/registration/",
+      "license": "YCYC.00233",
+      "changes": [
+        "New camp, researched from https://www.sequassen.org/summer-camp/registration/"
+      ],
+      "for_andrew": [
+        "Who can enroll: Scouts BSA members, with a troop or alone. Do we list Scout camps that take individual Scouts?"
+      ]
+    }
+  }
+}

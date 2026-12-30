@@ -1,0 +1,140 @@
+{
+  "slug": "2-4-1-girls-at-miss-porters-farmington",
+  "name": "2-4-1 Girls at Miss Porter's",
+  "operator_name": "2-4-1 CARE, Inc.",
+  "website_url": "https://241play.org/camps/for-girls-at-miss-porters/",
+  "registration_url": "https://241sports.campintouch.com/ui/forms/application/camper/App#ApplicationSeason",
+  "email": "info@241play.org",
+  "phone": "(860) 245-9234",
+  "city": "Farmington",
+  "state": "CT",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "sports"
+  ],
+  "activities": [
+    "basketball",
+    "lacrosse",
+    "field hockey",
+    "soccer",
+    "tennis",
+    "universal sports"
+  ],
+  "gender_policy": "girls",
+  "grade_min": 0,
+  "grade_max": 8,
+  "age_min": 5,
+  "age_max": 14,
+  "description_short": "Multi sport day camp for girls entering kindergarten through grade 8, held at Miss Porter's School in Farmington. Campers play at least three sports a day, chosen from basketball, lacrosse, field hockey, soccer, tennis and others.",
+  "price_per_week": 425,
+  "price_min": 425,
+  "price_max": 425,
+  "price_per": "week",
+  "fees": [
+    {
+      "name": "After care",
+      "amount": 75,
+      "per": "week",
+      "required": false,
+      "note": "3:00 to 4:30 pm; $20 for a single day"
+    }
+  ],
+  "extended_care": true,
+  "meals_included": true,
+  "financial_aid": true,
+  "refund_policy_summary": "Cancelling or changing weeks costs at least a 10% administrative fee. The refund is 75% at 60 days or less before camp and 25% at 30 days or less. No refund within one day of camp or once it starts.",
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-10",
+      "price": 425,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2",
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-17",
+      "price": 425,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Price shown is the regular 2026 rate; it was $400 for families who registered before March 1. Multi week and sibling discounts are offered. Camp runs 9 am to 3 pm. Lunch in the school dining hall is included. Kindergartners must have been in a full day school or camp before.",
+  "sources": [
+    {
+      "url": "https://241play.org/camps/for-girls-at-miss-porters/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "email",
+        "phone",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "gender_policy",
+        "grade_min",
+        "grade_max",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "extended_care",
+        "meals_included",
+        "financial_aid",
+        "refund_policy_summary",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Ages are derived from grades K to 8"
+    },
+    {
+      "url": "https://241play.org/camps/",
+      "checked": "2026-12-30",
+      "fields": [
+        "city",
+        "state"
+      ],
+      "note": "Researched by Claude from this page"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://241play.org/camps/for-girls-at-miss-porters/",
+      "kind": "html",
+      "title": "2-4-1 Girls at Miss Porter's"
+    },
+    "warnings": [
+      "2026 season, now over; the page says registration is closed. 2027 dates were not posted when checked.",
+      "The page names Miss Porter's School but prints no street address, so address and ZIP are left out.",
+      "2-4-1 also runs a separate coed camp at Farmington High School in partnership with the town, with its own page, dates and price. It is not in this draft."
+    ],
+    "unknowns": [
+      "street_address",
+      "zip",
+      "2027 dates and prices",
+      "transportation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://241play.org/camps/for-girls-at-miss-porters/",
+      "license": "YCYC.01710",
+      "changes": [
+        "New camp, researched from https://241play.org/camps/for-girls-at-miss-porters/"
+      ],
+      "for_andrew": [
+        "The camp's own page names Miss Porter's School but prints no street address, and a listing needs a ZIP. May we take the address and ZIP from the school's own website, since it is the host site?"
+      ]
+    }
+  }
+}

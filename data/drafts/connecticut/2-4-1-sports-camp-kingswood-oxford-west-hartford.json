@@ -1,0 +1,150 @@
+{
+  "slug": "2-4-1-sports-camp-kingswood-oxford-west-hartford",
+  "name": "2-4-1 Sports Camp at Kingswood Oxford",
+  "operator_name": "2-4-1 CARE, Inc.",
+  "website_url": "https://241play.org/camps/kingswood-oxford",
+  "registration_url": "https://241sports.campintouch.com/ui/forms/application/camper/App#ApplicationSeason",
+  "email": "info@241play.org",
+  "phone": "860-245-9234",
+  "city": "West Hartford",
+  "state": "CT",
+  "zip": "06119",
+  "camp_type": "day",
+  "primary_categories": [
+    "sports"
+  ],
+  "secondary_categories": [
+    "leadership"
+  ],
+  "activities": [
+    "baseball",
+    "basketball",
+    "lacrosse",
+    "field hockey",
+    "flag football",
+    "soccer",
+    "tennis",
+    "volleyball",
+    "running"
+  ],
+  "grade_min": 0,
+  "grade_max": 8,
+  "age_min": 5,
+  "age_max": 14,
+  "description_short": "A multi-sport day camp at Kingswood Oxford School for children entering kindergarten to grade 8. Campers in grades 3 to 8 pick three sports for the week and try another each afternoon; younger campers follow a set program.",
+  "price_per_week": 499,
+  "price_min": 499,
+  "price_max": 499,
+  "price_per": "week",
+  "fees": [
+    {
+      "name": "Before care (7:30 to 9:00 AM)",
+      "amount": 90,
+      "per": "week",
+      "required": false,
+      "note": "Before and after care together are $160 per week."
+    },
+    {
+      "name": "After care (3:00 to 4:30 PM)",
+      "amount": 90,
+      "per": "week",
+      "required": false,
+      "note": "Before and after care together are $160 per week."
+    }
+  ],
+  "extended_care": true,
+  "meals_included": false,
+  "financial_aid": true,
+  "refund_policy_summary": "Cancellations and week changes carry an administrative fee of at least 10%. The refund is 75% at 60 days or less before camp and 25% at 30 days or less. No refund within one day of the start or once camp begins.",
+  "season_year": 2027,
+  "notes": "Early bird rate is $469 per week when paid in full before February 16. Multi-week and sibling discounts apply at registration. Care for a single day is $25 per segment. Lunch can be brought or bought. Children entering grade 9 can join Leadership in Training for $350 per week. Kindergarten campers must be potty trained and have attended a full day school or camp program.",
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-02",
+      "availability": "unknown",
+      "price": 499
+    },
+    {
+      "name": "Week 2",
+      "start_date": "2027-07-05",
+      "end_date": "2027-07-09",
+      "availability": "unknown",
+      "price": 499
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://241play.org/camps/kingswood-oxford",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "email",
+        "phone",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "grade_min",
+        "grade_max",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "extended_care",
+        "meals_included",
+        "financial_aid",
+        "refund_policy_summary",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Ages derived from grades K to 8. Camp runs 9:00 AM to 3:00 PM"
+    },
+    {
+      "url": "https://www.kingswoodoxford.org/camp-ko/sports-camps/",
+      "checked": "2026-12-30",
+      "fields": [
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. This is the host school's page, not the camp's. It prints 170 Kingswood Road, West Hartford, CT 06119"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://241play.org/camps/kingswood-oxford",
+      "kind": "html",
+      "title": "Kingswood Oxford - 2-4-1Play"
+    },
+    "warnings": [
+      "The camp's page names the host school and town but prints no street address or ZIP. The ZIP comes from the school's own site, and the street address is left out."
+    ],
+    "unknowns": [
+      "Street address on the camp's own page",
+      "Transportation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://241play.org/camps/kingswood-oxford",
+      "license": "YCYC.01004",
+      "changes": [
+        "New camp, researched from https://241play.org/camps/kingswood-oxford"
+      ],
+      "for_andrew": [
+        "The camp's page gives no ZIP. I took 06119 from the host school's own site. Is that source good enough to publish?"
+      ]
+    }
+  }
+}
