@@ -2,6 +2,8 @@
 
 58 drafts from the 56 camps on the Rhode Island list that our reader could open. 56 are ready (24 for 2027, 32 for 2026) and 2 need an answer from Andrew. Camp Yawgoog's overnight camp and the Block Island Club are left out: camps must be open to the general public (Andrew, 30 December 2026). Some entries became more than one draft because the sites or age groups are different.
 
+**Update, 30 December:** 48 of the ready drafts were promoted to `data/camps/providence.json` (migration 0065). Eight ready drafts wait: the five South Kingstown town listings, Providence Recreation's bike and sports camps, and Warwick Center for the Arts.
+
 ## Needs an answer
 
 | Camp | Question |
