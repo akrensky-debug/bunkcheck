@@ -154,7 +154,7 @@ export default function FirstPlan({ near, family, example, onPlan }: {
               ? `We picked one camp a week, out of ${look.camps_nearby} nearby. Check with the camp that there\u2019s still room.`
               : 'Real camps for a 6-year-old and a 9-year-old. Put in your town to see yours.'}
           </Text>
-          <SummerWeeks look={shown} kids={labels} busy={busy} />
+          <SummerWeeks look={shown} kids={labels} busy={busy} showTotal={!!look} />
           {look && (
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <Button href="/summer" size="lg">Plan your summer</Button>
