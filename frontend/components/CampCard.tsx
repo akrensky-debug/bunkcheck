@@ -36,7 +36,7 @@ export default function CampCard({ camp }: Props) {
           <span className="flex shrink-0 flex-col items-end">
             <Price amount={camp.price_per_week} unit="/wk" />
             {camp.last_season && camp.season_year && (
-              <span className="text-caption text-muted">{camp.season_year} price</span>
+              <span className="text-caption text-muted">{camp.season_year} price, may change</span>
             )}
           </span>
         ) : camp.price_label ? (

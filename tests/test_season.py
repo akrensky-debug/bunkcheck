@@ -25,7 +25,8 @@ def test_the_summer_being_planned_turns_over_in_july() -> None:
     assert summer_brief.summer_year(date(2026, 10, 27)) == 2027
     oct_ = date(2026, 10, 27)
     assert is_last_season(2026, oct_) and not is_last_season(2027, oct_) and not is_last_season(None, oct_)
-    assert season_note(2026, oct_) == "Dates and prices are from the 2026 season. 2027 details aren't posted yet."
+    assert season_note(2026, oct_) == ("These are 2026 dates and prices, shown for reference only. The camp hasn't "
+                                       "posted 2027 yet, so expect them to change.")
     assert season_note(2027, oct_) is None
 
 
