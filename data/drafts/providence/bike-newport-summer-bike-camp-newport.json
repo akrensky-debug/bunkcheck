@@ -100,9 +100,10 @@
       "url": "https://bikenewportri.org/contact/",
       "checked": "2026-12-30",
       "fields": [
-        "street_address"
+        "street_address",
+        "zip"
       ],
-      "note": "Researched by Claude from this page. Locations page: Big Blue Bike Barn, 20 Sunset Blvd., home of Summer Bike Camp"
+      "note": "Researched by Claude from this page. Locations page: Big Blue Bike Barn, 20 Sunset Blvd., home of Summer Bike Camp. The ZIP is the one Bike Newport prints for its office at 62 Broadway, Newport. It prints none for 20 Sunset Blvd."
     },
     {
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSftpLuXUblNxqU2q5HmMCFJvKDP8KXbwVUw87K4ZiKLQ-s4tw/viewform?usp=preview",
@@ -112,16 +113,16 @@
     }
   ],
   "review": {
-    "status": "needs_andrew",
+    "status": "ready",
     "source": {
       "url": "https://bikenewportri.org/bikecamp/",
       "kind": "html",
       "title": "Bike Newport Summer Bike Camp 2026"
     },
     "warnings": [
-      "No ZIP: the camp prints 20 Sunset Blvd without one, and the Census geocoder has no match for that number.",
       "The page says sessions run July 6 to August 14, 2026, but lists only five weeks, ending August 7. No August 10 to 14 week is recorded.",
-      "The application says four sessions start July 28, and the page has a heading of July 7 to 25 that doesn't match its own week list. The dated week list on the page was used."
+      "The application says four sessions start July 28, and the page has a heading of July 7 to 25 that doesn't match its own week list. The dated week list on the page was used.",
+      "The ZIP is the one Bike Newport prints for its office at 62 Broadway, Newport. It prints none for 20 Sunset Blvd."
     ],
     "unknowns": [
       "Whether children from outside Newport can enroll",
@@ -140,11 +141,11 @@
       "page_checked": "https://bikenewportri.org/bikecamp/",
       "changes": [
         "New camp, researched from https://bikenewportri.org/bikecamp/",
-        "Andrew, 30 December 2026: list it, saying who can enroll."
+        "Andrew, 30 December 2026: list it, saying who can enroll.",
+        "Andrew, 30 December 2026: use this address."
       ],
-      "for_andrew": [
-        "Can we use ZIP 02840? Bike Newport prints it for its office at 62 Broadway, but prints 20 Sunset Blvd, where camp runs, without one."
-      ]
+      "for_andrew": []
     }
-  }
+  },
+  "zip": "02840"
 }

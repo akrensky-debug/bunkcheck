@@ -100,20 +100,29 @@
         "email"
       ],
       "note": "Researched by Claude from this page. Refund and credit policy"
+    },
+    {
+      "url": "https://www.bossicearena.com/",
+      "checked": "2026-12-30",
+      "fields": [
+        "street_address",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. The address is Boss Ice Arena's, from the rink's own page. The camp page names only the campus."
     }
   ],
   "review": {
-    "status": "needs_andrew",
+    "status": "ready",
     "source": {
       "url": "https://proambitions.com/university-of-rhode-island-boarding-camp",
       "kind": "page",
       "title": "URI Intensive Private Boarding Camp"
     },
     "warnings": [
-      "The camp pages name the campus but print no street address or ZIP.",
       "The day (commuter) option has no price of its own on the page; the prices recorded are the boarding sessions.",
       "The camp groups players as Mite, Squirt, Peewee, Bantam and Midget and prints no ages on its URI pages.",
-      "Optional add-ons (VIP group $250, video analysis $499, private coach $1,299) are printed without a unit, so they are in notes, not fees."
+      "Optional add-ons (VIP group $250, video analysis $499, private coach $1,299) are printed without a unit, so they are in notes, not fees.",
+      "The address is Boss Ice Arena's, from the rink's own page. The camp page names only the campus."
     ],
     "unknowns": [
       "Street address",
@@ -131,11 +140,12 @@
       "date": "2026-12-30",
       "page_checked": "https://proambitions.com/university-of-rhode-island-boarding-camp",
       "changes": [
-        "New camp, researched from https://proambitions.com/university-of-rhode-island-boarding-camp"
+        "New camp, researched from https://proambitions.com/university-of-rhode-island-boarding-camp",
+        "Andrew, 30 December 2026: use this address."
       ],
-      "for_andrew": [
-        "Anyone can enroll by position and level. The camp prints no street address, only Bradford Boss Ice Arena at the University of Rhode Island in Kingston, so the required ZIP is missing. May we take the arena address from the university page?"
-      ]
+      "for_andrew": []
     }
-  }
+  },
+  "street_address": "One Keaney Rd",
+  "zip": "02881"
 }

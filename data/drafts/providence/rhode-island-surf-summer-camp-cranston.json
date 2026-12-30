@@ -77,10 +77,19 @@
       ],
       "note": "Researched by Claude from this page. Club home page, general contact address",
       "checked": "2026-12-30"
+    },
+    {
+      "url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-rhode-island-surf-cranston-elite",
+      "checked": "2026-12-30",
+      "fields": [
+        "street_address",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. The address is from the Nike camp's page for the same fields. The club names only the Chafee Complex."
     }
   ],
   "review": {
-    "status": "needs_andrew",
+    "status": "ready",
     "source": {
       "url": "https://rhodeislandsurfsoccer.com/summer-camps/",
       "kind": "html",
@@ -88,7 +97,8 @@
     },
     "warnings": [
       "The itinerary linked from this page is headed 2027 and gives $250 for the half day for players outside the club, but it has no 2027 dates, so this listing keeps the 2026 dates and prices.",
-      "Separate from the Nike Soccer Camps with Rhode Island Surf in Cranston, which US Sports Camps runs and we draft on their own."
+      "Separate from the Nike Soccer Camps with Rhode Island Surf in Cranston, which US Sports Camps runs and we draft on their own.",
+      "The address is from the Nike camp's page for the same fields. The club names only the Chafee Complex."
     ],
     "unknowns": [
       "Street address",
@@ -105,11 +115,12 @@
       "date": "2026-12-30",
       "page_checked": "https://rhodeislandsurfsoccer.com/summer-camps/",
       "changes": [
-        "New camp, researched from https://rhodeislandsurfsoccer.com/summer-camps/"
+        "New camp, researched from https://rhodeislandsurfsoccer.com/summer-camps/",
+        "Andrew, 30 December 2026: use this address."
       ],
-      "for_andrew": [
-        "Any child ages 5 to 15 can enroll. The club names the Chafee Complex but prints no street address or ZIP, and Cranston has more than one ZIP. Our draft for the Nike camp at the same complex has 450 Hope Road, 02921, from the US Sports Camps page. May we use that address here?"
-      ]
+      "for_andrew": []
     }
-  }
+  },
+  "street_address": "John Chafee Athletic Complex, 450 Hope Road",
+  "zip": "02921"
 }

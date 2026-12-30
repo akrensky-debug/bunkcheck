@@ -1,17 +1,13 @@
 # New Rhode Island camps, drafted on 30 December 2026
 
-58 drafts from the 56 camps on the Rhode Island list that our reader could open. 52 are ready (22 for 2027, 30 for 2026) and 6 need an answer from Andrew. Camp Yawgoog's overnight camp and the Block Island Club are left out: camps must be open to the general public (Andrew, 30 December 2026). Some entries became more than one draft because the sites or age groups are different.
+58 drafts from the 56 camps on the Rhode Island list that our reader could open. 56 are ready (24 for 2027, 32 for 2026) and 2 need an answer from Andrew. Camp Yawgoog's overnight camp and the Block Island Club are left out: camps must be open to the general public (Andrew, 30 December 2026). Some entries became more than one draft because the sites or age groups are different.
 
 ## Needs an answer
 
 | Camp | Question |
 | --- | --- |
-| [Bike Newport Summer Bike Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/bike-newport-summer-bike-camp-newport.json) | Listing it for Newport children is settled. Can we use ZIP 02840? Bike Newport prints it for its office at 62 Broadway, but prints 20 Sunset Blvd, where camp runs, without one. |
 | [Save The Bay BayCamp (Wickford)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/save-the-bay-baycamp-wickford-north-kingstown.json) | Anyone can enroll. The page doesn't say where campers meet, so there's no ZIP. Ask Save The Bay? |
 | [Aldersgate Day Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/aldersgate-day-camp-north-scituate.json) | Anyone ages 5 to 13 can enroll. The camp prints a Sunday start for two weeks, but says camp runs Monday to Friday. Ask the camp? |
-| [Rhode Island Surf Summer Camp (Cranston)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/rhode-island-surf-summer-camp-cranston.json) | Anyone ages 5 to 15 can enroll. The club names the Chafee Complex but gives no address. Can we use 450 Hope Road, 02921, from the Nike camp's page for the same fields? |
-| [Pro Ambitions Battle Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/pro-ambitions-battle-camp-schneider-arena-providence.json) | Anyone ages 6 to 17 can enroll. The camp names Schneider Arena but gives no address. Can we take it from the arena owner's page? |
-| [Pro Ambitions Boarding Camps at URI](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/pro-ambitions-hockey-boarding-camp-uri-kingston.json) | Anyone can enroll. The camp names the URI rink but gives no address. Can we take it from URI's page? |
 
 ## Worth a look
 
@@ -80,6 +76,10 @@
 | [Rhode Island Surf Summer Camp (West Warwick)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/rhode-island-surf-summer-camp-west-warwick.json) | West Warwick | 2026 |
 | [Camp Invention at Waddington](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/camp-invention-waddington-elementary-riverside.json) | East Providence | 2026 |
 | [Scituate Recreation Summer Program](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/scituate-recreation-summer-program-scituate.json) | Scituate | 2026 |
+| [Bike Newport Summer Bike Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/bike-newport-summer-bike-camp-newport.json) | Newport | 2026 |
+| [Rhode Island Surf Summer Camp (Cranston)](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/rhode-island-surf-summer-camp-cranston.json) | Cranston | 2026 |
+| [Pro Ambitions Battle Camp](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/pro-ambitions-battle-camp-schneider-arena-providence.json) | Providence | 2027 |
+| [Pro Ambitions Boarding Camps at URI](https://github.com/akrensky-debug/bunkcheck/blob/claude/rhode-island-drafts/data/drafts/providence/pro-ambitions-hockey-boarding-camp-uri-kingston.json) | Kingston | 2027 |
 
 ## Left out
 

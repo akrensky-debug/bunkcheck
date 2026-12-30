@@ -77,19 +77,28 @@
         "email"
       ],
       "note": "Researched by Claude from this page. Refund and credit policy"
+    },
+    {
+      "url": "https://www.providence.edu/directions/",
+      "checked": "2026-12-30",
+      "fields": [
+        "street_address",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. The address is Providence College's campus address, from the college's own page. The college owns Schneider Arena and prints no separate address for it."
     }
   ],
   "review": {
-    "status": "needs_andrew",
+    "status": "ready",
     "source": {
       "url": "https://proambitions.com/hockey-camps/rhode-island/providence-rhode-island",
       "kind": "page",
       "title": "Providence, Rhode Island Battle Camp"
     },
     "warnings": [
-      "The page names Schneider Arena but prints no street address or ZIP.",
       "Ages and coed come from the operator's general Battle Camp page, not the Providence page.",
-      "Optional add-ons (VIP group $250, video analysis $499, private coach $1,299) are printed without a unit, so they are in notes, not fees."
+      "Optional add-ons (VIP group $250, video analysis $499, private coach $1,299) are printed without a unit, so they are in notes, not fees.",
+      "The address is Providence College's campus address, from the college's own page. The college owns Schneider Arena and prints no separate address for it."
     ],
     "unknowns": [
       "Street address",
@@ -109,11 +118,12 @@
       "date": "2026-12-30",
       "page_checked": "https://proambitions.com/hockey-camps/rhode-island/providence-rhode-island",
       "changes": [
-        "New camp, researched from https://proambitions.com/hockey-camps/rhode-island/providence-rhode-island"
+        "New camp, researched from https://proambitions.com/hockey-camps/rhode-island/providence-rhode-island",
+        "Andrew, 30 December 2026: use this address."
       ],
-      "for_andrew": [
-        "Anyone ages 6 to 17 can enroll. The camp prints no street address, only Schneider Arena in Providence, so the required ZIP is missing. May we take the arena address from the arena owner's own page?"
-      ]
+      "for_andrew": []
     }
-  }
+  },
+  "street_address": "1 Cunningham Square",
+  "zip": "02918"
 }
