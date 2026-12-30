@@ -266,9 +266,13 @@ for clean statistics, so read each one for direction and confirm in Boston. Two 
 test: tell camps the price ranges we are testing, and never test anything that touches rank or
 family data.
 
+*Test 1 changed by Andrew, 30 December 2026: one price, $99, for every Rhode Island camp. It replaces
+$99, $199 or $299 at random, because there are too few camps for a random test to pick a price. Camps
+are told it will be $199 later. The price for Boston is still open.*
+
 | # | Test | When | Waits on |
 |---|---|---|---|
-| 1 | Verified profile at $99, $199 or $299, each camp assigned a price at random | November to December 2026 | Phase 2's 150 camps, live and hand-checked. Taking the money waits on steps 1 to 6 above |
+| 1 | Verified profile at the $99 founding price, the same for every Rhode Island camp: 10 yeses from about 40 conversations | January to March 2027 | A camp that confirmed its listing or replied. Taking the money waits on steps 1 to 6 above |
 | 2 | The pitch: "here is what families near you asked for" against "get verified" | November to December 2026, alongside test 1 | The same camps as test 1, and a demand count per camp from the `/demand` reports |
 | 3 | Inquiries at $10 each against a flat $149 a season | February to April 2027 | The inquiry tool merged (`claude/inquiry-tool`), camps opted in, and steps 1 to 6 |
 | 4 | Registration Day Pass for parents at $19 or $39, a real charge on our site | January to February 2027 | Families with a saved summer plan, the payments design (step 2), and counsel on fee disclosures to parents (step 1) |

@@ -1,4 +1,4 @@
-# Operating model: one founder, six agents
+# Operating model: one founder, seven agents
 
 *Decided 1 October 2026 by Andrew. Holds until he changes it in writing here.*
 
@@ -16,12 +16,17 @@ it did.
 | Bookings | Handles spot requests; chases camps that have not answered; fills in a camp's own form where the camp has agreed | Reminders and status updates | Disputes, refunds, anything about payment |
 | Parent help | Answers parent questions from our published data, with sources | Answers from published data | Complaints; anything touching a child's details |
 | Analyst | Weekly numbers, market sizing, competitor tracking | Reports | Nothing: it only reads |
+| Sales | Runs the camp sales process: who to check and email next, drafts, call sheets, the weekly brief | Briefs, drafts and call sheets, from query results it is given | Every email, every offer, every price, every charge |
 | Engineering | The codebase (Claude Code) | Branches, tests, pull requests | Merges, deploys, anything destructive |
 
 Status on 3 October 2026: Engineering is working. Listings exists as the ingest tool, with a
 person reviewing every result. Parent help exists in an early form as the in-app family
 planning agent (`campfinder/agent`), which answers only from our camp data and never sees the
 info kit. The other three are planned.
+
+Added 30 December 2026, at Andrew's request: Sales (`.claude/agents/sales.md`). It has no tool that
+sends, charges, changes a listing or reaches the database. The session that starts it runs the
+read-only queries in `.claude/agents/sales/queries.sql` and gives it the results.
 
 ## Rules
 
