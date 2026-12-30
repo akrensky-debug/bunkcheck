@@ -27,7 +27,7 @@ export function Landing({ className }: { className?: string }) {
       <OpeningSoon />
       <Section divided title="You can also">
         <ul className="space-y-2">
-          {ALSO.map(a => <li key={a.href}><TextLink href={a.href}>{a.label}</TextLink></li>)}
+          {ALSO.map(a => <li key={a.href}><TextLink href={a.href} className="min-h-11">{a.label}</TextLink></li>)}
         </ul>
       </Section>
       <div className="border-t border-line pt-8">

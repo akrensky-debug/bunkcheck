@@ -28,7 +28,7 @@ export function LastChecked({ check, link = true, className }: { check: Check; l
       {link && check.url && (
         <>
           <span aria-hidden="true"> · </span>
-          <TextLink href={check.url} tone="muted" className="break-all underline underline-offset-4">{pageLabel(check.url)}</TextLink>
+          <TextLink href={check.url} tone="muted" className="hit break-all underline underline-offset-4">{pageLabel(check.url)}</TextLink>
         </>
       )}
     </p>

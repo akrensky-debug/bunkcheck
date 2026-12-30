@@ -17,7 +17,9 @@ export function TextLink({ tone = 'ink', external = false, arrow = false, classN
 } & AnchorHTMLAttributes<HTMLAnchorElement>) {
   return (
     <a
-      className={cx('inline-flex items-center gap-1 transition-colors duration-150 active:opacity-60', TONE[tone], className)}
+      // An arrow link stands on its own line, so it gets a 44px tap area; a link inside a
+      // sentence doesn't, or it would reach into the lines above and below.
+      className={cx('inline-flex items-center gap-1 transition-colors duration-150 active:opacity-60', arrow && 'hit', TONE[tone], className)}
       {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       {...rest}
     >

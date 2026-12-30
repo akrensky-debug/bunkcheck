@@ -129,6 +129,23 @@ html[data-handraiser] [data-public-nav] { display: inline; }
   transition-duration: 0ms;
 }
 
+/* Tap area. Apple's minimum for anything a finger taps is 44 points. A control drawn smaller
+   (a text button, a 40px button, the logo, a heart) keeps its look and gets an invisible tap
+   area at least 44px each way, centred on it. Stacked lists that would overlap (the footer)
+   get real 44px rows instead. */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
 /* Elsewhere, iOS's tap flash is a soft ink wash, not the default gray box. */
 html {
   -webkit-tap-highlight-color: rgb(var(--ink) / 0.08);
