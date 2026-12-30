@@ -35,7 +35,7 @@ export function ActionTile({ icon, title, hint, href, onClick, disabled = false,
   const box = 'rounded-lg border bg-surface transition-colors duration-150'
   const body = (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-highlight text-ink">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-tint text-ink">
         <Icon name={icon} size={20} />
       </span>
       <span className="min-w-0 flex-1">

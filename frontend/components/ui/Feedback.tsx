@@ -37,7 +37,7 @@ export function Skeleton({ rows, className }: { rows?: number; className?: strin
 
 const NOTICE = {
   info: 'bg-tint text-ink',
-  warn: 'bg-highlight-soft text-ink',
+  warn: 'bg-caution-soft text-ink',
   success: 'bg-checked-soft text-checked',
   error: 'bg-error-soft text-error',
 }

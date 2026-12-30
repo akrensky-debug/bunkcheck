@@ -304,7 +304,7 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
                   <p>{camp.trust_summary.fields_verified.length} details verified</p>
                 )}
                 {camp.trust_summary.fields_missing.length > 0 && (
-                  <p className="text-warn">{/* ui-check-ignore: trust summary note, not a status */}Not in this listing yet: {listJoin(camp.trust_summary.fields_missing.map(fieldLabel))}.</p>
+                  <p className="text-muted">Not in this listing yet: {listJoin(camp.trust_summary.fields_missing.map(fieldLabel))}.</p>
                 )}
                 {camp.trust_summary.accreditation.status === 'confirmed' && (
                   <p className="inline-flex items-center gap-1.5 font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}<Icon name="check" size={14} />ACA accredited</p>

@@ -60,7 +60,7 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
         </div>
       ) : opens && opens > now ? (
         <div className="max-w-measure space-y-1">
-          <StatusMark tone="caution" size="md">{isSoon(reg!.opens_at, now) ? 'Opens soon' : `${season} date posted`}</StatusMark>
+          <StatusMark tone="needs" size="md">{isSoon(reg!.opens_at, now) ? 'Opens soon' : `${season} date posted`}</StatusMark>
           <p className="text-body text-ink">Registration opens <strong>{fmtWhen(reg!.opens_at!)}</strong>.</p>
           {reg!.last_checked && <LastChecked check={reg!.last_checked} />}
         </div>

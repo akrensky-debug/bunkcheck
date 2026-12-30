@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { storedFamilyId } from '@/lib/agent'
 import { cellTone, getBoard, type Board, type Cell } from '@/lib/summer'
-import { StatusDot, TextLink, cx, type StatusTone } from '@/components/ui'
+import { NEEDS_FILL, StatusDot, TextLink, cx, type StatusTone } from '@/components/ui'
 
 /**
  * A camp page in the context of the family's own summer: the same marks and words as the summer
@@ -50,7 +50,8 @@ export function weeksTouched(board: Board, start: string, end: string): Array<{ 
 
 // The board's words, said about the family's own week.
 const WEEK_WORD: Record<StatusTone, [string, string]> = {
-  stop: ['week open', 'weeks open'],
+  needs: ['week open', 'weeks open'],
+  stop: ['week closed', 'weeks closed'],
   caution: ['week in progress', 'weeks in progress'],
   go: ['week set', 'weeks set'],
   neutral: ['no camp needed', 'no camp needed'],
@@ -90,7 +91,7 @@ export function SessionFit({ board, session }: { board: Board; session: { start_
 /** Above the sessions: how many land in weeks the family still needs to fill. */
 export function SessionsFitLine({ board, sessions }: { board: Board; sessions: Array<{ start_date: string; end_date: string }> }) {
   const filling = sessions.filter(s => { const { start, end } = inMySummer(board, s)
-    return weeksTouched(board, start, end).some(k => k.cells.some(c => cellTone(c) === 'stop')) }).length
+    return weeksTouched(board, start, end).some(k => k.cells.some(c => cellTone(c) === 'needs')) }).length
   const moved = sessions.some(s => inMySummer(board, s).moved)
   return (
     <p className="mb-3 flex flex-wrap items-baseline gap-x-3 text-small text-muted">
@@ -154,9 +155,9 @@ function KidRow({ name, cells, runs, weeks, day }: {
       {weeks.map(w => {
         const c = cells.find(x => x.week_of === w.week_of)
         const tone = c ? cellTone(c) : 'neutral'
-        const fills = tone === 'stop' && runs(w)
+        const fills = tone === 'needs' && runs(w)
         return (
-          <span key={w.week_of} role="cell" className={cx('flex h-6 items-center justify-center rounded-sm', fills && 'bg-highlight')}
+          <span key={w.week_of} role="cell" className={cx('flex h-6 items-center justify-center rounded-sm', fills && NEEDS_FILL)}
             aria-label={`${name}, ${day(w.week_of)}: ${WEEK_WORD[tone][0]}${fills ? ', this camp runs' : ''}`}>
             <StatusDot tone={tone} />
           </span>

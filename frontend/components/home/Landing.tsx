@@ -4,7 +4,7 @@ import { lastCheckedWhen } from '@/components/camp/LastChecked'
 import { useEffect, useRef, useState } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
 import { countdown, dayCountdown, fmtDayOnly, fmtWhen } from '@/lib/booking'
-import { Band, Heading, Icon, List, ListRow, Meta, Section, Text, TextLink, cx } from '@/components/ui'
+import { Band, Flag, Heading, Icon, List, ListRow, Meta, NEEDS_FILL, Section, Text, TextLink, cx } from '@/components/ui'
 
 const PROMISES: React.ReactNode[] = [
   'It’s free for parents. No ads.',
@@ -49,7 +49,7 @@ export function Promises() {
         <ul className="mt-4 grid gap-x-12 gap-y-3 sm:grid-cols-2">
           {PROMISES.map((line, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-highlight text-ink">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface text-ink">
                 <Icon name="check" size={12} />
               </span>
               <span>{line}</span>
@@ -85,9 +85,7 @@ function OpeningSoon() {
                 <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.has_time ? countdown(o.opens_at) : dayCountdown(o.opens_at),
                   o.last_checked && `Last checked ${lastCheckedWhen(o.last_checked)}`]} />
               </div>
-              <span className="rounded-pill bg-highlight px-3 py-1 text-small font-semibold text-ink">
-                {o.has_time ? fmtWhen(o.opens_at) : fmtDayOnly(o.opens_at)}
-              </span>
+              <Flag>{o.has_time ? fmtWhen(o.opens_at) : fmtDayOnly(o.opens_at)}</Flag>
             </div>
           </ListRow>
         ))}
@@ -192,7 +190,7 @@ function SummerBoard({ className }: { className?: string }) {
                   data-open={b.kind === 'open' ? '' : undefined}
                   className={cx(
                     'summer-block flex h-12 flex-col sm:h-14 justify-center overflow-hidden rounded-sm px-2 text-caption',
-                    b.kind === 'open' ? 'bg-highlight text-ink' : b.kind === 'away' ? 'text-muted' : 'bg-tint text-ink',
+                    b.kind === 'open' ? NEEDS_FILL : b.kind === 'away' ? 'text-muted' : 'bg-tint text-ink',
                   )}
                 >
                   <span className="truncate font-semibold">{b.label}</span>

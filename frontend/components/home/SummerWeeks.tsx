@@ -1,5 +1,5 @@
 import type { FirstLook, LookCamp, LookKid, LookWeek } from '@/lib/first-look'
-import { Meta, cx } from '@/components/ui'
+import { cx, Meta, NEEDS_FILL } from '@/components/ui'
 
 const day = (iso: string, opts: Intl.DateTimeFormatOptions = { month: 'short', day: 'numeric' }) =>
   new Date(iso.slice(0, 10) + 'T00:00:00Z').toLocaleDateString('en-US', { ...opts, timeZone: 'UTC' })
@@ -56,7 +56,7 @@ export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
                   if (!g.camp) {
                     const n = g.first.ran_last_year
                     return (
-                      <div key={i} className="-mx-2 rounded-sm bg-highlight-soft px-2 py-1">
+                      <div key={i} className={cx('-mx-2 rounded-sm px-2 py-1', NEEDS_FILL)}>
                         <p className="font-semibold text-ink">{who ? `Nothing yet for ${who === everyone ? 'the kids' : who.replace(/^Your/, 'your')}` : 'Nothing yet'}</p>
                         <p className="text-small text-ink">
                           {n > 0 ? `${n} nearby ran this week last summer. New dates aren\u2019t out yet.` : 'No camp nearby has posted this week.'}

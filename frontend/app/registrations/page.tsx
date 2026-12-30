@@ -109,7 +109,7 @@ function RegistrationCard({ familyId, reg, onChange, onRemove }: {
       {opens && (
         <div className="flex flex-wrap items-baseline gap-x-3 text-small">
           {isSoon(reg.opens_at)
-            ? <StatusMark tone="caution" size="md">{countdown(reg.opens_at!)}</StatusMark>
+            ? <StatusMark tone="needs" size="md">{countdown(reg.opens_at!)}</StatusMark>
             : <span className="font-semibold text-ink">{countdown(reg.opens_at!)}</span>}
           <span className="text-muted">
             {fmtWhen(reg.opens_at!)}{reg.opens_at_source === 'family' ? ' (your date)' : ''}
