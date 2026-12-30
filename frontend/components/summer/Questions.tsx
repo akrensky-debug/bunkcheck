@@ -155,7 +155,7 @@ function KidsEditor({ kids, busy, onAnswer }: { kids: BriefKid[]; busy: boolean;
             {id => <Input id={id} type="number" min={0} max={19} inputMode="numeric" value={r.age}
               onChange={e => set(i, { age: e.target.value })} />}
           </Field>
-          <Field label="Grade" className="w-28">
+          <Field label="Grade" className="w-36">
             {id => (
               <Select id={id} value={r.grade} onChange={e => set(i, { grade: e.target.value })}>
                 <option value="">Not sure</option>

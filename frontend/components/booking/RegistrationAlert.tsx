@@ -89,7 +89,8 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Input id="alert-email" type="email" required value={email} onChange={e => setEmail(e.target.value)}
-              placeholder="you@example.com" autoComplete="email" className="flex-1" />
+              placeholder="you@example.com" autoComplete="email" className="sm:flex-1" />
+            {/* sm:flex-1, not flex-1: stacked on a phone, flex-1 let the box shrink to 23px. */}
             <Button type="submit" disabled={busy} size="lg">
               {busy ? 'Sending…' : 'Tell me'}
             </Button>
