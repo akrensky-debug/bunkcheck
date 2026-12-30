@@ -75,6 +75,8 @@ def test_a_posted_price_goes_first_and_an_unpriced_camp_still_fills_the_week(db,
 
 def test_an_open_week_says_how_many_ran_last_year(db, client) -> None:
     _camp(db, "Old", [m - timedelta(weeks=52) for m in MONDAYS])
+    # This one posted 2027 and dropped the first week, so its dates aren't "still to come".
+    _camp(db, "Moved", [m - timedelta(weeks=52) for m in MONDAYS] + MONDAYS[1:])
     cell = _look(client)["weeks"][0]["kids"][0]
     assert cell["camp"] is None and cell["ran_last_year"] == 1
 

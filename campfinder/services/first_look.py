@@ -69,6 +69,8 @@ async def first_look(req: LookRequest) -> FirstLook:
         return FirstLook(location=req.location, location_found=False, season=year)
 
     camps = await search_camps(get_supabase(), location=place[0], radius_miles=RADIUS_MILES, day_only=True, limit=1000)
+    # Camps with nothing posted for this summer: the ones an open week can still hope for.
+    waiting = [c for c in camps if not any(_day(s["start_date"]).year >= year for s in c["sessions"])]
     ages: list[int | None] = list(req.ages) or [None]
     used: dict[tuple[int, str], int] = {}
     weeks = []
@@ -88,7 +90,7 @@ async def first_look(req: LookRequest) -> FirstLook:
                 used[(k, str(camp["id"]))] = used.get((k, str(camp["id"])), 0) + 1
                 cells.append(LookKid(age=age, camp=_camp(camp, session), others=len(mine) - 1))
             else:
-                before = [c for c in camps if _fits(c, age) and _runs(c, last_year)]
+                before = [c for c in waiting if _fits(c, age) and _runs(c, last_year)]
                 cells.append(LookKid(age=age, ran_last_year=len(before)))
         weeks.append(LookWeek(week_of=monday, kids=cells))
 
