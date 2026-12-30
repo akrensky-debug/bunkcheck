@@ -1,6 +1,6 @@
 import { AddToCalendar } from '@/components/AddToCalendar'
 import type { Metadata } from 'next'
-import { Container, Heading, List, Meta, Notice, Section, StatusMark, Text, TextLink } from '@/components/ui'
+import { Container, Flag, Heading, List, Meta, Notice, Section, StatusMark, Text, TextLink } from '@/components/ui'
 import { SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
 import HeartButton from '@/components/HeartButton'
 import SavedCamps from './SavedCamps'
@@ -106,7 +106,7 @@ function Row({ o }: { o: Opening }) {
               <span className="text-caption text-muted">Opened {DAY.format(new Date(o.opens_at))}</span>
             </span>
           ) : (
-            <span className="rounded-pill bg-highlight px-3 py-1 text-small font-semibold text-ink">Opens {when(o)}</span>
+            <Flag>Opens {when(o)}</Flag>
           )}
         </div>
       </a>
@@ -143,7 +143,7 @@ export default async function RegistrationDatesPage() {
             <p className="mt-1 text-muted">{open.length} taking registrations</p>
           </li>
           <li className="rounded-md border border-line bg-surface px-4 py-3">
-            <StatusMark tone="caution" size="md">2027 date posted</StatusMark>
+            <StatusMark tone="needs" size="md">2027 date posted</StatusMark>
             <p className="mt-1 text-muted">{ahead.length} with an opening day ahead</p>
           </li>
           <li className="rounded-md border border-line bg-surface px-4 py-3">

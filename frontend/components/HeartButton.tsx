@@ -89,7 +89,7 @@ export default function HeartButton({ campId, campName, size = 'md', className }
         className={cx(
           'press inline-flex items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:border-ink',
           size === 'lg' ? 'h-11 w-11' : 'h-9 w-9',
-          on ? 'text-stop' : 'text-ink', // ui-check-ignore: a saved heart is red, the convention parents know from listing sites
+          'text-ink', // filled or outlined says it; red means closed (components/ui/README.md)
         )}
       >
         <Icon name="heart" size={size === 'lg' ? 20 : 16} fill={on ? 'currentColor' : 'none'} />

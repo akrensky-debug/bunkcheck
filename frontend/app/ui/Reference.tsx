@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import CampCard from '@/components/CampCard'
 import type { CampSearchResult } from '@/lib/api'
 import {
-  ActionTile, Button, Checkbox, ChoiceChip, Composer, Container, Divider, EmptyState, Field, Heading, ICON_NAMES, Icon,
+  ActionTile, Button, Checkbox, ChoiceChip, Composer, Container, Divider, EmptyState, Field, Flag, Heading, ICON_NAMES, Icon,
   IconButton, Input, List, ListRow, Meta, Notice, Price, SearchBar, SearchField, Section, Select, Skeleton,
   Stack, StatusCounts, StatusDot, StatusLegend, StatusMark, StatusStrip, STATUS_TONES, SHAPE_NAME, Surface, Band, Text,
   TextLink, Textarea, TrustMark, TRUST, cx, statusEdge,
@@ -19,19 +19,22 @@ const COLORS: Array<[string, string, string]> = [
   ['tint', 'bg-tint', 'Hover wash, info notices'],
   ['accent', 'bg-accent', 'Primary buttons, user chat bubble'],
   ['accent-hover', 'bg-accent-hover', 'Primary hover'],
-  ['highlight', 'bg-highlight', 'Flashlight yellow: fills only, sparingly'],
-  ['highlight-soft', 'bg-highlight-soft', 'Warn notices'],
+  ['highlight', 'bg-highlight', 'This needs you: an open week, a day ahead. Fills only'],
   ['go', 'bg-go', 'Status go: done, confirmed, has a place'],
   ['go-soft', 'bg-go-soft', 'Go fill: strip segments, success notices'],
   ['caution', 'bg-caution', 'Status caution: in progress or at risk'],
-  ['caution-soft', 'bg-caution-soft', 'Caution fill: strip segments'],
-  ['stop', 'bg-stop', 'Status stop: a gap or a blocker'],
+  ['caution-soft', 'bg-caution-soft', 'Caution fill: strip segments, warn notices'],
+  ['stop', 'bg-stop', 'Status stop: closed, full, failed'],
   ['stop-soft', 'bg-stop-soft', 'Stop fill: strip segments'],
   ['checked', 'bg-checked', 'Trust: verified. Alias of go'],
   ['checked-soft', 'bg-checked-soft', 'Success notices'],
-  ['warn', 'bg-warn', 'Warn notices; status uses caution'],
   ['error', 'bg-error', 'Errors, remove, delete'],
   ['error-soft', 'bg-error-soft', 'Error notices'],
+  ['series-1', 'bg-series-1', 'Kid 1 on the family week, beside the name'],
+  ['series-2', 'bg-series-2', 'Kid 2 on the family week, beside the name'],
+  ['series-3', 'bg-series-3', 'Kid 3 on the family week, beside the name'],
+  ['series-4', 'bg-series-4', 'Kid 4 on the family week, beside the name'],
+  ['series-5', 'bg-series-5', 'Kid 5 on the family week, beside the name'],
 ]
 
 const SAMPLE: CampSearchResult = {
@@ -106,7 +109,7 @@ export default function Reference() {
           <Text variant="caption" tone="muted">caption: timestamps and fine print.</Text>
           <Stack row gap={4} wrap>
             <Text variant="small" tone="checked">tone checked</Text>
-            <Text variant="small" tone="warn">tone warn</Text>
+
             <Text variant="small" tone="error">tone error</Text>
           </Stack>
         </Stack>
@@ -247,7 +250,7 @@ export default function Reference() {
         </Stack>
       </Demo>
 
-      <Demo title="Status" note="A stoplight: go is done or confirmed, caution is in progress or at risk, stop is a gap or a blocker, neutral is not needed or unknown. Every tone has its own shape and a word, so it reads without color. TrustMark keeps its own look.">
+      <Demo title="Status" note="needs is hers to act on (an open week, a registration day ahead) and is the only yellow; go is done or confirmed; caution is in progress or at risk; stop is closed, full or failed; neutral is not needed or unknown. Every tone has its own shape and a word, so it reads without color. TrustMark keeps its own look.">
         <Stack gap={6}>
           <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
             {STATUS_TONES.map(t => (
@@ -267,11 +270,12 @@ export default function Reference() {
           <StatusCounts items={[
             { tone: 'go', count: 6, label: 'weeks set' },
             { tone: 'caution', count: 2, label: 'in progress' },
-            { tone: 'stop', count: 2, label: 'open' },
+            { tone: 'needs', count: 2, label: 'open' },
           ]} />
-          <StatusStrip label="Sample summer" segments={['go', 'go', 'caution', 'stop', 'go', 'caution', 'neutral', 'stop', 'go', 'go'].map((t, i) => (
+          <StatusStrip label="Sample summer" segments={['go', 'go', 'caution', 'needs', 'go', 'caution', 'neutral', 'needs', 'go', 'stop'].map((t, i) => (
             { key: String(i), tone: t as typeof STATUS_TONES[number], label: `Week ${i + 1}: ${t}` }
           ))} className="max-w-narrow" />
+          <div><Flag>Opens Tue, Feb 2, 9 am</Flag></div>
           <StatusLegend items={STATUS_TONES.map(t => ({ tone: t, label: t }))} />
           <div className="max-w-narrow space-y-3">
             {STATUS_TONES.map(t => (

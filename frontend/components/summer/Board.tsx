@@ -183,9 +183,9 @@ function KidStatus({ kid, byWeek, named, anchor }: {
         <StatusCounts items={[
           { tone: 'go', count: n.go, label: `${n.go === 1 ? 'week' : 'weeks'} ${TONE_WORD.go}` },
           { tone: 'caution', count: n.caution, label: TONE_WORD.caution },
-          { tone: 'stop', count: n.stop, label: TONE_WORD.stop },
+          { tone: 'needs', count: n.needs, label: TONE_WORD.needs },
         ]} />
-        {n.go + n.caution + n.stop === 0 && <Text as="span" variant="small" tone="muted">No camp needed yet</Text>}
+        {n.go + n.caution + n.needs === 0 && <Text as="span" variant="small" tone="muted">No camp needed yet</Text>}
       </div>
       <StatusStrip
         label={`${kid.name}'s summer, ${weeks(kid.cells.length)}`}

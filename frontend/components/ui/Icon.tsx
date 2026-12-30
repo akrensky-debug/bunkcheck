@@ -22,7 +22,8 @@ const PATHS = {
   // without color: a filled disc with a check, a half-filled disc, an open ring, a dash.
   'status-go': <><circle cx="8" cy="8" r="6.25" fill="currentColor" /><path d="M5.25 8.25l1.9 1.9 3.6-4.15" className="stroke-surface" strokeWidth={1.75} /></>,
   'status-caution': <><circle cx="8" cy="8" r="5.75" /><path d="M8 2.25a5.75 5.75 0 0 1 0 11.5z" fill="currentColor" /></>,
-  'status-stop': <circle cx="8" cy="8" r="5.5" strokeWidth={2.5} />,
+  'status-needs': <circle cx="8" cy="8" r="5.75" className="fill-highlight" strokeWidth={1.75} />,
+  'status-stop': <><rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3" fill="currentColor" /><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" className="stroke-surface" strokeWidth={1.75} /></>,
   'status-neutral': <path d="M5 8h6" strokeWidth={2.5} />,
   mic: <><rect x="5.75" y="1.75" width="4.5" height="8" rx="2.25" /><path d="M3.5 7.75a4.5 4.5 0 0 0 9 0M8 12.25v2" /></>,
   heart: <path d="M8 13.25S2.25 9.9 2.25 6.1A2.85 2.85 0 0 1 8 4.75a2.85 2.85 0 0 1 5.75 1.35C13.75 9.9 8 13.25 8 13.25Z" />,

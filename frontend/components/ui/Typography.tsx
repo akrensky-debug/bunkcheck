@@ -22,7 +22,7 @@ export function Heading({ level = 'h2', as, className, children, ...rest }: {
 }
 
 export type TextVariant = 'lead' | 'body' | 'small' | 'caption'
-export type TextTone = 'ink' | 'muted' | 'checked' | 'warn' | 'error'
+export type TextTone = 'ink' | 'muted' | 'checked' | 'error'
 
 const VARIANT: Record<TextVariant, string> = {
   lead: 'text-lead',
@@ -34,7 +34,6 @@ const TONE: Record<TextTone, string> = {
   ink: 'text-ink',
   muted: 'text-muted',
   checked: 'text-checked',
-  warn: 'text-warn',
   error: 'text-error',
 }
 

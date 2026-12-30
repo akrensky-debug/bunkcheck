@@ -165,11 +165,11 @@ export function money(n: number) {
   return `$${Math.round(n).toLocaleString('en-US')}`
 }
 
-/** Each week's place on the stoplight. Hours that don't cover the family, or need checking, hold a week at caution. */
+/** Each week's status. An open week needs the parent, so it is the yellow one. Hours that don't cover the family, or need checking, hold a week at caution. */
 export const CELL_TONE: Record<CellState, StatusTone> = {
   registered: 'go', covered: 'go', away: 'go',
   chosen: 'caution', waitlisted: 'caution', ideas: 'caution',
-  open: 'stop',
+  open: 'needs',
   not_needed: 'neutral',
 }
 
@@ -180,12 +180,12 @@ export function cellTone(c: Cell): StatusTone {
 
 /** The words for each tone on the summer board: "6 set · 2 in progress · 2 open". */
 export const TONE_WORD: Record<StatusTone, string> = {
-  go: 'set', caution: 'in progress', stop: 'open', neutral: 'no camp needed',
+  go: 'set', needs: 'open', caution: 'in progress', stop: 'closed', neutral: 'no camp needed',
 }
 
 /** One kid's weeks counted by tone, care-needed weeks only. */
 export function toneCounts(kid: KidRow) {
-  const n = { go: 0, caution: 0, stop: 0, neutral: 0 } as Record<StatusTone, number>
+  const n = { needs: 0, go: 0, caution: 0, stop: 0, neutral: 0 } satisfies Record<StatusTone, number>
   for (const c of kid.cells) n[cellTone(c)]++
   return n
 }

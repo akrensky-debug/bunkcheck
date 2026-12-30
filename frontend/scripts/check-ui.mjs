@@ -25,11 +25,19 @@ const RULES = [
   { name: 'retired motion class', re: /\b(?:btn-lift|card-interactive|data-reveal|animate-rise-in|check-draw|nav-link)\b/g },
   { name: 'viewport height that runs under a phone browser bar (use h-dvh or min-h-dvh)', re: /\b(?:min-|max-)?h-screen\b|\b100vh\b/g },
   { name: 'paste handler (never block paste; if it only reads the paste, add ui-check-ignore and say so)', re: /\bonPaste\b/g },
-  // Status is a stoplight with a shape and a word, never a bare color. /ui shows the swatches.
+  // Yellow means one thing: this needs the parent (components/ui/README.md, Color).
+  {
+    name: 'yellow outside the kit (use Flag, NEEDS_FILL or a "needs" status; icons and decoration are ink or tint)',
+    re: /\b[a-z]+-highlight\b|--highlight\b/g,
+    skip: [join('app', 'ui') + sep],
+  },
+  // Kid colors are marks beside a name. Text stays ink.
+  { name: 'kid color on text (use it on a dot or an edge, beside the name)', re: /\btext-series-\d\b/g },
+  // Status always has a shape and a word, never a bare color. /ui shows the swatches.
   // Form errors keep text-error; success and warning messages use Notice.
   {
     name: 'status color (use StatusMark, StatusDot, statusEdge or Notice)',
-    re: /\b(?:text|bg|border|fill|stroke|ring|divide|outline|decoration)-(?:go|caution|stop|checked|warn)(?:-soft)?\b|<Text\b[^>]*\btone="(?:checked|warn)"/g,
+    re: /\b(?:text|bg|border|fill|stroke|ring|divide|outline|decoration)-(?:go|caution|stop|checked)(?:-soft)?\b|<Text\b[^>]*\btone="checked"/g,
     skip: [join('app', 'ui') + sep],
   },
 ]

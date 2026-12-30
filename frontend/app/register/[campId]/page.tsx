@@ -53,9 +53,9 @@ function Register() {
   const reg = list.registration
   const opensLater = list.opens_at && new Date(list.opens_at).getTime() > now
   const closed = !!list.closes_at && new Date(list.closes_at).getTime() <= now
-  // Open now is go; opening or closing within a week is caution; closed is stop.
+  // Open now is go; opening within a week needs her; closing within a week is caution; closed is stop.
   const openTone = closed ? 'stop' as const
-    : opensLater ? (isSoon(list.opens_at, now) ? 'caution' as const : 'neutral' as const)
+    : opensLater ? (isSoon(list.opens_at, now) ? 'needs' as const : 'neutral' as const)
     : isSoon(list.closes_at, now) ? 'caution' as const : 'go' as const
   const kidName = reg?.child_name || child || ''
 
@@ -343,8 +343,8 @@ function SandboxBooking({ familyId, registrationId, onBooked }: { familyId: stri
   }
 
   return (
-    <section className="space-y-4 rounded-lg border border-dashed border-highlight p-5">
-      <p className="text-small font-semibold text-warn">Sandbox prototype: test bookings only</p>{/* ui-check-ignore: a label for a test feature, not a status */}
+    <section className="space-y-4 rounded-lg border border-dashed border-line p-5">
+      <p className="text-small font-semibold text-muted">Sandbox prototype: test bookings only</p>
       {!quote && !result && (
         <Button variant="secondary" onClick={ask}>Get a quote through Bunkcheck</Button>
       )}
