@@ -45,6 +45,9 @@ in the table only if the camp's mailing address uses it; otherwise skip that cam
      // must also be in "sources" (its "fields" may be empty).
   "price_on_request": true,             // only when the camp posts no tuition AND its page says to ask for rates;
      // source it to that page. Leave it out otherwise (no price and no stated policy = "Price not posted").
+  "license": {"state": "CT", "number": "YCYC.00055", "expires": "2027-06-30"},   // Connecticut only, for now: matched by
+     // hand to the state register by name AND address, sourced to that license's own record. Leave it out when
+     // unsure. `python -m campfinder.ingest.ct_register` finds licenses that changed.
   "extended_care": true|false|null,     // before/after care offered. false ONLY if the site says none
   "transportation": true|false|null,    // bus/van service
   "meals_included": true|false|null,    // lunch (day) or all meals (sleepaway) provided

@@ -23,6 +23,11 @@ const AVAILABILITY: Record<string, { label: string; tone: StatusTone }> = {
   unknown: { label: 'Ask the camp', tone: 'neutral' },
 }
 
+// States whose public register of licensed youth camps we read (campfinder/ingest/ct_register.py).
+const LICENSED: Record<string, { label: string; register: string }> = {
+  CT: { label: 'Licensed by the State of Connecticut', register: 'https://data.ct.gov/d/hprw-2usc' },
+}
+
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex justify-between gap-4 py-2.5">
@@ -125,6 +130,12 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
             camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
+          {/* From the state's own register. Nothing shows when we haven't matched one: some camps are exempt. */}
+          {camp.license && LICENSED[camp.license.state] && (
+            <p className="mt-2 flex items-center gap-1.5 text-small font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}
+              <Icon name="check" size={14} />{LICENSED[camp.license.state].label}
+            </p>
+          )}
           {camp.trust_summary?.confirmed_by_camp_at && (
             <p className="mt-2 flex items-center gap-1.5 text-small font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}
               <Icon name="check" size={14} />
@@ -285,6 +296,12 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
                 )}
                 {camp.trust_summary.accreditation.status === 'confirmed' && (
                   <p className="inline-flex items-center gap-1.5 font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}<Icon name="check" size={14} />ACA accredited</p>
+                )}
+                {camp.license && LICENSED[camp.license.state] && (
+                  <p>
+                    Youth camp license {camp.license.number}, current through {new Date(camp.license.expires + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}.{' '}
+                    <a href={LICENSED[camp.license.state].register} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-ink">See the state&rsquo;s list</a>
+                  </p>
                 )}
               </div>
               {camp.verification_status === 'unverified' && (

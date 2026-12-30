@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any, Literal
 from uuid import UUID
 
@@ -55,6 +55,14 @@ class TrustSummary(BaseModel):
         default=None, description="When the camp itself last confirmed this listing; null if it never has.")
 
 
+class CampLicense(BaseModel):
+    """A state youth camp license, read from the state's own register."""
+
+    state: str = Field(description="The state that issued it, e.g. CT.")
+    number: str
+    expires: date
+
+
 class CampDetail(BaseModel):
     """Full camp record returned by GET /camps/{id or slug}."""
 
@@ -100,6 +108,9 @@ class CampDetail(BaseModel):
                             "whether every camper pays it. Mention required ones when you give a price.")
     price_on_request: bool = Field(default=False, description="True when the camp doesn't post tuition and says "
                                    "families should ask for rates. Say so instead of 'price not posted'.")
+    license: CampLicense | None = Field(default=None, description="The camp's current state youth camp license. None "
+                                        "means we haven't matched one, not that the camp is unlicensed: some camps are "
+                                        "exempt and some states publish no list. Never call a camp unlicensed.")
     deposit_required: bool | None = None
     # Yes/no facts a listing often leaves out: None means the listing doesn't say, which is not a no.
     financial_aid: bool | None = None
