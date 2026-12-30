@@ -81,7 +81,7 @@ function ComparisonView({ data }: { data: Comparison }) {
   const rows: Array<[string, (c: Comparison['camps'][number]) => string]> = [
     ['Location', c => `${c.city}, ${c.state}${c.distance_miles != null ? ` · ${miles(c.distance_miles)}` : ''}`],
     ['Ages', c => (c.age_min != null && c.age_max != null ? `${c.age_min}–${c.age_max}` : '—')],
-    ['Per week', c => (c.price_per_week ? `$${Math.round(c.price_per_week)}${c.last_season && c.season_year ? ` (${c.season_year})` : ''}` : '—')],
+    ['Per week', c => (c.price_per_week ? `$${Math.round(c.price_per_week)}${c.last_season && c.season_year ? ` (${c.season_year} price, for reference)` : ''}` : '—')],
     ['Sessions', c => String(c.session_count)],
     ['Extended care', c => listingFact(c.extended_care)],
     ['Transport', c => listingFact(c.transportation)],
@@ -207,7 +207,7 @@ function CoverageView({ data }: { data: Coverage }) {
                     {w.options.length > 0 && (
                       <div>
                         Options: {w.options.map(o =>
-                          `${o.name} (${o.city}${o.extended_care ? ', extended care' : ''}${o.last_season ? ', last season’s dates' : ''})`
+                          `${o.name} (${o.city}${o.extended_care ? ', extended care' : ''}${o.last_season ? `, ${o.start_date?.slice(0, 4) ?? 'last year’s'} dates, for reference` : ''})`
                         ).join(' · ')}
                       </div>
                     )}
