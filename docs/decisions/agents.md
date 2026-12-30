@@ -16,7 +16,7 @@ it did.
 | Bookings | Handles spot requests; chases camps that have not answered; fills in a camp's own form where the camp has agreed | Reminders and status updates | Disputes, refunds, anything about payment |
 | Parent help | Answers parent questions from our published data, with sources | Answers from published data | Complaints; anything touching a child's details |
 | Analyst | Weekly numbers, market sizing, competitor tracking | Reports | Nothing: it only reads |
-| Sales | Runs the camp sales process: who to check and email next, drafts, call sheets, the weekly brief | Reads the pipeline through a fixed list of queries; drafts | Every email, every offer, every price, every charge |
+| Sales | Runs the camp sales process: who to check and email next, drafts, call sheets, the weekly brief | Briefs, drafts and call sheets, from query results it is given | Every email, every offer, every price, every charge |
 | Engineering | The codebase (Claude Code) | Branches, tests, pull requests | Merges, deploys, anything destructive |
 
 Status on 3 October 2026: Engineering is working. Listings exists as the ingest tool, with a
@@ -25,8 +25,8 @@ planning agent (`campfinder/agent`), which answers only from our camp data and n
 info kit. The other three are planned.
 
 Added 30 December 2026, at Andrew's request: Sales (`.claude/agents/sales.md`). It has no tool that
-sends, charges or changes a listing, and `.claude/agents/sales/guard.py` blocks any database query
-that isn't in its list.
+sends, charges, changes a listing or reaches the database. The session that starts it runs the
+read-only queries in `.claude/agents/sales/queries.sql` and gives it the results.
 
 ## Rules
 

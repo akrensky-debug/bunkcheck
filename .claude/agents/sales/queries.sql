@@ -1,5 +1,6 @@
--- Every query the sales agent may run. guard.py refuses anything that isn't one of these, word for
--- word, so adding a query here is a reviewed change. Read only. No family tables, ever.
+-- The queries behind the sales brief. The session that starts the sales agent runs these, word for
+-- word, and pastes the results; the agent itself has no database access. Read only, and no family
+-- tables (tests/test_sales_agent.py).
 
 -- name: funnel (Rhode Island camps by step, and all-time counts)
 SELECT c.verification_status, count(*) AS camps, count(c.email) AS with_email, count(lc.camp_id) AS emailed, count(*) FILTER (WHERE lc.answered) AS answered FROM camps c LEFT JOIN (SELECT camp_id, bool_or(responded_at IS NOT NULL) AS answered FROM listing_confirmations WHERE kind = 'listing' GROUP BY camp_id) lc ON lc.camp_id = c.id WHERE c.is_active AND c.state = 'RI' GROUP BY 1 ORDER BY 1;
