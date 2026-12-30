@@ -2,6 +2,7 @@ import { AddToCalendar } from '@/components/AddToCalendar'
 import type { Metadata } from 'next'
 import { Container, Heading, List, Meta, Notice, Section, StatusMark, Text, TextLink } from '@/components/ui'
 import { SITE_URL, SUPPORT_EMAIL } from '@/lib/site'
+import { loadRegistrationCalendar, type CalendarOpening as Opening } from '@/lib/registration-calendar'
 import HeartButton from '@/components/HeartButton'
 import SavedCamps from './SavedCamps'
 
@@ -9,8 +10,6 @@ import SavedCamps from './SavedCamps'
 // visit see the dates; public on www (not in lib/site-mode.ts GATED). Only dates
 // checked against the camp's own site, the same rule as the alerts (docs/registration-alerts.md).
 
-const API = process.env.NEXT_PUBLIC_API_URL
-  || (process.env.VERCEL ? 'https://api-production-4a03.up.railway.app' : 'http://localhost:8000')
 const TZ = 'America/New_York'
 // Served from our own domain (next.config.js rewrites it to the API), so the subscription
 // survives an API move.
@@ -26,42 +25,6 @@ export const metadata: Metadata = {
 // Rendered on each visit from data cached for 10 minutes. A page built while the API was down
 // would otherwise keep saying the dates didn't load until its next rebuild.
 export const dynamic = 'force-dynamic'
-const FRESH_FOR = 600
-
-interface Opening {
-  id: string
-  camp_id: string
-  slug: string | null
-  name: string
-  city: string | null
-  state: string | null
-  opens_at: string
-  has_time: boolean
-  status: 'open' | 'upcoming'
-  opens_for: string | null
-  source_url: string | null
-  checked_on: string | null
-  from_owner: boolean
-}
-
-interface Waiting {
-  camp_id: string
-  slug: string | null
-  name: string
-  city: string | null
-  state: string | null
-}
-
-async function load(): Promise<{ openings: Opening[]; not_posted: Waiting[] } | null> {
-  try {
-    const res = await fetch(`${API}/api/v1/registration/calendar`, { next: { revalidate: FRESH_FOR } })
-    if (!res.ok) return null
-    const body = await res.json()
-    return { openings: body.openings ?? [], not_posted: body.not_posted ?? [] }
-  } catch {
-    return null
-  }
-}
 
 const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, ...o })
 const DAY = fmt({ weekday: 'short', month: 'short', day: 'numeric' })
@@ -116,7 +79,7 @@ function Row({ o }: { o: Opening }) {
 }
 
 export default async function RegistrationDatesPage() {
-  const data = await load()
+  const data = await loadRegistrationCalendar()
   const rows = data?.openings ?? null
   const waiting = data?.not_posted ?? []
   const open = (rows ?? []).filter(o => o.status === 'open')
