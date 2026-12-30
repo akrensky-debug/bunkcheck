@@ -27,4 +27,5 @@ def season_note(year: int | None, today: date | None = None) -> str | None:
     """One line for a parent, or None when the dates are current (or there are none)."""
     if not is_last_season(year, today):
         return None
-    return f"Dates and prices are from the {year} season. {planning_year(today)} details aren't posted yet."
+    return (f"These are {year} dates and prices, shown for reference only. The camp hasn't posted "
+            f"{planning_year(today)} yet, so expect them to change.")
