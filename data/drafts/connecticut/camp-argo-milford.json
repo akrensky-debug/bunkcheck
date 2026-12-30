@@ -1,0 +1,182 @@
+{
+  "slug": "camp-argo-milford",
+  "name": "Camp Argo",
+  "website_url": "https://campargo.org/",
+  "registration_url": "http://app.campdoc.com/register/argo",
+  "email": "info@campargo.org",
+  "phone": "203-799-2746",
+  "city": "Milford",
+  "state": "CT",
+  "camp_type": "day",
+  "primary_categories": [
+    "general",
+    "outdoor"
+  ],
+  "secondary_categories": [
+    "sports",
+    "arts",
+    "special_needs"
+  ],
+  "activities": [
+    "archery",
+    "canoeing",
+    "fishing",
+    "hiking",
+    "gaga",
+    "pickleball",
+    "tennis",
+    "volleyball",
+    "kickball",
+    "slingshots",
+    "arts and crafts",
+    "splash pad"
+  ],
+  "age_min": 4,
+  "age_max": 14,
+  "description_short": "An outdoor day camp at Eisenhower Park in Milford, CT, for ages 4 to 14, run by a nonprofit. Campers canoe, fish, hike, do archery and crafts, and play field games. It takes children with and without special needs.",
+  "indoor_outdoor": "outdoor",
+  "price_per_week": 375,
+  "price_min": 375,
+  "price_max": 375,
+  "price_per": "week",
+  "extended_care": true,
+  "meals_included": false,
+  "financial_aid": true,
+  "refund_policy_summary": "A $100 deposit per child per week is not refundable. The rest is refunded if you cancel at least one week before the session.",
+  "special_needs_notes": "An inclusion program serves campers with special needs. Families fill out a questionnaire and provide the child’s one to one aide, who needs a background check.",
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Session 1",
+      "start_date": "2026-06-15",
+      "end_date": "2026-06-19",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 2",
+      "start_date": "2026-06-22",
+      "end_date": "2026-06-26",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 3",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-03",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 4",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-10",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 5",
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-17",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 6",
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-24",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 7",
+      "start_date": "2026-07-27",
+      "end_date": "2026-07-31",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 8",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-07",
+      "price": 375,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "The price is the 2026 rate for families outside Milford. Milford residents paid $350. A second sibling was $365 and a third or more $355. Extended care ran 7:30 to 9 am and 4 to 5:30 pm at $15 per block for one child or $20 for all siblings. Ages 14 and 15 could join as counselors in training for $200 a week.",
+  "sources": [
+    {
+      "url": "https://campargo.org/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "website_url",
+        "registration_url",
+        "email",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "indoor_outdoor",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "extended_care",
+        "meals_included",
+        "refund_policy_summary",
+        "special_needs_notes",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Summer 2026 dates and rates. Campers bring their own lunch."
+    },
+    {
+      "url": "https://docs.google.com/document/d/1b4yKDXdMOQUXkG5TIGXka6F-6e_i4KEiqIJvMEY5uc0/edit?usp=sharing",
+      "checked": "2026-12-30",
+      "fields": [
+        "phone",
+        "financial_aid"
+      ],
+      "note": "Researched by Claude from this page. The camp’s 2026 campership packet, linked from its site: partial aid up to $100 per week per camper."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://campargo.org/",
+      "kind": "html",
+      "title": "Camp Argo"
+    },
+    "warnings": [
+      "Fails validation: no ZIP. The camp’s site places camp at Eisenhower Park in Milford and prints no street address or ZIP for it, so there is nothing to look up.",
+      "The camp’s documents print two different Orange, CT office addresses, which are not where camp is held.",
+      "The site gives the age range as both 4 to 14 and 4 to 15. Age 15 appears only for counselors in training.",
+      "The extended care price is per block, a unit our fee list does not have, so it is in the notes."
+    ],
+    "unknowns": [
+      "street address",
+      "zip",
+      "2027 dates and prices",
+      "transportation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://campargo.org/",
+      "license": "YCYC.01268",
+      "changes": [
+        "New camp, researched from https://campargo.org/"
+      ],
+      "for_andrew": [
+        "The camp’s own site gives only \"Eisenhower Park, Milford\" with no address or ZIP, and a listing needs a ZIP. May we take the park’s ZIP from the City of Milford’s own park page, or should we ask the camp at info@campargo.org?"
+      ]
+    }
+  }
+}

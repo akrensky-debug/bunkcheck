@@ -1,0 +1,151 @@
+{
+  "slug": "glenbrooke-kids-camp-east-hartford",
+  "name": "Glenbrooke Kids Camp",
+  "operator_name": "Glenbrooke Outdoor Sports Center",
+  "website_url": "https://glenbrookekidscamp.com",
+  "registration_url": "https://glenbrooke.campintouch.com/ui/forms/application/camper/App",
+  "email": "generalmanager@glenbrookesports.com",
+  "phone": "860-568-2080",
+  "street_address": "429 Oak Street",
+  "city": "East Hartford",
+  "state": "CT",
+  "camp_type": "day",
+  "primary_categories": [
+    "sports",
+    "swimming"
+  ],
+  "secondary_categories": [
+    "arts"
+  ],
+  "activities": [
+    "swimming",
+    "basketball",
+    "pickleball",
+    "soccer",
+    "double dutch jump rope",
+    "ping pong",
+    "cornhole",
+    "yard games",
+    "arts and crafts",
+    "swim team"
+  ],
+  "gender_policy": "coed",
+  "age_min": 6,
+  "age_max": 13,
+  "description_short": "A weekday sports camp at a 12 acre swim and sports club in East Hartford, Connecticut. Mornings have basketball clinics, pickleball and jump rope, and afternoons have soccer, open swim and crafts.",
+  "price_per_week": 325,
+  "price_min": 325,
+  "price_max": 325,
+  "price_per": "week",
+  "fees": [
+    {
+      "name": "Early drop off",
+      "amount": 35,
+      "per": "week",
+      "required": false,
+      "note": "8:00 to 9:00 am"
+    },
+    {
+      "name": "Late pickup",
+      "amount": 35,
+      "per": "week",
+      "required": false,
+      "note": "4:00 to 5:00 pm"
+    }
+  ],
+  "extended_care": true,
+  "meals_included": false,
+  "refund_policy_summary": "Refunds are only for medical reasons, with a doctor's note at least one week before camp starts. A 10 percent processing fee applies, and credit card fees are not refunded.",
+  "swim_waterfront_notes": "The club has two pools, with open swim in the afternoon. Campers may join the swim team at no extra charge if enrolled for the first six weeks.",
+  "season_year": 2026,
+  "notes": "The 2026 season ran June 22 to August 14, and families could pick any weeks, with a one week minimum. The weekly rate includes a youth club membership. Camp days are 9:00 am to 4:00 pm. The phone is a summer line.",
+  "sessions": [
+    {
+      "name": "Summer 2026 season, booked by the week",
+      "start_date": "2026-06-22",
+      "end_date": "2026-08-14",
+      "price": null,
+      "availability": "unknown"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://glenbrookekidscamp.com",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "website_url",
+        "registration_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "gender_policy",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "extended_care",
+        "meals_included",
+        "refund_policy_summary",
+        "swim_waterfront_notes",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://glenbrookesports.com/",
+      "checked": "2026-12-30",
+      "fields": [
+        "operator_name"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=429+Oak+Street%2C+East+Hartford%2C+CT&benchmark=Public_AR_Current&format=json",
+      "checked": "2026-12-30",
+      "fields": [
+        "zip"
+      ],
+      "note": "ZIP looked up with the Census geocoder; matched 429 OAK ST, EAST HARTFORD, CT, 06118"
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://glenbrookekidscamp.com",
+      "kind": "html",
+      "title": "Home, Glenbrooke Kids Camp"
+    },
+    "warnings": [
+      "The camp prints the season start and end dates and not each week, so one season entry is recorded with no price on it."
+    ],
+    "unknowns": [
+      "2027 dates and rates",
+      "Financial aid",
+      "Transportation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://glenbrookekidscamp.com",
+      "license": "YCYC.01604",
+      "changes": [
+        "New camp, researched from https://glenbrookekidscamp.com"
+      ],
+      "for_andrew": []
+    }
+  },
+  "zip": "06118"
+}

@@ -1,0 +1,85 @@
+{
+  "slug": "horizons-sacred-heart-university-fairfield",
+  "name": "Horizons Sacred Heart University",
+  "operator_name": "Horizons Sacred Heart University",
+  "website_url": "https://horizonsshu.org/admissions/",
+  "email": "horizons@sacredheart.edu",
+  "phone": "475-344-8292",
+  "street_address": "5151 Park Ave",
+  "city": "Fairfield",
+  "state": "CT",
+  "zip": "06825",
+  "camp_type": "day",
+  "primary_categories": [
+    "academic"
+  ],
+  "description_short": "A free year round program for Bridgeport students from low income families, based at Sacred Heart University in Fairfield, CT. It includes a summer program along with after school help, tutoring and mentoring, and students commit to stay through grade 12.",
+  "price_min": 0,
+  "price_max": 0,
+  "price_per": "summer",
+  "season_year": 2027,
+  "notes": "To apply, a child must live in Bridgeport, qualify for free or reduced price school meals, and attend a partner school. Families commit to the program through grade 12. For 2027 there were limited openings in PreK, kindergarten and grades 1, 2 and 10. Applications ran December 1, 2026 to January 1, 2027.",
+  "sources": [
+    {
+      "url": "https://horizonsshu.org/admissions/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. 2027 new student admissions and eligibility rules."
+    },
+    {
+      "url": "https://horizonsshu.org/who-we-are/",
+      "checked": "2026-12-30",
+      "fields": [
+        "camp_type",
+        "primary_categories",
+        "description_short",
+        "price_min",
+        "price_max",
+        "price_per"
+      ],
+      "note": "Researched by Claude from this page. Year round, tuition free support for PreK to grade 12, including summer programming."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://horizonsshu.org/admissions/",
+      "kind": "html",
+      "title": "Admissions | Horizons Sacred Heart University"
+    },
+    "warnings": [
+      "The site posts no summer dates or description for any year. The 2027 season comes from its 2027 admissions notice."
+    ],
+    "unknowns": [
+      "summer dates",
+      "summer hours",
+      "summer activities",
+      "lunch",
+      "transportation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://horizonsshu.org/admissions/",
+      "license": "YCYC.01249",
+      "changes": [
+        "New camp, researched from https://horizonsshu.org/admissions/"
+      ],
+      "for_andrew": [
+        "Restricted enrollment: only Bridgeport residents who qualify for free or reduced price meals, attend a partner school, and commit through grade 12. Openings are few and the application window closes January 1, 2027. List it, or leave it out?"
+      ]
+    }
+  }
+}

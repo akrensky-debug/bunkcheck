@@ -1,0 +1,99 @@
+{
+  "slug": "tcs-sports-camp-madison",
+  "name": "TCS Sports Camp",
+  "operator_name": "The Country School and Madison Racquet & Swim Club",
+  "website_url": "https://www.madisonracquet.com/services/summer-camps/tcs-sports-camp-150621222",
+  "registration_url": "https://app.courtreserve.com/Online/Events/List/7532/GSJIRSIDZQ7532",
+  "phone": "203-245-9444",
+  "street_address": "341 Opening Hill Road",
+  "city": "Madison",
+  "state": "CT",
+  "zip": "06443",
+  "camp_type": "day",
+  "primary_categories": [
+    "sports"
+  ],
+  "secondary_categories": [
+    "swimming"
+  ],
+  "activities": [
+    "multi-sport",
+    "swimming",
+    "team games"
+  ],
+  "age_min": 5,
+  "age_max": 12,
+  "description_short": "A multi-sport day camp run by The Country School and Madison Racquet & Swim Club for ages 5 to 12. Campers play six sports in groups by age and go to the club from noon to 2 PM for lunch and open swim.",
+  "price_min": 399,
+  "price_max": 599,
+  "extended_care": true,
+  "season_year": 2026,
+  "notes": "The page lists $399 for a half day and $599 for a full day without printing the unit. Club members save 20%, and there is 10% off for three or more weeks, siblings included. Early drop off and late pick up are available. Camps for one sport, such as soccer and volleyball, are listed separately.",
+  "sources": [
+    {
+      "url": "https://www.madisonracquet.com/services/summer-camps/tcs-sports-camp-150621222",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "phone",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_min",
+        "price_max",
+        "extended_care"
+      ],
+      "note": "Researched by Claude from this page. Price is the non-member rate, half day to full day. The page describes what is new for 2026"
+    },
+    {
+      "url": "https://www.thecountryschool.org/student-life/summer-program",
+      "checked": "2026-12-30",
+      "fields": [
+        "street_address",
+        "city",
+        "state",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. Address of The Country School, which presents the camp"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.madisonracquet.com/services/summer-camps/tcs-sports-camp-150621222",
+      "kind": "html",
+      "title": "TCS Sports Camp"
+    },
+    "warnings": [
+      "The camp page prints only the club's office address (36 Scotland Rd). The address here is the school's own, since the page says campers go to the club just from 12 to 2.",
+      "The price has no printed unit. It is probably per week, but the page does not say so."
+    ],
+    "unknowns": [
+      "2026 and 2027 dates",
+      "Price unit",
+      "Cost of early drop off and late pick up",
+      "Whether lunch is included"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://www.madisonracquet.com/services/summer-camps/tcs-sports-camp-150621222",
+      "license": "YCYC.01303",
+      "changes": [
+        "New camp, researched from https://www.madisonracquet.com/services/summer-camps/tcs-sports-camp-150621222"
+      ],
+      "for_andrew": [
+        "The camp page doesn't say outright that camp is at The Country School; I read that from the noon to 2 visit to the club. Keep the school's address, or call to confirm?"
+      ]
+    }
+  }
+}
