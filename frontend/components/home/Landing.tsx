@@ -139,19 +139,22 @@ function useGapPulse() {
 
 const dollars = (n: number) => '$' + n.toLocaleString('en-US')
 
-/** What the row adds up to, in words and numbers, so the chart needs no legend. */
+/** What the row covers, in words, so the chart needs no legend. Each camp shows its own price;
+ *  the total is one line at the bottom, for reference. */
 function rowSummary(blocks: Block[]) {
   const camp = blocks.filter(b => b.perWeek != null)
   const open = blocks.filter(b => b.kind === 'open').length * WEEKS_PER_BLOCK
-  const cost = camp.reduce((sum, b) => sum + b.perWeek! * WEEKS_PER_BLOCK, 0)
-  const weeks = camp.length * WEEKS_PER_BLOCK + ' weeks of camp' + (open ? ', ' + open + ' still open' : '')
-  return weeks + ' · ' + dollars(cost) + (open ? ' so far' : '')
+  return camp.length * WEEKS_PER_BLOCK + ' weeks of camp' + (open ? ', ' + open + ' still open' : '')
 }
+
+const EXAMPLE_CAMP = EXAMPLE.flatMap(r => r.blocks).filter(b => b.perWeek != null)
+const EXAMPLE_WEEKS = EXAMPLE_CAMP.length * WEEKS_PER_BLOCK
+const EXAMPLE_TOTAL = EXAMPLE_CAMP.reduce((sum, b) => sum + b.perWeek! * WEEKS_PER_BLOCK, 0)
 
 /**
  * The picture of where she's headed, drawn the way Tufte would: a real time axis, every label
  * on the thing it names, no box and no legend, and one saturated color, spent on the one week
- * that needs her attention. Each row carries its own total.
+ * that needs her attention. Each camp carries its own price; the total sits once, at the bottom.
  */
 export function ExampleSummer({ title = 'Leo still needs two weeks in August.' }: { title?: string }) {
   return (
@@ -204,6 +207,9 @@ function SummerBoard({ className }: { className?: string }) {
             </ul>
           </div>
         ))}
+        <p className="mt-4 border-t border-line pt-3 text-small text-muted">
+          Both kids so far: {EXAMPLE_WEEKS} weeks of camp, <span className="tabular-nums">{dollars(EXAMPLE_TOTAL)}</span>
+        </p>
       </div>
   )
 }

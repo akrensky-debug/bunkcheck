@@ -50,12 +50,8 @@ export function SummerBoard({ board, busy, home = null, overnight = false, onAdd
     <section className="space-y-6" aria-label="Your summer board">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <Heading level="h2">{set} of {board.weeks_needed} weeks set</Heading>
-        {(inProgress > 0 || board.cost > 0) && (
-          <Text tone="muted">
-            {[inProgress > 0 ? `${inProgress} in progress` : '', board.cost > 0 ? `${money(board.cost)} so far, at listed prices` : '']
-              .filter(Boolean).join(' · ')}
-          </Text>
-        )}
+        {/* The total is a reference line at the bottom; each picked week shows its own cost. */}
+        {inProgress > 0 && <Text tone="muted">{inProgress} in progress</Text>}
       </div>
       {/* The next step is a place to go, not a sentence to read. No legend: every count and
           every week already says set, in progress or open in words. */}
@@ -134,6 +130,11 @@ export function SummerBoard({ board, busy, home = null, overnight = false, onAdd
         </table>
       </div>
 
+      {board.cost > 0 && (
+        <Text variant="small" tone="muted">
+          The camps you&rsquo;ve picked add up to <span className="tabular-nums">{money(board.cost)}</span> at listed prices.
+        </Text>
+      )}
       {board.notes.map(n => <Text key={n} variant="small" tone="muted">{n}</Text>)}
     </section>
   )
@@ -231,6 +232,12 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
 
   const planned = ['registered', 'chosen', 'covered', 'away'].includes(cell.state)
   const ideas = cell.picks.filter(p => p.state !== 'chosen')
+  // The picked camp's own cost, as booked: '$350/week', or '$1,375 for 2 weeks'. A longer session
+  // shows it once, on its first week on this board (which can be its second week, when it starts
+  // before the summer does), so it never looks paid twice.
+  const chosen = cell.picks.find(p => p.state === 'chosen')
+  const firstWeek = chosen && kid.cells.find(c => c.picks.some(p => p.id === chosen.id && p.state === 'chosen'))
+  const cost = chosen?.price_label && firstWeek?.week_of === cell.week_of ? chosen : null
   return (
     <div className={cx('space-y-2 pl-3', statusEdge(tone))}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -251,6 +258,12 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
               <Text tone={ideas.length ? 'ink' : 'muted'}>{ideas.length ? `${ideas.length} idea${ideas.length === 1 ? '' : 's'}` : 'Nothing yet'}</Text>
             )}
           </div>
+          {cost && (
+            <Text className="pl-4 tabular-nums">
+              {cost.price_label}
+              {cost.last_season && <span className="text-muted"> · last summer&rsquo;s price</span>}
+            </Text>
+          )}
         </div>
         {cell.state !== 'away' && cell.state !== 'registered' && (
           <Button variant="link" size="sm" onClick={() => setOpenCell(open ? null : key)} aria-expanded={open}>
