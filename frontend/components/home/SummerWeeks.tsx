@@ -41,7 +41,7 @@ export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
   showTotal?: boolean
 }) {
   const sum = total(look)
-  const everyone = kids.length === 2 ? 'Both kids' : 'All ' + kids.length
+  const everyone = kids.length === 2 ? 'Both kids' : `All ${kids.length} kids`
   return (
     <div className={cx('transition-opacity duration-150', busy && 'opacity-50')} aria-busy={busy}>
       <ol className="divide-y divide-line">
