@@ -17,7 +17,6 @@ const ALSO: Array<{ label: string; href: string }> = [
   { label: 'Compare camps side by side', href: '/search' },
   { label: 'Get an email before registration opens', href: '/registration-dates' },
   { label: 'Keep allergies and pickup people in one place', href: '/kit' },
-  { label: 'Share the calendar with your partner or the grandparents', href: '/household' },
 ]
 
 /** Everything under the plan for a parent who is new here. Short on purpose: the plan is the pitch. */
