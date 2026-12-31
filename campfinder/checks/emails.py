@@ -41,13 +41,12 @@ def confirm(to: str, camp: dict[str, Any], token: str) -> Email:
             "The page shows your answers first. We use your address to count each parent once and to tell you "
             "what we find. We never show it or share it with the camp.\n\n"
             "If you didn't send these answers, ignore this email and nothing counts.\n\nBunkcheck")
-    body = (f"<p>Hi,</p><p>Confirm your answers about <strong>{html.escape(name)}</strong> and they'll count.</p>"
+    body = (f"<p style='margin:0'>We'll count what you told us about <strong>{html.escape(name)}</strong> once you confirm.</p>"
             + layout.button("Confirm my answers", link)
-            + "<p>The page shows your answers first. We use your address to count each parent once and to tell "
-            "you what we find. We never show it or share it with the camp.</p>"
-            f"<p style='color:{layout.MUTED};font-size:14px'>If you didn't send these answers, ignore this email "
-            "and nothing counts.</p><p>Bunkcheck</p>")
-    email_html = layout.wrap(body, preheader="The page shows your answers first. We count each parent once.",
+            + layout.note("The page shows your answers first. We use your address to count each parent once and to tell "
+                          "you what we find. We never show it or share it with the camp.")
+            + layout.note("Didn't send these? Ignore this email and we won't count them."))
+    email_html = layout.wrap(body, heading="Confirm your answers", preheader="The page shows your answers first. We count each parent once.",
                              why="You get this because someone gave this address with answers about a camp on Bunkcheck.")
     return Email(to=to, subject=f"Confirm your answers about {name}", html=email_html, text=text,
                  from_name=layout.BUNKCHECK)
@@ -182,11 +181,11 @@ def outcome(to: str, camp: dict[str, Any], r: dict[str, Any], status: str, stop_
         f"<span style='color:{layout.MUTED}'>{html.escape(label)}</span> {html.escape(value)}<br>"
         for label, value in facts[1:])
     links = (layout.link("The camp's page", site) + " · " if site else "") + layout.link("Our page", page)
-    body = (f"<p>Hi,</p><p>{html.escape(lead)}</p>" + layout.box(inner) + f"<p>{links}</p>"
+    body = (f"<p style='margin:0 0 16px'>{html.escape(lead)}</p>" + layout.box(inner) + f"<p>{links}</p>"
             + (f"<p>{html.escape(more)}</p>" if more else "") + (f"<p>{person}</p>" if person else "")
-            + "<p>Bunkcheck</p>")
+            )
     email_html = layout.wrap(
-        body, preheader=pre,
+        body, heading=subject, preheader=pre,
         why=f"You get this because you told Bunkcheck about {name} and confirmed this address.",
         legal=layout.link("Stop emails about my answers", stop, quiet=True))
     return Email(to=to, subject=subject, html=email_html, text=text, reply_to=reply, from_name=layout.BUNKCHECK)

@@ -21,7 +21,7 @@
 
    If the camp moves the date, the new date is news again. Several camps due for the same
    address go in one email.
-4. Every email has "Stop alerts for {camp}". Stopping is final for that link; signing up
+4. Every email has a "Stop alerts" link for each camp. Stopping is final for that link; signing up
    again on the camp page starts over with a new confirm email.
 
 ## Hearts (2 December 2026)
