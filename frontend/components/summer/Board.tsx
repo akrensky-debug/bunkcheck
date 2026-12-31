@@ -341,7 +341,7 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
               )}
             </div>
           ) : !cell.picks.length && (
-            <Text variant="small" tone="muted">No camps near you list this week yet.</Text>
+            <Text variant="small" tone="muted">No camps near you have posted this week yet.</Text>
           )}
           <TextLink href={browse} arrow className="text-small">Browse all camps{home ? ` near ${home.split(',')[0]}` : ''}</TextLink>
         </div>

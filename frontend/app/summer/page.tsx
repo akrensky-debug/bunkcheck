@@ -181,7 +181,7 @@ export default function SummerPage() {
         <Heading level="h1">Plan your summer</Heading>
         <Text tone="muted">
           {isNew
-            ? 'A few quick questions and your summer takes shape below. Skip anything you don’t know yet.'
+            ? 'Answer what you can and skip the rest. You can change anything later.'
             : 'Tap an answer to change it. Everything saves as you go.'}
         </Text>
         <AnswerChips chips={brief.chips} onEdit={f => setEditing(f)} />
@@ -297,6 +297,6 @@ const PROMPTS: Record<BriefField, string> = {
   care_hours: 'Roughly when do you need care?',
   interests: 'What are they into?',
   weekly_budget: 'About how much a week, per kid?',
-  max_drive_minutes: 'How far are you happy to drive?',
+  max_drive_minutes: 'How far will you drive?',
   booked_elsewhere: 'Anything already booked outside Bunkcheck?',
 }

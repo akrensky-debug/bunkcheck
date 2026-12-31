@@ -38,16 +38,16 @@ def confirm(to: str, camp: dict[str, Any], token: str) -> Email:
     link = f"{_site()}/checks/{token}"
     name = camp["name"]
     text = (f"Hi,\n\nConfirm your answers about {name} and they'll count.\n\nConfirm: {link}\n\n"
-            "The page shows your answers first. We use your address so one parent counts once, and to tell you "
+            "The page shows your answers first. We use your address to count each parent once and to tell you "
             "what we find. We never show it or share it with the camp.\n\n"
             "If you didn't send these answers, ignore this email and nothing counts.\n\nBunkcheck")
     body = (f"<p>Hi,</p><p>Confirm your answers about <strong>{html.escape(name)}</strong> and they'll count.</p>"
             + layout.button("Confirm my answers", link)
-            + "<p>The page shows your answers first. We use your address so one parent counts once, and to tell "
+            + "<p>The page shows your answers first. We use your address to count each parent once and to tell "
             "you what we find. We never show it or share it with the camp.</p>"
             f"<p style='color:{layout.MUTED};font-size:14px'>If you didn't send these answers, ignore this email "
             "and nothing counts.</p><p>Bunkcheck</p>")
-    email_html = layout.wrap(body, preheader="The page shows your answers first. One parent counts once.",
+    email_html = layout.wrap(body, preheader="The page shows your answers first. We count each parent once.",
                              why="You get this because someone gave this address with answers about a camp on Bunkcheck.")
     return Email(to=to, subject=f"Confirm your answers about {name}", html=email_html, text=text,
                  from_name=layout.BUNKCHECK)

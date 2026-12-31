@@ -202,7 +202,7 @@ export default function CheckFacts({ campId, campName }: { campId: string; campN
                 <Field
                   label={anyRight ? 'Your email' : 'Want to hear what we find?'}
                   optional={!anyRight}
-                  hint="So one parent counts once, and so we can tell you what we found. We never show your address or share it with the camp."
+                  hint="We use it to count each parent once and to tell you what we found. We never show your address or share it with the camp."
                 >
                   {id => (
                     <Input id={id} type="email" required={anyRight} autoComplete="email" placeholder="you@example.com"

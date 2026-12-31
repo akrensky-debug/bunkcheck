@@ -308,7 +308,7 @@ def _validate(answers: list[Answer], listing: Listing, has_address: bool) -> Non
             raise CheckError(f"'{a.field}' is about the camp, not one session.")
         if a.verdict == "right":
             if not has_address:
-                raise CheckError("A \"still right\" needs your email address, so one parent counts once.")
+                raise CheckError("A \"still right\" needs your email address, so we count each parent once.")
             if listing.value(a.field, a.session_id) is None:
                 raise CheckError(f"The listing doesn't say anything about {fact.label.lower()} yet.")
         elif not (a.says or "").strip():

@@ -574,12 +574,12 @@ function MySettings({ familyId, you, role, feed, act }: {
         )}
         {(role === 'owner' || role === 'co_parent') && (
           <Checkbox checked={!!you.weekly_summary} onChange={e => act(() => updateMyPrefs(familyId, { weekly_summary: e.target.checked }))}>
-            Sunday summary of the week ahead: who has what, and what nobody has yet
+            Email me the week ahead on Sundays, with any jobs that still need someone
           </Checkbox>
         )}
         {feed && (
           <div className="space-y-1 border-t border-line pt-4">
-            <p className="mb-2 text-muted">Your own calendar: the family plan plus your jobs.</p>
+            <p className="mb-2 text-muted">Connect your calendar to see the family plan and your jobs.</p>
             <AddToCalendar feed={feed} name="My camp plan (Bunkcheck)" privateLink compact />
             <Button variant="quiet" size="sm" onClick={() => confirm('Make a new link? The old one stops working.') && act(() => resetMyCalendar(familyId))}>Reset link</Button>
           </div>

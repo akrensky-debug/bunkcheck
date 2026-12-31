@@ -98,7 +98,7 @@ The risk follows what the answer can do.
   confirmed before, because anyone can type it: those answers wait for the link in the email.
 - **A signed-in parent skips the email.** Sign-in already verified the address.
 
-We say why at the moment we ask (trust rule 3): "So one parent counts once, and so we can tell
+We say why at the moment we ask (trust rule 3): "We use it to count each parent once and to tell
 you what we found. We never show your address or share it with the camp."
 
 ### What comes back
