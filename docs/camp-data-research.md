@@ -79,6 +79,11 @@ Two rules Andrew set on 22 November 2026:
   with a note naming the matched address. Use it only when the geocoder returns one ZIP. Never take
   the street address itself from a directory.
 
+## Placing camps on the map
+After adding or moving camps, run `python -m campfinder.seed.geocode`. It looks up new and changed street
+addresses with the Census geocoder and saves them in `data/geocodes.json`, which the import reads. A camp it
+can't place sits at its town's center, and its page says so.
+
 ## Method
 - Use the camp's OWN website as the source (fetch pages with WebFetch, the firecrawl scrape/search MCP tools,
   or curl). Directories (ACA Find a Camp, YMCA/city pages, Google) only to discover camps or confirm ACA.
