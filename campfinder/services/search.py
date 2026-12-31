@@ -19,7 +19,7 @@ from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.seed.cities import resolve_location
 from campfinder.services.camp_types import home_every_night, offers
 from campfinder.services.camps import camp_url, listing_fact
-from campfinder.services.geo import geocode_location, haversine_miles
+from campfinder.services.geo import geocode_location, miles_to_camp
 from campfinder.services.pages import every_row, rows_for
 from campfinder.services.price import as_price, price_label, weekly_price
 from campfinder.services.ranking import score_camp
@@ -79,11 +79,8 @@ async def search_camps(
             continue
 
         # --- Geo filter ---
-        camp_coords = geocode_location(f"{camp['city']}, {camp['state']}")
-        if camp_coords is None:
-            continue
-        distance = haversine_miles(ref_lat, ref_lng, camp_coords[0], camp_coords[1])
-        if distance > radius_miles:
+        distance = miles_to_camp(ref_lat, ref_lng, camp)
+        if distance is None or distance > radius_miles:
             continue
 
         # --- Age filter ---

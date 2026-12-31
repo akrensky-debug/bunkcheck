@@ -20,7 +20,7 @@ from campfinder.activity.schema import (
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.services.camps import build_trust_summary, listing_fact
-from campfinder.services.geo import geocode_location
+from campfinder.services.geo import camp_point
 from campfinder.services.search import search_camps
 
 CAMP_FORMAT = {"day": "day", "sleepaway": "overnight", "specialty": "specialty"}
@@ -58,7 +58,7 @@ def program_from_camp(
     include_policies: bool = False,
 ) -> Program:
     trust = build_trust_summary(camp, field_sources or [], bool(sessions))
-    coords = geocode_location(f"{camp['city']}, {camp['state']}")
+    coords = camp_point(camp)
     frontend = get_settings().frontend_url.rstrip("/")
     return Program(
         id=camp["id"],

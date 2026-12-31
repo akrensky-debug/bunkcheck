@@ -63,6 +63,21 @@ class CampLicense(BaseModel):
     expires: date
 
 
+class MapPoint(BaseModel):
+    """Where the camp page's map is centered."""
+
+    lat: float
+    lng: float
+    exact: bool = Field(description="True for the camp's street address. False for its town's center, when the "
+                        "listing has no address we could place: never give that as where the camp is.")
+
+
+class CampDistance(BaseModel):
+    from_town: str = Field(description="The town as we know it: 'Providence, RI'.")
+    miles: float = Field(description="Straight line, not driving.")
+    exact: bool = Field(description="False when the camp is placed at its town's center.")
+
+
 class CampDetail(BaseModel):
     """Full camp record returned by GET /camps/{id or slug}."""
 
@@ -142,6 +157,7 @@ class CampDetail(BaseModel):
     sessions: list[SessionSummary] = Field(default_factory=list)
     trust_summary: TrustSummary | None = None
     detail_url: str | None = None
+    map_point: MapPoint | None = None
 
 
 class CampAddress(BaseModel):

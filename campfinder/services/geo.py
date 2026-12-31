@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+from typing import Any
 
 from campfinder.seed.cities import CITY_COORDS, parse_location_string
 
@@ -30,6 +31,21 @@ def geocode_location(location_str: str) -> tuple[float, float] | None:
     Returns None if the location cannot be resolved.
     """
     return parse_location_string(location_str)
+
+
+def camp_point(camp: dict[str, Any]) -> tuple[float, float, bool] | None:
+    """(lat, lng, exact) for a camp: its street address when we could place it, else its town's
+    center with exact False. None when we know neither. Every camp distance on the site uses this."""
+    if camp.get("lat") is not None and camp.get("lng") is not None:
+        return float(camp["lat"]), float(camp["lng"]), True
+    town = geocode_location(f"{camp['city']}, {camp['state']}")
+    return (*town, False) if town else None
+
+
+def miles_to_camp(lat: float, lng: float, camp: dict[str, Any]) -> float | None:
+    """Straight line miles from a point to a camp, or None when we can't place the camp."""
+    point = camp_point(camp)
+    return haversine_miles(lat, lng, point[0], point[1]) if point else None
 
 
 def nearest_place(lat: float, lng: float, max_miles: float = NEAREST_PLACE_MILES) -> str | None:
