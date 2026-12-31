@@ -12,6 +12,7 @@ from typing import Any
 from campfinder.database import get_supabase
 from campfinder.models.first_look import FirstLook, LookCamp, LookKid, LookRequest, LookWeek
 from campfinder.seed.cities import resolve_location
+from campfinder.services.camp_types import is_day_session
 from campfinder.services.price import price_label, session_price, session_price_label
 from campfinder.services.search import search_camps
 from campfinder.services.season import planning_year
@@ -40,6 +41,8 @@ def _runs(camp: dict[str, Any], monday: date) -> dict[str, Any] | None:
     """The camp's one-week session in this week, or None. Longer sessions are left to the planner:
     half of one isn't a week you can sign up for."""
     for s in camp["sessions"]:
+        if not is_day_session(camp, s):
+            continue
         first, last = _day(s["start_date"]), _day(s["end_date"])
         if monday <= first and last <= monday + timedelta(days=6) and (last - first).days + 1 >= MIN_DAYS:
             return s

@@ -10,7 +10,7 @@ import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
 import CheckFacts from '@/components/camp/CheckFacts'
 import ShareWeek from '@/components/camp/ShareWeek'
-import { CAMP_TYPE_LABEL } from '@/components/CampCard'
+import { campTypeParts } from '@/components/CampCard'
 import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
   Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink, cx,
@@ -137,7 +137,7 @@ export default function CampPage({ id, initial, week = null }: {
       {/* Header */}
       <header className="mb-12 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <Meta className="mb-3" parts={[CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type, `${camp.city}, ${camp.state}`]} />
+          <Meta className="mb-3" parts={[...campTypeParts(camp), `${camp.city}, ${camp.state}`]} />
           <div className="mb-2 flex items-start justify-between gap-4">
             <Heading level="h1">{camp.name}</Heading>
             <HeartButton campId={camp.id} campName={camp.name} size="lg" className="mt-1" />

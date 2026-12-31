@@ -28,6 +28,7 @@ from campfinder.models.compare import CompareRequest
 from campfinder.models.coverage import AwayRange, WorkBlock
 from campfinder.models.plan import PlanRequest, PlanSessionInput
 from campfinder.models.search import SearchRequest
+from campfinder.services.camp_types import day_or_overnight
 from campfinder.services.camps import NOT_LISTED_LIST_NOTE, get_camp_detail, not_listed, not_listed_note
 from campfinder.services.compare import compare_camps
 from campfinder.services.coverage import check_coverage
@@ -88,7 +89,8 @@ class SearchCampsInput(BaseModel):
         default=None,
         description="'day' is home every night; 'sleepaway' is overnight camp, nights away for a week or more; "
         "'specialty' is a focused program, usually by day. Leave unset for all. For a family that said day "
-        "camp only, overnight camps are left out unless you ask for 'sleepaway'.",
+        "camp only, overnight camps are left out unless you ask for 'sleepaway'. A camp with day and overnight "
+        "places comes up under either.",
     )
     categories: list[str] | None = Field(
         default=None,
@@ -197,6 +199,8 @@ def _compact_camp(c: dict[str, Any]) -> dict[str, Any]:
     out = {k: c.get(k) for k in keys if c.get(k) not in (None, [], "")}
     if unlisted := not_listed(c):
         out["not_listed"] = unlisted  # the listing doesn't say; never read as no
+    if day_or_overnight(c):
+        out["day_or_overnight"] = True  # takes both: say which sessions are which
     if c.get("last_season"):
         out["last_season"] = True  # price is last season's: say so
     return out

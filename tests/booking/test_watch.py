@@ -189,3 +189,37 @@ def test_findings_already_on_the_calendar_close_and_skip_the_email(client: TestC
     f = db.tables["registration_findings"][0]
     assert out["closed_already_on_calendar"] == 1 and f["status"] == "applied" and f["handled_by"] == service.SETTLED_BY
     assert len(db.tables["registration_findings"]) == 1 and len(outbox) == sent   # nothing new to email
+
+
+def test_registration_portals_are_skipped_for_the_camps_own_site() -> None:
+    assert service.is_portal("https://gordonschool.campbrainregistration.com/")
+    assert service.is_portal("https://programregistration.veracross.com/App/rockyhill/x")
+    assert service.is_portal("https://oldcolonyymca.my.site.com/s/")
+    assert not service.is_portal("https://www.rockyhill.org/summer/")
+    assert not service.is_portal("https://www.ultracamp.com/info/upcomingsessions.aspx")   # it prints dates
+    camp = {"registration_url": "https://x.campintouch.com/ui/forms", "website_url": "https://camp.example/summer"}
+    assert service._urls(camp, []) == ["https://camp.example/summer"]
+
+
+def test_a_broken_listing_link_is_in_mondays_email(client: TestClient, db: FakeSupabase, outbox: list,
+                                                   camps: None) -> None:
+    from campfinder.ingest.fetch import FetchError
+    gone = f"https://{CAMP[:4]}.example/"
+    web = Web({gone: FetchError(f"{gone} returned 404")})
+    out = go(monday(6), web)
+    assert out["digest_findings"] == 0
+    email = outbox[-1]
+    assert email.subject == "Listing links to fix: 1" and "Riverside Soccer Camp: " + gone in email.text
+    sent = len(outbox)
+    go(monday(6) + timedelta(days=1), web)            # Tuesday: no findings, so no second reminder
+    assert len(outbox) == sent
+
+
+def test_broken_links_ride_along_with_findings(client: TestClient, db: FakeSupabase, outbox: list,
+                                               camps: None) -> None:
+    from campfinder.ingest.fetch import FetchError
+    db.tables["camps"][1]["website_url"] = "https://gone.example/"
+    web = Web({f"https://{CAMP[:4]}.example/": PAGE, "https://gone.example/": FetchError("https://gone.example/ returned 404")})
+    go(monday(6) + timedelta(days=1), web)            # a Tuesday with a finding
+    email = outbox[-1]
+    assert email.subject.startswith("Registration dates to check") and "https://gone.example/" in email.text
