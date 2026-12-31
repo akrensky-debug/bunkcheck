@@ -72,6 +72,11 @@ def _picks(family_id: str) -> list[Pick | Any]:
     return out
 
 
+def chosen_picks(family_id: str) -> list[tuple[dict[str, Any], Pick]]:
+    """(row, pick) for each camp a parent has picked, not the ideas still on the list."""
+    return [(row, p) for row, p in _picks(family_id) if p.state == "chosen"]
+
+
 def _registrations(family_id: str) -> list[dict[str, Any]]:
     rows = (get_supabase().table("family_registrations").select("*").eq("family_id", family_id).execute().data or [])
     rows = [r for r in rows if r.get("status") in ("registered", "waitlisted") and r.get("session_id")]

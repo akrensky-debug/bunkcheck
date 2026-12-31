@@ -76,6 +76,11 @@ Not every week needs camp, and not every camp week is the same kind of week.
   the summer, which is how profiles saved before November 2026 read. Coverage and the board
   treat any other week as "No camp needed": not a gap, never filled. Trips still go in `away`,
   so a trip week shows its label.
+- **Trips on the page** (`components/summer/Trips.tsx`): "We're away" on an open week marks it for the
+  whole family; "Add a trip" takes dates, a name, and everyone or one kid. Both save to `away`, the
+  same list the assistant uses. A trip on the same days as a picked camp says so and changes nothing.
+- **In their calendar:** a parent's calendar link (`services/family_feed.py`) adds trips and picked
+  camps ("picked, not booked") to the family calendar. Owner and co-parents only.
 - Day camp runs during the day and the kid sleeps at home, so it has to fit the care hours.
   Overnight (sleepaway) camp means nights away, usually a week or more, so it covers the whole
   week and the hours don't apply. Overnight weeks are anchors: booked first, day camps around
