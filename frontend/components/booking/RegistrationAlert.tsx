@@ -7,7 +7,7 @@ import { countdown, fmtWhen, isDayOnly, isSoon, surelyOpen } from '@/lib/booking
 import { Button, Input, Notice, Section, Skeleton, StatusMark } from '@/components/ui'
 
 /** "Email me when registration opens", on a camp's page. No account needed. */
-export default function RegistrationAlert({ campId, campName }: { campId: string; campName: string }) {
+export default function RegistrationAlert({ campId }: { campId: string }) {
   const [reg, setReg] = useState<CampRegistration | null>(null)
   const [looked, setLooked] = useState<'yes' | 'failed' | null>(null)
   const [email, setEmail] = useState('')
@@ -73,7 +73,7 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
         <div className="max-w-measure space-y-1">
           <StatusMark tone="neutral" size="md">{season} date not posted yet</StatusMark>
           <p className="text-body text-ink">
-            {campName} hasn&rsquo;t posted when {season} registration opens. Most camps post between December and March.
+            Most camps post between December and March.
           </p>
         </div>
       )}

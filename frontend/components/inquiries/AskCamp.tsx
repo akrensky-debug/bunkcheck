@@ -40,7 +40,7 @@ export default function AskCamp({ campId, campName }: { campId: string; campName
           <Button type="submit" disabled={busy}>
             {busy ? 'Preparing…' : 'Review before sending'}
           </Button>
-          <p className="text-caption text-muted">You see exactly what the camp gets, and choose whether to share your contact details.</p>
+          <p className="text-caption text-muted">You choose whether to share your contact details.</p>
           {error && <p className="text-small text-error">{error}</p>}
         </form>
       )}

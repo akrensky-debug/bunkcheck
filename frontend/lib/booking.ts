@@ -65,6 +65,8 @@ export interface RegisterChecklist {
   session_id: string | null
   session_name: string | null
   registration_url: string | null
+  /** The page the date came from, else the camp's website: where to send her without a registration link. */
+  camp_page: string | null
   opens_at: string | null
   opens_at_source: 'camp' | 'family' | null
   closes_at: string | null
