@@ -110,3 +110,9 @@ def test_submissions_stop_at_ten_an_hour(client: TestClient, db: Any) -> None:
 def test_an_oversized_submission_is_refused(client: TestClient, db: Any, field: str, value: Any) -> None:
     assert client.post("/api/v1/submissions", json={**CAMP, field: value}, headers=ME).status_code == 422
     assert rows(db, "camp_submissions") == []
+
+
+@pytest.mark.parametrize("ages", [{"age_min": -1}, {"age_max": 99}, {"age_min": 12, "age_max": 6}])
+def test_a_submission_with_impossible_ages_is_refused(client: TestClient, db: Any, ages: dict[str, int]) -> None:
+    assert client.post("/api/v1/submissions", json={**CAMP, **ages}, headers=ME).status_code == 422
+    assert not db.tables.get("camp_submissions")
