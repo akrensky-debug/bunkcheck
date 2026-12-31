@@ -84,8 +84,8 @@ export default function RankingPage() {
 
         <Section title="Other ways to sort" divided>
           <Text>
-            You can sort by distance or by price instead. Then the order is just that: nearest first, or
-            cheapest first.
+            On the search page you can pick Nearest instead, and the order is just that: nearest first.
+            If you use Bunkcheck in Claude, you can also ask for the cheapest first.
           </Text>
         </Section>
 
