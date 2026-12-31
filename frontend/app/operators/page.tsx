@@ -9,7 +9,7 @@ export default function OperatorsPage() {
     <Container size="narrow" className="py-16 sm:py-24">
       <Heading level="h1" className="mb-5">Get discovered by the parents who are already searching</Heading>
       <Text variant="lead" tone="muted" className="mb-16">
-        Parents plan their summer with Bunkcheck on the web, in ChatGPT and in Claude. Make sure they find your camp,
+        Parents plan their summer with Bunkcheck on the web and in Claude. Make sure they find your camp,
         with dates and prices you&rsquo;ve checked.
       </Text>
       <div className="grid gap-12 border-t border-line pt-10 sm:grid-cols-2">

@@ -16,7 +16,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from campfinder.booking.service import has_time, local_tz
+from campfinder.booking.service import has_time, local_tz, surely_open
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.services.calendar import ics_escape, ics_fold
@@ -52,7 +52,7 @@ def openings(now: datetime | None = None, recent_days: int = RECENT_DAYS) -> lis
         cid, at = str(w["camp_id"]), _ts(w["opens_at"])
         held = per_camp.get(cid)
         # The next opening wins; with none ahead, the most recent one.
-        if held is None or (_ts(held["opens_at"]) < now and (at >= now or at > _ts(held["opens_at"]))):
+        if held is None or (surely_open(_ts(held["opens_at"])) < now and (surely_open(at) >= now or at > _ts(held["opens_at"]))):
             per_camp[cid] = w
     if not per_camp:
         return []
@@ -69,7 +69,7 @@ def openings(now: datetime | None = None, recent_days: int = RECENT_DAYS) -> lis
         out.append({
             "id": str(w["id"]), "camp_id": cid, "slug": camp.get("slug"), "name": camp["name"],
             "city": camp.get("city"), "state": camp.get("state"),
-            "opens_at": at.isoformat(), "has_time": has_time(at), "status": "open" if at < now else "upcoming",
+            "opens_at": at.isoformat(), "has_time": has_time(at), "status": "open" if surely_open(at) < now else "upcoming",
             "opens_for": opens_for(w.get("notes")), "source_url": w.get("source_url"),
             "checked_on": checked_on(w.get("notes")), "last_checked": checks.get(cid),
             "from_owner": bool(_OWNER.match(w.get("notes") or "")),
@@ -103,16 +103,18 @@ def _camp_url(o: dict[str, Any]) -> str:
 def build_ics(rows: list[dict[str, Any]]) -> str:
     """Upcoming openings as a feed parents subscribe to. A timed opening is a 30-minute event
     at that time; a day-only one is an all-day event."""
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(local_tz()).date()
+    stamp = now.strftime("%Y%m%dT%H%M%SZ")
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Bunkcheck//Registration Calendar//EN",
         "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Camp registration opens (Bunkcheck)",
         "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
     ]
     for o in rows:
-        if o["status"] != "upcoming":
-            continue
         at = _ts(o["opens_at"])
+        if at.astimezone(local_tz()).date() < today:   # today's stay until the day is over
+            continue
         if o["has_time"]:
             start = at.astimezone(timezone.utc)
             when = [f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{start + timedelta(minutes=30):%Y%m%dT%H%M%SZ}"]

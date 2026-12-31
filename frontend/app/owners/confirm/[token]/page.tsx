@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Button, Container, Heading, Notice, Text } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -47,7 +48,7 @@ export default function ConfirmListingPage() {
   const [confirmRemove, setConfirmRemove] = useState(false)
 
   const load = useCallback(() => (
-    fetch(`${API}/api/v1/owners/confirm/${token}`, { cache: 'no-store' })
+    apiFetch(`${API}/api/v1/owners/confirm/${token}`, { cache: 'no-store' })
       .then(async r => (r.ok ? setView(await r.json()) : setError((await r.json().catch(() => ({}))).detail || 'This link has expired or was already used.')))
       .catch(() => setError('We could not load this page. Please try again.'))
   ), [token])
@@ -58,7 +59,7 @@ export default function ConfirmListingPage() {
     setBusy(true)
     setError('')
     try {
-      const r = await fetch(`${API}/api/v1/owners/confirm/${token}`, {
+      const r = await apiFetch(`${API}/api/v1/owners/confirm/${token}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ answer: a, version: view?.version }),
       })
       const body = await r.json().catch(() => ({}))
@@ -130,7 +131,7 @@ export default function ConfirmListingPage() {
                 <ul className="text-small text-ink space-y-1">
                   {view.snapshot.sessions.map((s, i) => (
                     <li key={i}>
-                      {s.name ? `${s.name} · ` : ''}{fmtDate(s.start_date)} – {fmtDate(s.end_date)}
+                      {s.name ? `${s.name} · ` : ''}{fmtDate(s.start_date)} to {fmtDate(s.end_date)}
                       {s.price !== null ? ` · $${s.price}` : ''}
                     </li>
                   ))}

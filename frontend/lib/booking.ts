@@ -1,6 +1,7 @@
 import { authHeaders } from '@/lib/auth'
 import type { ShareSummary } from '@/lib/kit'
 import type { StatusTone } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -124,7 +125,7 @@ export interface BookingQuote {
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, {
+  const res = await apiFetch(`${API}/api/v1${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()), ...(init.headers || {}) },
     cache: 'no-store',
@@ -200,10 +201,18 @@ export const PAY_TONE: Record<PaymentStatus, StatusTone> = {
 /** Registration opening (or closing) within this window counts as soon, and shows at caution. */
 export const SOON_MS = 7 * 86_400_000
 
+/** Midnight Eastern is how a day the camp gave without a time is stored (booking/service.py has_time). */
+const EASTERN_CLOCK = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+})
+export const isDayOnly = (ts: string) => EASTERN_CLOCK.format(new Date(ts)) === '00:00'
+
+/** When we can say registration is open. A day without a time isn't surely open until it's over. */
+export const surelyOpen = (ts: string) => new Date(ts).getTime() + (isDayOnly(ts) ? 86_400_000 : 0)
+
 export function isSoon(ts: string | null | undefined, now = Date.now()) {
   if (!ts) return false
-  const ms = new Date(ts).getTime() - now
-  return ms > 0 && ms <= SOON_MS
+  return surelyOpen(ts) > now && new Date(ts).getTime() - now <= SOON_MS
 }
 export const PAY_LABEL: Record<PaymentStatus, string> = {
   unpaid: 'Not paid', deposit: 'Deposit paid', paid: 'Paid', refunded: 'Refunded',
@@ -214,12 +223,14 @@ export function fmtDay(d: string) {
 }
 
 export function fmtWhen(ts: string) {
+  if (isDayOnly(ts)) return fmtDayOnly(ts)
   return new Date(ts).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 }
 
 export function countdown(ts: string, now = Date.now()): string {
+  if (surelyOpen(ts) <= now) return 'Open now'
+  if (isDayOnly(ts)) return dayCountdown(ts, now)
   const ms = new Date(ts).getTime() - now
-  if (ms <= 0) return 'Open now'
   const days = Math.floor(ms / 86_400_000)
   const hours = Math.floor((ms % 86_400_000) / 3_600_000)
   if (days >= 2) return `Opens in ${days} days`
@@ -243,8 +254,13 @@ export function openingCalendarLink(camp: string, opensAt: string, url: string |
   const start = new Date(opensAt)
   const end = new Date(start.getTime() + 30 * 60_000)
   const f = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '')
+  // A day without a time is an all-day event, not one at midnight.
+  const day = (ms: number) => new Date(ms).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replace(/-/g, '')
+  const dates = isDayOnly(opensAt)
+    ? `${day(start.getTime())}/${day(start.getTime() + 26 * 3_600_000)}`
+    : `${f(start)}/${f(end)}`
   const p = new URLSearchParams({
-    action: 'TEMPLATE', text: `Registration opens: ${camp}`, dates: `${f(start)}/${f(end)}`,
+    action: 'TEMPLATE', text: `Registration opens: ${camp}`, dates,
     details: url ? `Register: ${url}` : '',
   })
   return `https://calendar.google.com/calendar/render?${p}`

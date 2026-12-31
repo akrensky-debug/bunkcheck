@@ -9,7 +9,7 @@ import html
 from datetime import datetime
 from typing import TYPE_CHECKING, Any
 
-from campfinder.booking.service import _fmt_when, local_tz
+from campfinder.booking.service import _fmt_when, has_time, local_tz
 from campfinder.config import get_settings
 from campfinder.emails import layout
 from campfinder.mailer import Email
@@ -48,11 +48,19 @@ def _day(opens_at: datetime, now_day: Any) -> str:
     return "today" if days <= 0 else "tomorrow" if days == 1 else ""
 
 
+def _time_unknown(item: "Item", today: Any) -> bool:
+    """It opens today, but the camp gave no time, so it may not be open yet."""
+    return (item.kind == "open_now" and not has_time(item.opens_at)
+            and item.opens_at.astimezone(local_tz()).date() == today)
+
+
 def line(item: "Item", today: Any) -> str:
     what = _what(item.camp, item.session)
     when = _fmt_when(item.opens_at)
     if item.kind == "open_now":
         closes = f" It closes {_fmt_when(item.closes_at)}." if item.closes_at else ""
+        if _time_unknown(item, today):
+            return f"{what}: registration opens today. We don't have the time, so check the camp's site.{closes}"
         return f"{what}: registration is open now.{closes}"
     if item.kind == "opens_soon":
         return f"{what}: registration opens {_day(item.opens_at, today)}, {when}."
@@ -66,6 +74,8 @@ def _soonest(items: list["Item"]) -> list["Item"]:
 
 def _short(i: "Item", today: Any) -> str:
     """'Lakeside Arts opens tomorrow', for a subject line: the camp and when, nothing else."""
+    if _time_unknown(i, today):
+        return f"{i.camp['name']} opens today"
     if i.kind == "open_now":
         return f"{i.camp['name']} is open now"
     if i.kind == "opens_soon":
@@ -81,6 +91,8 @@ def subject(items: list["Item"], today: Any) -> str:
             return f"{_short(soonest[0], today)}. {_short(soonest[1], today)}."
         return f"{_short(soonest[0], today)}, plus {len(items) - 1} more"
     i = items[0]
+    if _time_unknown(i, today):
+        return f"Registration opens today: {i.camp['name']}"
     if i.kind == "open_now":
         return f"Registration is open: {i.camp['name']}"
     if i.kind == "opens_soon":
@@ -100,14 +112,15 @@ def alert(to: str, items: list["Item"], now: datetime) -> Email:
         # Register is the button only once registration is open; before that the camp's form is
         # closed, so the button is getting forms ready and the camp's page is a quiet link.
         register_now = bool(register) and i.kind == "open_now"
+        label = "Go to the camp's site" if _time_unknown(i, today) else "Register on the camp's site"
         text_parts.append("\n".join(filter(None, [
             f"- {line(i, today)}",
-            f"  Register on the camp's site: {register}" if register_now else None,
+            f"  {label}: {register}" if register_now else None,
             f"  Get your forms ready: {ready}",
             f"  The camp's registration page: {register}" if register and not register_now else None,
             f"  Stop alerts for {i.camp['name']}: {stop}",
         ])))
-        action = (layout.button("Register on the camp's site", register) if register_now
+        action = (layout.button(label, register) if register_now
                   else layout.button("Get your forms ready", ready))
         quiet = " &nbsp;·&nbsp; ".join(filter(None, [
             layout.link("Get your forms ready", ready) if register_now else None,

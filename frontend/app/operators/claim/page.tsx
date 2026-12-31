@@ -5,6 +5,7 @@ import { useSearchParams } from 'next/navigation'
 import { getCamp, searchCamps, type CampSearchResult } from '@/lib/api'
 import { Events } from '@/lib/analytics'
 import { Button, Container, Field, Heading, Icon, Input, List, SearchBar, SearchField, Text, TextLink } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -67,7 +68,7 @@ function ClaimFlow() {
     setLoading(true)
     setError('')
     try {
-      const res = await fetch(`${API_URL}/api/v1/claims`, {
+      const res = await apiFetch(`${API_URL}/api/v1/claims`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -97,7 +98,7 @@ function ClaimFlow() {
     setVerifying(true)
     setVerifyError('')
     try {
-      const res = await fetch(`${API_URL}/api/v1/claims/verify?token=${encodeURIComponent(token)}`)
+      const res = await apiFetch(`${API_URL}/api/v1/claims/verify?token=${encodeURIComponent(token)}`)
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail || 'Invalid or expired token')

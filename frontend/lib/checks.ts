@@ -2,6 +2,7 @@
 // No account. A report needs nothing; a "still right" counts once its address is proven.
 
 import { authHeaders } from '@/lib/auth'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 // The link token of an address this browser confirmed. With it, later answers count at once.
@@ -65,7 +66,7 @@ export interface ReporterView {
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, {
+  const res = await apiFetch(`${API}/api/v1${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(init.headers || {}) },
     cache: 'no-store',

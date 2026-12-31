@@ -147,13 +147,32 @@ def test_announced_then_tomorrow_then_open(client: TestClient, db: FakeSupabase,
 
 def test_open_now_goes_out_at_night_but_not_after_close(client: TestClient, db: FakeSupabase,
                                                          outbox: list) -> None:
-    open_window(db, local(1, 0), closes=local(1, 6))
+    open_window(db, local(1, 0, 30), closes=local(1, 6))
     subscribe(client, outbox)
     outbox.clear()
-    assert run(local(1, 0, 10))["addresses_emailed"] == 1
+    assert run(local(1, 0, 40))["addresses_emailed"] == 1
     assert "It closes" in outbox[-1].text
     db.tables["registration_alert_sends"].clear()
     assert run(local(1, 7))["addresses_emailed"] == 0         # closed
+
+
+def test_a_day_without_a_time_never_claims_registration_is_open(client: TestClient, db: FakeSupabase,
+                                                                 outbox: list) -> None:
+    """The camp said "January 1". At 12:05 am that isn't open, and all day we can only say "today"."""
+    open_window(db, local(10, 0))
+    subscribe(client, outbox)
+    run(local(9, 8))
+    outbox.clear()
+    assert run(local(10, 0, 5))["addresses_emailed"] == 0
+    assert run(local(10, 7, 5))["addresses_emailed"] == 1
+    email = outbox[-1]
+    assert email.subject == "Registration opens today: Riverside Soccer Camp"
+    assert "registration opens today. We don't have the time" in email.text
+    assert "is open" not in email.text + email.subject and "Go to the camp's site: https://" in email.text
+    assert run(local(10, 12))["addresses_emailed"] == 0       # one email for the day
+    db.tables["registration_alert_sends"].clear()
+    assert run(local(11, 8))["addresses_emailed"] == 1        # the day is over, so it has opened
+    assert outbox[-1].subject == "Registration is open: Riverside Soccer Camp"
 
 
 def test_changed_date_is_news_again(client: TestClient, db: FakeSupabase, outbox: list) -> None:

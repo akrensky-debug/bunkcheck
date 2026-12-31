@@ -2,6 +2,7 @@
 // camp until the parent presses Send, choosing then whether to share contact details.
 
 import { authHeaders } from '@/lib/auth'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -68,7 +69,7 @@ class ApiError extends Error {
 }
 
 async function call<T>(path: string, init: RequestInit = {}, auth = false): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, {
+  const res = await apiFetch(`${API}/api/v1${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(auth ? await authHeaders() : {}), ...(init.headers || {}) },
     cache: 'no-store',

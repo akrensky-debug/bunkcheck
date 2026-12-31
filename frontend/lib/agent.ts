@@ -5,6 +5,7 @@ import type { BookingUIData } from '@/components/booking/BookingBlocks'
 import type { InquiryView } from '@/lib/inquiries'
 import { Events } from '@/lib/analytics'
 import type { Role, Task } from '@/lib/household'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 const FAMILY_KEY = 'cf_family_id'
@@ -202,7 +203,7 @@ function writeFamilyId(id: string) {
 }
 
 async function createGuestFamily(): Promise<Family> {
-  const res = await fetch(`${API}/api/v1/families`, { method: 'POST' })
+  const res = await apiFetch(`${API}/api/v1/families`, { method: 'POST' })
   if (!res.ok) {
     const detail = await res.json().then(d => d?.detail, () => null)
     throw new Error(typeof detail === 'string' ? detail : 'Could not start a session')
@@ -223,18 +224,18 @@ export async function loadFamily(): Promise<Family> {
 
   if (auth.Authorization) {
     const pick = existing ? `?family_id=${encodeURIComponent(existing)}` : ''
-    const mine = await fetch(`${API}/api/v1/me/family${pick}`, { headers: auth, cache: 'no-store' })
+    const mine = await apiFetch(`${API}/api/v1/me/family${pick}`, { headers: auth, cache: 'no-store' })
     if (mine.ok) {
       const family: Family = await mine.json()
       writeFamilyId(family.id)
       return family
     }
     const guestId = existing ?? (await createGuestFamily()).id
-    let claimed = await fetch(`${API}/api/v1/families/${guestId}/claim`, { method: 'POST', headers: auth })
+    let claimed = await apiFetch(`${API}/api/v1/families/${guestId}/claim`, { method: 'POST', headers: auth })
     if (!claimed.ok) {
       // The stored guest family is gone or belongs to someone else: start fresh.
       const fresh = await createGuestFamily()
-      claimed = await fetch(`${API}/api/v1/families/${fresh.id}/claim`, { method: 'POST', headers: auth })
+      claimed = await apiFetch(`${API}/api/v1/families/${fresh.id}/claim`, { method: 'POST', headers: auth })
     }
     if (claimed.ok) {
       const family: Family = await claimed.json()
@@ -245,7 +246,7 @@ export async function loadFamily(): Promise<Family> {
   }
 
   if (existing) {
-    const res = await fetch(`${API}/api/v1/families/${existing}`, { headers: auth, cache: 'no-store' })
+    const res = await apiFetch(`${API}/api/v1/families/${existing}`, { headers: auth, cache: 'no-store' })
     if (res.ok) return res.json()
   }
   return createGuestFamily()
@@ -253,7 +254,7 @@ export async function loadFamily(): Promise<Family> {
 
 /** New private calendar link; anyone holding the old one loses access. */
 export async function resetCalendarLink(familyId: string): Promise<Family> {
-  const res = await fetch(`${API}/api/v1/families/${familyId}/calendar/reset`, {
+  const res = await apiFetch(`${API}/api/v1/families/${familyId}/calendar/reset`, {
     method: 'POST', headers: await authHeaders(),
   })
   if (!res.ok) throw new Error('Could not reset the link')
@@ -263,7 +264,7 @@ export async function resetCalendarLink(familyId: string): Promise<Family> {
 /** Permanently delete the family, its calendar, conversations and info kit. */
 /** Download everything we hold about the family as one JSON file (owner only). */
 export async function downloadFamilyData(familyId: string): Promise<void> {
-  const res = await fetch(`${API}/api/v1/families/${familyId}/export`, { headers: await authHeaders(), cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/families/${familyId}/export`, { headers: await authHeaders(), cache: 'no-store' })
   if (!res.ok) throw new Error('Could not prepare your download')
   const name = /filename="([^"]+)"/.exec(res.headers.get('Content-Disposition') || '')?.[1] || 'bunkcheck-family.json'
   const url = URL.createObjectURL(await res.blob())
@@ -275,7 +276,7 @@ export async function downloadFamilyData(familyId: string): Promise<void> {
 }
 
 export async function deleteFamily(familyId: string): Promise<void> {
-  const res = await fetch(`${API}/api/v1/families/${familyId}`, { method: 'DELETE', headers: await authHeaders() })
+  const res = await apiFetch(`${API}/api/v1/families/${familyId}`, { method: 'DELETE', headers: await authHeaders() })
   if (!res.ok) throw new Error('Could not delete')
   try { localStorage.removeItem(FAMILY_KEY) } catch {}
 }
@@ -293,7 +294,7 @@ export async function streamChat(
   onEvent: (e: AgentEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {
-  const res = await fetch(`${API}/api/v1/agent/chat`, {
+  const res = await apiFetch(`${API}/api/v1/agent/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify(body),

@@ -190,3 +190,20 @@ def test_next_step_flags_unpaid_balance_without_due_date(client: TestClient, db:
     assert r["next_step"] == "Pay $425 to the camp. Add the due date so we can remind you."
     r = client.patch(f"{regs(client, family)}/{r['id']}", headers=h(OWNER), json={"payment_status": "paid"}).json()
     assert r["next_step"] == "All set."
+
+
+def test_opening_day_says_open_only_once_it_is() -> None:
+    from datetime import datetime, time, timedelta
+
+    from campfinder.booking.service import local_today, local_tz, next_step
+
+    today, row = local_today(), {"status": "watching"}
+
+    def at(hour: int, days: int = 0) -> datetime:
+        return datetime.combine(today + timedelta(days=days), time(hour), tzinfo=local_tz())
+
+    # The suite's clock is noon in Providence.
+    assert next_step(row, at(17)).startswith("Registration opens today, ") and "5:00 pm" in next_step(row, at(17))
+    assert next_step(row, at(9)).startswith("Registration is open.")
+    assert next_step(row, at(0)).startswith("Registration opens today. We don't have the time")
+    assert next_step(row, at(0, -1)).startswith("Registration is open.")

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Button, Container, Field, Heading, Input, Meta, Notice, Text, TextLink } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 const NAME = 'bunkcheck.reviewerName'
@@ -37,7 +38,7 @@ export default function ReviewDatePage() {
 
   useEffect(() => {
     try { setName(localStorage.getItem(NAME) || '') } catch { /* private window */ }
-    fetch(`${API}/api/v1/registration-findings/${token}`, { cache: 'no-store' })
+    apiFetch(`${API}/api/v1/registration-findings/${token}`, { cache: 'no-store' })
       .then(async r => (r.ok ? setView(await r.json()) : setError((await r.json().catch(() => ({}))).detail || 'This link has expired.')))
       .catch(() => setError('We could not load this page. Try again.'))
   }, [token])
@@ -47,7 +48,7 @@ export default function ReviewDatePage() {
     setError('')
     try { localStorage.setItem(NAME, name.trim()) } catch { /* private window */ }
     try {
-      const r = await fetch(`${API}/api/v1/registration-findings/${token}/${action}`, {
+      const r = await apiFetch(`${API}/api/v1/registration-findings/${token}/${action}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ by: name.trim() }),
       })
       const body = await r.json().catch(() => ({}))
