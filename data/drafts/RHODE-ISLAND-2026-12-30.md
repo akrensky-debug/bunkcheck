@@ -4,6 +4,8 @@
 
 **Update, 30 December:** 48 of the ready drafts were promoted to `data/camps/providence.json` (migration 0065). Eight ready drafts wait: the five South Kingstown town listings, Providence Recreation's bike and sports camps, and Warwick Center for the Arts.
 
+**Update, 31 December:** Andrew decided to list South Kingstown. Its five short camp listings and the town's Discovery Camp were promoted (migration 0066). Three ready drafts still wait: the two Providence Recreation drafts and Warwick Center for the Arts.
+
 ## Needs an answer
 
 | Camp | Question |
