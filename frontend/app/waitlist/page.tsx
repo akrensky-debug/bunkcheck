@@ -7,7 +7,7 @@ import { Band, Text, TextLink } from '@/components/ui'
 // (lib/site-mode.ts) the middleware serves this page at "/".
 export const metadata: Metadata = {
   title: 'Bunkcheck: AI summer camp planner for New England families',
-  description: 'An AI summer camp planner built by parents. Almost 700 New England camps in one place. Open in New England now, other states next.',
+  description: 'An AI summer camp planner built by parents. More than 900 camps in 9 states, all in one place.',
   alternates: { canonical: '/' },
 }
 
@@ -22,9 +22,9 @@ export default function HandRaiserPage() {
           <span className="marker whitespace-nowrap">all winter.</span>
         </h1>
         {/* Andrew's copy, 19 November 2026, edited 20 November for the waitlist review. Updated 31 December
-            2026: 696 live camps in the six New England states, and the planner is open in New England. */}
+            2026: 906 live camps in nine states (New England 696, NY 92, PA 67, NJ 51). */}
         <p className="mt-5 max-w-measure text-lead text-muted">
-          Bunkcheck takes the legwork out of summer camp wrangling. Almost 700 summer camps, with
+          Bunkcheck takes the legwork out of summer camp wrangling. More than 900 camps in 9 states, with
           their latest dates, costs and details, all in one place. Plan and schedule the whole summer in a
           fraction of the time.
         </p>
@@ -32,8 +32,8 @@ export default function HandRaiserPage() {
           And when registration opens at 10 a.m. on a Tuesday, we&rsquo;ll make sure to remind you.
         </p>
         <p className="mt-4 max-w-measure text-small text-muted">
-          <span className="font-semibold text-ink">Camps listed across New England</span> (CT, MA, ME, NH, RI and VT).
-          The planner is open here now, and other states come next. <TextLink href="/">Plan your summer</TextLink>
+          <span className="font-semibold text-ink">Camps listed in</span> CT, MA, ME, NH, NJ, NY, PA, RI and VT.
+          The planner is open there now, and other states come next. <TextLink href="/">Plan your summer</TextLink>
         </p>
         <p className="mt-8 font-semibold text-ink">
           Live somewhere else? Get a spot when we open in your state.
