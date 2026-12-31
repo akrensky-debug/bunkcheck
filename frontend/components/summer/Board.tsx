@@ -24,7 +24,7 @@ export function KidLines({ kids, year }: { kids: Array<{ name: string; age: numb
   )
 }
 
-export function SummerBoard({ board, busy, home = null, overnight = false, onAdd, onChoose, onRemove }: {
+export function SummerBoard({ board, busy, home = null, overnight = false, onAdd, onChoose, onRemove, onAway, onEditTrip }: {
   board: Board
   busy: boolean
   /** The family's town, so "Browse all camps" searches there instead of an empty search. */
@@ -34,12 +34,16 @@ export function SummerBoard({ board, busy, home = null, overnight = false, onAdd
   onAdd: (kid: string, week: string, o: Option, choose: boolean) => void
   onChoose: (p: Pick) => void
   onRemove: (p: Pick) => void
+  /** Mark a week away for the whole family. */
+  onAway: (w: Week) => void
+  /** Open the trip that covers this kid's week. */
+  onEditTrip: (kid: string, w: Week) => void
 }) {
   const [kidIndex, setKidIndex] = useState(0)
   const [openCell, setOpenCell] = useState<string | null>(null)
   const kid = board.kids[Math.min(kidIndex, board.kids.length - 1)]
   const weeks = new Map(board.weeks.map(w => [w.week_of, w]))  // short weeks are named by their days
-  const props = { weeks, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove }
+  const props = { weeks, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove, onAway, onEditTrip }
   // The header counts in the strip's own words: weeks set, and weeks in progress (picked, not booked).
   const counts = board.kids.map(toneCounts)
   const set = counts.reduce((n, c) => n + c.go, 0)
@@ -199,7 +203,7 @@ function KidStatus({ kid, byWeek, named, anchor }: {
 // A week opens on its three nearest camps; the rest are one tap away, so a week never fills two screens.
 const FIRST_OPTIONS = 3
 
-function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove }: {
+function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCell, onAdd, onChoose, onRemove, onAway, onEditTrip }: {
   kid: KidRow
   cell: Cell
   weeks: Map<string, Week>
@@ -211,6 +215,8 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
   onAdd: (kid: string, week: string, o: Option, choose: boolean) => void
   onChoose: (p: Pick) => void
   onRemove: (p: Pick) => void
+  onAway: (w: Week) => void
+  onEditTrip: (kid: string, w: Week) => void
 }) {
   const key = `${kid.name}|${cell.week_of}`
   const open = openCell === key
@@ -223,6 +229,7 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
   const shown = allOptions ? options : options.slice(0, FIRST_OPTIONS)
   const browse = `/search?${new URLSearchParams({ ...(home ? { location: home } : {}), ...(kid.age != null ? { age: String(kid.age) } : {}) })}`
   const tone = cellTone(cell)
+  const week = weeks.get(cell.week_of)
   if (cell.state === 'not_needed') return (
     <div className={cx('pl-3', statusEdge(tone))}>
       {showWeek && <Text variant="small" tone="muted">{weekName(weeks.get(cell.week_of), cell.week_of)}</Text>}
@@ -248,7 +255,7 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
             {planned ? (
               <Text className="font-semibold">
                 {cell.label ?? STATE_LINE[cell.state]}
-                <span className="font-normal text-muted"> · {STATE_LINE[cell.state]}{sessionPart(cell)}</span>
+                {cell.label !== STATE_LINE[cell.state] && <span className="font-normal text-muted"> · {STATE_LINE[cell.state]}{sessionPart(cell)}</span>}
               </Text>
             ) : cell.state === 'waitlisted' ? (
               <Text className="font-semibold">
@@ -265,11 +272,19 @@ function WeekCell({ kid, cell, weeks, showWeek, busy, home, openCell, setOpenCel
             </Text>
           )}
         </div>
-        {cell.state !== 'away' && cell.state !== 'registered' && (
-          <Button variant="link" size="sm" onClick={() => setOpenCell(open ? null : key)} aria-expanded={open}>
-            {open ? 'Close' : planned ? 'Change' : 'Plan this week'}
-          </Button>
-        )}
+        <div className="flex flex-wrap gap-x-4">
+          {cell.state !== 'away' && cell.state !== 'registered' && (
+            <Button variant="link" size="sm" onClick={() => setOpenCell(open ? null : key)} aria-expanded={open}>
+              {open ? 'Close' : planned ? 'Change' : 'Plan this week'}
+            </Button>
+          )}
+          {week && (cell.state === 'open' || cell.state === 'ideas') && (
+            <Button variant="link" size="sm" disabled={busy} onClick={() => onAway(week)}>We&rsquo;re away</Button>
+          )}
+          {week && cell.state === 'away' && (
+            <Button variant="link" size="sm" disabled={busy} onClick={() => onEditTrip(kid.name, week)}>Edit</Button>
+          )}
+        </div>
       </div>
       {cell.hours === 'short' && <p><StatusMark tone="caution" weight="regular">{cell.hours_note ?? 'Doesn’t cover your hours'}</StatusMark></p>}
       {cell.hours === 'check' && <p><StatusMark tone="caution" weight="regular">{cell.hours_note ?? 'Confirm the hours with the camp'}</StatusMark></p>}

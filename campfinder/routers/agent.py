@@ -22,7 +22,7 @@ from campfinder.config import get_settings
 from campfinder.kit.service import delete_family_data
 from campfinder.limits import SlidingWindow
 from campfinder.database import get_supabase
-from campfinder.services import family_export
+from campfinder.services import family_export, family_feed
 from campfinder.services.calendar import build_ics
 
 router = APIRouter()
@@ -222,11 +222,14 @@ async def family_calendar(token: str) -> Response:
     resetting it cuts off anyone holding the old one."""
     if len(token) < 32:
         raise HTTPException(status_code=404, detail="Calendar not found")
-    rows = get_supabase().table("families").select("id").eq("calendar_token", token).execute().data
+    rows = get_supabase().table("families").select("id,profile").eq("calendar_token", token).execute().data
     if not rows:
         raise HTTPException(status_code=404, detail="Calendar not found")
+    # Only the owner and co-parents are given this link, so it carries trips and picked camps too.
+    family_id = str(rows[0]["id"])
+    events = family_feed.parent_events(family_id, rows[0].get("profile") or {}, list_family_events(family_id))
     return Response(
-        content=build_ics(list_family_events(rows[0]["id"])),
+        content=build_ics(events),
         media_type="text/calendar; charset=utf-8",
         headers={"Content-Disposition": 'inline; filename="campfinder.ics"', "Cache-Control": "private, no-store"},
     )

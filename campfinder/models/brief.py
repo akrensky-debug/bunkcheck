@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from campfinder.models.coverage import AwayRange, SummerWeek, WorkBlock
 
@@ -40,6 +40,9 @@ class Kid(BaseModel):
         description="Friends, likes, dislikes, schedule needs. Never medical, allergy, medication or "
         "dietary details: those belong in the encrypted info kit, not here.",
     )
+
+
+MAX_TRIPS = 40
 
 
 class BriefUpdate(BaseModel):
@@ -85,6 +88,18 @@ class BriefUpdate(BaseModel):
         description="Vacations, travel and weeks a kid spends elsewhere (e.g. with grandparents). "
         "Replaces the stored list, so include every trip. An empty list means no weeks are sorted yet.",
     )
+
+    @field_validator("away")
+    @classmethod
+    def _real_trips(cls, trips: list[AwayRange] | None) -> list[AwayRange] | None:
+        """Checked on the way in only, so a trip saved before this rule still loads."""
+        if trips and len(trips) > MAX_TRIPS:
+            raise ValueError(f"At most {MAX_TRIPS} trips.")
+        for t in trips or []:
+            if t.end_date < t.start_date:
+                raise ValueError("A trip's last day can't be before its first day.")
+            t.label = t.label.strip()[:80] or "Away"
+        return trips
 
 
 class Question(BaseModel):

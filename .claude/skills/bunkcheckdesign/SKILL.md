@@ -91,7 +91,11 @@ who has done this before and has a minute for you.
 
 Short sentences, plain verbs, sentence case. No emoji, no all-caps labels, no dashes in prose.
 Say what is known and what isn't: "2027 date not posted yet". An error says what happened and what
-to do next. For anything longer than a label, load Andrew's `writing` skill if it is available.
+to do next.
+
+Write American English, the way a parent in Rhode Island talks. Never "says so" or "have on" (Andrew,
+31 December 2026). Name the action with the word people already know: "Connect your calendar", not
+"See it in your calendar". For anything longer than a label, load Andrew's `writing` skill if it is available.
 
 ## Never
 

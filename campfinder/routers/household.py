@@ -23,6 +23,7 @@ from campfinder.household.models import (
     MemberUpdate, MyPrefs, Task, TaskCreate, TaskUpdate,
 )
 from campfinder.household.reminders import run_reminders
+from campfinder.services import family_feed
 
 router = APIRouter()
 
@@ -204,8 +205,12 @@ async def member_calendar(token: str) -> Response:
     if not member or member["status"] != "active":
         raise HTTPException(status_code=404, detail="Calendar not found")
     tasks = [] if member["role"] == "viewer" else service.task_rows(member["family_id"], assignee_id=str(member["id"]))
+    events = list_family_events(member["family_id"])
+    if member["role"] in family_feed.PARENTS:
+        rows = get_supabase().table("families").select("profile").eq("id", str(member["family_id"])).execute().data
+        events = family_feed.parent_events(str(member["family_id"]), (rows[0].get("profile") if rows else None) or {}, events)
     return Response(
-        content=service.build_member_ics(member, list_family_events(member["family_id"]), tasks),
+        content=service.build_member_ics(member, events, tasks),
         media_type="text/calendar; charset=utf-8",
         headers={"Content-Disposition": 'inline; filename="campfinder-mine.ics"', "Cache-Control": "private, no-store"},
     )

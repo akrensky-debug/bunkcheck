@@ -38,7 +38,8 @@ need an account before anyone can be invited.
   The model sees names and roles, never email addresses or the info kit. Only owners and
   co-parents can chat. These tools are never served over MCP.
 - **Calendar feeds**: each member has a private, resettable feed
-  (`/api/v1/calendar/member/{token}.ics`) with the family calendar plus their own jobs.
+  (`/api/v1/calendar/member/{token}.ics`) with the family calendar plus their own jobs. Trips and
+  camps picked but not booked are added for the owner and co-parents only, never a caregiver or viewer.
   Caregivers and viewers don't get the family feed link.
 - **Audit log** (`family_audit_log`): invites, joins, role and kit-access changes,
   removals, job creation, assignment, completion, and info kit views, saves and shares

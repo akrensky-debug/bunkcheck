@@ -304,7 +304,7 @@ def season_update_request(to: str, first_name: str | None, camp: dict[str, Any],
         *(["", "  Sessions:", *[f"    {line}" for line in sessions]] if sessions else []), "",
         "What you send goes on your page as confirmed by the camp, with the date. We'll email you back "
         "exactly what changed, and a person reads every reply.", "",
-        "No login, no fee to be listed. If you'd rather not be listed, reply and say so.", "",
+        "No login, no fee to be listed. If you'd rather not be listed, reply and let us know.", "",
         f"Thanks,\n{_signature()}",
     ]) + outreach.footer_text()
     html = (
@@ -320,7 +320,7 @@ def season_update_request(to: str, first_name: str | None, camp: dict[str, Any],
         + layout.box(_facts_html(rows) + _sessions_html(sessions, str)) +
         "<p>What you send goes on your page as confirmed by the camp, with the date. We'll email you back "
         "exactly what changed, and a person reads every reply.</p>"
-        f"<p style='color:{layout.MUTED}'>No login, no fee to be listed. If you'd rather not be listed, reply and say so.</p>"
+        f"<p style='color:{layout.MUTED}'>No login, no fee to be listed. If you'd rather not be listed, reply and let us know.</p>"
         f"<p>Thanks,<br>{_signature_html()}</p>"
     )
     html = layout.wrap(html, preheader=opener, why=WHY_LISTED.format(camp=camp["name"]), legal=_legal())

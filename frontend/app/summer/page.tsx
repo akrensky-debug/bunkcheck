@@ -5,11 +5,13 @@ import { useRouter } from 'next/navigation'
 import { loadFamily, type Family } from '@/lib/agent'
 import {
   addPick, confirmAnswer, answerBrief, getBoard, getBrief, removePick, skipQuestion, updatePick,
-  type Board, type Brief, type BriefField, type BriefUpdate, type Context, type Option, type Pick,
+  type AwayRange, type Board, type Brief, type BriefField, type BriefUpdate, type Context, type Option, type Pick, type Week,
 } from '@/lib/summer'
 import { AnswerChips, QuestionCard, settled } from '@/components/summer/Questions'
 import { KidLines, SummerBoard } from '@/components/summer/Board'
 import { ShareWithFriends } from '@/components/summer/ShareWithFriends'
+import { Trips } from '@/components/summer/Trips'
+import { AddToCalendar } from '@/components/AddToCalendar'
 import { Button, Container, Heading, Notice, Text, TextLink, cx } from '@/components/ui'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
@@ -40,6 +42,10 @@ export default function SummerPage() {
   const [saved, setSaved] = useState(0)
   const [boardAt, setBoardAt] = useState(0)
   const boardSeen = useRef(false)
+  // Trips save as one list, so the newest list is kept here: two quick taps must not drop one.
+  const [trips, setTrips] = useState<AwayRange[]>([])
+  const [editingTrip, setEditingTrip] = useState<number | 'new' | null>(null)
+  useEffect(() => { setTrips(family?.profile.away ?? []) }, [family])
 
   const context = useMemo(() => contextFor(board), [board])
 
@@ -136,6 +142,21 @@ export default function SummerPage() {
     run(id => addPick(id, { child_name: kid, week_of: week, camp_id: o.camp_id, session_id: o.session_id, state: choose ? 'chosen' : 'idea' }))
   const onChoose = (p: Pick) => run(id => updatePick(id, p.id, { state: 'chosen' }))
   const onRemove = (p: Pick) => run(id => removePick(id, p.id))
+  const saveTrips = (next: AwayRange[]) => run(async id => {
+    const b = await answerBrief(id, { away: next }, context)
+    setTrips(next)
+    setEditingTrip(null)
+    return b
+  })
+  const onAway = (w: Week) =>
+    saveTrips([...trips, { label: 'Away', start_date: w.first_day, end_date: w.last_day, child_name: null }]
+      .sort((a, b) => a.start_date.localeCompare(b.start_date)))
+  const onEditTrip = (kid: string, w: Week) => {
+    const i = trips.findIndex(t => t.start_date <= w.last_day && t.end_date >= w.first_day
+      && (!t.child_name || t.child_name.toLowerCase() === kid.toLowerCase()))
+    setEditingTrip(i < 0 ? 'new' : i)
+    document.getElementById('trips')?.scrollIntoView({ block: 'start' })
+  }
 
   if (!family || !brief || !board) {
     return <Container size="narrow" className="py-16"><Text tone="muted">{error || 'Loading your summer…'}</Text></Container>
@@ -150,6 +171,9 @@ export default function SummerPage() {
   const fresh = boardAt === saved
   const showBoard = board.ready && brief.next_question?.field !== 'camp_weeks' && (fresh || boardSeen.current)
   if (showBoard && fresh) boardSeen.current = true
+
+  // The parent's own feed once signed in, with their jobs; a guest's plan has one link.
+  const feed = family.my_calendar_url ?? family.calendar_url
 
   return (
     <Container size="wide" className="space-y-10 py-12 sm:py-16">
@@ -215,15 +239,38 @@ export default function SummerPage() {
         )}
       </div>
 
+      {/* Here from the first visit, before any question is answered: a vacation is often the first thing a parent knows. */}
+      <Trips trips={trips} board={board} busy={busy} editing={editingTrip} onEdit={setEditingTrip} onSave={saveTrips} />
+
       {showBoard ? (
         <div aria-busy={!fresh} className={cx('transition-opacity duration-150', !fresh && 'opacity-60')}>
           <SummerBoard board={board} busy={busy || !fresh} home={family.profile.home_location ?? null}
-            overnight={family.profile.sleepaway === true} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove} />
+            overnight={family.profile.sleepaway === true} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove}
+            onAway={onAway} onEditTrip={onEditTrip} />
         </div>
       ) : (
         <div className="max-w-narrow">
           <KidLines kids={board.kids} year={summerYear()} />
+          {/* Every question skipped: say what the weeks are waiting for, and open it. */}
+          {!question && !board.kids.length && (
+            <div className="space-y-3">
+              <Text>Add a first name and we&rsquo;ll lay out the summer week by week.</Text>
+              <Button onClick={() => setEditing('kids')}>Add your kids</Button>
+            </div>
+          )}
         </div>
+      )}
+
+      {feed && (showBoard || trips.length > 0) && (
+        <section className="max-w-narrow space-y-4 border-t border-line pt-6" aria-labelledby="in-calendar">
+          <div className="space-y-2">
+            <Heading level="h3" id="in-calendar">Connect your calendar</Heading>
+            <Text tone="muted">
+              Send your trips and camps to Google, Apple or Outlook. Camps you haven&rsquo;t booked are marked &ldquo;not booked.&rdquo;
+            </Text>
+          </div>
+          <AddToCalendar feed={feed} name="Family plans (Bunkcheck)" privateLink track />
+        </section>
       )}
 
       {family.signed_in && showBoard && <ShareWithFriends familyId={family.id} />}
