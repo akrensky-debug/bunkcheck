@@ -175,7 +175,7 @@ def next_step(r: dict[str, Any], opens_at: datetime | None, today: date | None =
         if surely_open(opens_at) > datetime.now(timezone.utc) and opens_day == today:
             if has_time(opens_at):
                 return f"Registration opens today, {_fmt_when(opens_at)}."
-            return "Registration opens today. We don't have the time, so check the camp's site."
+            return "Registration opens today. The camp didn't give a time, so check its site."
         return "Registration is open. Register on the camp's site, then mark it here."
     steps = []
     if status == "waitlisted":

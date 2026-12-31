@@ -167,7 +167,7 @@ def test_a_day_without_a_time_never_claims_registration_is_open(client: TestClie
     assert run(local(10, 7, 5))["addresses_emailed"] == 1
     email = outbox[-1]
     assert email.subject == "Registration opens today: Riverside Soccer Camp"
-    assert "registration opens today. We don't have the time" in email.text
+    assert "registration opens today. The camp didn't give a time" in email.text
     assert "is open" not in email.text + email.subject and "Go to the camp's site: https://" in email.text
     assert run(local(10, 12))["addresses_emailed"] == 0       # one email for the day
     db.tables["registration_alert_sends"].clear()

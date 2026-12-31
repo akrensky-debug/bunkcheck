@@ -140,11 +140,10 @@ def reply_to_parent(to: str, camp_name: str, reply: str, *, name: str | None = N
     asked = f"\n\nYou asked: {question.strip()}" if question and question.strip() else ""
     direct = f"You shared your email address with {camp_name}, so they can also write to you directly."
     text = (f"{hi}\n\n{camp_name} answered your question:\n\n{reply.strip()}{asked}\n\n{direct}\n\nBunkcheck")
-    body = (f"<p>{html.escape(hi)}</p><p>{html.escape(camp_name)} answered your question:</p>"
-            + layout.box(_camp_words(reply))
+    body = (layout.box(_camp_words(reply))
             + (f"<p style='color:{layout.MUTED};font-size:14px'>You asked: {html.escape(question.strip())}</p>" if asked else "")
-            + f"<p>{html.escape(direct)}</p><p>Bunkcheck</p>")
-    email_html = layout.wrap(body, preheader=_first_sentence(reply) or f"{camp_name} answered your question.",
+            + layout.note(html.escape(direct)))
+    email_html = layout.wrap(body, heading=f"{camp_name} answered your question", preheader=_first_sentence(reply) or f"{camp_name} answered your question.",
                              why=f"You get this because you asked {camp_name} a question through Bunkcheck.")
     return Email(to=to, subject=f"{camp_name} answered your question", html=email_html, text=text,
                  from_name=layout.BUNKCHECK)

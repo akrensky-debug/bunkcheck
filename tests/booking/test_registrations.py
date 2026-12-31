@@ -205,5 +205,5 @@ def test_opening_day_says_open_only_once_it_is() -> None:
     # The suite's clock is noon in Providence.
     assert next_step(row, at(17)).startswith("Registration opens today, ") and "5:00 pm" in next_step(row, at(17))
     assert next_step(row, at(9)).startswith("Registration is open.")
-    assert next_step(row, at(0)).startswith("Registration opens today. We don't have the time")
+    assert next_step(row, at(0)).startswith("Registration opens today. The camp didn't give a time")
     assert next_step(row, at(0, -1)).startswith("Registration is open.")
