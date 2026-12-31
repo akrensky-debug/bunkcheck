@@ -15,6 +15,8 @@ import math
 from datetime import date, timedelta
 from typing import Any
 
+from campfinder.services.camp_types import day_or_overnight, is_day_session
+
 NOT_POSTED = "Price not posted"
 ON_REQUEST = "Rates on request"  # the camp's stated policy: it gives rates when a family asks
 FREE = "Free"
@@ -82,6 +84,29 @@ def price_label(camp: dict[str, Any]) -> str:
     if unit == "week":
         return f"{amount}/week"
     return f"{amount} per {unit}" if unit else f"{amount} (weekly price not posted)"
+
+
+# ---------------------------------------------------------------------------
+# A camp that takes day and overnight campers: what the day places cost
+# ---------------------------------------------------------------------------
+
+def day_prices(camp: dict[str, Any], sessions: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The four price fields for coming by day, read from the camp's day sessions. None when the camp
+    isn't day and overnight, or no day session has a price: then the listing's own price stands.
+
+    Per week only when the listing already quotes a week, and then only from one-week sessions."""
+    if not day_or_overnight(camp):
+        return None
+    priced = [(p, session_weeks(_day(s.get("start_date")), _day(s.get("end_date")))) for s in sessions
+              if is_day_session(camp, s) and (p := as_price(s.get("price"))) is not None]
+    if not priced:
+        return None
+    one_week = [p for p, weeks in priced if weeks == 1]
+    by_week = bool(one_week) and (as_price(camp.get("price_per_week")) is not None or _unit(camp) == "week")
+    found = one_week if by_week else [p for p, _ in priced]
+    lo, hi = min(found), max(found)
+    return {"price_per_week": lo if by_week and lo == hi else None, "price_min": lo, "price_max": hi,
+            "price_per": "week" if by_week else "session"}
 
 
 # ---------------------------------------------------------------------------

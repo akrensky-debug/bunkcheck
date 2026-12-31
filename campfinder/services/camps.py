@@ -15,6 +15,7 @@ from campfinder.models.camp import (
     TrustSummary,
 )
 from campfinder.services.errors import NotFound
+from campfinder.services.price import day_prices, price_label
 from campfinder.services.season import is_last_season, season_note
 
 TRUST_IMPORTANT_FIELDS = [
@@ -121,6 +122,8 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         for s in sessions
     ]
 
+    by_day = day_prices(camp, sessions)
+
     return CampDetail(
         id=camp["id"],
         slug=camp.get("slug"),
@@ -160,6 +163,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         price_max=float(camp["price_max"]) if camp.get("price_max") else None,
         price_per_week=float(camp["price_per_week"]) if camp.get("price_per_week") else None,
         price_per=camp.get("price_per"),
+        day_price_label=price_label({**camp, **by_day}) if by_day else None,
         fees=camp.get("fees") or [],
         price_on_request=camp.get("price_on_request") is True,
         license=current_license(camp),
