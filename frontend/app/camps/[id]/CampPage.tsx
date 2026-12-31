@@ -225,7 +225,7 @@ export default function CampPage({ id, initial, week = null }: {
                   const shared = !!week && s.start_date <= week && week <= s.end_date
                   return (
                     <li key={s.id} id={shared ? 'shared-week' : undefined}
-                      className={cx('flex scroll-mt-24 items-start justify-between gap-4 py-4', shared && '-mx-2 rounded-sm bg-highlight-soft px-2')}>
+                      className={cx('flex scroll-mt-24 items-start justify-between gap-4 py-4', shared && '-mx-2 rounded-sm bg-tint px-2')}>
                       <div className="min-w-0">
                         <p className={cx('text-body font-semibold', camp.last_season ? 'text-muted' : 'text-ink')}>{s.name || 'Session'}</p>
                         <p className="text-small text-muted">
