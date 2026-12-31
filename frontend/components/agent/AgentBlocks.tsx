@@ -120,9 +120,9 @@ function ComparisonView({ data }: { data: Comparison }) {
   )
 }
 
-// A gap is a week with nothing (stop, like an open week on the summer board); an overlap is
+// A gap is a week with nothing (needs, like an open week on the summer board); an overlap is
 // two camps in one week, a problem to sort out but not a hole (caution).
-const WEEK_TONE: Record<'covered' | 'gap' | 'overlap', StatusTone> = { covered: 'go', gap: 'stop', overlap: 'caution' }
+const WEEK_TONE: Record<'covered' | 'gap' | 'overlap', StatusTone> = { covered: 'go', gap: 'needs', overlap: 'caution' }
 
 function PlanView({ plan }: { plan: Plan }) {
   const label = { covered: 'Covered', gap: 'Gap', overlap: 'Overlap' }
@@ -162,7 +162,7 @@ function CoverageView({ data }: { data: Coverage }) {
     covered: 'go',
     check_hours: 'caution',
     partial: 'caution',
-    open: 'stop',
+    open: 'needs',
     away: 'go',
     not_needed: 'neutral',
   }
@@ -185,7 +185,7 @@ function CoverageView({ data }: { data: Coverage }) {
             <StatusCounts size="sm" items={[
               { tone: 'go', count: kid.weeks_covered, label: 'covered' },
               { tone: 'caution', count: kid.weeks_partial, label: 'partly' },
-              { tone: 'stop', count: kid.weeks_open, label: 'open' },
+              { tone: 'needs', count: kid.weeks_open, label: 'open' },
             ]} />
           </div>
           <ul className="divide-y divide-line border-y border-line">

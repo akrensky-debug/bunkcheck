@@ -4,7 +4,7 @@ import { lastCheckedWhen } from '@/components/camp/LastChecked'
 import { useEffect, useRef, useState } from 'react'
 import { getUpcomingOpenings, type Opening } from '@/lib/alerts'
 import { countdown, dayCountdown, fmtDayOnly, fmtWhen } from '@/lib/booking'
-import { Band, Heading, Icon, List, ListRow, Meta, Section, Text, TextLink, cx } from '@/components/ui'
+import { Band, Flag, Heading, Icon, List, ListRow, Meta, NEEDS_FILL, Section, Text, TextLink, cx } from '@/components/ui'
 
 const PROMISES: React.ReactNode[] = [
   'It’s free for parents. No ads.',
@@ -49,7 +49,7 @@ export function Promises() {
         <ul className="mt-4 grid gap-x-12 gap-y-3 sm:grid-cols-2">
           {PROMISES.map((line, i) => (
             <li key={i} className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-highlight text-ink">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-surface text-ink">
                 <Icon name="check" size={12} />
               </span>
               <span>{line}</span>
@@ -85,9 +85,7 @@ function OpeningSoon() {
                 <Meta parts={[[o.city, o.state].filter(Boolean).join(', '), o.has_time ? countdown(o.opens_at) : dayCountdown(o.opens_at),
                   o.last_checked && `Last checked ${lastCheckedWhen(o.last_checked)}`]} />
               </div>
-              <span className="rounded-pill bg-highlight px-3 py-1 text-small font-semibold text-ink">
-                {o.has_time ? fmtWhen(o.opens_at) : fmtDayOnly(o.opens_at)}
-              </span>
+              <Flag>{o.has_time ? fmtWhen(o.opens_at) : fmtDayOnly(o.opens_at)}</Flag>
             </div>
           </ListRow>
         ))}
@@ -139,19 +137,22 @@ function useGapPulse() {
 
 const dollars = (n: number) => '$' + n.toLocaleString('en-US')
 
-/** What the row adds up to, in words and numbers, so the chart needs no legend. */
+/** What the row covers, in words, so the chart needs no legend. Each camp shows its own price;
+ *  the total is one line at the bottom, for reference. */
 function rowSummary(blocks: Block[]) {
   const camp = blocks.filter(b => b.perWeek != null)
   const open = blocks.filter(b => b.kind === 'open').length * WEEKS_PER_BLOCK
-  const cost = camp.reduce((sum, b) => sum + b.perWeek! * WEEKS_PER_BLOCK, 0)
-  const weeks = camp.length * WEEKS_PER_BLOCK + ' weeks of camp' + (open ? ', ' + open + ' still open' : '')
-  return weeks + ' · ' + dollars(cost) + (open ? ' so far' : '')
+  return camp.length * WEEKS_PER_BLOCK + ' weeks of camp' + (open ? ', ' + open + ' still open' : '')
 }
+
+const EXAMPLE_CAMP = EXAMPLE.flatMap(r => r.blocks).filter(b => b.perWeek != null)
+const EXAMPLE_WEEKS = EXAMPLE_CAMP.length * WEEKS_PER_BLOCK
+const EXAMPLE_TOTAL = EXAMPLE_CAMP.reduce((sum, b) => sum + b.perWeek! * WEEKS_PER_BLOCK, 0)
 
 /**
  * The picture of where she's headed, drawn the way Tufte would: a real time axis, every label
  * on the thing it names, no box and no legend, and one saturated color, spent on the one week
- * that needs her attention. Each row carries its own total.
+ * that needs her attention. Each camp carries its own price; the total sits once, at the bottom.
  */
 export function ExampleSummer({ title = 'Leo still needs two weeks in August.' }: { title?: string }) {
   return (
@@ -192,7 +193,7 @@ function SummerBoard({ className }: { className?: string }) {
                   data-open={b.kind === 'open' ? '' : undefined}
                   className={cx(
                     'summer-block flex h-12 flex-col sm:h-14 justify-center overflow-hidden rounded-sm px-2 text-caption',
-                    b.kind === 'open' ? 'bg-highlight text-ink' : b.kind === 'away' ? 'text-muted' : 'bg-tint text-ink',
+                    b.kind === 'open' ? NEEDS_FILL : b.kind === 'away' ? 'text-muted' : 'bg-tint text-ink',
                   )}
                 >
                   <span className="truncate font-semibold">{b.label}</span>
@@ -204,6 +205,9 @@ function SummerBoard({ className }: { className?: string }) {
             </ul>
           </div>
         ))}
+        <p className="mt-4 border-t border-line pt-3 text-small text-muted">
+          Both kids so far: {EXAMPLE_WEEKS} weeks of camp, <span className="tabular-nums">{dollars(EXAMPLE_TOTAL)}</span>
+        </p>
       </div>
   )
 }

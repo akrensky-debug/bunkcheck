@@ -1,6 +1,6 @@
 {
   "metro": "Providence, RI",
-  "checked": "2026-12-22",
+  "checked": "2026-12-30",
   "notes": "Real listings from each camp's own website. Unverified until a camp confirms. Edit here and re-run: python -m campfinder.seed.import_real --check",
   "camps": [
     {
@@ -5214,6 +5214,13 @@
           "end_date": "2027-08-08",
           "availability": "unknown",
           "price": 4148
+        },
+        {
+          "name": "2 Week - Mini 2 (returning campers)",
+          "start_date": "2027-07-25",
+          "end_date": "2027-08-08",
+          "availability": "unknown",
+          "price": 4648
         },
         {
           "name": "Taste of JORI (new campers only)",
@@ -19399,6 +19406,5338 @@
             "sessions"
           ],
           "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-20, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "adventure-day-camp-adventure-base-camp-cranston",
+      "name": "Adventure Day Camp at Adventure Base Camp (Camp Champlin)",
+      "operator_name": "Narragansett Council, Scouting America",
+      "website_url": "https://www.narragansettbsa.org/daycamp",
+      "registration_url": "https://scoutingevent.com/546-107633",
+      "phone": "401-944-9550",
+      "street_address": "223 Scituate Avenue",
+      "city": "Cranston",
+      "state": "RI",
+      "zip": "02921",
+      "camp_type": "day",
+      "primary_categories": [
+        "outdoor",
+        "nature"
+      ],
+      "secondary_categories": [
+        "STEM",
+        "swimming"
+      ],
+      "activities": [
+        "archery",
+        "BB guns",
+        "swimming",
+        "boating",
+        "crafts",
+        "outdoor cooking",
+        "fire-building",
+        "STEM projects"
+      ],
+      "age_min": 6,
+      "age_max": 11,
+      "grade_min": 1,
+      "grade_max": 5,
+      "description_short": "Outdoor day camp at Camp Champlin in Cranston for children entering grades 1 to 5, run by the local Scouting council and open to all. Groups of up to 15 rotate through archery, swimming, boating, crafts and a daily science project.",
+      "indoor_outdoor": "outdoor",
+      "price_per_week": 325,
+      "price_min": 325,
+      "price_max": 325,
+      "price_per": "week",
+      "fees": [
+        {
+          "name": "Extended care",
+          "amount": 65,
+          "per": "week",
+          "required": false,
+          "note": "7:30 AM to 6:00 PM; not offered on Friday afternoons or holidays"
+        }
+      ],
+      "extended_care": true,
+      "transportation": false,
+      "meals_included": false,
+      "financial_aid": true,
+      "refund_policy_summary": "Cancel at least two full weeks before a session for a refund less $50 a week. No refunds once a session begins.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 1: Tournament of Champions",
+          "start_date": "2026-06-22",
+          "end_date": "2026-06-26",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 2: Mad Science",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-03",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 3: Carnival Craze",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 4: Mysterious Adventures",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 5: Myths & Legends",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 6: Rocking the Camp",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 7: Galactic Quest",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 8: Creepy Crawlies",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 9: World Traveler",
+          "start_date": "2026-08-17",
+          "end_date": "2026-08-21",
+          "price": 325,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Price shown is for children who are not Scouts or are from another council; Narragansett Council Scouts pay $300 a week. Four weeks cost $1,100 and nine weeks $2,300 at the general rate. Hours 9 to 4, Monday to Friday. Campers bring lunch. The fee includes a camp t-shirt and patch. Parents who volunteer for a full week get their camper's fee for the week refunded. Scouts entering grade 6 or higher can come as Den Chiefs for $150 a week.",
+      "sources": [
+        {
+          "url": "https://www.narragansettbsa.org/daycamp",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "fees",
+            "extended_care",
+            "transportation",
+            "meals_included",
+            "financial_aid",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://scoutingevent.com/546-107633",
+          "checked": "2026-12-30",
+          "fields": [
+            "phone",
+            "street_address",
+            "zip",
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "adventure-day-camp-camp-yawgoog-hopkinton",
+      "name": "Adventure Day Camp at Camp Yawgoog",
+      "operator_name": "Narragansett Council, Scouting America",
+      "website_url": "https://www.narragansettbsa.org/daycamp",
+      "registration_url": "https://scoutingevent.com/546-109153",
+      "phone": "401-539-2311",
+      "street_address": "61 Camp Yawgoog Road",
+      "city": "Hopkinton",
+      "state": "RI",
+      "zip": "02873",
+      "camp_type": "day",
+      "primary_categories": [
+        "outdoor",
+        "nature"
+      ],
+      "secondary_categories": [
+        "STEM",
+        "swimming"
+      ],
+      "activities": [
+        "archery",
+        "BB guns",
+        "swimming",
+        "boating",
+        "crafts",
+        "outdoor cooking",
+        "fire-building",
+        "STEM projects"
+      ],
+      "age_min": 6,
+      "age_max": 11,
+      "grade_min": 1,
+      "grade_max": 5,
+      "description_short": "Outdoor day camp at Camp Yawgoog in the village of Rockville for children entering grades 1 to 5, run by the local Scouting council and open to all. Groups of up to 15 rotate through archery, swimming, boating, crafts and a daily science project.",
+      "indoor_outdoor": "outdoor",
+      "price_per_week": 325,
+      "price_min": 325,
+      "price_max": 325,
+      "price_per": "week",
+      "fees": [
+        {
+          "name": "Extended care",
+          "amount": 65,
+          "per": "week",
+          "required": false,
+          "note": "8:00 AM to 6:00 PM; not offered on Friday afternoons or holidays"
+        },
+        {
+          "name": "Bus",
+          "amount": 75,
+          "per": "week",
+          "required": false,
+          "source_url": "https://scoutingevent.com/546-109153"
+        }
+      ],
+      "extended_care": true,
+      "transportation": true,
+      "meals_included": false,
+      "financial_aid": true,
+      "refund_policy_summary": "Cancel at least two full weeks before a session for a refund less $50 a week. No refunds once a session begins.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 6: Rocking the Camp",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 7: Galactic Quest",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 325,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 8: Creepy Crawlies",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 325,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Price shown is for children who are not Scouts or are from another council; Narragansett Council Scouts pay $300 a week. All three weeks cost $875 at the general rate. Hours 9 to 4, Monday to Friday. Campers bring lunch. The fee includes a camp t-shirt and patch. Camp Yawgoog is in Rockville, a village of Hopkinton.",
+      "sources": [
+        {
+          "url": "https://www.narragansettbsa.org/daycamp",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "fees",
+            "extended_care",
+            "meals_included",
+            "financial_aid",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://scoutingevent.com/546-109153",
+          "checked": "2026-12-30",
+          "fields": [
+            "phone",
+            "street_address",
+            "zip",
+            "refund_policy_summary",
+            "transportation"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "ballet-ri-summer-dance-camps-providence",
+      "name": "Ballet RI Summer Dance Camps",
+      "operator_name": "School of Ballet RI",
+      "website_url": "https://balletri.org/camps/",
+      "phone": "(401) 353-1129",
+      "street_address": "825 Hope Street",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02906",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "performing_arts"
+      ],
+      "secondary_categories": [
+        "arts"
+      ],
+      "activities": [
+        "ballet",
+        "crafts",
+        "choreography"
+      ],
+      "age_min": 4,
+      "age_max": 10,
+      "description_short": "Half day dance camps at the Ballet RI studios in Providence for ages 4 to 10, each built around one ballet. Children take a daily technique class, make crafts and learn some of the choreography, then give an informal studio performance at the end of the week.",
+      "price_per_week": 250,
+      "price_min": 150,
+      "price_max": 250,
+      "price_per": "session",
+      "refund_policy_summary": "Families may cancel up until June 12 to receive a refund.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Cinderella Ballet Camp, ages 4 to 6 (9 to 10:30 am)",
+          "start_date": "2027-06-28",
+          "end_date": "2027-07-03",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "Cinderella Ballet Camp, ages 7 to 10 (noon to 3 pm)",
+          "start_date": "2027-06-28",
+          "end_date": "2027-07-03",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Goldilocks Ballet Camp, ages 4 to 6 (9 to 10:30 am)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "Goldilocks Ballet Camp, ages 7 to 10 (noon to 3 pm)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 250,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are the regular rate: $150 for ages 4 to 6 and $250 for ages 7 to 10. Registering before February 22, 2027 costs $120 or $200. Each camp also lists a $20 registration fee. Early bird registration opens January 25, 2027 and regular registration opens February 22. No dance experience is needed.",
+      "sources": [
+        {
+          "url": "https://balletri.org/camps/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://balletri.org/schoolfaq/",
+          "fields": [
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "ballet-ri-summer-dance-intensive-providence",
+      "name": "Ballet RI Summer Dance Intensive and Intensive Jr.",
+      "operator_name": "School of Ballet RI",
+      "website_url": "https://balletri.org/sdi/",
+      "phone": "(401) 353-1129",
+      "street_address": "825 Hope Street",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02906",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "performing_arts"
+      ],
+      "activities": [
+        "ballet",
+        "pointe"
+      ],
+      "age_min": 8,
+      "age_max": 22,
+      "description_short": "Weekday ballet training at the Ballet RI studios in Providence, entered by audition. The Intensive is for ages 12 to 22 with at least three years of training, and the Intensive Jr. is for ages 8 to 13 with one to two years.",
+      "price_min": 1500,
+      "price_max": 3105,
+      "price_per": "session",
+      "refund_policy_summary": "No refund of tuition or housing if a student withdraws before the start without a doctor's note, and none once the program has begun. A medical withdrawal during the program may bring a 50% refund.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Summer Dance Intensive, 5 weeks (ages 12 to 22)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-08-06",
+          "price": 3105,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Dance Intensive, 3 weeks (ages 12 to 22)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-30",
+          "price": 2100,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Dance Intensive Jr., 3 weeks (ages 8 to 13)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-08-06",
+          "price": 1950,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Dance Intensive Jr., 2 weeks (ages 8 to 13)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-30",
+          "price": 1500,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Entry is by audition, in person or by video. Video auditions are taken until June 25, 2027. A $100 registration fee is listed for each program. Dancers in the Intensive can choose optional housing at the Rhode Island School of Design, with breakfast and dinner on campus and a bagged lunch; the housing price is not on the page. There is no housing for the Intensive Jr.",
+      "sources": [
+        {
+          "url": "https://balletri.org/sdi/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "refund_policy_summary",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "best-summer-theatre-camp-barrington",
+      "name": "BEST Summer Theatre Camp",
+      "operator_name": "Town of Barrington Recreation Department",
+      "website_url": "https://www.barrington.ri.gov/414/Camps",
+      "registration_url": "https://secure.rec1.com/RI/barrington-ri/catalog",
+      "phone": "401-247-1900",
+      "street_address": "261 Middle Highway",
+      "city": "Barrington",
+      "state": "RI",
+      "zip": "02806",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "performing_arts"
+      ],
+      "activities": [
+        "theater workshops",
+        "theater games",
+        "performance",
+        "technical theater"
+      ],
+      "age_min": 8,
+      "age_max": 18,
+      "description_short": "Town theater camp at Barrington Middle School for ages 8 to 18. Each week covers a different part of putting on a show and ends with a small performance in camp; the three week run ends with a staged show at Barrington Public Library.",
+      "price_per_week": 250,
+      "price_min": 215,
+      "price_max": 250,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Classic Program Week 1 (short week)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-03",
+          "price": 215,
+          "availability": "unknown"
+        },
+        {
+          "name": "Classic Program Week 2",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Classic Program Week 3",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 250,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Campers can take one, two or all three weeks; all three cost $650, and only campers in all three are cast in the final show on the evening of July 17. The page says the price includes a $15 non-refundable fee. No resident or non-resident rate is posted.",
+      "sources": [
+        {
+          "url": "https://www.barrington.ri.gov/414/Camps",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "phone",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://barringtonmiddle.org/o/middle-school",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "bike-newport-summer-bike-camp-newport",
+      "name": "Bike Newport Summer Bike Camp",
+      "operator_name": "Bike Newport",
+      "website_url": "https://bikenewportri.org/bikecamp/",
+      "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSftpLuXUblNxqU2q5HmMCFJvKDP8KXbwVUw87K4ZiKLQ-s4tw/viewform?usp=preview",
+      "email": "info@bikenewportri.org",
+      "phone": "(401) 619-4900",
+      "street_address": "20 Sunset Blvd",
+      "city": "Newport",
+      "state": "RI",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "secondary_categories": [
+        "outdoor"
+      ],
+      "activities": [
+        "bike rides",
+        "bike safety",
+        "trail riding",
+        "bike maintenance"
+      ],
+      "age_min": 8,
+      "age_max": 18,
+      "description_short": "One-week bike camp based at the Big Blue Bike Barn next to Miantonomi Park. Kids who can already ride practice safe riding on roads and trails and learn basic bike maintenance. For children who live in Newport.",
+      "price_per_week": 0,
+      "price_min": 0,
+      "price_max": 0,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Co-ed week, ages 8 to 13 (July 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Co-ed week, ages 8 to 13 (July 13)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Co-ed week, ages 8 to 13 (July 20)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Girls week, ages 8 to 13",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "LGBTQIA+ week, ages 13 to 18",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 0,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Regular weeks and the girls week are for ages 8 to 13. Only the LGBTQIA+ week, August 3 to 7, is for ages 13 to 18. Free for the youth of Newport; families may give $0 to $500 a week. Weekdays 9 am to 3 pm, and campers must attend all five days. Bikes and helmets are provided. Sending the form doesn't hold a place; staff confirm each one. The application says the girls week also welcomes gender expansive youth.",
+      "sources": [
+        {
+          "url": "https://bikenewportri.org/bikecamp/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "email",
+            "phone",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://bikenewportri.org/contact/",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSftpLuXUblNxqU2q5HmMCFJvKDP8KXbwVUw87K4ZiKLQ-s4tw/viewform?usp=preview",
+          "checked": "2026-12-30",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ],
+      "zip": "02840"
+    },
+    {
+      "slug": "brown-pre-college-programs-providence",
+      "name": "Brown Pre-College Programs",
+      "operator_name": "Brown University",
+      "website_url": "https://precollege.brown.edu/",
+      "email": "precollege@brown.edu",
+      "phone": "401-863-7900",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02912",
+      "camp_type": "sleepaway",
+      "primary_categories": [
+        "academic"
+      ],
+      "secondary_categories": [
+        "STEM",
+        "leadership"
+      ],
+      "age_min": 14,
+      "age_max": 18,
+      "grade_min": 9,
+      "grade_max": 12,
+      "description_short": "Summer courses without grades for high school students on the Brown University campus in Providence, lasting one to three weeks. Summer@Brown has more than 230 courses; separate programs cover leadership and STEM for rising 9th and 10th graders.",
+      "price_min": 3246,
+      "price_max": 8764,
+      "price_per": "session",
+      "meals_included": true,
+      "financial_aid": true,
+      "refund_policy_summary": "The application fee and $500 deposit are not refundable. For one and two week campus courses, the rest is refunded in full up to a week before the course starts and at 70% through the day after it starts. Three week courses have their own schedule.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Summer@Brown, 1 week (residential)",
+          "start_date": "2027-06-20",
+          "end_date": "2027-06-25",
+          "price": 3924,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 1 week (residential)",
+          "start_date": "2027-06-27",
+          "end_date": "2027-07-02",
+          "price": 3924,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 1 week (residential)",
+          "start_date": "2027-07-11",
+          "end_date": "2027-07-16",
+          "price": 3924,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 2 weeks (residential)",
+          "start_date": "2027-06-20",
+          "end_date": "2027-07-02",
+          "price": 6056,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 2 weeks (residential)",
+          "start_date": "2027-06-27",
+          "end_date": "2027-07-09",
+          "price": 6056,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 2 weeks (residential)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-16",
+          "price": 6056,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 2 weeks (residential)",
+          "start_date": "2027-07-11",
+          "end_date": "2027-07-23",
+          "price": 6056,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 3 weeks (residential)",
+          "start_date": "2027-06-20",
+          "end_date": "2027-07-09",
+          "price": 8764,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer@Brown, 3 weeks (residential)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-23",
+          "price": 8764,
+          "availability": "unknown"
+        },
+        {
+          "name": "Leadership Institute, 2 weeks (residential)",
+          "start_date": "2027-06-27",
+          "end_date": "2027-07-09",
+          "price": 6334,
+          "availability": "unknown"
+        },
+        {
+          "name": "Leadership Institute, 2 weeks (residential)",
+          "start_date": "2027-07-11",
+          "end_date": "2027-07-23",
+          "price": 6334,
+          "availability": "unknown"
+        },
+        {
+          "name": "STEM for Rising 9th and 10th Graders, 2 weeks (residential)",
+          "start_date": "2027-07-11",
+          "end_date": "2027-07-23",
+          "price": 6334,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Session prices shown are residential and include housing and meals. Commuters pay $3,246 for one week, $4,700 for two weeks and $6,730 for three weeks of Summer@Brown, and $4,978 for the Leadership Institute, with one campus meal a day. Only those two programs take commuters. Prices are for one course; each added course has its own fee, and some courses add a materials fee. Ages 14 to 18 by June 13, 2027 and grades completed 9 to 12 are the rules for Summer@Brown and the Leadership Institute; other programs set their own. Students without US health insurance, and all international students, are charged $80 for accident insurance. Applications open January 27, 2027 and close May 7, 2027. Need based scholarships have eligibility rules. Brown also runs a five week hybrid research course, online courses, environmental leadership labs and programs in other places, which are not listed here.",
+      "sources": [
+        {
+          "url": "https://precollege.brown.edu/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.brown.edu/costs-aid/program-dates-and-costs",
+          "fields": [
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.brown.edu/programs/summerbrown",
+          "fields": [
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "secondary_categories"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.brown.edu/costs-aid/scholarships",
+          "fields": [
+            "financial_aid"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.brown.edu/costs-aid/financial-policies-and-payment-information",
+          "fields": [
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "camp-green-forest-west-kingston",
+      "name": "Camp Green Forest (Girl Scout Day Camp at Camp Hoffman)",
+      "operator_name": "Girl Scouts of Southeastern New England",
+      "website_url": "https://www.gssne.org/en/activities/camp-and-outdoors/summer-camp/day_camp.html",
+      "registration_url": "https://www.ultracamp.com/info/upcomingsessions.aspx?idCamp=1522&campcode=Q9M&lang=en-Us",
+      "email": "CustomerCare@gssne.org",
+      "phone": "401-331-4500",
+      "street_address": "2850 Ministerial Road",
+      "city": "West Kingston",
+      "state": "RI",
+      "zip": "02892",
+      "camp_type": "day",
+      "primary_categories": [
+        "outdoor"
+      ],
+      "secondary_categories": [
+        "nature",
+        "adventure",
+        "arts"
+      ],
+      "activities": [
+        "swimming",
+        "boating",
+        "archery",
+        "ropes courses",
+        "rock climbing"
+      ],
+      "gender_policy": "girls",
+      "age_min": 5,
+      "age_max": 18,
+      "grade_min": 0,
+      "grade_max": 12,
+      "description_short": "Girl Scout day camp on the 173 acre Camp Hoffman property on Larkin Pond, for grades K to 12. Each week offers a general program and themed ones such as art, cooking, nature and climbing. Girls who are not Girl Scouts can join when they sign up.",
+      "price_per_week": 355,
+      "price_min": 355,
+      "price_max": 400,
+      "price_per": "week",
+      "fees": [
+        {
+          "name": "Girl Scout membership",
+          "amount": 75,
+          "per": "year",
+          "required": true,
+          "note": "Required for campers who are not already registered Girl Scouts; valid through September 30, 2027."
+        }
+      ],
+      "extended_care": true,
+      "transportation": true,
+      "meals_included": true,
+      "financial_aid": true,
+      "refund_policy_summary": "Full refund less the $35 deposit until two weeks before the session. After that, refunds only in limited cases such as a waitlist, aid not fully granted, or illness or injury. $15 fee for each transfer.",
+      "aca_accredited": true,
+      "aca_source_url": "https://www.gssne.org/en/activities/camp-and-outdoors/summer-camp.html",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Session 1: Enchanted Forest (grades K to 5)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-09",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 1: Hoffman Explorers (grades K to 5)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-09",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 1: Program Aide (grades 7 to 9)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-09",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 2: Camp Creator (grades K to 5)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 2: Hoffman Adventurers (grades 6 to 12)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 2: Hoffman Explorers (grades K to 5)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 2: Imagination & Innovation (grades 6 to 10)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 400,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 2: Little Chefs (grades 3 to 5)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 3: Hoffman Adventurers (grades 6 to 12)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 3: Hoffman Explorers (grades K to 5)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 3: Imagination & Innovation (grades K to 5)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 3: Outdoor Explorers (grades 3 to 5)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 4: Art Palooza (grades K to 5)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 4: Camp Splash (grades 3 to 5)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 4: Hoffman Adventurers (grades 6 to 12)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 4: Hoffman Explorers (grades K to 5)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 4: Outdoor Masters (grades 6 to 10)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 400,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 5: A3: Archery, Art, & Adventure (grades 6 to 10)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 400,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 5: DinoSOAR (grades 3 to 5)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 5: GoWild: Nature Explorers (grades K to 5)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 380,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 5: Hoffman Adventurers (grades 6 to 12)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 5: Hoffman Explorers (grades K to 5)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 6: Hoffman Adventurers (grades 6 to 12)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 6: Hoffman Explorers (grades K to 5)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 355,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 6: Lights, Camera, Action! (grades 3 to 5)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 380,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Any girl can come; one who is not a Girl Scout pays for membership when she signs up. Girls and gender expansive youth are welcome. Registration for summer 2027 opens in February. A $35 deposit goes toward the price. Camp runs 9 to 4, Monday to Friday. Late pick up, a bus and a Thursday overnight are offered at extra cost. Aid is for families in the council's area.",
+      "sources": [
+        {
+          "url": "https://www.gssne.org/en/activities/camp-and-outdoors/summer-camp/day_camp.html",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "extended_care",
+            "transportation",
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.ultracamp.com/info/upcomingsessions.aspx?idCamp=1522&campcode=Q9M&lang=en-Us",
+          "fields": [
+            "sessions",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "grade_min",
+            "grade_max",
+            "age_min",
+            "age_max"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.gssne.org/en/activities/camp-and-outdoors/summer-camp.html",
+          "fields": [
+            "email",
+            "phone",
+            "activities",
+            "gender_policy",
+            "description_short",
+            "fees",
+            "financial_aid",
+            "refund_policy_summary",
+            "aca_accredited",
+            "aca_source_url"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.gssne.org/content/dam/gssne-redesign/documents/camp/camp-2026/2026%20Camp%20Hoffman%20Informational%20Packet.pdf",
+          "fields": [
+            "street_address",
+            "city",
+            "state",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "camp-grosvenor-north-kingstown",
+      "name": "Camp Grosvenor",
+      "operator_name": "Boys & Girls Clubs of Newport County",
+      "website_url": "https://bgcnewport.org/what-we-do/camp-grosvenor/",
+      "registration_url": "https://bgcnewportco.my.site.com/portal/s/login/",
+      "email": "campgrosvenor@bgcnewport.org",
+      "phone": "(401) 847-6927",
+      "street_address": "11 Miner Road",
+      "city": "North Kingstown",
+      "state": "RI",
+      "zip": "02874",
+      "camp_type": "day",
+      "primary_categories": [
+        "general",
+        "outdoor"
+      ],
+      "secondary_categories": [
+        "adventure",
+        "swimming",
+        "nature"
+      ],
+      "activities": [
+        "swimming",
+        "ropes course",
+        "climbing wall",
+        "archery",
+        "arts and crafts",
+        "boating",
+        "field games",
+        "gardening",
+        "STEAM projects"
+      ],
+      "description_short": "Day camp on 95 wooded acres along the Pettaquamscutt River in Saunderstown. Campers swim, climb, do archery and ropes courses, and take part in art, STEAM and outdoor skills.",
+      "price_per_week": 250,
+      "price_min": 250,
+      "price_max": 250,
+      "price_per": "session",
+      "transportation": true,
+      "meals_included": true,
+      "financial_aid": true,
+      "swim_waterfront_notes": "River waterfront with free swim, swim lessons, boating and a water trampoline. Campers use a buddy system.",
+      "aca_accredited": true,
+      "aca_source_url": "https://bgcnewport.org/what-we-do/camp-grosvenor/",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Session One",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-02",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Two",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Three",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Four",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Five",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Six",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Seven",
+          "start_date": "2026-08-11",
+          "end_date": "2026-08-14",
+          "price": 250,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session Eight",
+          "start_date": "2026-08-17",
+          "end_date": "2026-08-21",
+          "price": 250,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Monday to Friday, 8 am to 4:30 pm. Breakfast and lunch are included. Transportation is provided from stops in Newport County and South Kingstown at no stated extra charge. A child needs a club membership before registering; the club's site doesn't print what it costs. Session One has no camp July 3 and Session Seven has no camp August 10. Phones aren't allowed.",
+      "sources": [
+        {
+          "url": "https://bgcnewport.org/what-we-do/camp-grosvenor/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "email",
+            "phone",
+            "street_address",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "transportation",
+            "meals_included",
+            "financial_aid",
+            "swim_waterfront_notes",
+            "aca_accredited",
+            "aca_source_url",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://geocoding.geo.census.gov/geocoder/geographies/onelineaddress?address=11+Miner+Road%2C+Saunderstown%2C+RI+02874&benchmark=Public_AR_Current&vintage=Current_Current&format=json&layers=County+Subdivisions",
+          "checked": "2026-12-30",
+          "fields": [
+            "city"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://bgcnewport.org/what-we-do/become-a-member/",
+          "checked": "2026-12-30",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "camp-invention-waddington-elementary-riverside",
+      "name": "Camp Invention at Waddington Elementary School",
+      "operator_name": "National Inventors Hall of Fame",
+      "website_url": "https://www.invent.org/program-search/camp-invention/ri80/23011-7306",
+      "street_address": "101 Legion Way",
+      "city": "Riverside",
+      "state": "RI",
+      "zip": "02915",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "STEM"
+      ],
+      "activities": [
+        "forensic science",
+        "hands on physics",
+        "rocket building",
+        "prototyping",
+        "entrepreneurship"
+      ],
+      "grade_min": 1,
+      "grade_max": 6,
+      "age_min": 6,
+      "age_max": 12,
+      "description_short": "Free week long STEM day camp at Waddington Elementary School in Riverside, East Providence, for children entering grades 1 to 6 who attend an East Providence public elementary school. Campers work on forensics, physics, rocket and invention projects.",
+      "price_per_week": 0,
+      "price_min": 0,
+      "price_max": 0,
+      "price_per": "week",
+      "transportation": false,
+      "meals_included": false,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 2: Spark (9 am to 3 pm)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 0,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Open only to students entering grades 1 to 6 who are enrolled in an elementary school in the East Providence School Department. Free, first come, first served, funded by the Nordson Corporation Foundation. The 2026 week of July 6 sold out and had a waitlist. The page also names a week of June 29 to July 2, 2026; a child could register for only one. Bring lunch; a snack is provided. For 2027 the operator is taking preregistrations for a Riverside site still to be decided.",
+      "sources": [
+        {
+          "url": "https://www.invent.org/program-search/camp-invention/ri80/23011-7306",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "transportation",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.invent.org/program-search/camp-invention/ri80/23011",
+          "checked": "2026-12-30",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "ccri-cybercamp-newport",
+      "name": "CCRI CyberCamp and Robotics CyberCamp",
+      "operator_name": "Community College of Rhode Island",
+      "website_url": "https://www.ccri.edu/news/ccri-to-host-free-summer-cybersecurity-and-robotics-camps-local-students-newport-campus.html",
+      "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSeuQiWwzHfZIcHEZg94BICvG45wVTjYW_VnBo49tpdzEti7_g/viewform",
+      "street_address": "One John H. Chafee Blvd.",
+      "city": "Newport",
+      "state": "RI",
+      "zip": "02840",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "STEM",
+        "technology"
+      ],
+      "activities": [
+        "cybersecurity",
+        "programming",
+        "robotics",
+        "team challenges"
+      ],
+      "age_min": 12,
+      "age_max": 16,
+      "grade_min": 7,
+      "grade_max": 10,
+      "description_short": "Free one-week camps at the college's Newport campus. Two weeks teach cybersecurity with the CyberPatriot curriculum, and a third combines cybersecurity with robotics.",
+      "price_per_week": 0,
+      "price_min": 0,
+      "price_max": 0,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Standard CyberCamp (July 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Standard CyberCamp (July 13)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Robotics CyberCamp",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 0,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Monday to Friday, 9 am to 2 pm, in Room 257. The college's announcement is addressed to local students and sets no residency rule. The application asks for city and school, and lists two Newport schools and \"Other\".",
+      "sources": [
+        {
+          "url": "https://www.ccri.edu/news/ccri-to-host-free-summer-cybersecurity-and-robotics-camps-local-students-newport-campus.html",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.ccri.edu/about/campuses/newport/",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSeuQiWwzHfZIcHEZg94BICvG45wVTjYW_VnBo49tpdzEti7_g/viewform",
+          "checked": "2026-12-30",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "coventry-summer-kids-program-coventry",
+      "name": "Coventry Summer Kids' Program",
+      "operator_name": "Coventry Parks & Recreation",
+      "website_url": "https://coventryri.myrec.com/forms/6028_2026_summer_guide.pdf",
+      "registration_url": "https://coventryri.myrec.com/info/activities/default.aspx",
+      "email": "recprograms@coventryri.gov",
+      "phone": "(401) 822-9107",
+      "street_address": "1277 Main Street",
+      "city": "Coventry",
+      "state": "RI",
+      "zip": "02816",
+      "camp_type": "day",
+      "primary_categories": [
+        "general"
+      ],
+      "activities": [
+        "field trips",
+        "theme days",
+        "water games",
+        "hands-on activities"
+      ],
+      "age_min": 5,
+      "age_max": 13,
+      "grade_min": 0,
+      "grade_max": 7,
+      "description_short": "Town day camp in Coventry for children who have finished kindergarten to grade 7, grouped by grade. The main program runs seven weeks, with a one week camp before it and another after it, and a half day Safety Town week for children entering kindergarten.",
+      "indoor_outdoor": "outdoor",
+      "price_min": 85,
+      "price_max": 820,
+      "price_per": "session",
+      "extended_care": true,
+      "meals_included": false,
+      "financial_aid": true,
+      "refund_policy_summary": "No refunds once camp begins, except for a medical issue with a doctor's note, decided case by case.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Camp Sneak Peek (completed grades K to 7)",
+          "start_date": "2026-06-22",
+          "end_date": "2026-06-26",
+          "price": 125,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Kids' Program, all seven weeks (completed grades K to 7)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-08-14",
+          "price": 820,
+          "availability": "unknown"
+        },
+        {
+          "name": "Safety Town, mornings (entering kindergarten only)",
+          "start_date": "2026-08-11",
+          "end_date": "2026-08-14",
+          "price": 85,
+          "availability": "unknown"
+        },
+        {
+          "name": "Camp Rewind (completed grades K to 7)",
+          "start_date": "2026-08-17",
+          "end_date": "2026-08-21",
+          "price": 125,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are non-resident. Residents pay $720 for the seven weeks, $110 for Camp Sneak Peek or Camp Rewind, and $75 for Safety Town. The $820 covers all seven weeks but not field trips or extended hours; field trips are paid separately and optional. Registering by March 31 took $60 off per child; a $50 sibling discount started April 1. Hours 8:30 to 3:30; extended hours 8:00 to 4:30 cost $90 per household for the seven weeks and $15 per household for each one week camp. Safety Town runs 9 to 12. No program July 3 or August 10. Financial assistance is for Coventry residents only. A 3% fee applies to credit card payments. A Counselor in Training program for teens runs in four one week sessions from July 6 to July 31 ($120 non-resident, $100 resident).",
+      "sources": [
+        {
+          "url": "https://coventryri.myrec.com/forms/6028_2026_summer_guide.pdf",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "extended_care",
+            "financial_aid",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://coventryri.myrec.com/info/activities/default.aspx",
+          "checked": "2026-12-30",
+          "fields": [
+            "registration_url"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://coventryri.myrec.com/documents/summer_kids_program_parent_handbook.pdf",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "indoor_outdoor",
+            "meals_included",
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "east-greenwich-leaders-counselors-in-training-east-greenwich",
+      "name": "East Greenwich Leaders-in-Training and Counselor-in-Training",
+      "operator_name": "East Greenwich Recreation Department",
+      "website_url": "https://egrecreation.recdesk.com/RecDeskPortal/Portals/917/Summer%20Camp%20brochure%202026.pdf",
+      "registration_url": "https://egrecreation.recdesk.com",
+      "phone": "(401) 886-8626",
+      "street_address": "200 Middle Road",
+      "city": "East Greenwich",
+      "state": "RI",
+      "zip": "02818",
+      "camp_type": "day",
+      "primary_categories": [
+        "leadership"
+      ],
+      "activities": [
+        "leadership training",
+        "challenge trips",
+        "work with younger campers",
+        "CPR and first aid certification"
+      ],
+      "age_min": 12,
+      "age_max": 15,
+      "description_short": "Week long town training program for ages 12 to 15 based at Hanaford School. Teens train in leadership, spend two days helping at a town Playground Camp, take one challenge trip and earn CPR and first aid certification.",
+      "price_per_week": 225,
+      "price_min": 225,
+      "price_max": 225,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Leaders-in-Training (ages 12 to 13) Session 1",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 225,
+          "availability": "unknown"
+        },
+        {
+          "name": "Leaders-in-Training (ages 12 to 13) Session 2",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 225,
+          "availability": "unknown"
+        },
+        {
+          "name": "Leaders-in-Training (ages 12 to 13) Session 3",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 225,
+          "availability": "unknown"
+        },
+        {
+          "name": "Counselor-in-Training (ages 14 to 15) Session 1",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 225,
+          "availability": "unknown"
+        },
+        {
+          "name": "Counselor-in-Training (ages 14 to 15) Session 2",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 225,
+          "availability": "unknown"
+        },
+        {
+          "name": "Counselor-in-Training (ages 14 to 15) Session 3",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 225,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "One fee is posted, with no resident or non-resident split. Hours 9 to 4:30.",
+      "sources": [
+        {
+          "url": "https://egrecreation.recdesk.com/RecDeskPortal/Portals/917/Summer%20Camp%20brochure%202026.pdf",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "phone",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.eastgreenwichri.gov/Facilities/Facility/Details/Hanaford-School-39",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "city",
+            "state",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "east-greenwich-rec-specialty-camps-east-greenwich",
+      "name": "East Greenwich Recreation Specialty Camps",
+      "operator_name": "East Greenwich Recreation Department",
+      "website_url": "https://egrecreation.recdesk.com/RecDeskPortal/Portals/917/Summer%20Camp%20brochure%202026.pdf",
+      "registration_url": "https://egrecreation.recdesk.com",
+      "phone": "(401) 886-8626",
+      "street_address": "100 Cedar Avenue",
+      "city": "East Greenwich",
+      "state": "RI",
+      "zip": "02818",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "arts",
+        "sports",
+        "STEM"
+      ],
+      "secondary_categories": [
+        "performing_arts",
+        "technology"
+      ],
+      "activities": [
+        "basketball",
+        "tennis",
+        "soccer",
+        "chess",
+        "coding",
+        "LEGO engineering",
+        "art",
+        "sewing",
+        "theater",
+        "dance",
+        "yoga"
+      ],
+      "age_min": 6,
+      "age_max": 14,
+      "grade_min": 1,
+      "grade_max": 8,
+      "description_short": "Short town camps, each on one subject such as coding, LEGO, art, theater, chess or a sport. Most run Monday to Thursday, 9 to 11 in the morning, at Cole Middle School for grades 1 to 6.",
+      "price_min": 75,
+      "price_max": 385,
+      "price_per": "session",
+      "refund_policy_summary": "One week's notice is needed to cancel. Within a week of the start, a refund is given only if the spot can be filled.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Basketball (grades 1 to 6)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-02",
+          "price": 120,
+          "availability": "unknown"
+        },
+        {
+          "name": "Chess Camp (grades 1 to 6)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-02",
+          "price": 185,
+          "availability": "unknown"
+        },
+        {
+          "name": "Kidzart: Zoofari (grades 1 to 6)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-02",
+          "price": 145,
+          "availability": "unknown"
+        },
+        {
+          "name": "Kids Yoga (grades 1 to 6)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-02",
+          "price": 110,
+          "availability": "unknown"
+        },
+        {
+          "name": "Dance Camp (grades 1 to 3)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 110,
+          "availability": "unknown"
+        },
+        {
+          "name": "Tennis (grades 1 to 3)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Mural Mania (grades 3 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 155,
+          "availability": "unknown"
+        },
+        {
+          "name": "Interactive Coding (grades 3 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Carr's Camp, Eldredge School (grades 1 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 115,
+          "availability": "unknown"
+        },
+        {
+          "name": "Kids Yoga (grades 1 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 110,
+          "availability": "unknown"
+        },
+        {
+          "name": "Soccer (grades 1 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Stitch & Sew: Mythical Creatures (grades 1 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-09",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "Dino Design with LEGOs (grades 1 to 3)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Tumbling Camp (grades 1 to 3)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 110,
+          "availability": "unknown"
+        },
+        {
+          "name": "Jurassic Engineering with LEGOs (grades 3 to 6)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Tennis (grades 3 to 6)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Basketball (grades 1 to 6)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 120,
+          "availability": "unknown"
+        },
+        {
+          "name": "Carr's Camp, Eldredge School (grades 1 to 6)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 115,
+          "availability": "unknown"
+        },
+        {
+          "name": "Chess Camp (grades 1 to 6)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 185,
+          "availability": "unknown"
+        },
+        {
+          "name": "T. Swift Fandom Camp (grades 1 to 6)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "Circuit Makers (grades 1 to 3)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Young Engineers (grades 3 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 175,
+          "availability": "unknown"
+        },
+        {
+          "name": "Business & Bubbles (grades 1 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 165,
+          "availability": "unknown"
+        },
+        {
+          "name": "Carr's Camp, Eldredge School (grades 1 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 115,
+          "availability": "unknown"
+        },
+        {
+          "name": "Cheer Skills Camp (grades 1 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 265,
+          "availability": "unknown"
+        },
+        {
+          "name": "Comics & Crafts (grades 1 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "Soccer (grades 1 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-23",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Theater Production Camp, two weeks (grades 1 to 6)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-30",
+          "price": 200,
+          "availability": "unknown"
+        },
+        {
+          "name": "Nocturnal Animals (grades 1 to 3)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 75,
+          "availability": "unknown"
+        },
+        {
+          "name": "Tennis (grades 1 to 3)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Business & Bubbles 2.0 (grades 3 to 6)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 165,
+          "availability": "unknown"
+        },
+        {
+          "name": "Video Game Design (grades 3 to 6)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 175,
+          "availability": "unknown"
+        },
+        {
+          "name": "Basketball (grades 1 to 6)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 120,
+          "availability": "unknown"
+        },
+        {
+          "name": "Carr's Camp, Eldredge School (grades 1 to 6)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 115,
+          "availability": "unknown"
+        },
+        {
+          "name": "Stitch & Sew: All the Love (grades 1 to 6)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-30",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "Kidzart: Candyland (grades 1 to 3)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 145,
+          "availability": "unknown"
+        },
+        {
+          "name": "Singing & Songwriting (grades 1 to 3)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 170,
+          "availability": "unknown"
+        },
+        {
+          "name": "Space Camp (grades 1 to 3)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 75,
+          "availability": "unknown"
+        },
+        {
+          "name": "Tennis (grades 3 to 6)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 135,
+          "availability": "unknown"
+        },
+        {
+          "name": "Basketball (grades 1 to 6)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 120,
+          "availability": "unknown"
+        },
+        {
+          "name": "Carr's Camp, Eldredge School (grades 1 to 6)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 115,
+          "availability": "unknown"
+        },
+        {
+          "name": "Dungeons & Dragons (grades 1 to 6)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 120,
+          "availability": "unknown"
+        },
+        {
+          "name": "T. Swift Fandom Camp (grades 1 to 6)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 150,
+          "availability": "unknown"
+        },
+        {
+          "name": "CSI Camp, EG Police Station (grades 5 to 8)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-06",
+          "price": 110,
+          "availability": "unknown"
+        },
+        {
+          "name": "Farm Explorers Camp, Faith Hill Farm, 9 to 3 (grades 1 to 6)",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 385,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are non-resident; residents pay $5 to $10 less on most camps. Farm Explorers has one price, $385. Four day camps run Monday to Thursday. Carr's Camp meets at Eldredge School, CSI Camp (grades 5 to 8) at the East Greenwich Police Station, and Farm Explorers at Faith Hill Farm. A child can add a half day at the town's Playground Camp for a full day. There is no bus from Cole Middle School to the Eldredge Playground Camp.",
+      "sources": [
+        {
+          "url": "https://egrecreation.recdesk.com/RecDeskPortal/Portals/917/Summer%20Camp%20brochure%202026.pdf",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "phone",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "refund_policy_summary",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.eastgreenwichri.com/Facilities/Facility/Details/Cole-Middle-School-37",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "city",
+            "state",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "east-greenwich-summer-buddies-east-greenwich",
+      "name": "Summer Buddies",
+      "operator_name": "East Greenwich Recreation Department",
+      "website_url": "https://egrecreation.recdesk.com/RecDeskPortal/Portals/917/Summer%20Camp%20brochure%202026.pdf",
+      "registration_url": "https://egrecreation.recdesk.com",
+      "phone": "(401) 886-8626",
+      "street_address": "1100 Frenchtown Road",
+      "city": "East Greenwich",
+      "state": "RI",
+      "zip": "02818",
+      "camp_type": "day",
+      "primary_categories": [
+        "general"
+      ],
+      "secondary_categories": [
+        "arts"
+      ],
+      "activities": [
+        "arts and crafts",
+        "games",
+        "scavenger hunts",
+        "safety lessons"
+      ],
+      "age_min": 4,
+      "age_max": 6,
+      "description_short": "Half day town camp at Frenchtown School for ages 4 to 6, formerly called Safety Town. A guest visits each week to talk about safe choices, and other days have crafts, games and scavenger hunts.",
+      "price_per_week": 105,
+      "price_min": 105,
+      "price_max": 105,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 1: Safari Fun",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 105,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 2: Olympics",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 105,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 3: Beach Day (4 days)",
+          "start_date": "2026-08-11",
+          "end_date": "2026-08-14",
+          "price": 105,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Price shown is non-resident; residents pay $100 a week. Hours 9 to 12.",
+      "sources": [
+        {
+          "url": "https://egrecreation.recdesk.com/RecDeskPortal/Portals/917/Summer%20Camp%20brochure%202026.pdf",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "phone",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.eastgreenwichri.gov/Facilities/Facility/Details/x-41",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "city",
+            "state",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "gamebreaker-boys-lacrosse-camp-rocky-hill-east-greenwich",
+      "name": "GameBreaker Boys Lacrosse Camp at Rocky Hill Country Day School",
+      "operator_name": "GameBreaker Lacrosse Camps",
+      "website_url": "https://laxcamps.com/boys-lacrosse-camps/rocky-hill-country-day-school-rhode-island/",
+      "email": "support@laxcamps.com",
+      "phone": "800-944-7112",
+      "street_address": "530 Ives Road",
+      "city": "East Greenwich",
+      "state": "RI",
+      "zip": "02818",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "lacrosse",
+        "stick work",
+        "position training",
+        "scrimmages"
+      ],
+      "gender_policy": "boys",
+      "age_min": 6,
+      "age_max": 16,
+      "description_short": "Four day lacrosse day camp for boys ages 6 to 16 at Rocky Hill Country Day School in East Greenwich. Campers of all levels are grouped by age and skill for stick work, position drills and daily scrimmages, with a half day option for ages 6 to 9.",
+      "price_per_week": 469,
+      "price_min": 329,
+      "price_max": 469,
+      "price_per": "session",
+      "meals_included": false,
+      "refund_policy_summary": "Cancel more than 15 days before camp: a voucher for the full tuition paid. 14 days or fewer: a voucher for 50%. No voucher after camp starts and no cash refunds. The $35 registration fee is non-refundable.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Full day (9 am to 3 pm)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-15",
+          "price": 469,
+          "availability": "open"
+        },
+        {
+          "name": "Half day, ages 6 to 9 (9 am to 12 pm)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-15",
+          "price": 329,
+          "availability": "open"
+        }
+      ],
+      "notes": "Campers bring their own lunch, water bottle and all equipment, including stick, helmet, gloves, shoulder pads and elbow pads, mouthguard and cleats. Team discounts by email. The operator lists a $35 non-refundable registration fee; ask whether it is on top of the price.",
+      "sources": [
+        {
+          "url": "https://laxcamps.com/boys-lacrosse-camps/rocky-hill-country-day-school-rhode-island/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://laxcamps.com/faqs/",
+          "checked": "2026-12-30",
+          "fields": [
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "gamebreaker-girls-lacrosse-camp-rocky-hill-east-greenwich",
+      "name": "GameBreaker Girls Lacrosse Camp at Rocky Hill Country Day School",
+      "operator_name": "GameBreaker Lacrosse Camps",
+      "website_url": "https://laxcamps.com/?p=7827",
+      "email": "support@laxcamps.com",
+      "phone": "800-944-7112",
+      "street_address": "530 Ives Road",
+      "city": "East Greenwich",
+      "state": "RI",
+      "zip": "02818",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "lacrosse",
+        "stick work",
+        "position training",
+        "scrimmages"
+      ],
+      "gender_policy": "girls",
+      "age_min": 6,
+      "age_max": 16,
+      "description_short": "Four day lacrosse day camp for girls ages 6 to 16 at Rocky Hill Country Day School in East Greenwich. Campers of all levels are grouped by age and skill for stick work, position drills and daily scrimmages, with a half day option for ages 6 to 9.",
+      "price_per_week": 469,
+      "price_min": 329,
+      "price_max": 469,
+      "price_per": "session",
+      "meals_included": false,
+      "refund_policy_summary": "Cancel more than 15 days before camp: a voucher for the full tuition paid. 14 days or fewer: a voucher for 50%. No voucher after camp starts and no cash refunds. The $35 registration fee is non-refundable.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Full day (9 am to 3 pm)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-15",
+          "price": 469,
+          "availability": "open"
+        },
+        {
+          "name": "Half day, ages 6 to 9 (9 am to 12 pm)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-15",
+          "price": 329,
+          "availability": "open"
+        }
+      ],
+      "notes": "Campers bring their own lunch, water bottle and all equipment, including stick, goggles, mouthguard and cleats. Team discounts by email. The operator lists a $35 non-refundable registration fee; ask whether it is on top of the price.",
+      "sources": [
+        {
+          "url": "https://laxcamps.com/?p=7827",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://laxcamps.com/faqs/",
+          "checked": "2026-12-30",
+          "fields": [
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "hamilton-summer-program-providence",
+      "name": "The Hamilton Summer Program",
+      "operator_name": "The Wheeler School",
+      "website_url": "https://www.wheelerschool.org/hamilton-institute/the-hamilton-summer-program/",
+      "phone": "(401) 421-8100",
+      "street_address": "216 Hope Street",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02906",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "academic",
+        "special_needs"
+      ],
+      "activities": [
+        "Orton-Gillingham reading work",
+        "fluency",
+        "reading comprehension",
+        "written expression",
+        "recess"
+      ],
+      "grade_min": 1,
+      "grade_max": 7,
+      "description_short": "A four week morning literacy program in Providence for children with dyslexia and other language based learning differences, entering grades 1 to 7. Hamilton School teachers lead small classes in reading and writing.",
+      "price_min": 2600,
+      "price_max": 2600,
+      "price_per": "session",
+      "special_needs_notes": "For children with dyslexia and other language based learning differences. School testing, a neuropsychological evaluation or a Hamilton Institute reading screening is required to see if the program fits. Every enrolled child also does a 45 minute screening with a teacher before the start, in person or online. The average student to teacher ratio is 4 to 1.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Four week morning program",
+          "start_date": "2027-07-06",
+          "end_date": "2027-07-30",
+          "price": 2600,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Monday to Friday, 8:30 to 11:50 a.m. Children bring a snack and water bottle. Grades are the grade entering in fall 2027. Families can add an afternoon at Wheeler Summer Camp in Seekonk for an additional cost, which includes transportation from Providence. The page said registration would open November 19, 2026.",
+      "sources": [
+        {
+          "url": "https://www.wheelerschool.org/hamilton-institute/the-hamilton-summer-program/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "special_needs_notes",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "meadowbrook-summer-camp-west-kingston",
+      "name": "Meadowbrook Summer Camp",
+      "operator_name": "Meadowbrook Waldorf School",
+      "website_url": "https://www.meadowbrookschool.com/summer-camp",
+      "email": "camp@meadowbrookschool.com",
+      "phone": "(401) 491-9570",
+      "street_address": "300 Kingstown Road",
+      "city": "West Kingston",
+      "state": "RI",
+      "zip": "02892",
+      "camp_type": "day",
+      "primary_categories": [
+        "nature"
+      ],
+      "secondary_categories": [
+        "outdoor",
+        "arts"
+      ],
+      "activities": [
+        "hiking",
+        "painting",
+        "crafts",
+        "music making",
+        "climbing"
+      ],
+      "age_min": 4,
+      "age_max": 9,
+      "description_short": "Outdoor day camp for ages 4 to 9 on the 28 acre wooded campus of a Waldorf school in Richmond. Each week has a theme, and days include a story, a hike, a group activity and quiet time.",
+      "indoor_outdoor": "outdoor",
+      "price_per_week": 365,
+      "price_min": 365,
+      "price_max": 365,
+      "price_per": "week",
+      "meals_included": false,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 1: Water",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 365,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 2: Forest Friends",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 365,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 3: Earth",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 365,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 4: Gnomes and Fairies",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 365,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Hours are 9 to 3. A morning snack is provided; bring lunch from home. Families can sign up for one week or all four by emailing the camp.",
+      "sources": [
+        {
+          "url": "https://www.meadowbrookschool.com/summer-camp",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "newport-county-ymca-summer-camp-middletown",
+      "name": "Newport County YMCA Summer Camp",
+      "operator_name": "Newport County YMCA",
+      "website_url": "https://newportymca.org/camp/",
+      "registration_url": "https://operations.daxko.com/Online/2117/ProgramsV2/Home.mvc",
+      "email": "campregistration@newportymca.org",
+      "phone": "(401) 847-9200",
+      "street_address": "792 Valley Road",
+      "city": "Middletown",
+      "state": "RI",
+      "zip": "02842",
+      "camp_type": "day",
+      "primary_categories": [
+        "general"
+      ],
+      "secondary_categories": [
+        "sports",
+        "outdoor",
+        "STEM",
+        "swimming"
+      ],
+      "activities": [
+        "swimming",
+        "sports",
+        "arts and crafts",
+        "archery",
+        "ropes course",
+        "rock climbing",
+        "kayaking",
+        "paddle boarding",
+        "gymnastics",
+        "STEAM projects"
+      ],
+      "age_min": 5,
+      "age_max": 13,
+      "description_short": "Weekly day camps at the YMCA in Middletown. Families choose traditional camp or a week built around one thing, such as aquatics, gymnastics, ninja, sports, climbing or STEAM and reading.",
+      "indoor_outdoor": "both",
+      "price_per_week": 305,
+      "price_min": 305,
+      "price_max": 345,
+      "price_per": "week",
+      "extended_care": true,
+      "financial_aid": true,
+      "swim_waterfront_notes": "Aquatics campers must be strong swimmers and pass a swim test before they register.",
+      "aca_accredited": true,
+      "aca_source_url": "https://newportymca.org/camp/",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 1 (Traditional Camp)",
+          "start_date": "2026-06-22",
+          "end_date": "2026-06-26",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 2 (Traditional Camp)",
+          "start_date": "2026-06-29",
+          "end_date": "2026-07-03",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 3 (Traditional Camp)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 4 (Traditional Camp)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 5 (Traditional Camp)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 6 (Traditional Camp)",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 7 (Traditional Camp)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 8 (Traditional Camp)",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 9 (Traditional Camp)",
+          "start_date": "2026-08-17",
+          "end_date": "2026-08-21",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 10 (Traditional Camp)",
+          "start_date": "2026-08-24",
+          "end_date": "2026-08-28",
+          "price": 305,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 11 (Traditional Camp)",
+          "start_date": "2026-08-31",
+          "end_date": "2026-09-04",
+          "price": 305,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are the nonmember rates. Traditional Camp is $305 a week ($255 for members) and runs weeks 1 to 11. Other nonmember weekly rates, with member rates in brackets: Curious Minds $320 ($270), weeks 3 to 9; Aquatics, Gymnastics, Outdoor Adventure and Sports $330 ($280), weeks 2 to 10; Ninja $345 ($295), weeks 2 to 10. The golf clinic and the rackets clinic are $260 ($210), and an added half day of camp is $205 ($175). Counselors in training, ages 14 and 15, pay $165 ($140) and must be accepted first. To get the member rate a family must be a member from registration through the end of the program. Extended care runs 7:30 to 8:30 am and 4:30 to 5:30 pm for Traditional, Curious Minds, Outdoor Adventure and Aquatics. The YMCA also runs Camp CFP at Common Fence Point in Portsmouth, weeks 1 to 9: ages 5 to 12, 8:30 am to 4:30 pm, $305 ($255); ages 3 and 4, 8:30 am to noon, $165 ($145).",
+      "sources": [
+        {
+          "url": "https://newportymca.org/camp/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "extended_care",
+            "financial_aid",
+            "swim_waterfront_notes",
+            "aca_accredited",
+            "aca_source_url"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://newportymca.org/wp-content/uploads/sites/30/2026/01/2026-DHS-Summer-Camp-Registration-Form-2.pdf",
+          "checked": "2026-12-30",
+          "fields": [
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "newport-jazz-summer-camp-newport",
+      "name": "Newport Jazz Summer Camp",
+      "operator_name": "Salve Regina University",
+      "website_url": "https://salve.edu/jazz-camp",
+      "email": "jazzcamp@salve.edu",
+      "phone": "(401) 341-2297",
+      "street_address": "100 Ochre Point Ave",
+      "city": "Newport",
+      "state": "RI",
+      "zip": "02840",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "performing_arts"
+      ],
+      "activities": [
+        "jazz theory",
+        "improvisation",
+        "small ensembles",
+        "big band",
+        "master classes"
+      ],
+      "grade_min": 9,
+      "grade_max": 12,
+      "description_short": "An eight day jazz camp at Salve Regina University for high school students, with overnight and commuter places. Students study theory and improvisation, play in small ensembles and big band, and perform at the Newport Jazz Festival at the end.",
+      "price_min": 850,
+      "price_max": 1500,
+      "price_per": "session",
+      "financial_aid": true,
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Overnight",
+          "start_date": "2027-07-25",
+          "end_date": "2027-08-01",
+          "price": 1500,
+          "availability": "unknown"
+        },
+        {
+          "name": "Commuter",
+          "start_date": "2027-07-25",
+          "end_date": "2027-08-01",
+          "price": 850,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Tuition is $1,500 overnight and $850 for commuters. A placement audition recording goes in with the application. Payment plans and financial assistance are available.",
+      "sources": [
+        {
+          "url": "https://salve.edu/jazz-camp",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "financial_aid",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "nike-soccer-camp-next-step-training-cumberland",
+      "name": "Nike Soccer Camp with Next Step Training (Cumberland)",
+      "operator_name": "US Sports Camps",
+      "website_url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-next-step-training-cumberland",
+      "phone": "1-800-645-3226",
+      "street_address": "Tucker Complex, 2600 Mendon Road",
+      "city": "Cumberland",
+      "state": "RI",
+      "zip": "02864",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "soccer",
+        "goalkeeper training",
+        "small sided games",
+        "skill challenges"
+      ],
+      "gender_policy": "coed",
+      "age_min": 7,
+      "age_max": 17,
+      "description_short": "Four day soccer camp at the Tucker Complex in Cumberland for ages 7 to 17, with full day and half day hours. Players are grouped by age and ability and play daily small sided games and skill challenges, with separate goalkeeper training.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Camp week (full day 9 am to 3 pm or half day 9 am to 12 pm)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-29",
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Registration is not open yet; families can join a priority list on the page. Bring a packed lunch, cleats and shin guards. Check in starts 30 minutes before camp. Groups of four or more can ask for a team discount. No early drop off or late pick up.",
+      "extended_care": false,
+      "transportation": false,
+      "meals_included": false,
+      "sources": [
+        {
+          "url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-next-step-training-cumberland",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "sessions",
+            "extended_care",
+            "transportation",
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "nike-soccer-camp-rhode-island-surf-elite-cranston",
+      "name": "Nike Soccer Camp with Rhode Island Surf in Cranston (Elite)",
+      "operator_name": "US Sports Camps",
+      "website_url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-rhode-island-surf-cranston-elite",
+      "phone": "1-800-645-3226",
+      "street_address": "John Chafee Athletic Complex, 450 Hope Road",
+      "city": "Cranston",
+      "state": "RI",
+      "zip": "02921",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "soccer",
+        "small sided games",
+        "scrimmages"
+      ],
+      "gender_policy": "coed",
+      "age_min": 8,
+      "age_max": 16,
+      "description_short": "Four day soccer camp with Rhode Island Surf coaches at the John Chafee Athletic Complex in Cranston, for players ages 8 to 16 with travel, club or select team experience. Full day and half day options cover technical work, tactics and small sided games.",
+      "price_per_week": 379,
+      "price_min": 269,
+      "price_max": 379,
+      "price_per": "session",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Full day (9 am to 3 pm)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-22",
+          "price": 379,
+          "availability": "open"
+        },
+        {
+          "name": "Half day (9 am to 12 pm)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-22",
+          "price": 269,
+          "availability": "open"
+        }
+      ],
+      "notes": "Bring a packed lunch, snacks, cleats and shin guards. A registration fee is charged once per camper per season (amount not shown on the page). A deposit holds a spot and goes toward the price. Groups of four or more can ask for a team discount. No supervision before or after camp hours.",
+      "extended_care": false,
+      "transportation": false,
+      "meals_included": false,
+      "sources": [
+        {
+          "url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-rhode-island-surf-cranston-elite",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions",
+            "extended_care",
+            "transportation",
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "nike-soccer-camp-st-andrews-school-barrington",
+      "name": "Nike Soccer Camp at St. Andrew's School",
+      "operator_name": "US Sports Camps",
+      "website_url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-st-andrews-school",
+      "phone": "1-800-645-3226",
+      "street_address": "St. Andrew's School, 63 Federal Road",
+      "city": "Barrington",
+      "state": "RI",
+      "zip": "02806",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "soccer",
+        "small sided games",
+        "scrimmages"
+      ],
+      "gender_policy": "coed",
+      "age_min": 7,
+      "age_max": 14,
+      "description_short": "Four day soccer camp on the field at St. Andrew's School in Barrington for ages 7 to 14, with full day and half day options. Players are grouped by age and ability for technical drills, small sided games and scrimmages.",
+      "indoor_outdoor": "outdoor",
+      "price_per_week": 399,
+      "price_min": 269,
+      "price_max": 399,
+      "price_per": "session",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Full day (9 am to 3 pm)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-22",
+          "price": 399,
+          "availability": "open"
+        },
+        {
+          "name": "Half day (9 am to 12 pm)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-22",
+          "price": 269,
+          "availability": "open"
+        }
+      ],
+      "notes": "Bring a packed lunch, cleats and shin guards. A registration fee is charged once per camper per season (amount not shown on the page). A deposit holds a spot and goes toward the price. Groups of four or more can ask for a team discount. No supervision before or after camp hours.",
+      "extended_care": false,
+      "transportation": false,
+      "meals_included": false,
+      "sources": [
+        {
+          "url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-st-andrews-school",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions",
+            "extended_care",
+            "transportation",
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "nike-volleyball-camp-johnson-wales-university-providence",
+      "name": "Nike Volleyball Camp at Johnson & Wales University",
+      "operator_name": "US Sports Camps",
+      "website_url": "https://www.ussportscamps.com/volleyball/nike/nike-volleyball-camp-johnson-wales-university",
+      "phone": "1-800-645-3226",
+      "street_address": "Wildcat Center, Harborside Campus, 305 Shipyard Street",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02905",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "volleyball",
+        "skills training",
+        "match play",
+        "position clinics"
+      ],
+      "gender_policy": "girls",
+      "age_min": 10,
+      "age_max": 18,
+      "description_short": "Volleyball day camps for girls at the Wildcat Center on the Johnson & Wales Harborside campus in Providence. July 2027 has a four day all skills camp for ages 11 to 15, late afternoon position clinics for ages 10 to 18, and a two day elite camp for ages 14 to 18.",
+      "indoor_outdoor": "indoor",
+      "price_per_week": 475,
+      "price_min": 95,
+      "price_max": 475,
+      "price_per": "session",
+      "financial_aid": false,
+      "fees": [
+        {
+          "name": "Bonus clinics added to the All Skills Camp",
+          "amount": 25,
+          "per": "day",
+          "required": false,
+          "note": "All Skills campers stay from 9 am to 5 pm"
+        }
+      ],
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "All Skills Camp, ages 11 to 15 (9 am to 3 pm)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-15",
+          "price": 475,
+          "availability": "open"
+        },
+        {
+          "name": "Position specialty clinics, ages 10 to 18 (3:30 to 5 pm)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-14",
+          "price": 95,
+          "availability": "open"
+        },
+        {
+          "name": "Elite Camp, ages 14 to 18 (noon to 3 pm, then 9 am to 3 pm)",
+          "start_date": "2027-07-17",
+          "end_date": "2027-07-18",
+          "price": 295,
+          "availability": "open"
+        }
+      ],
+      "notes": "Bring lunch and knee pads. Clinics by day: July 12 serving and passing, July 13 attacking and serving, July 14 defense and serving; call to book single days at $35. The Elite Camp is meant for club or high school players with two or more years of competitive experience. A registration fee is charged once per camper per season (amount not shown on the page). A deposit holds a spot and goes toward the price. Groups of 4 or more save $25 each, 8 or more save $45 each, on camps over $250. No scholarships, citing NCAA rules. No supervision before or after camp hours.",
+      "extended_care": false,
+      "transportation": false,
+      "meals_included": false,
+      "sources": [
+        {
+          "url": "https://www.ussportscamps.com/volleyball/nike/nike-volleyball-camp-johnson-wales-university",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "financial_aid",
+            "fees",
+            "sessions",
+            "extended_care",
+            "transportation",
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "nike-volleyball-camp-providence-country-day-east-providence",
+      "name": "Nike Volleyball Camp at Providence Country Day High School",
+      "operator_name": "US Sports Camps",
+      "website_url": "https://www.ussportscamps.com/volleyball/nike/nike-volleyball-camp-providence-country-day",
+      "phone": "1-800-645-3226",
+      "street_address": "660 Waterman Avenue",
+      "city": "East Providence",
+      "state": "RI",
+      "zip": "02914",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "volleyball",
+        "skills training",
+        "match play"
+      ],
+      "gender_policy": "girls",
+      "age_min": 10,
+      "age_max": 16,
+      "description_short": "Five day volleyball day camp for girls on the indoor courts at Providence Country Day in East Providence. Training covers fundamentals, court awareness, teamwork and game strategy, and suits players with up to three years of experience.",
+      "indoor_outdoor": "indoor",
+      "price_per_week": 475,
+      "price_min": 475,
+      "price_max": 475,
+      "price_per": "session",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "All Skills Camp (9 am to 3 pm)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 475,
+          "availability": "open"
+        }
+      ],
+      "notes": "Bring lunch and knee pads. A registration fee is charged once per camper per season (amount not shown on the page). A $100 deposit holds a spot and goes toward the price. Groups of 4 or more save $25 each, 8 or more save $45 each. No supervision before or after camp hours.",
+      "extended_care": false,
+      "transportation": false,
+      "meals_included": false,
+      "sources": [
+        {
+          "url": "https://www.ussportscamps.com/volleyball/nike/nike-volleyball-camp-providence-country-day",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions",
+            "extended_care",
+            "transportation",
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "phoenix-collective-summer-theatre-camp-west-warwick",
+      "name": "Phoenix Collective Summer Theatre Camp at The Arctic Playhouse",
+      "operator_name": "The Phoenix Collective",
+      "website_url": "https://thearcticplayhouse.com/summer-theatre-camp/",
+      "email": "phoenixcollectiveri@gmail.com",
+      "phone": "(401) 573-3443",
+      "street_address": "1249 Main St.",
+      "city": "West Warwick",
+      "state": "RI",
+      "zip": "02893",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "performing_arts"
+      ],
+      "activities": [
+        "acting",
+        "singing",
+        "movement",
+        "musical theater"
+      ],
+      "age_min": 10,
+      "description_short": "One six week musical theater camp for ages 10 and up at The Arctic Playhouse in West Warwick. Campers take acting, voice and movement workshops, rehearse a full musical, and give five public performances at the end.",
+      "price_min": 950,
+      "price_max": 950,
+      "price_per": "session",
+      "meals_included": false,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Six week camp, Oliver the Musical",
+          "start_date": "2026-07-06",
+          "end_date": "2026-08-16",
+          "price": 950,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "This is one long session, not weekly sign up. Camp meets Monday to Thursday, 9 to 3, and the five performances were August 12 to 16, 2026. The $950 covers the whole camp, with costumes, a T shirt, water and snacks; bring lunch. Enrollment is limited to 30, and families sign up by email.",
+      "sources": [
+        {
+          "url": "https://thearcticplayhouse.com/summer-theatre-camp/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "pro-ambitions-battle-camp-schneider-arena-providence",
+      "name": "Pro Ambitions Battle Camp in Providence",
+      "operator_name": "Pro Ambitions Hockey",
+      "website_url": "https://proambitions.com/hockey-camps/rhode-island/providence-rhode-island",
+      "email": "info@proambitions.com",
+      "city": "Providence",
+      "state": "RI",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "ice hockey",
+        "power skating",
+        "stickhandling",
+        "shooting",
+        "goalie training"
+      ],
+      "gender_policy": "coed",
+      "age_min": 6,
+      "age_max": 17,
+      "description_short": "Four day hockey day camp at Schneider Arena in Providence for ages 6 to 17. Forwards, defenders and goalies train in groups set by age and skill, with a skills skate in the morning and game situation drills in the afternoon.",
+      "price_per_week": 799,
+      "price_min": 799,
+      "price_max": 799,
+      "price_per": "session",
+      "refund_policy_summary": "No cash refunds. Cancel 45 or more days before the start for full credit, fewer than 45 days for 50% credit, and no credit once the program has started. Requests go by email.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Battle Camp",
+          "start_date": "2027-07-06",
+          "end_date": "2027-07-09",
+          "price": 799,
+          "availability": "open"
+        }
+      ],
+      "notes": "The price is the same for forwards, defenders and goalies. Optional add-ons at registration include a smaller VIP training group ($250), video analysis ($499) and a private coach ($1,299). Payment plans available. The address shown is Providence College's main campus; the camp names only Schneider Arena.",
+      "sources": [
+        {
+          "url": "https://proambitions.com/hockey-camps/rhode-island/providence-rhode-island",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://proambitions.com/battle-camp",
+          "checked": "2026-12-30",
+          "fields": [
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "activities"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://proambitions.com/refund-policy",
+          "checked": "2026-12-30",
+          "fields": [
+            "refund_policy_summary",
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.providence.edu/directions/",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ],
+      "street_address": "1 Cunningham Square",
+      "zip": "02918"
+    },
+    {
+      "slug": "pro-ambitions-hockey-boarding-camp-uri-kingston",
+      "name": "Pro Ambitions Hockey Boarding Camps at the University of Rhode Island",
+      "operator_name": "Pro Ambitions Hockey",
+      "website_url": "https://proambitions.com/university-of-rhode-island-boarding-camp",
+      "email": "info@proambitions.com",
+      "city": "Kingston",
+      "state": "RI",
+      "camp_type": "sleepaway",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "ice hockey",
+        "dryland training",
+        "goalie training",
+        "surfing",
+        "video review"
+      ],
+      "description_short": "Overnight hockey camps on the University of Rhode Island campus in Kingston, for Mite through Midget players and goalies. Two small group weeks have two ice sessions a day; a third week pairs morning ice at Bradford Boss Ice Arena with afternoon surfing at Narragansett Beach.",
+      "price_per_week": 2499,
+      "price_min": 2499,
+      "price_max": 4800,
+      "price_per": "session",
+      "meals_included": true,
+      "refund_policy_summary": "No cash refunds. Cancel 45 or more days before the start for full credit, fewer than 45 days for 50% credit, and no credit once the program has started. Requests go by email.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Small Group Intensive (boarding)",
+          "start_date": "2027-06-20",
+          "end_date": "2027-06-24",
+          "price": 2499,
+          "availability": "open"
+        },
+        {
+          "name": "Two week session: Intensive plus Hockey and Surf (boarding)",
+          "start_date": "2027-06-20",
+          "end_date": "2027-07-01",
+          "price": 4800,
+          "availability": "open"
+        },
+        {
+          "name": "Hockey and Surf (boarding)",
+          "start_date": "2027-06-27",
+          "end_date": "2027-07-01",
+          "price": 2499,
+          "availability": "open"
+        },
+        {
+          "name": "Small Group Intensive (boarding)",
+          "start_date": "2027-08-01",
+          "end_date": "2027-08-05",
+          "price": 2499,
+          "availability": "open"
+        }
+      ],
+      "notes": "Intensive weeks take 20 players at most. Boarders check in Sunday from 3 to 5 pm for the intensive weeks; checkout is Thursday. Local families can choose a day (commuter) option; the pages do not print a separate price for it. Surfboard and wetsuit rental costs extra. Bring full hockey equipment and twin XL bedding. Optional add-ons at registration include a smaller VIP training group ($250), video analysis ($499) and a private coach ($1,299). Payment plans available.",
+      "sources": [
+        {
+          "url": "https://proambitions.com/university-of-rhode-island-boarding-camp",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://proambitions.com/university-of-rhode-island-hockey-surf-boarding-camp",
+          "checked": "2026-12-30",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://proambitions.com/boarding-camps",
+          "checked": "2026-12-30",
+          "fields": [
+            "meals_included"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://proambitions.com/refund-policy",
+          "checked": "2026-12-30",
+          "fields": [
+            "refund_policy_summary",
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.bossicearena.com/",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ],
+      "street_address": "One Keaney Rd",
+      "zip": "02881"
+    },
+    {
+      "slug": "prudence-island-summer-camp-program-portsmouth",
+      "name": "Prudence Island Summer Camp Program",
+      "operator_name": "Prudence Island School Foundation",
+      "website_url": "https://prudenceislandschool.org/about-us/summer-camp/",
+      "registration_url": "https://ticketstripe.com/pischool",
+      "email": "prudenceislandschoolfoundation@gmail.com",
+      "street_address": "0413 Broadway",
+      "city": "Portsmouth",
+      "state": "RI",
+      "zip": "02872",
+      "camp_type": "day",
+      "primary_categories": [
+        "arts",
+        "sports"
+      ],
+      "activities": [
+        "art",
+        "sewing",
+        "basketball"
+      ],
+      "age_min": 3,
+      "description_short": "Short camps of two to three hours a day at the schoolhouse on Prudence Island. In 2026 the multi-day camps were art, sewing and basketball.",
+      "price_min": 75,
+      "price_max": 155,
+      "price_per": "session",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Art Camp (ages 3 and up)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 130,
+          "availability": "unknown"
+        },
+        {
+          "name": "Beginner 2 Sewing (ages 7 and up)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 155,
+          "availability": "unknown"
+        },
+        {
+          "name": "Basketball (ages 8 and up)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-16",
+          "price": 75,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are the regular rates, charged after June 30, 2026. Each camp cost $5 less through June 30: art $125, sewing $150, basketball $70. Art runs 9 to 11 am, sewing 9 am to noon, and basketball 3:30 to 5:30 pm at the PIA Basketball Court, with July 17 as a rain date. Each camp has its own minimum age and no stated maximum. The foundation also lists one day classes.",
+      "sources": [
+        {
+          "url": "https://prudenceislandschool.org/about-us/summer-camp/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "email",
+            "street_address",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://prudenceislandschool.org/contact-us/",
+          "checked": "2026-12-30",
+          "fields": [
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "revolution-girls-volleyball-camp-salve-regina-newport",
+      "name": "Revolution Girls Volleyball Camp at Salve Regina University",
+      "operator_name": "Revolution Volleyball Camps",
+      "website_url": "https://vbcamper.com/girls-volleyball-camps/salve-regina-university-rhode-island/",
+      "email": "support@vbcamper.com",
+      "phone": "800-944-7112",
+      "street_address": "Salve Regina University, 100 Ochre Point Avenue",
+      "city": "Newport",
+      "state": "RI",
+      "zip": "02840",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "volleyball",
+        "skills training",
+        "match play",
+        "team building"
+      ],
+      "gender_policy": "girls",
+      "age_min": 5,
+      "age_max": 18,
+      "description_short": "Four day volleyball camp for girls ages 5 to 18 at the Rodgers Recreation Center at Salve Regina University in Newport, as an overnight or extended day camper. Players are grouped by age and ability for skills training, scrimmages and evening activities.",
+      "indoor_outdoor": "indoor",
+      "price_per_week": 999,
+      "price_min": 869,
+      "price_max": 999,
+      "price_per": "session",
+      "meals_included": true,
+      "refund_policy_summary": "Cancel more than 15 days before camp: a voucher for the full tuition paid. 14 days or fewer: a voucher for 50%. No voucher after camp starts and no cash refunds. The $35 registration fee is non-refundable.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Overnight",
+          "start_date": "2027-07-06",
+          "end_date": "2027-07-09",
+          "price": 999,
+          "availability": "open"
+        },
+        {
+          "name": "Extended day",
+          "start_date": "2027-07-06",
+          "end_date": "2027-07-09",
+          "price": 869,
+          "availability": "open"
+        }
+      ],
+      "notes": "Check in is noon to 1 pm on the first day and pick up is noon on the last day. Extended day campers start at 9 am after the first day, leave at 8:30 pm, and get lunch and dinner. Overnight campers bring twin XL linens. Team discounts available. The operator lists a $35 non-refundable registration fee; ask whether it is on top of the price.",
+      "sources": [
+        {
+          "url": "https://vbcamper.com/girls-volleyball-camps/salve-regina-university-rhode-island/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "gender_policy",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://vbcamper.com/faqs/",
+          "checked": "2026-12-30",
+          "fields": [
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "rhode-island-computer-museum-summer-camps-north-kingstown",
+      "name": "Rhode Island Computer Museum Summer Camps",
+      "operator_name": "Rhode Island Computer Museum",
+      "website_url": "https://sites.google.com/ricomputermuseum.org/educational-programs/summer-2027",
+      "registration_url": "https://app.assemblyk12.com/discovery/organization/14904ea2-76ad-4314-b4df-587fb35cf631",
+      "phone": "401-741-6997",
+      "street_address": "RICM Learning Lab, 1051 Ten Rod Road",
+      "city": "North Kingstown",
+      "state": "RI",
+      "zip": "02852",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "STEM"
+      ],
+      "secondary_categories": [
+        "technology"
+      ],
+      "activities": [
+        "coding",
+        "robotics",
+        "3D printing",
+        "video game design",
+        "engineering",
+        "circuits"
+      ],
+      "age_min": 8,
+      "age_max": 14,
+      "grade_min": 3,
+      "grade_max": 8,
+      "description_short": "Half day technology camps at the Rhode Island Computer Museum's Learning Lab in North Kingstown for ages 8 to 14. Each runs five days, three hours a day, on one subject such as coding, robotics, 3D printing or engineering.",
+      "price_per_week": 350,
+      "price_min": 350,
+      "price_max": 350,
+      "price_per": "session",
+      "financial_aid": true,
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Young Innovators (grades 3 to 8, 9 to noon)",
+          "start_date": "2027-06-28",
+          "end_date": "2027-07-02",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Video Game Design with Scratch (grades 3 to 5, 9 to noon)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-09",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Creative Coding and Robotics (grades 5 to 8, 12:30 to 3:30)",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-09",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "3D Printing, Coding, and Design (grades 3 to 5, 9 to noon)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Computing and Gaming: Then & Now (grades 5 to 8, 12:30 to 3:30)",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-16",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "3D Printing, Coding, and Design (grades 5 to 8, 9 to noon)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Creating Sparks: Crafting Stories with Technology (grades 5 to 8, 12:30 to 3:30)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "BioDesign (grades 3 to 8, 12:30 to 3:30)",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Curious Science (grades 3 to 8, 9 to noon)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "3D Printing, Coding, and Design: Minecraft Makery (grades 3 to 5, 12:30 to 3:30)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "3D Printing, Coding, and Design: Minecraft Makery (grades 5 to 8, 12:30 to 3:30)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 350,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "The age range varies by camp within ages 8 to 14. Families who sign up for more than one camp, or sign up siblings, can use code MULTI25 for 25% off. Partial scholarships cover up to half the fee, by application.",
+      "sources": [
+        {
+          "url": "https://sites.google.com/ricomputermuseum.org/educational-programs/summer-2027",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "financial_aid",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "rhode-island-surf-summer-camp-cranston",
+      "name": "Rhode Island Surf Summer Camp (Cranston)",
+      "operator_name": "Rhode Island Surf Soccer Club",
+      "website_url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+      "email": "info@rhodeislandsurfsoccer.com",
+      "city": "Cranston",
+      "state": "RI",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "soccer"
+      ],
+      "age_min": 5,
+      "age_max": 15,
+      "description_short": "Week long soccer camp run by the Rhode Island Surf club at the Chafee Complex in Cranston, for ages 5 to 15. Players are grouped by age and then ability, and the camp is open to children who do not play for the club.",
+      "price_per_week": 350,
+      "price_min": 270,
+      "price_max": 350,
+      "price_per": "week",
+      "meals_included": false,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Summer Camp, full day",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Camp, half day",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 270,
+          "availability": "unknown"
+        },
+        {
+          "name": "High School Camp, grades 9 to 12 (5 to 8 pm)",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-13",
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are for players outside the club: $350 for the full day (9 to 3) and $270 for the half day (9 to 12). Surf players pay $300 full day or $250 half day. Bring a ball, cleats, shin guards, water, a snack, and lunch if staying the full day. The high school evening camp has no price of its own on the page.",
+      "sources": [
+        {
+          "url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://rhodeislandsurfsoccer.com/",
+          "fields": [
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.ussportscamps.com/soccer/nike/nike-soccer-camp-rhode-island-surf-cranston-elite",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ],
+      "street_address": "John Chafee Athletic Complex, 450 Hope Road",
+      "zip": "02921"
+    },
+    {
+      "slug": "rhode-island-surf-summer-camp-north-kingstown",
+      "name": "Rhode Island Surf Summer Camp (North Kingstown)",
+      "operator_name": "Rhode Island Surf Soccer Club",
+      "website_url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+      "email": "info@rhodeislandsurfsoccer.com",
+      "city": "North Kingstown",
+      "state": "RI",
+      "street_address": "Wide World of Indoor Sports, 1610 Davisville Rd",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "soccer"
+      ],
+      "age_min": 5,
+      "age_max": 15,
+      "description_short": "Week long soccer camp run by the Rhode Island Surf club at Wide World of Indoor Sports in North Kingstown, for ages 5 to 15. Players are grouped by age and then ability, and the camp is open to children who do not play for the club.",
+      "price_per_week": 350,
+      "price_min": 270,
+      "price_max": 350,
+      "price_per": "week",
+      "meals_included": false,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week of August 10, full day",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week of August 10, half day",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 270,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week of August 17, full day",
+          "start_date": "2026-08-17",
+          "end_date": "2026-08-21",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week of August 17, half day",
+          "start_date": "2026-08-17",
+          "end_date": "2026-08-21",
+          "price": 270,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are for players outside the club: $350 for the full day (9 to 3) and $270 for the half day (9 to 12). Surf players pay $300 full day or $250 half day. Bring a ball, cleats, shin guards, water, a snack, and lunch if staying the full day.",
+      "sources": [
+        {
+          "url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://rhodeislandsurfsoccer.com/",
+          "fields": [
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://rhodeislandsurfsoccer.com/technical-clinics/",
+          "fields": [
+            "street_address"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=Wide+World+of+Indoor+Sports%2C+1610+Davisville+Rd%2C+North+Kingstown%2C+RI&benchmark=Public_AR_Current&format=json",
+          "checked": "2026-12-30",
+          "fields": [
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ],
+      "zip": "02852"
+    },
+    {
+      "slug": "rhode-island-surf-summer-camp-west-warwick",
+      "name": "Rhode Island Surf Summer Camp (West Warwick)",
+      "operator_name": "Rhode Island Surf Soccer Club",
+      "website_url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+      "email": "info@rhodeislandsurfsoccer.com",
+      "city": "West Warwick",
+      "state": "RI",
+      "zip": "02893",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "sports"
+      ],
+      "activities": [
+        "soccer"
+      ],
+      "age_min": 5,
+      "age_max": 15,
+      "description_short": "Week long soccer camp run by the Rhode Island Surf club in West Warwick, for ages 5 to 15. Players are grouped by age and then ability, and the camp is open to children who do not play for the club.",
+      "price_per_week": 350,
+      "price_min": 270,
+      "price_max": 350,
+      "price_per": "week",
+      "meals_included": false,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Summer Camp, full day",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 350,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Camp, half day",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-14",
+          "price": 270,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are for players outside the club: $350 for the full day (9 to 3) and $270 for the half day (9 to 12). Surf players pay $300 full day or $250 half day. Bring a ball, cleats, shin guards, water, a snack, and lunch if staying the full day.",
+      "sources": [
+        {
+          "url": "https://rhodeislandsurfsoccer.com/summer-camps/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://rhodeislandsurfsoccer.com/",
+          "fields": [
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html",
+          "fields": [
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "risd-pre-college-providence",
+      "name": "RISD Pre-College",
+      "operator_name": "Rhode Island School of Design",
+      "website_url": "https://precollege.risd.edu/",
+      "email": "precollege@risd.edu",
+      "phone": "401-454-6200",
+      "street_address": "20 Washington Place",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02903",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "arts"
+      ],
+      "secondary_categories": [
+        "academic"
+      ],
+      "activities": [
+        "drawing",
+        "design",
+        "art history",
+        "studio major",
+        "critiques",
+        "museum visits"
+      ],
+      "age_min": 16,
+      "age_max": 18,
+      "grade_min": 11,
+      "grade_max": 12,
+      "description_short": "A five week art and design program on the RISD campus in Providence for students entering 11th or 12th grade, living on campus or commuting. Students take drawing, design and art history classes plus a studio major, for about 40 hours of work a week.",
+      "price_min": 9860,
+      "price_max": 12865,
+      "price_per": "session",
+      "fees": [
+        {
+          "name": "Application fee",
+          "amount": 60,
+          "per": "once",
+          "required": true,
+          "note": "Not refundable. Waived for scholarship applicants."
+        }
+      ],
+      "meals_included": true,
+      "financial_aid": true,
+      "refund_policy_summary": "The $1,100 deposit is not refundable. Tuition, housing and dining less the deposit are refunded in full through March 10, 2027 and at 50% from March 11 to 31. No refunds from April 1.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Residential",
+          "start_date": "2027-06-26",
+          "end_date": "2027-07-31",
+          "price": 12865,
+          "availability": "unknown"
+        },
+        {
+          "name": "Commuter",
+          "start_date": "2027-06-26",
+          "end_date": "2027-07-31",
+          "price": 9860,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "The residential price covers tuition, shared housing and dining. The commuter price covers tuition and a 25 meal dining plan. Classes end July 30; July 31 is residential move out. The balance is due March 10, 2027. RISD estimates $800 to $1,000 for art supplies, and students bring a laptop. A single room adds $220. Students without accepted US medical insurance can buy a five week policy for $269. Students entering 11th grade who turn 16 by October 1, 2027 may also apply. No portfolio is required. Scholarship applications are due January 29, 2027. A separate online program runs June 21 to July 29, 2027. The address is the program office.",
+      "sources": [
+        {
+          "url": "https://precollege.risd.edu/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "description_short",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.risd.edu/on-campus/tuition-and-fees",
+          "fields": [
+            "price_min",
+            "price_max",
+            "price_per",
+            "fees",
+            "meals_included",
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.risd.edu/on-campus/application-information",
+          "fields": [
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "financial_aid",
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://precollege.risd.edu/on-campus/academics",
+          "fields": [
+            "activities"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "rwu-construction-management-camp-bristol",
+      "name": "RWU Construction Management Summer Camp",
+      "operator_name": "Roger Williams University",
+      "website_url": "https://www.rwu.edu/summer-camps/construction-management-camp",
+      "phone": "1-800-458-7144",
+      "street_address": "1 Old Ferry Road",
+      "city": "Bristol",
+      "state": "RI",
+      "zip": "02809",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "STEM",
+        "academic"
+      ],
+      "activities": [
+        "framing",
+        "drywall",
+        "roofing",
+        "carpentry",
+        "virtual reality",
+        "digital construction tools",
+        "mass timber mock-up"
+      ],
+      "grade_min": 11,
+      "grade_max": 12,
+      "description_short": "A one week overnight camp at Roger Williams University for rising high school juniors and seniors. Students practice framing, drywall, roofing and carpentry in the construction lab, view building models in virtual reality and build a mass timber mock-up.",
+      "price_min": 1995,
+      "price_max": 1995,
+      "price_per": "session",
+      "meals_included": true,
+      "refund_policy_summary": "A $500 deposit is due at registration and is fully refundable before April 1. The balance is due by May 1. The page does not say what happens if you cancel after that.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Session 1",
+          "start_date": "2027-07-11",
+          "end_date": "2027-07-16",
+          "price": 1995,
+          "availability": "unknown"
+        },
+        {
+          "name": "Session 2",
+          "start_date": "2027-07-18",
+          "end_date": "2027-07-23",
+          "price": 1995,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "The price covers tuition, room and board. No application is required. Grades are the grade entering in fall 2027. The phone number is the university's main line.",
+      "sources": [
+        {
+          "url": "https://www.rwu.edu/summer-camps/construction-management-camp",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "refund_policy_summary",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "rwu-entrepreneurship-summer-camp-bristol",
+      "name": "RWU Entrepreneurship Summer Camp",
+      "operator_name": "Roger Williams University",
+      "website_url": "https://www.rwu.edu/summer-camps/entrepreneurship-summer-camp",
+      "email": "summer@rwu.edu",
+      "phone": "1-800-458-7144",
+      "street_address": "1 Old Ferry Road",
+      "city": "Bristol",
+      "state": "RI",
+      "zip": "02809",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "academic",
+        "leadership"
+      ],
+      "activities": [
+        "financial literacy",
+        "strategic thinking",
+        "marketing",
+        "product management",
+        "networking",
+        "negotiation"
+      ],
+      "grade_min": 10,
+      "grade_max": 12,
+      "description_short": "A one week overnight business camp at Roger Williams University for rising 10th, 11th and 12th graders. Workshops cover building a venture, money, marketing, product management and negotiation, with activities on and off the Bristol campus.",
+      "price_min": 1995,
+      "price_max": 1995,
+      "price_per": "session",
+      "meals_included": true,
+      "financial_aid": true,
+      "refund_policy_summary": "A $500 deposit is due at registration and is fully refundable before April 1. The balance is due by May 1. The page does not say what happens if you cancel after that.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Entrepreneurship Summer Camp",
+          "start_date": "2027-06-20",
+          "end_date": "2027-06-25",
+          "price": 1995,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "The price covers tuition, room and board. No application is required. Grades are the grade entering in fall 2027. Ten $500 scholarships are for active DECA members referred by a DECA advisor: five for Rhode Island students and five for students from other states. The university's camp list calls this the Entrepreneurship Business Summer Camp. The phone number is the university's main line.",
+      "sources": [
+        {
+          "url": "https://www.rwu.edu/summer-camps/entrepreneurship-summer-camp",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "financial_aid",
+            "refund_policy_summary",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "rwu-high-school-summer-academy-in-architecture-bristol",
+      "name": "High School Summer Academy in Architecture",
+      "operator_name": "Roger Williams University, Cummings School of Architecture",
+      "website_url": "https://www.rwu.edu/node/261",
+      "email": "cummingsschool@rwu.edu",
+      "phone": "(401) 254-3683",
+      "street_address": "1 Old Ferry Road",
+      "city": "Bristol",
+      "state": "RI",
+      "zip": "02809",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "academic",
+        "arts"
+      ],
+      "secondary_categories": [
+        "STEM"
+      ],
+      "activities": [
+        "design studio",
+        "freehand drawing",
+        "model making",
+        "digital modeling",
+        "field trips",
+        "portfolio workshop"
+      ],
+      "grade_min": 11,
+      "grade_max": 12,
+      "description_short": "A four week residential architecture program at Roger Williams University for rising high school juniors and seniors. Students take daily design studios, lectures and field trips, and earn three college credits.",
+      "price_min": 6500,
+      "price_max": 6500,
+      "price_per": "session",
+      "meals_included": true,
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Summer Academy (residential)",
+          "start_date": "2027-07-11",
+          "end_date": "2027-08-07",
+          "price": 6500,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "The $6,500 fee covers tuition, housing, meals and materials. A $300 deposit is due by June 15, 2027 by check or money order and is not refundable. Apply by June 1, 2027 with a high school transcript and one letter of reference. Open to students who have finished 10th or 11th grade; grades shown are the grade entering in fall 2027. International students may apply.",
+      "sources": [
+        {
+          "url": "https://www.rwu.edu/node/261",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "email",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "save-the-bay-baycamp-bristol",
+      "name": "Save The Bay BayCamp (Bristol)",
+      "operator_name": "Save The Bay",
+      "website_url": "https://savebay.org/family-fun/camp/",
+      "phone": "401-272-3540 x132",
+      "city": "Bristol",
+      "state": "RI",
+      "zip": "02809",
+      "camp_type": "day",
+      "primary_categories": [
+        "nature"
+      ],
+      "secondary_categories": [
+        "STEM",
+        "outdoor",
+        "swimming"
+      ],
+      "activities": [
+        "boat trips",
+        "swimming",
+        "snorkeling",
+        "shoreline exploration"
+      ],
+      "grade_min": 2,
+      "grade_max": 7,
+      "description_short": "Week long marine science day camps out of Bristol for children who have completed grades 2 to 7. Campers travel Narragansett Bay on a Save The Bay education vessel to explore, swim and snorkel.",
+      "indoor_outdoor": "outdoor",
+      "price_per_week": 425,
+      "price_per": "week",
+      "extended_care": false,
+      "meals_included": false,
+      "financial_aid": true,
+      "refund_policy_summary": "Full payment is due at registration. Cancel by March 31 for a refund less $50; April 1 to May 1, a refund less $200; no refunds from May 2.",
+      "swim_waterfront_notes": "BayCamp and Shipboard Camp swim and snorkel. The boat anchors at many stops and campers wade to shore. Certified lifeguards are at camps with swimming.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "BayCamp (completed grades 2 to 4)",
+          "start_date": "2027-08-02",
+          "end_date": "2027-08-06",
+          "price": 425,
+          "availability": "unknown"
+        },
+        {
+          "name": "BayCamp (completed grades 2 to 4)",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 425,
+          "availability": "unknown"
+        },
+        {
+          "name": "Shipboard Camp (completed grades 5 to 7)",
+          "start_date": "2027-08-16",
+          "end_date": "2027-08-20",
+          "price": 425,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are non-member; members pay $400. Grades are the grade completed by the end of the current school year. Hours 8:30 to 4, with no earlier drop off. Campers bring lunch. Registration opens February 2, 2027 at 9 a.m. A limited number of full scholarships go to families who receive SNAP/EBT benefits; apply by January 20, 2027. The page does not give a meeting place in Bristol.",
+      "sources": [
+        {
+          "url": "https://savebay.org/family-fun/camp/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_per_week",
+            "price_per",
+            "extended_care",
+            "meals_included",
+            "financial_aid",
+            "refund_policy_summary",
+            "swim_waterfront_notes",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html",
+          "checked": "2026-12-30",
+          "fields": [
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "save-the-bay-baycamp-newport",
+      "name": "Save The Bay BayCamp (Newport)",
+      "operator_name": "Save The Bay",
+      "website_url": "https://savebay.org/family-fun/camp/",
+      "phone": "401-272-3540 x132",
+      "street_address": "23 America's Cup Ave, First Floor",
+      "zip": "02840",
+      "city": "Newport",
+      "state": "RI",
+      "camp_type": "day",
+      "primary_categories": [
+        "nature"
+      ],
+      "secondary_categories": [
+        "STEM",
+        "outdoor",
+        "swimming"
+      ],
+      "activities": [
+        "touch tanks",
+        "boat trips",
+        "swimming",
+        "snorkeling",
+        "shoreline exploration"
+      ],
+      "grade_min": 0,
+      "grade_max": 7,
+      "description_short": "Week long marine science day camps in Newport for children who have completed grades K to 7, based at the Hamilton Family Aquarium or Perrotti Park. The youngest group works with touch tanks and explores the shore; older groups go out on a Save The Bay vessel to swim and snorkel.",
+      "price_per_week": 425,
+      "price_per": "week",
+      "extended_care": false,
+      "meals_included": false,
+      "financial_aid": true,
+      "refund_policy_summary": "Full payment is due at registration. Cancel by March 31 for a refund less $50; April 1 to May 1, a refund less $200; no refunds from May 2.",
+      "swim_waterfront_notes": "Junior BayCamp (completed grades K to 1) does not swim. BayCamp and Shipboard Camp swim and snorkel. The boat anchors at many stops and campers wade to shore. Certified lifeguards are at camps with swimming.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Junior BayCamp (completed grades K to 1), Hamilton Family Aquarium",
+          "start_date": "2027-06-21",
+          "end_date": "2027-06-25",
+          "price": 425,
+          "availability": "unknown"
+        },
+        {
+          "name": "BayCamp (completed grades 2 to 4), Hamilton Family Aquarium",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 425,
+          "availability": "unknown"
+        },
+        {
+          "name": "BayCamp (completed grades 2 to 4), Perrotti Park",
+          "start_date": "2027-07-26",
+          "end_date": "2027-07-30",
+          "price": 425,
+          "availability": "unknown"
+        },
+        {
+          "name": "BayCamp (completed grades 2 to 4), Hamilton Family Aquarium",
+          "start_date": "2027-08-09",
+          "end_date": "2027-08-13",
+          "price": 425,
+          "availability": "unknown"
+        },
+        {
+          "name": "Shipboard Camp (completed grades 5 to 7), Perrotti Park",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-23",
+          "price": 425,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Prices shown are non-member; members pay $400. Grades are the grade completed by the end of the current school year. Hours 8:30 to 4, with no earlier drop off. Campers bring lunch. Registration opens February 2, 2027 at 9 a.m. A limited number of full scholarships go to families who receive SNAP/EBT benefits; apply by January 20, 2027. The address is the Hamilton Family Aquarium. Two weeks (BayCamp July 26 to 30 and Shipboard Camp July 19 to 23) meet at Perrotti Park instead.",
+      "sources": [
+        {
+          "url": "https://savebay.org/family-fun/camp/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "zip",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_per_week",
+            "price_per",
+            "extended_care",
+            "meals_included",
+            "financial_aid",
+            "refund_policy_summary",
+            "swim_waterfront_notes",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "scituate-recreation-summer-program-scituate",
+      "name": "Scituate Recreation Summer Program",
+      "operator_name": "Scituate Recreation Department",
+      "website_url": "https://scituateri.gov/departments/recreation_sports_organizations/",
+      "phone": "(401) 265-8949",
+      "street_address": "37 Ryefield Road",
+      "city": "Scituate",
+      "state": "RI",
+      "camp_type": "day",
+      "primary_categories": [
+        "general"
+      ],
+      "activities": [
+        "swimming",
+        "ceramics",
+        "field trips"
+      ],
+      "age_min": 5,
+      "age_max": 12,
+      "description_short": "Seven week town day camp at Hope Pond for ages 5 to 12, with pond swimming, weekly ceramics and field trips. Open to children who live in Scituate, Foster or Glocester.",
+      "indoor_outdoor": "outdoor",
+      "price_min": 750,
+      "price_max": 750,
+      "price_per": "summer",
+      "meals_included": false,
+      "refund_policy_summary": "All fees are non-refundable.",
+      "swim_waterfront_notes": "Children swim in Hope Pond. The water is tested through the summer, and swimming stops if it is not safe. Life jackets are available.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Full summer",
+          "start_date": "2026-06-29",
+          "end_date": "2026-08-14",
+          "price": 750,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Price shown is for Foster and Glocester residents; Scituate residents pay $450. Proof of residency is required. Hours 9 to 4. No camp July 3 or August 10. Children must be entering at least kindergarten. Registration ran May 1 to May 29, on paper at Scituate Town Hall, 195 Danielson Pike. Ceramics on Thursdays costs $10 cash and field trips cost extra; both are optional. Camp is cancelled for rain or a heat index of 100 or more.",
+      "sources": [
+        {
+          "url": "https://scituateri.gov/Camper%20Registration%20Packet_NON%20RES_FOS%20GLOS.pdf?t=202605070910490",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "street_address",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "indoor_outdoor",
+            "price_min",
+            "price_max",
+            "price_per",
+            "meals_included",
+            "refund_policy_summary",
+            "swim_waterfront_notes",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://scituateri.gov/departments/recreation_sports_organizations/",
+          "checked": "2026-12-30",
+          "fields": [
+            "website_url",
+            "phone",
+            "city",
+            "state"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=37+Ryefield+Road%2C+Hope%2C+RI&benchmark=Public_AR_Current&format=json",
+          "checked": "2026-12-30",
+          "fields": [
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ],
+      "zip": "02831"
+    },
+    {
+      "slug": "slatersville-congregational-church-vacation-bible-school-north-smithfield",
+      "name": "Vacation Bible School at Slatersville Congregational Church",
+      "operator_name": "Slatersville Congregational Church",
+      "website_url": "https://slatersvillechurch.org/event/vacation-bible-school/",
+      "phone": "401-769-2773",
+      "street_address": "25 Greene Street",
+      "city": "North Smithfield",
+      "state": "RI",
+      "zip": "02876",
+      "camp_type": "day",
+      "primary_categories": [
+        "faith"
+      ],
+      "activities": [
+        "games",
+        "stories",
+        "crafts",
+        "outdoor activities",
+        "snacks"
+      ],
+      "religious_affiliation": "United Church of Christ",
+      "description_short": "A free week of mornings at a United Church of Christ congregation in Slatersville, a village of North Smithfield. Children play games, hear Bible stories, make crafts and spend time outdoors, and any child may come.",
+      "price_per_week": 0,
+      "price_min": 0,
+      "price_max": 0,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Vacation Bible School",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 0,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Mornings from 9 to noon. The church says the week is free and any child is welcome. The 2026 theme was Illumination Station. Families register online or through the church office.",
+      "sources": [
+        {
+          "url": "https://slatersvillechurch.org/event/vacation-bible-school/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "camp_type",
+            "primary_categories",
+            "phone",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://slatersvillechurch.org/2026/05/christian-education-update-may-2026/",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://slatersvillechurch.org/education/",
+          "fields": [
+            "activities",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://slatersvillechurch.org/contact/",
+          "fields": [
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "religious_affiliation"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "the-steel-yard-youth-summer-camps-providence",
+      "name": "The Steel Yard Youth Summer Camps",
+      "operator_name": "The Steel Yard",
+      "website_url": "https://www.thesteelyard.org/youth-summer-camps/",
+      "registration_url": "https://www.thesteelyard.org/summer-camp-application/",
+      "email": "education@thesteelyard.org",
+      "phone": "401-273-7101",
+      "street_address": "27 Sims Ave",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02909",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "arts"
+      ],
+      "activities": [
+        "welding",
+        "ceramics",
+        "jewelry making",
+        "metalworking"
+      ],
+      "age_min": 14,
+      "age_max": 18,
+      "description_short": "Two week day camps for ages 14 to 18 at an industrial arts studio in Providence. Camp Metalhead teaches welding, Camp Mudhead teaches pottery, and Camp Sparkle covers jewelry and welding for LGBTQ+ teens and allies.",
+      "financial_aid": true,
+      "refund_policy_summary": "Withdraw at least 10 days before the start for a refund less a $10 registration fee. No refunds or rescheduling within 10 days.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Camp Mudhead (ceramics)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-24",
+          "availability": "unknown"
+        },
+        {
+          "name": "Camp Metalhead (welding)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-24",
+          "availability": "unknown"
+        },
+        {
+          "name": "Camp Sparkle (jewelry and welding)",
+          "start_date": "2026-08-10",
+          "end_date": "2026-08-21",
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Monday to Friday, 10 to 3:30. Teens apply, and tuition is on a sliding scale with full scholarships. The application says a camp costs roughly $1,000 per student to run and asks families what they can pay, with choices from $200 to $500 or another amount. Teens who finish can use open studio time free while in high school or age 18 and younger.",
+      "sources": [
+        {
+          "url": "https://www.thesteelyard.org/youth-summer-camps/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "email",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "financial_aid",
+            "sessions",
+            "refund_policy_summary"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.thesteelyard.org/about/contact-us/",
+          "fields": [
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://www.thesteelyard.org/summer-camp-application/",
+          "fields": [],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "uri-computer-science-camp-kingston",
+      "name": "URI Computer Science Camp (Grades 4 to 8)",
+      "operator_name": "University of Rhode Island",
+      "website_url": "https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8",
+      "registration_url": "https://uri.estore.flywire.com/products?storeCatalog=26264",
+      "phone": "401-874-7292",
+      "city": "Kingston",
+      "state": "RI",
+      "zip": "02881",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "technology"
+      ],
+      "secondary_categories": [
+        "STEM"
+      ],
+      "activities": [
+        "coding",
+        "game design",
+        "3D design",
+        "virtual reality",
+        "artificial intelligence",
+        "cybersecurity",
+        "music production"
+      ],
+      "age_min": 9,
+      "age_max": 14,
+      "grade_min": 4,
+      "grade_max": 8,
+      "description_short": "Week long computer camps on the University of Rhode Island campus in Kingston for students entering grades 4 to 8. One camp covers coding, game design, AI and virtual reality, and the other uses software to make music. No experience is needed.",
+      "price_per_week": 500,
+      "price_min": 500,
+      "price_max": 500,
+      "price_per": "week",
+      "extended_care": true,
+      "financial_aid": true,
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Week 1: Digital Frontier Camp",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 500,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 2: Digital Frontier Camp",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 500,
+          "availability": "unknown"
+        },
+        {
+          "name": "Week 2: Computer Assisted Music Production",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 500,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Price shown is the regular $500. The registration store shows both week 2 camps on sale at $350. Teaching ends at 3:30, and campers can stay for activities until 4:15, with last pick up by 4:30. A service fee applies to credit cards but not to electronic checks. Limited financial aid is available. The page sets no residency or school requirement.",
+      "sources": [
+        {
+          "url": "https://events.uri.edu/event/computer-science-camp-students-entering-grades-4-8",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "phone",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "extended_care",
+            "financial_aid"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://uri.estore.flywire.com/products?storeCatalog=26264",
+          "fields": [
+            "sessions",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "uri-gso-oceanography-explorers-camp-narragansett",
+      "name": "GSO Oceanography Explorers Camp",
+      "operator_name": "URI Graduate School of Oceanography",
+      "website_url": "https://web.uri.edu/gso/outreach/gso-oceanography-explorers-camp/",
+      "registration_url": "https://forms.gle/dTsFxpyYgDj7qGmJA",
+      "email": "oceanclassroom@etal.uri.edu",
+      "street_address": "215 South Ferry Road",
+      "city": "Narragansett",
+      "state": "RI",
+      "zip": "02882",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "STEM"
+      ],
+      "secondary_categories": [
+        "nature"
+      ],
+      "activities": [
+        "oceanography",
+        "sampling",
+        "chemistry experiments",
+        "field trips"
+      ],
+      "age_min": 11,
+      "age_max": 17,
+      "grade_min": 6,
+      "grade_max": 11,
+      "description_short": "A week of ocean science at URI's Narragansett Bay Campus, with one week for middle school and one for high school. The 2026 topic was chemical oceanography, with sampling, experiments and trips to research sites around the bay.",
+      "indoor_outdoor": "both",
+      "price_per_week": 550,
+      "price_min": 550,
+      "price_max": 550,
+      "price_per": "week",
+      "financial_aid": true,
+      "refund_policy_summary": "Full refund more than 45 days before camp, 50% from 45 to 15 days before, and no refund less than 14 days before or for a no-show. Full refund if URI cancels.",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Middle school week (entering grades 6 to 8)",
+          "start_date": "2026-07-13",
+          "end_date": "2026-07-17",
+          "price": 550,
+          "availability": "unknown"
+        },
+        {
+          "name": "High school week (entering grades 9 to 11)",
+          "start_date": "2026-07-20",
+          "end_date": "2026-07-24",
+          "price": 550,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Hours 9 am to 3 pm. Both 2026 weeks filled and kept waitlists; registration opened February 5, 2026. Campers of current URI faculty, staff and students get 15% off, and a sibling gets 20% off. Discounts and scholarships can't be combined. A scholarship cuts the price by 50%.",
+      "sources": [
+        {
+          "url": "https://web.uri.edu/gso/outreach/gso-oceanography-explorers-camp/",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "email",
+            "city",
+            "state",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "financial_aid",
+            "refund_policy_summary",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://web.uri.edu/gso/about/contact/directions/",
+          "checked": "2026-12-30",
+          "fields": [
+            "street_address",
+            "zip"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://forms.gle/dTsFxpyYgDj7qGmJA",
+          "checked": "2026-12-30",
+          "fields": [
+            "age_min",
+            "grade_min",
+            "indoor_outdoor"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://forms.gle/FFjFvFRJn1jsGPX29",
+          "checked": "2026-12-30",
+          "fields": [
+            "age_max",
+            "grade_max"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        }
+      ]
+    },
+    {
+      "slug": "uri-navy-stem-crew-summer-camp-kingston",
+      "name": "URI Navy STEM Crew Summer Camp",
+      "operator_name": "University of Rhode Island",
+      "website_url": "https://web.uri.edu/naval-science-technology/summer-camp/",
+      "registration_url": "https://docs.google.com/forms/d/e/1FAIpQLSe1ysAeAOr1m_ASxvA-gKP4xePNJ54LSetcdbhb4j6bXBLmRA/viewform",
+      "email": "navystem@etal.uri.edu",
+      "city": "Kingston",
+      "state": "RI",
+      "zip": "02881",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "STEM"
+      ],
+      "secondary_categories": [
+        "technology"
+      ],
+      "activities": [
+        "building underwater robots",
+        "flying drones",
+        "3D printing",
+        "ocean science"
+      ],
+      "age_min": 9,
+      "age_max": 14,
+      "grade_min": 4,
+      "grade_max": 8,
+      "description_short": "Free one week day camps on the University of Rhode Island campus in Kingston for grades 4 to 8. Campers build underwater robots in the SeaPerch program, try flying a drone, make 3D prints and learn about ocean science.",
+      "price_per_week": 0,
+      "price_min": 0,
+      "price_max": 0,
+      "price_per": "week",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Standard SeaPerch Program (best for new campers, grades 4 to 6)",
+          "start_date": "2026-07-06",
+          "end_date": "2026-07-10",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Dive Deeper SeaPerch Program (best for returning campers, grades 5 to 8)",
+          "start_date": "2026-08-03",
+          "end_date": "2026-08-07",
+          "price": 0,
+          "availability": "unknown"
+        },
+        {
+          "name": "Dive Deeper SeaPerch Program (best for returning campers, grades 5 to 8)",
+          "start_date": "2026-08-11",
+          "end_date": "2026-08-14",
+          "price": 0,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Places are given by lottery. For 2026, families sent one interest form per camper by March 15, and the drawing for registration was on March 16. The page sets no residency or school requirement.",
+      "sources": [
+        {
+          "url": "https://web.uri.edu/naval-science-technology/summer-camp/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "registration_url",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "grade_min",
+            "grade_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per",
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        },
+        {
+          "url": "https://web.uri.edu/naval-science-technology/contact-us/",
+          "fields": [
+            "email"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
+          "checked": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "wickford-art-association-summer-camp-north-kingstown",
+      "name": "Our Big Beautiful World: Nature Journaling for Kids",
+      "operator_name": "Wickford Art Association",
+      "website_url": "https://wickfordart.org/?p=10002037",
+      "phone": "(401) 294-6840",
+      "street_address": "36 Beach St.",
+      "city": "North Kingstown",
+      "state": "RI",
+      "zip": "02852",
+      "camp_type": "specialty",
+      "primary_categories": [
+        "arts"
+      ],
+      "secondary_categories": [
+        "nature"
+      ],
+      "activities": [
+        "drawing",
+        "watercolor pencil",
+        "nature journaling"
+      ],
+      "age_min": 7,
+      "age_max": 12,
+      "description_short": "A week of half days in which kids explore North Kingstown Town Beach and the park around it, then draw and record what they find in an art journal.",
+      "price_per_week": 230,
+      "price_min": 230,
+      "price_max": 230,
+      "price_per": "session",
+      "season_year": 2026,
+      "sessions": [
+        {
+          "name": "Nature Journaling for Kids",
+          "start_date": "2026-07-27",
+          "end_date": "2026-07-31",
+          "price": 230,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Monday to Friday, 9 am to noon. There is also a $15 supply fee, paid to the instructor. Pack a snack.",
+      "sources": [
+        {
+          "url": "https://wickfordart.org/?p=10002037",
+          "checked": "2026-12-30",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "secondary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_per_week",
+            "price_min",
+            "price_max",
+            "price_per"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://wickfordart.org/calendar/month/2026-07/",
+          "checked": "2026-12-30",
+          "fields": [
+            "sessions"
+          ],
+          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky"
         }
       ]
     }

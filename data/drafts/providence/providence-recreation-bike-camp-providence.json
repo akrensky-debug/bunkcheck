@@ -1,0 +1,130 @@
+{
+  "slug": "providence-recreation-bike-camp-providence",
+  "name": "Providence Recreation Bike Camp",
+  "operator_name": "City of Providence Recreation Department",
+  "website_url": "https://epl.providenceri.gov/recreation-department-camps/",
+  "registration_url": "https://providenceri.recdesk.com/Community/Program",
+  "street_address": "50 Aleppo St",
+  "city": "Providence",
+  "state": "RI",
+  "zip": "02909",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "outdoor",
+    "sports"
+  ],
+  "activities": [
+    "bike riding",
+    "bike maintenance",
+    "bike safety",
+    "group rides"
+  ],
+  "age_min": 8,
+  "age_max": 12,
+  "description_short": "One week city bike camp at Riverside Park for ages 8 to 12. Campers learn riding, safety and basic repair and join a group ride each day; two weeks in July are for children learning to ride.",
+  "indoor_outdoor": "outdoor",
+  "meals_included": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-03",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-11",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 3 (learn to ride)",
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-17",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 4 (learn to ride)",
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-24",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 5",
+      "start_date": "2026-07-27",
+      "end_date": "2026-07-31",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 6",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-07",
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 7",
+      "start_date": "2026-08-10",
+      "end_date": "2026-08-14",
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Hours 9 to 3, with breakfast and lunch. A helmet and bike are provided. Five spots per session, and a child can sign up for one session only. The page does not say whether children from outside Providence can enroll.",
+  "sources": [
+    {
+      "url": "https://epl.providenceri.gov/recreation-department-camps/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "indoor_outdoor",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Bike Camp section: Riverside Park, 50 Aleppo St, ages 8 to 12, seven one week sessions. The page announces a March 28, 2026 fair and camp registration opening April 4."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://epl.providenceri.gov/recreation-department-camps/",
+      "kind": "html",
+      "title": "Recreation Department Camps - Eat, Play, Learn PVD"
+    },
+    "warnings": [
+      "Sits beside the draft providence-recreation-day-camps-providence, from the same page, which covers the ten recreation center day camps only.",
+      "The $5 a week price is printed for the sports and day camps, not for this one, so no price is recorded.",
+      "Week 2 is printed as July 6 to July 11, a Saturday; the other weeks end on a Friday. It is recorded as printed.",
+      "The heading says June 29 to August 15; the last week listed ends August 14.",
+      "The year comes from the March 28, 2026 fair notice on the same page."
+    ],
+    "unknowns": [
+      "price",
+      "Whether non-residents can enroll",
+      "Phone or email for the bike camp"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://epl.providenceri.gov/recreation-department-camps/",
+      "changes": [
+        "New camp, researched from https://epl.providenceri.gov/recreation-department-camps/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

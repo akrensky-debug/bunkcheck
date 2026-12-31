@@ -1,4 +1,4 @@
-"""Owner confirmation: send, look, confirm or take down; refused if the listing changed."""
+"""Owner confirmation: send, look, confirm or take down; a yes counts for the version on screen."""
 
 from __future__ import annotations
 
@@ -84,16 +84,31 @@ async def test_confirm_flow(client, camp, db, outbox):
     assert ("verification_status", "team") in log and ("verification_status", "owner_web") in log
 
 
-async def test_confirm_refused_if_listing_changed(client, camp, db, outbox):
+async def test_a_changed_listing_is_shown_as_it_is_now_and_can_be_confirmed(client, camp, db, outbox):
     service.mark_checked(camp, "Morgan")
     await service.send(service.find_camp(CAMP_ID), sent_by="Morgan")
-    token = token_from(outbox)
-    db.table("sessions").update({"availability": "full"}).eq("camp_id", CAMP_ID).execute()
-    assert client.get(f"/api/v1/owners/confirm/{token}").json()["changed_since_sent"] is True
-    res = client.post(f"/api/v1/owners/confirm/{token}", json={"answer": "confirm"})
-    assert res.json()["outcome"] == "changed"
+    url = f"/api/v1/owners/confirm/{token_from(outbox)}"
+    db.table("sessions").update({"price": 350.0}).eq("camp_id", CAMP_ID).execute()
+    view = client.get(url).json()
+    assert view["changed_since_sent"] is True and view["snapshot"]["sessions"][0]["price"] == 350
+    res = client.post(url, json={"answer": "confirm", "version": view["version"]})
+    assert res.json()["outcome"] == "confirmed"
+    assert db.tables["listing_confirmations"][0]["snapshot"]["sessions"][0]["price"] == 350   # what they said yes to
+    kept = [c for c in db.tables["listing_changes"] if (c.get("old_value") or {}) and "emailed" in str(c["old_value"])]
+    assert kept[0]["old_value"]["emailed"]["sessions"][0]["price"] == 325                      # what we emailed
+
+
+async def test_a_yes_counts_only_for_the_version_on_screen(client, camp, db, outbox):
+    service.mark_checked(camp, "Morgan")
+    await service.send(service.find_camp(CAMP_ID), sent_by="Morgan")
+    url = f"/api/v1/owners/confirm/{token_from(outbox)}"
+    seen = client.get(url).json()["version"]
+    db.table("sessions").update({"availability": "full"}).eq("camp_id", CAMP_ID).execute()     # while the page is open
+    for body in ({"answer": "confirm", "version": seen}, {"answer": "confirm"}):               # and a page from before versions
+        assert client.post(url, json=body).json()["outcome"] == "changed"
     assert db.tables["camps"][0]["verification_status"] == "team_verified"
-    assert db.tables["listing_confirmations"][0]["status"] == "superseded"
+    now = client.get(url).json()["version"]                                                    # the link still works
+    assert client.post(url, json={"answer": "confirm", "version": now}).json()["outcome"] == "confirmed"
 
 
 async def test_take_it_down(client, camp, db, outbox):
@@ -138,6 +153,7 @@ async def test_log_mode_records_that_nothing_was_emailed(camp, db):
 
 
 async def test_email_counts_families_waiting_for_registration(camp, db, outbox):
+    db.table("sessions").update({"availability": "unknown"}).eq("camp_id", CAMP_ID).execute()   # not open yet
     db.table("registration_alerts").insert([
         {"camp_id": CAMP_ID, "email": "a@example.com", "token": "t1", "confirmed_at": "2026-10-01T00:00:00+00:00"},
         {"camp_id": CAMP_ID, "email": "b@example.com", "token": "t2", "confirmed_at": "2026-10-01T00:00:00+00:00"},

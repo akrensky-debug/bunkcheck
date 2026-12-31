@@ -3,14 +3,17 @@ import { cx } from './cx'
 import { Icon } from './Icon'
 
 /**
- * The stoplight. go: done, confirmed, has a place. caution: in progress or at risk.
- * stop: a gap or a blocker. neutral: not needed, cancelled, unknown.
+ * What a week, a date or a camp is telling a parent.
+ * needs: hers to act on. An open week, a registration day ahead. The only yellow on a page.
+ * go: done, confirmed, open to her. caution: in progress or at risk.
+ * stop: closed, full or failed, nothing to do here. neutral: not needed, cancelled, unknown.
  * Color is never the only signal: every tone has its own shape, and a mark carries a word.
  */
-export type StatusTone = 'go' | 'caution' | 'stop' | 'neutral'
-export const STATUS_TONES: StatusTone[] = ['go', 'caution', 'stop', 'neutral']
+export type StatusTone = 'needs' | 'go' | 'caution' | 'stop' | 'neutral'
+export const STATUS_TONES: StatusTone[] = ['needs', 'go', 'caution', 'stop', 'neutral']
 
 const TEXT: Record<StatusTone, string> = {
+  needs: 'text-ink', // yellow can't carry text; the shape is filled with it
   go: 'text-go',
   caution: 'text-caution',
   stop: 'text-stop',
@@ -18,6 +21,7 @@ const TEXT: Record<StatusTone, string> = {
 }
 
 const SHAPE = {
+  needs: 'status-needs',
   go: 'status-go',
   caution: 'status-caution',
   stop: 'status-stop',
@@ -26,9 +30,10 @@ const SHAPE = {
 
 /** What each shape means, for legends. */
 export const SHAPE_NAME: Record<StatusTone, string> = {
+  needs: 'yellow circle',
   go: 'filled circle with a check',
   caution: 'half-filled circle',
-  stop: 'open ring',
+  stop: 'square with an x',
   neutral: 'dash',
 }
 
@@ -80,6 +85,7 @@ export function StatusMark({ tone, size = 'sm', weight = 'semibold', className, 
 }
 
 const EDGE: Record<StatusTone, string> = {
+  needs: 'border-l-2 border-ink',
   go: 'border-l-2 border-go',
   caution: 'border-l-2 border-caution',
   stop: 'border-l-2 border-stop',
@@ -92,6 +98,7 @@ export function statusEdge(tone: StatusTone) {
 }
 
 const SEGMENT: Record<StatusTone, string> = {
+  needs: 'bg-highlight',
   go: 'bg-go-soft',
   caution: 'bg-caution-soft',
   stop: 'bg-stop-soft',
@@ -162,4 +169,12 @@ export function StatusLegend({ items, className }: {
       ))}
     </dl>
   )
+}
+
+/** Yellow fill with ink on it, for a calendar cell that needs the parent. Put a word, a number or a StatusDot inside. */
+export const NEEDS_FILL = 'bg-highlight text-ink'
+
+/** A date or a short label that needs the parent: "Opens Tue, Feb 2, 9 am". */
+export function Flag({ className, children }: { className?: string; children: ReactNode }) {
+  return <span className={cx('rounded-pill px-3 py-1 text-small font-semibold', NEEDS_FILL, className)}>{children}</span>
 }

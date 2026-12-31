@@ -12,11 +12,8 @@ all rendered at `/ui` (not linked from the site, `noindex`).
 - **Sentence case everywhere.** No uppercase, tracked eyebrow labels.
 - **Whitespace and hairlines before boxes.** Separate sections with `Section divided` or a
   `border-line` rule. Use `Surface` only when a container is truly needed.
-- **Status is a stoplight with a shape and a word.** Use `StatusMark`, `StatusDot`,
-  `statusEdge` or `Notice`, never a bare status color: check:ui flags `text-go`, `bg-caution-soft`,
-  `text-checked`, `text-warn` and their kin outside this folder. Form errors keep `text-error`.
-  `scripts/check-contrast.mjs` (also in check:ui) checks every status text pair at 4.5:1 and
-  every shape at 3:1 on bg, surface, tint and the tone's soft fill.
+- **One color, one meaning.** See Color, below. check:ui fails yellow outside the kit, a bare
+  status color, and a kid color on text.
 - **Motion:** color and background transitions (150 ms), the page fade, and press feedback.
   Nothing lifts, slides or staggers, with two exceptions that each tell part of the story and
   play once: the home headline's highlighter draws across, and the waitlist page's example summer weeks fill
@@ -40,6 +37,32 @@ all rendered at `/ui` (not linked from the site, `noindex`).
 - `npm run check:ui` enforces the mechanical parts in CI. A line that must break a rule (for
   example a literal color in Next metadata) ends with a `ui-check-ignore` comment saying why.
 
+## Color
+
+A parent should be able to learn each color once. Four jobs, and nothing else gets a color:
+
+| Color | Its one meaning | Where |
+| --- | --- | --- |
+| **Navy** | What you read and what you press | text, icons, primary buttons, focus |
+| **Yellow** | This needs you | an open week, a registration day ahead (`Flag`, `NEEDS_FILL`, `needs`) |
+| **Green, amber, red** | How it stands | `go` done or open to her; `caution` in progress or at risk; `stop` closed, full or failed |
+| **Plum and violet** | Which kid | a dot or an edge beside the kid's name on the family week |
+
+- **An open week is yellow everywhere:** the home page example, the summer board, a camp page, the
+  assistant. It isn't red. Nothing has gone wrong; there is a week to fill.
+- **Red means nothing to do here,** or that something failed or will be deleted. A saved heart is
+  filled ink, not red.
+- **Yellow never carries text and never stands empty.** On paper it is 1.3:1, so it always holds
+  an ink word, number or shape. No yellow icons, checks, borders or warnings. The logo and the
+  home headline's marker are the only brand uses.
+- **Color is never the only signal.** Every status has its own shape and a word. Every entry on
+  the family week says the kid's name when there is more than one kid.
+- **Colors that mean different things stay apart for color-blind parents.** `check:contrast`
+  measures every pair in normal vision and in the three kinds of color blindness, at 8 or more
+  (12 between kids) in OKLab x 100. Change a token and it tells you what it now collides with.
+- **Need a new color?** You probably need a word or a shape. If not, it needs a meaning no other
+  color has, a row in this table and a line in `APART` in `scripts/check-contrast.mjs`.
+
 ## Tokens
 
 Defined once as CSS variables in `app/globals.css` (`:root`), mapped to role names in
@@ -55,15 +78,14 @@ comes, show depth with lighter surfaces, not shadows, which barely read on a dar
 | `line` | hairlines and borders. Translucent (`--line-alpha`), so it shows on any fill |
 | `tint` | hover wash on rows and ghost buttons, info notices |
 | `accent`, `accent-hover`, `accent-ink` | primary buttons and the user's chat bubble; text on them |
-| `highlight`, `highlight-soft` | flashlight yellow: fills only, sparingly, never text |
-| `go`, `go-soft` | status go: done, confirmed, has a place (#2E6B3F on #E3EFE5) |
-| `caution`, `caution-soft` | status caution: in progress or at risk (#8A5300 on #FDEED6). Not the flashlight yellow, which means checked |
-| `stop`, `stop-soft` | status stop: a gap or a blocker (#B42318 on #FEF3F2) |
+| `highlight` | flashlight yellow: this needs you. Kit only (#F5D96B) |
+| `go`, `go-soft` | done, confirmed, has a place (#0E7556 on #D3EBE1) |
+| `caution`, `caution-soft` | in progress or at risk; warn notices (#964D09 on #FBE4C4) |
+| `stop`, `stop-soft` | closed, full, failed (#8A1C12 on #F8DAD5) |
 | `checked`, `checked-soft` | trust: verified. An alias of `go` |
-| `warn` | warn notices and the odd test label; status uses `caution` |
-| `error`, `error-soft` | errors, remove, delete |
+| `error`, `error-soft` | errors, remove, delete. An alias of `stop` |
 | `focus` | focus outline |
-| `series-1…5` | one color per kid on the family week (identity only) |
+| `series-1…5` | one color per kid on the family week: marks only, beside the name |
 
 Type: `text-display` (home hero only), `text-h1` (page title), `text-h2` (section),
 `text-h3` (row and card titles), `text-lead`, `text-body`, `text-small`, `text-caption`.
@@ -82,9 +104,9 @@ top space).
 | --- | --- |
 | `Button` | Every button. `primary` (one per view), `secondary`, `ghost`, `link` (inline action), `quiet` (cancel, housekeeping), `danger` (remove, delete). Sizes `sm`/`md`/`lg`. `href` renders a link; `external` opens a new tab. `icon`/`leadingIcon` add an Icon. |
 | `IconButton` | A round button with one icon. `label` is required. |
-| `Icon` | Inline SVG line icons: arrow-right, arrow-left, arrow-up, check, search, x, chevron-*, calendar, user, plus, external, bell, lock, users, board, chat, clock, and the four status shapes (status-go, status-caution, status-stop, status-neutral). Stroke is 1.5px to match body text; `Button` raises it to match its semibold label. |
+| `Icon` | Inline SVG line icons: arrow-right, arrow-left, arrow-up, check, search, x, chevron-*, calendar, user, plus, external, bell, lock, users, board, chat, clock, and the five status shapes (status-needs, status-go, status-caution, status-stop, status-neutral). Stroke is 1.5px to match body text; `Button` raises it to match its semibold label. |
 | `Heading` | `display`, `h1`, `h2`, `h3`; `as` overrides the element. |
-| `Text` | `lead`, `body`, `small`, `caption`; tones `ink`, `muted`, `error` (`checked` and `warn` remain for trust and notices; a status uses `StatusMark`). Capped at 65ch unless `wide`. |
+| `Text` | `lead`, `body`, `small`, `caption`; tones `ink`, `muted`, `error` (`checked` remains for trust; a status uses `StatusMark`). Capped at 65ch unless `wide`. |
 | `Container` | Page width (`narrow`, `default`, `wide`) and gutters. |
 | `Stack` | Flex column or row with a gap from the rhythm. |
 | `Section` | Heading, optional description and action, content. `divided` adds the top hairline. |
@@ -95,16 +117,17 @@ top space).
 | `Checkbox`, `ChoiceChip` | A single yes/no; pick several (or one, `type="radio"`) from a short list. |
 | `SearchBar`, `SearchField` | The unified pill search bar. |
 | `Composer` | The chat input (`hero` or `dock`). |
-| `ActionTile` | A large button for one thing a person can do: icon on a yellow square, a verb-first title, an optional hint. `href` makes it a link, `onClick` a button. With `children`, `expanded` and `onToggle` it is a preview: the tile opens in place to show a short explanation and the button that goes on, so nobody lands on a new page before knowing what it is. Keep one preview open at a time. Use a grid of tiles where a page would otherwise describe its features. Hover darkens the border; disabled fades to 40%. |
+| `ActionTile` | A large button for one thing a person can do: icon on a tint square, a verb-first title, an optional hint. `href` makes it a link, `onClick` a button. With `children`, `expanded` and `onToggle` it is a preview: the tile opens in place to show a short explanation and the button that goes on, so nobody lands on a new page before knowing what it is. Keep one preview open at a time. Use a grid of tiles where a page would otherwise describe its features. Hover darkens the border; disabled fades to 40%. |
 | `List`, `ListRow` | Hairline-separated rows. `href` makes the whole row a link with a hover wash. |
 | `Meta` | A muted line of facts joined with " · ", skipping empty parts. |
 | `Price` | Bold amount plus muted unit ("$385/wk"). |
 | `TrustMark` | A listing's verification status (`TRUST` holds the labels). `components/TrustBadge` wraps it and adds "ACA accredited". |
-| `StatusMark` | A status as shape plus word: `tone` go, caution, stop or neutral; `size` sm (caption) or md (small); `weight="regular"` for a sentence. |
-| `StatusDot` | The shape alone, for dense places: go a filled circle with a check, caution a half-filled circle, stop an open ring, neutral a dash. Sizes sm 12, md 14, lg 20. Pass `label` when it stands without a word. |
+| `StatusMark` | A status as shape plus word: `tone` needs, go, caution, stop or neutral; `size` sm (caption) or md (small); `weight="regular"` for a sentence. |
+| `StatusDot` | The shape alone, for dense places: go a filled circle with a check, caution a half-filled circle, stop a square with an x, needs a yellow circle, neutral a dash. Sizes sm 12, md 14, lg 20. Pass `label` when it stands without a word. |
 | `StatusCounts`, `StatusLegend` | "6 weeks set · 2 in progress · 2 open" from counts by tone; a key of shapes and what they mean on this page. |
 | `StatusStrip` | One segment per item (a week), tinted and shaped by tone. Each segment has its own accessible name and can link to its row. |
 | `statusEdge(tone)` | Classes for a quiet 2px left edge in the tone's color on a row or cell. |
+| `Flag`, `NEEDS_FILL` | Yellow. `Flag` is a pill for a date or a short label that needs the parent; `NEEDS_FILL` fills a calendar cell. |
 | `TextLink` | Inline link; `arrow`, `external`, tone `muted`. |
 | `Notice` | A message that must stand out: `info`, `warn`, `success`, `error`. |
 | `EmptyState`, `Skeleton` | Nothing to show; loading. |

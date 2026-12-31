@@ -1,0 +1,157 @@
+{
+  "slug": "providence-recreation-sports-camps-providence",
+  "name": "Providence Recreation Sports Camps",
+  "operator_name": "City of Providence Recreation Department",
+  "website_url": "https://epl.providenceri.gov/recreation-department-camps/",
+  "registration_url": "https://providenceri.recdesk.com/Community/Program",
+  "street_address": "324 Hope Street",
+  "city": "Providence",
+  "state": "RI",
+  "zip": "02906",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "sports"
+  ],
+  "activities": [
+    "track and field",
+    "football",
+    "cheerleading",
+    "basketball",
+    "volleyball",
+    "soccer"
+  ],
+  "age_min": 5,
+  "age_max": 13,
+  "description_short": "One week city sports camps at Hope High School, each on one sport, with an all sports week in August. Most take ages 5 to 13; track and volleyball start at age 8.",
+  "price_per_week": 5,
+  "price_min": 5,
+  "price_max": 5,
+  "price_per": "week",
+  "meals_included": true,
+  "season_year": 2026,
+  "sessions": [
+    {
+      "name": "Track and Field (ages 8 to 13)",
+      "start_date": "2026-06-29",
+      "end_date": "2026-07-02",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "Football (ages 5 to 13)",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-10",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "Cheerleading (ages 5 to 13)",
+      "start_date": "2026-07-06",
+      "end_date": "2026-07-10",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "Basketball (ages 5 to 13)",
+      "start_date": "2026-07-13",
+      "end_date": "2026-07-17",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "Volleyball (ages 8 to 13)",
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-24",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "Basketball (ages 5 to 13)",
+      "start_date": "2026-07-27",
+      "end_date": "2026-07-31",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "Soccer (ages 5 to 13)",
+      "start_date": "2026-08-03",
+      "end_date": "2026-08-07",
+      "price": 5,
+      "availability": "unknown"
+    },
+    {
+      "name": "All Sports Week (ages 5 to 13)",
+      "start_date": "2026-08-11",
+      "end_date": "2026-08-14",
+      "price": 5,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Hours 8 to 4, with free lunch. No camp July 3 or August 10. In person payment is by money order or bank check only. The page does not say whether children from outside Providence can enroll.",
+  "sources": [
+    {
+      "url": "https://epl.providenceri.gov/recreation-department-camps/",
+      "checked": "2026-12-30",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Sports Camps section: $5 a week per child, Hope High School, 8 to 4, free lunches, dates and ages. The page announces a March 28, 2026 fair and camp registration opening April 4."
+    },
+    {
+      "url": "https://providenceri.gov/wp-content/uploads/2024/02/Public-Property-Design-Build-DB-Services-for-Renovations-at-Hope-High-School-324-Hope-Street-Providence-RI-02906-Addendum-1.pdf",
+      "checked": "2026-12-30",
+      "fields": [
+        "street_address",
+        "zip"
+      ],
+      "note": "Researched by Claude from this page. The camp page names Hope High School as the site; address from a City of Providence document about the school."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://epl.providenceri.gov/recreation-department-camps/",
+      "kind": "html",
+      "title": "Recreation Department Camps - Eat, Play, Learn PVD"
+    },
+    "warnings": [
+      "Sits beside the draft providence-recreation-day-camps-providence, from the same page, which covers the ten recreation center day camps only.",
+      "The year comes from the March 28, 2026 fair notice on the same page; the camp dates are printed without a year.",
+      "The school department's own site (providenceschools.org) refused our reader, so nothing was taken from it.",
+      "The sailing on this page is a few city spots in camps at Community Boating Center, 109 India St, which we publish as community-boating-center-providence-summer-camp, so it is not drafted."
+    ],
+    "unknowns": [
+      "Whether non-residents can enroll",
+      "Phone or email for the sports camps",
+      "Before and after care"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-30",
+      "page_checked": "https://epl.providenceri.gov/recreation-department-camps/",
+      "changes": [
+        "New camp, researched from https://epl.providenceri.gov/recreation-department-camps/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

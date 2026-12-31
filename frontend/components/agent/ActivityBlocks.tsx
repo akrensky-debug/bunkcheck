@@ -178,14 +178,15 @@ export function ScheduleFitView({ results }: { results: ScheduleFitResult[] }) {
   )
 }
 
+// The color helps a parent scan; the kid's name on each entry says it without color.
 const KID_COLORS = [
-  { text: 'text-series-1', border: 'border-series-1', dot: 'bg-series-1' },
-  { text: 'text-series-2', border: 'border-series-2', dot: 'bg-series-2' },
-  { text: 'text-series-3', border: 'border-series-3', dot: 'bg-series-3' },
-  { text: 'text-series-4', border: 'border-series-4', dot: 'bg-series-4' },
-  { text: 'text-series-5', border: 'border-series-5', dot: 'bg-series-5' },
+  { border: 'border-series-1', dot: 'bg-series-1' },
+  { border: 'border-series-2', dot: 'bg-series-2' },
+  { border: 'border-series-3', dot: 'bg-series-3' },
+  { border: 'border-series-4', dot: 'bg-series-4' },
+  { border: 'border-series-5', dot: 'bg-series-5' },
 ]
-const NO_KID = { text: 'text-ink', border: 'border-line', dot: 'bg-muted' }
+const NO_KID = { border: 'border-line', dot: 'bg-muted' }
 
 /** A family's week at a glance: one column per day, entries marked by kid. */
 export function WeekView({ week, compact = false }: { week: FamilyWeek; compact?: boolean }) {
@@ -219,7 +220,7 @@ export function WeekView({ week, compact = false }: { week: FamilyWeek; compact?
               <div className="min-w-0 flex-1 space-y-1.5">
                 {d.items.map((it, i) => (
                   <div key={`${it.event_id}-${i}`} className={cx('border-l-2 pl-2 text-caption', color(it.child_name).border)} title={it.location ?? undefined}>
-                    <p className={cx('font-semibold', color(it.child_name).text)}>{it.time_label}</p>
+                    <p className="font-semibold text-ink">{it.child_name && week.kids.length > 1 ? `${it.child_name}, ` : ''}{it.time_label}</p>
                     <p className="break-words text-ink">{it.title}</p>
                   </div>
                 ))}

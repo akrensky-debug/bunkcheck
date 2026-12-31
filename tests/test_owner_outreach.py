@@ -161,7 +161,21 @@ def test_the_listing_email_shows_a_date_we_have_and_asks_only_when_we_dont(
 
     monkeypatch.setattr(emails, "datetime", Now)
     monkeypatch.setattr(emails, "upcoming_season", lambda today=None: 2027)
+    db.table("sessions").update({"availability": "unknown"}).eq("camp_id", checked["id"]).execute()
     db.table("registration_windows").insert({"camp_id": checked["id"], "opens_at": opens, "verified": verified}).execute()
     email = service.prepare(checked).email
     assert says in email.text
     assert ("When does" in email.html) == ("When does" in says)
+
+
+def test_a_camp_already_taking_sign_ups_is_not_asked_when_registration_opens(checked, db, monkeypatch) -> None:
+    monkeypatch.setattr(emails, "upcoming_season", lambda today=None: 2027)
+    db.table("sessions").delete().eq("camp_id", checked["id"]).execute()
+    db.table("sessions").insert({"camp_id": checked["id"], "name": "Old", "start_date": "2026-07-06",
+                                 "end_date": "2026-07-10", "availability": "open"}).execute()
+    assert "When does 2027 registration open?" in service.prepare(checked).email.text      # last season's doesn't count
+    db.table("sessions").insert({"camp_id": checked["id"], "name": "Week 1", "start_date": "2027-07-05",
+                                 "end_date": "2027-07-09", "availability": "open"}).execute()
+    email = service.prepare(checked).email
+    for part in (email.text, email.html.replace("&#x27;", "'")):
+        assert "We list 2027 registration as open now." in part and "When does" not in part

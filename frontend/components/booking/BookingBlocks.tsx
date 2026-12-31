@@ -17,7 +17,7 @@ function RegistrationList({ registrations }: { registrations: Registration[] }) 
             <div className="min-w-0">
               <p className="truncate font-semibold text-ink">{r.camp_name}{r.child_name ? ` · ${r.child_name}` : ''}</p>
               {r.status === 'watching' && r.opens_at && isSoon(r.opens_at)
-                ? <StatusMark tone="caution" weight="regular" size="md">{countdown(r.opens_at)}</StatusMark>
+                ? <StatusMark tone="needs" weight="regular" size="md">{countdown(r.opens_at)}</StatusMark>
                 : <p className="text-muted">{r.status === 'watching' && r.opens_at ? countdown(r.opens_at) : r.next_step}</p>}
             </div>
             <StatusMark tone={STATUS_TONE[r.status]} size="md" className="shrink-0">{STATUS_LABEL[r.status]}</StatusMark>
