@@ -211,6 +211,9 @@ def test_a_broken_listing_link_is_in_mondays_email(client: TestClient, db: FakeS
     email = outbox[-1]
     assert email.subject == "Listing links to fix: 1" and "Riverside Soccer Camp: " + gone in email.text
     sent = len(outbox)
+    for hour in (7, 8, 9, 10, 11):                    # the rest of Monday's ticks: no repeats
+        go(monday(hour), web)
+    assert len(outbox) == sent
     go(monday(6) + timedelta(days=1), web)            # Tuesday: no findings, so no second reminder
     assert len(outbox) == sent
 
