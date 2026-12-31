@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from campfinder.models.camp import CampSearchResult
@@ -22,7 +24,8 @@ class SearchRequest(BaseModel):
     requires_financial_aid: bool = False
     requires_accreditation: bool = False
     limit: int = Field(default=10, ge=1, le=50)
-    sort: str = "best_match"
+    # Any other value is a 422: it used to come back unsorted without saying so.
+    sort: Literal["best_match", "distance", "price"] = "best_match"
 
 
 class SearchResponse(BaseModel):
