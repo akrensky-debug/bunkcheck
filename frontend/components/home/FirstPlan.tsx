@@ -1,5 +1,6 @@
 'use client'
 
+import { rememberTown } from '@/lib/town'
 import { useEffect, useId, useRef, useState } from 'react'
 import { nearestPlace, placeSuggestions } from '@/lib/api'
 import { MAX_KIDS, firstLook, type FirstLook } from '@/lib/first-look'
@@ -73,6 +74,7 @@ export default function FirstPlan({ near, family, example, onPlan }: {
       if (!l.location_found) { setMissing(town); return }
       setMissing(null)
       setLook(l)
+      rememberTown(l.location)
       onPlan()
       if (l.location !== home) save({ home_location: l.location })
     }).catch(() => live && setError('We couldn\u2019t load the camps. Try again in a minute.')).finally(() => live && setBusy(false))

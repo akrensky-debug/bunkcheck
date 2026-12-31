@@ -9,6 +9,7 @@ import RegistrationAlert from '@/components/booking/RegistrationAlert'
 import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
 import CheckFacts from '@/components/camp/CheckFacts'
+import CampPlace from '@/components/camp/CampPlace'
 import ShareWeek from '@/components/camp/ShareWeek'
 import { campTypeParts } from '@/components/CampCard'
 import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
@@ -161,6 +162,7 @@ export default function CampPage({ id, initial, week = null }: {
               {camp.season_year} price, for reference: {price}. {planYear} not posted yet.
             </p>
           )}
+          <CampPlace camp={camp} />
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
           {/* From the state's own register. Nothing shows when we haven't matched one: some camps are exempt. */}
           {camp.license && LICENSED[camp.license.state] && (

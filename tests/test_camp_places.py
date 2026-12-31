@@ -66,3 +66,10 @@ async def test_moving_a_camp_clears_its_place(migrated) -> None:
         await migrated.execute("UPDATE camps SET street_address = '2 Oak St', lat = 41.9, lng = -71.5 WHERE name = 'Mover'")
         assert await migrated.fetchval("SELECT lat FROM camps WHERE name = 'Mover'") == 41.9
         await migrated.execute("DELETE FROM camps WHERE name = 'Mover'")
+
+
+def test_every_address_has_been_looked_up() -> None:
+    places = geocode.load()
+    missing = [c["slug"] for _, c in load_dataset()
+               if c.get("street_address") and places.get(c["slug"], {}).get("address") != geocode.address_key(c)]
+    assert not missing, f"Run `python -m campfinder.seed.geocode` for: {missing[:10]}"

@@ -85,6 +85,8 @@ Limits marked *new* come from #77 and #78. Everything else is on `main` today.
 | --- | --- | --- | --- |
 | Registrations, checklist (5 routes under `/families/{id}/`) | Guest or member | None | None beyond the id |
 | Package preview and share, reminder settings, booking quote and confirm (7 routes) | Owner, signed in | None | None |
+| `GET /camps/{id}/distance?town=` | None | Town name only, 80 characters | Public data. The page sends a town, never a position |
+| `GET /camps/{id}/map` (the site, not the API) | None | Cached 30 days | Fetches one image from the US Geological Survey for a point in the listing, never one from the request, so it can't be used to reach anything else |
 | `GET /camps/{id}/registration`, `GET /registration/upcoming`, `GET /booking/status` | None | None | Public data |
 | `POST /camps/{id}/registration/alerts` | None | 10 unconfirmed sign-ups per address a day | Mail-bombing an address; capped |
 | `GET, POST /registration-alerts/{token}`, `/confirm`, `/stop` | Link, 192 bits | None | Guessing is infeasible |
