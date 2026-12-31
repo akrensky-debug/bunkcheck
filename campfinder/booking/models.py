@@ -140,6 +140,8 @@ class RegisterChecklist(BaseModel):
     session_id: UUID | None = None
     session_name: str | None = None
     registration_url: str | None = Field(description="Deep link to the camp's own registration page.")
+    camp_page: str | None = Field(default=None, description="The page its registration date came from, else the camp's website. "
+                                  "For when there is no registration link.")
     opens_at: datetime | None = None
     opens_at_source: Literal["camp", "family"] | None = None
     closes_at: datetime | None = None
