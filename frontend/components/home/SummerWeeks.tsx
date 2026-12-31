@@ -17,30 +17,18 @@ function groups(week: LookWeek) {
   return out
 }
 
-/** What the weeks add up to: how many are open, the cost across kids, and how many camps have no price. */
-function total(look: FirstLook) {
-  const all = look.weeks.flatMap(w => w.kids)
-  const camps = all.filter(k => k.camp)
-  const priced = camps.filter(k => k.camp!.price != null)
-  const cost = priced.reduce((sum, k) => sum + k.camp!.price!, 0)
-  const unpriced = new Set(camps.filter(k => k.camp!.price == null).map(k => k.camp!.name)).size
-  const open = look.weeks.filter(w => w.kids.some(k => !k.camp)).length
-  return { open, cost, unpriced, any: camps.length > 0 }
-}
-
 /**
  * The summer, one line a week: the date, the camp, the town, the price. No boxes and no legend.
  * Color goes only on a week with no camp yet, because that's the one a parent has to deal with.
+ * No total and no count of open weeks: we picked these camps, the parent hasn't. The planner at
+ * /summer adds up the ones they choose.
  */
-export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
+export function SummerWeeks({ look, kids, busy = false }: {
   look: FirstLook
   /** What to call each kid, in the order of the ages asked for: "Maya", "Your 6-year-old". Empty for any age. */
   kids: string[]
   busy?: boolean
-  /** Show what the summer adds up to. Off on the example a visitor first sees: a total belongs to their own plan. */
-  showTotal?: boolean
 }) {
-  const sum = total(look)
   const everyone = kids.length === 2 ? 'Both kids' : `All ${kids.length} kids`
   return (
     <div className={cx('transition-opacity duration-150', busy && 'opacity-50')} aria-busy={busy}>
@@ -84,16 +72,7 @@ export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
           )
         })}
       </ol>
-      {sum.any && (
-        <div className="flex items-baseline justify-between gap-4 border-t border-ink py-3 font-semibold text-ink">
-          <p>{sum.open ? `${sum.open} ${sum.open === 1 ? 'week' : 'weeks'} still open` : 'Every week covered'}</p>
-          {showTotal && sum.cost > 0 && (
-            <p className="shrink-0 tabular-nums">{dollars(sum.cost)}</p>
-          )}
-        </div>
-      )}
       <p className="text-small text-muted">
-        {showTotal && sum.cost > 0 && sum.unpriced > 0 && `The total leaves out ${sum.unpriced === 1 ? 'one camp that hasn\u2019t' : `${sum.unpriced} camps that haven\u2019t`} posted a weekly price. `}
         Dates and prices come from each camp&rsquo;s website{look.updated_from && look.updated_to && (
           <>, last updated {look.updated_from === look.updated_to
             ? day(look.updated_to, { month: 'long', day: 'numeric' })
