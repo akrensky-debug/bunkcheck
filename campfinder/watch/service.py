@@ -181,11 +181,32 @@ async def run(now: datetime | None = None, dry_run: bool = False, *, limit: int 
                 log.warning("watch: %s failed: %s", c["name"], type(e).__name__)
                 return {"camp": c["name"], "error": type(e).__name__}
 
+    closed = 0 if dry_run else close_settled(now)
     results = await asyncio.gather(*(one(c) for c in batch))
     left = len(due(now)) if not dry_run else max(0, len(due(now)) - len(batch))
     sent = 0 if dry_run or left else await send_digest(now)
     return {"ran": True, "season": season, "read": len(batch), "left_today": left, "digest_findings": sent,
+            "closed_already_on_calendar": closed,
             "findings": [r for r in results if r.get("finding") and r["finding"][0].isdigit()]}
+
+
+SETTLED_BY = "already on the calendar"
+
+
+def close_settled(now: datetime) -> int:
+    """Close open findings whose date is already a checked date on the calendar, put there another
+    way (a session's re-read, the owner). Nobody needs to check them again, so the email skips them."""
+    sb = get_supabase()
+    rows = [f for f in sb.table("registration_findings").select("*").execute().data or []
+            if f["status"] in ("new", "emailed")]
+    closed = 0
+    for f in rows:
+        windows = _season_windows(str(f["camp_id"]), int(f["season_year"]))
+        if any(w.get("verified") and _ts(w["opens_at"]) == opens_at(f) for w in windows):
+            sb.table("registration_findings").update(
+                {"status": "applied", "handled_by": SETTLED_BY, "handled_at": now.isoformat()}).eq("id", str(f["id"])).execute()
+            closed += 1
+    return closed
 
 
 # ---------------------------------------------------------------------------
