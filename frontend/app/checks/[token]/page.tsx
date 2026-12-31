@@ -100,11 +100,11 @@ export default function CheckPage() {
       {view.status === 'pending' && (
         <div className="space-y-3">
           <Text tone="muted">
-            Press Confirm and these count. We use your address so one parent counts once, and to tell you what we
-            find. We never show it or share it with the camp.
+            Press Confirm to count these answers. We use your address to count each parent once and to tell you what
+            we find. We never show it or share it with the camp.
           </Text>
           <Button onClick={confirm} disabled={busy} size="lg">{busy ? 'Saving…' : 'Confirm'}</Button>
-          <Text variant="small" tone="muted">Not you? Close this page and nothing counts.</Text>
+          <Text variant="small" tone="muted">Not you? Close this page and we won&rsquo;t count them.</Text>
         </div>
       )}
 

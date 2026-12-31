@@ -103,7 +103,7 @@ function Register() {
             <Button href={list.registration_url} external icon="external" size="lg">
               Open the camp&rsquo;s registration
             </Button>
-          ) : <span className="text-small text-muted">No registration link on file; use the camp&rsquo;s website.</span>}
+          ) : <span className="text-small text-muted">We don&rsquo;t have a registration link. Register on the camp&rsquo;s website.</span>}
           {opensLater && list.opens_at && reg?.status !== 'registered' && reg?.status !== 'waitlisted' && (
             <Button href={openingCalendarLink(list.camp_name, list.opens_at, list.registration_url)} external variant="secondary" size="lg" leadingIcon="calendar">
               Add an alarm to Google Calendar

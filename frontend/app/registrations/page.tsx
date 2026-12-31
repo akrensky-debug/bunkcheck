@@ -61,7 +61,7 @@ export default function RegistrationsPage() {
 
       {cancelled.length > 0 && (
         <details className="text-small text-muted">
-          <summary className="cursor-pointer hover:text-ink">{cancelled.length} cancelled</summary>
+          <summary className="cursor-pointer hover:text-ink">{cancelled.length} canceled</summary>
           <ul className="mt-2 space-y-1">
             {cancelled.map(r => <li key={r.id}>{r.camp_name}{r.child_name ? ` · ${r.child_name}` : ''}</li>)}
           </ul>
@@ -121,7 +121,7 @@ function RegistrationCard({ familyId, reg, onChange, onRemove }: {
       <div className="flex flex-wrap items-center gap-5">
         {reg.status !== 'registered' || reg.payment_status !== 'paid' ? (
           <Button href={`/register/${reg.camp_id}?registration=${reg.id}`} size="sm">
-            {reg.status === 'watching' ? 'Register-now checklist' : 'Checklist'}
+            {reg.status === 'watching' ? 'Get ready to register' : 'Checklist'}
           </Button>
         ) : null}
         <Button variant="link" onClick={() => setEditing(e => !e)}>
@@ -164,7 +164,7 @@ function RecordForm({ familyId, reg, onSaved }: { familyId: string; reg: Registr
         <Select fieldSize="sm" className="font-normal" value={form.status} onChange={e => set('status', e.target.value)}>
           <option value="registered">Registered</option>
           <option value="waitlisted">On the waitlist</option>
-          <option value="cancelled">Cancelled</option>
+          <option value="cancelled">Canceled</option>
           <option value="watching">Not yet</option>
         </Select>
       </label>

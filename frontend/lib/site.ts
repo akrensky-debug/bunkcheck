@@ -3,7 +3,7 @@ export const COMPANY = 'PromptBridge LLC'
 export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'andrew@promptbridgeai.com'
 export const POLICY_UPDATED = 'December 29, 2026'
 // The privacy policy's own date: deletion (PR 246) and the contact address changed on this day.
-export const PRIVACY_UPDATED = 'December 29, 2026'
+export const PRIVACY_UPDATED = 'December 31, 2026'
 
 // The public address. Canonical links, the sitemap and robots.txt point here whichever host served the page.
 export const SITE_URL = 'https://www.bunkcheck.ai'

@@ -211,7 +211,7 @@ function SearchResults() {
               </div>
             )}
             <Text variant="small" tone="muted" className="mt-8">
-              Rather ask in your own words? <TextLink href="/connect" arrow>Use Bunkcheck in Claude</TextLink>
+              Want to ask in your own words? <TextLink href="/connect" arrow>Use Bunkcheck in Claude</TextLink>
             </Text>
           </>
         )}

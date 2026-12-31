@@ -56,7 +56,7 @@ export function QuestionCard({ question, profile, weeks, schools, busy, canGoBac
   return (
     <section aria-live="polite" className="space-y-5 border-y border-line py-6">
       <div className="space-y-1">
-        {question.returning && <Text variant="small" tone="muted">Back to this one, now that it matters:</Text>}
+        {question.returning && <Text variant="small" tone="muted">You skipped this earlier. It would help now.</Text>}
         <Heading level="h2">{question.prompt}</Heading>
         {question.help && !unsettled?.why && <Text tone="muted">{question.help}</Text>}
       </div>
@@ -218,7 +218,7 @@ function SchoolEditor({ value, schools, busy, onAnswer }: {
         <ChoiceChip type="radio" name="school" checked={pick === 'other'} onChange={() => setPick('other')}>Another school</ChoiceChip>
       </div>
       {pick === 'other' && (
-        <Field label="School name" hint="We'll guess the dates for now; you can fix them any time.">
+        <Field label="School name" hint="We'll estimate the dates. You can change them.">
           {id => <Input id={id} value={other} onChange={e => setOther(e.target.value)} />}
         </Field>
       )}

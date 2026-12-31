@@ -117,7 +117,7 @@ def alert(to: str, items: list["Item"], now: datetime) -> Email:
         html_parts.append(layout.box(f"<p style='margin:0 0 8px'>{html.escape(line(i, today))}</p>{action}"
                                      f"<p style='margin:0;font-size:14px'>{quiet}</p>"))
     # The dates lead: the parent opened this to learn when to be ready.
-    checked = "Every date here is from the camp's website. If the camp's website ever says something different, go by the camp."
+    checked = "Every date here is from the camp's website. If the camp's website shows a different date, use the camp's."
     text = ("Hi,\n\n" + "\n\n".join(text_parts) + f"\n\n{checked}\n\nBunkcheck\n\n"
             "You get this because you asked for registration alerts on Bunkcheck.\n")
     body = ("<p>Hi,</p>" + "".join(html_parts)

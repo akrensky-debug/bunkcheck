@@ -96,7 +96,7 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
             </Button>
           </div>
           <p className="text-caption text-muted">
-            No account. We email when the date is announced, the day before, and when it opens. One click stops it.
+            No account needed. We email when the date is announced, the day before, and when it opens. Unsubscribe any time.
           </p>
           {error && <p className="text-small text-error">{error}</p>}
         </form>
