@@ -33,7 +33,7 @@ const NEVER: Array<[string, string]> = [
   ['Our verified check', 'When we check a camp’s facts against its own records, the badge shows the date we checked. The check itself never adds to the rank, whether the camp paid for it or not.'],
   ['Questions sent to a camp', 'Whether a camp gets parents’ questions through us, or pays us when one is delivered, has no effect on where it shows up.'],
   ['Featured spots and ads', 'There are none. No camp is pinned to the top.'],
-  ['Accreditation', 'An accredited camp says so in its reasons, but it doesn’t rank higher for it. You can choose to see only accredited camps.'],
+  ['Accreditation', 'We label accredited camps, but they don’t rank higher for it. You can choose to see only accredited camps.'],
   ['Your family’s info kit', 'Medical, allergy and pickup details are never used to rank camps.'],
 ]
 

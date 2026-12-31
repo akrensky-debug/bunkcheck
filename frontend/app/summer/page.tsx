@@ -264,9 +264,9 @@ export default function SummerPage() {
       {feed && (showBoard || trips.length > 0) && (
         <section className="max-w-narrow space-y-4 border-t border-line pt-6" aria-labelledby="in-calendar">
           <div className="space-y-2">
-            <Heading level="h3" id="in-calendar">See it in your calendar</Heading>
+            <Heading level="h3" id="in-calendar">Connect your calendar</Heading>
             <Text tone="muted">
-              Your trips and the camps you pick, next to everything else you have on. A camp you haven&rsquo;t booked yet says so.
+              Send your trips and camps to Google, Apple or Outlook. Camps you haven&rsquo;t booked are marked &ldquo;not booked.&rdquo;
             </Text>
           </div>
           <AddToCalendar feed={feed} name="Family plans (Bunkcheck)" privateLink track />
