@@ -3,7 +3,7 @@
 import { LastChecked } from '@/components/camp/LastChecked'
 import { useEffect, useState } from 'react'
 import { getCampRegistration, signUpForAlerts, type CampRegistration } from '@/lib/alerts'
-import { fmtWhen, isSoon } from '@/lib/booking'
+import { countdown, fmtWhen, isDayOnly, isSoon, surelyOpen } from '@/lib/booking'
 import { Button, Input, Notice, Section, Skeleton, StatusMark } from '@/components/ui'
 
 /** "Email me when registration opens", on a camp's page. No account needed. */
@@ -23,7 +23,7 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
   // The summer parents are planning: this year until July, then next year (services/season.py).
   const today = new Date(now)
   const season = today.getMonth() < 6 ? today.getFullYear() : today.getFullYear() + 1
-  const opens = reg?.verified && reg.opens_at ? new Date(reg.opens_at).getTime() : null
+  const opens = reg?.verified && reg.opens_at ? surelyOpen(reg.opens_at) : null
   const closes = reg?.closes_at ? new Date(reg.closes_at).getTime() : null
   const isOpen = opens !== null && opens <= now && (closes === null || closes > now)
   const closed = opens !== null && opens <= now && closes !== null && closes <= now
@@ -60,7 +60,7 @@ export default function RegistrationAlert({ campId, campName }: { campId: string
         </div>
       ) : opens && opens > now ? (
         <div className="max-w-measure space-y-1">
-          <StatusMark tone="needs" size="md">{isSoon(reg!.opens_at, now) ? 'Opens soon' : `${season} date posted`}</StatusMark>
+          <StatusMark tone="needs" size="md">{isDayOnly(reg!.opens_at!) && countdown(reg!.opens_at!, now) === 'Opens today' ? 'Opens today' : isSoon(reg!.opens_at, now) ? 'Opens soon' : `${season} date posted`}</StatusMark>
           <p className="text-body text-ink">Registration opens <strong>{fmtWhen(reg!.opens_at!)}</strong>.</p>
           {reg!.last_checked && <LastChecked check={reg!.last_checked} />}
         </div>

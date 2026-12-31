@@ -6,7 +6,7 @@ import { useSession } from '@/lib/auth'
 import { loadFamily, type Family } from '@/lib/agent'
 import { getKit, type Contact, type InfoKit } from '@/lib/kit'
 import {
-  STATUS_TONE, bookingStatus, confirmBooking, countdown, fmtWhen, isSoon, getChecklist, getQuote, openingCalendarLink, previewPackage,
+  STATUS_TONE, bookingStatus, confirmBooking, countdown, fmtWhen, isSoon, getChecklist, getQuote, openingCalendarLink, previewPackage, surelyOpen,
   sharePackage, watchRegistration, type BookingQuote, type PackagePreview, type RegisterChecklist,
 } from '@/lib/booking'
 import {
@@ -51,7 +51,7 @@ function Register() {
   if (!family || !list) return <Container size="narrow" className="py-16"><Text tone="muted">{error || 'Loading…'}</Text></Container>
 
   const reg = list.registration
-  const opensLater = list.opens_at && new Date(list.opens_at).getTime() > now
+  const opensLater = list.opens_at && surelyOpen(list.opens_at) > now
   const closed = !!list.closes_at && new Date(list.closes_at).getTime() <= now
   // Open now is go; opening within a week needs her; closing within a week is caution; closed is stop.
   const openTone = closed ? 'stop' as const

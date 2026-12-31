@@ -11,7 +11,7 @@ const STATE: Record<AlertStatus, { tone: StatusTone; label: string }> = {
   stopped: { tone: 'neutral', label: 'Alerts stopped' },
   expired: { tone: 'stop', label: 'Link expired' },
 }
-import { fmtWhen } from '@/lib/booking'
+import { fmtWhen, surelyOpen } from '@/lib/booking'
 import { saveHeartKey } from '@/lib/hearts'
 
 /** The page behind every registration alert email: confirm, see the date, or stop. Opening it changes nothing. */
@@ -50,7 +50,7 @@ export default function AlertPage() {
 
   const what = view.session_name ? `${view.camp_name} (${view.session_name})` : view.camp_name
   const campPage = `/camps/${view.camp_id}`
-  const opensFuture = view.opens_at && new Date(view.opens_at).getTime() > Date.now()
+  const opensFuture = view.opens_at && surelyOpen(view.opens_at) > Date.now()
 
   return (
     <Container size="narrow" className="space-y-8 py-16 sm:py-24">
