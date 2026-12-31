@@ -198,7 +198,9 @@ async def run(now: datetime | None = None, dry_run: bool = False, *, limit: int 
     closed = 0 if dry_run else close_settled(now)
     results = await asyncio.gather(*(one(c) for c in batch))
     left = len(due(now)) if not dry_run else max(0, len(due(now)) - len(batch))
-    sent = 0 if dry_run or left else await send_digest(now)
+    # Every later tick runs the digest too, so findings that failed to send go out then. The
+    # broken links have no "emailed" mark, so they go only with the tick that finished the pass.
+    sent = 0 if dry_run or left else await send_digest(now, links=bool(batch))
     return {"ran": True, "season": season, "read": len(batch), "left_today": left, "digest_findings": sent,
             "closed_already_on_calendar": closed,
             "findings": [r for r in results if r.get("finding") and r["finding"][0].isdigit()]}
@@ -254,14 +256,15 @@ def broken_links(now: datetime) -> list[dict[str, Any]]:
                    if str(p["camp_id"]) in camps), key=lambda b: (b["camp"].lower(), b["url"]))
 
 
-async def send_digest(now: datetime) -> int:
+async def send_digest(now: datetime, links: bool = True) -> int:
     """Email the findings nobody has seen yet, once the day's pass is done, with any listing links
-    that broke. Returns how many findings went out. With no findings, the broken links still go
-    out on Mondays, so a broken link is mentioned once a week, not twice."""
+    that broke when `links` is set (run sets it only on the tick that finished the pass, so the
+    links go out once a day at most). Returns how many findings went out. With no findings, the
+    broken links still go out on Mondays, so a link that stays broken comes up once a week."""
     to = os.environ.get("OWNER_FORWARD_TO", "").strip()
     sb = get_supabase()
     new = [f for f in sb.table("registration_findings").select("*").execute().data or [] if f["status"] == "new"]
-    broken = broken_links(now)
+    broken = broken_links(now) if links else []
     if not to or not (new or (broken and now.astimezone(local_tz()).weekday() == 0)):
         return 0
     camps = {str(c["id"]): c for c in sb.table("camps").select("id,name,city,state")
