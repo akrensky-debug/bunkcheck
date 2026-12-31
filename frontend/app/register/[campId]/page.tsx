@@ -58,6 +58,12 @@ function Register() {
     : opensLater ? (isSoon(list.opens_at, now) ? 'needs' as const : 'neutral' as const)
     : isSoon(list.closes_at, now) ? 'caution' as const : 'go' as const
   const kidName = reg?.child_name || child || ''
+  const settled = reg?.status === 'registered' || reg?.status === 'waitlisted'
+  // Before opening day the camp's form is closed, so the page is about getting ready. The alert
+  // email's "Get your forms ready" lands here, mostly without an account.
+  const ready = !settled && !closed && (opensLater || !list.opens_at)
+  const campUrl = list.registration_url ?? list.camp_page
+  const kitMissing = list.form.fields.some(f => f.required && f.ready === false)
 
   async function watch() {
     if (!family) return
@@ -69,7 +75,7 @@ function Register() {
     <Container size="narrow" className="space-y-14 py-12 sm:py-16">
       <header className="space-y-3">
         <TextLink href="/registrations" tone="muted" className="text-small"><Icon name="arrow-left" size={14} />Registrations</TextLink>
-        <Heading level="h1">Register for {list.camp_name}</Heading>
+        <Heading level="h1">{ready ? 'Get ready for' : 'Register for'} {list.camp_name}</Heading>
         <Meta parts={[kidName, list.session_name, list.price ? `$${list.price.toLocaleString()}` : null,
           list.availability && list.availability !== 'unknown' ? list.availability.charAt(0).toUpperCase() + list.availability.slice(1) : null]} />
       </header>
@@ -90,49 +96,61 @@ function Register() {
               {closed ? 'Registration closed' : countdown(list.opens_at, now)}
             </p>
             <Text variant="small" tone="muted">
-              {opensLater ? 'Registration opens' : 'Registration opened'} {fmtWhen(list.opens_at)}
-              {list.opens_at_source === 'family' ? ' (the date you entered)' : ' (from the camp)'}
+              {opensLater ? '' : 'Opened '}{fmtWhen(list.opens_at)}
+              {list.opens_at_source === 'family' ? ', the date you entered' : ', from the camp'}
               {list.closes_at ? ` · closes ${fmtWhen(list.closes_at)}` : ''}
             </Text>
           </div>
         ) : (
           <Text tone="muted">We don&rsquo;t have this camp&rsquo;s registration date yet. Check its site, or add the date on your Registrations page.</Text>
         )}
-        <div className="flex flex-wrap items-center gap-3">
-          {list.registration_url ? (
-            <Button href={list.registration_url} external icon="external" size="lg">
-              Open the camp&rsquo;s registration
-            </Button>
-          ) : <span className="text-small text-muted">We don&rsquo;t have a registration link. Register on the camp&rsquo;s website.</span>}
-          {opensLater && list.opens_at && reg?.status !== 'registered' && reg?.status !== 'waitlisted' && (
-            <Button href={openingCalendarLink(list.camp_name, list.opens_at, list.registration_url)} external variant="secondary" size="lg" leadingIcon="calendar">
-              Add an alarm to Google Calendar
-            </Button>
-          )}
-          {!reg && (
-            <Button onClick={watch} variant="secondary" size="lg">
-              Track this and remind me
+        {ready && !session && (
+          <Text>
+            Most camps ask the same questions. Sign in, save your answers once, and copy them into any camp&rsquo;s form.
+          </Text>
+        )}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          {ready && !session && <Button href="/signin" size="lg">Save your answers</Button>}
+          {ready && session && list.kit_available && kitMissing && <Button href="/kit" size="lg">Fill in your info kit</Button>}
+          {!ready && campUrl && (
+            <Button href={campUrl} external icon="external" size="lg">
+              {list.registration_url ? 'Open the camp\u2019s registration' : 'Go to the camp\u2019s website'}
             </Button>
           )}
         </div>
-        <p className="text-caption text-muted">You register and pay on the camp&rsquo;s website. Bunkcheck never submits forms or payments for you.</p>
+        {!settled && (ready || !reg) && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-small">
+            {ready && campUrl && (
+              <TextLink href={campUrl} external>{list.registration_url ? 'The camp\u2019s registration page' : 'The camp\u2019s website'}</TextLink>
+            )}
+            {opensLater && list.opens_at && (
+              <TextLink href={openingCalendarLink(list.camp_name, list.opens_at, campUrl)} external>Add to Google Calendar</TextLink>
+            )}
+            {!reg && <Button onClick={watch} variant="link">Track this camp</Button>}
+          </div>
+        )}
+        {!ready && <p className="text-caption text-muted">You register and pay on the camp&rsquo;s website. Bunkcheck never submits forms or payments for you.</p>}
       </section>
 
-      <Section title="Checklist" divided>
-        <ol className="space-y-3">
-          {list.steps.map(s => (
-            <li key={s.key} className="flex gap-3 text-small">
-              <StatusDot tone={s.done ? 'go' : 'neutral'} size="lg" label={s.done ? 'Done' : 'To do'} />
-              <span className="text-ink">
-                {s.text}{' '}
-                {s.href && <TextLink href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">Open</TextLink>}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {session && (
+        <Section title="Checklist" divided>
+          <ol className="space-y-3">
+            {list.steps.map(s => (
+              <li key={s.key} className="flex gap-3 text-small">
+                <StatusDot tone={s.done ? 'go' : 'neutral'} size="lg" label={s.done ? 'Done' : 'To do'} />
+                <span className="text-ink">
+                  {s.text}{' '}
+                  {s.href && <TextLink href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">Open</TextLink>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
 
-      <FormAnswers familyId={family.id} list={list} signedIn={!!session} kidName={kidName} />
+      {list.kit_available
+        ? <FormAnswers familyId={family.id} list={list} signedIn={!!session} kidName={kidName} />
+        : <WhatToHave form={list.form} />}
 
       {session && list.kit_available && (
         <PackagePanel familyId={family.id} campId={campId} kidName={kidName} registrationId={reg?.id ?? null}
@@ -159,6 +177,46 @@ function answerFor(kit: InfoKit, field: string, kidName: string): string | null 
   if (!kid) return null
   if (name === 'name') return kid.name
   return ((kid as unknown as Record<string, unknown>)[name] as string | null) || null
+}
+
+/** Kit fields by what a parent would go and look for, so eighteen questions read as four. */
+const GROUPS: Array<{ title: string; fields: string[] }> = [
+  { title: 'About your child', fields: ['child.name', 'child.date_of_birth', 'child.grade', 'child.tshirt_size', 'child.swim_ability', 'child.notes'] },
+  { title: 'Health', fields: ['child.allergies', 'child.medications', 'child.medical_conditions', 'child.dietary_needs',
+    'household.insurance_provider', 'household.insurance_member_id', 'household.insurance_group_number',
+    'household.pediatrician_name', 'household.pediatrician_phone'] },
+  { title: 'Family and contacts', fields: ['household.parents', 'household.home_address', 'household.emergency_contacts', 'household.authorized_pickups'] },
+]
+
+/** What the form asks, for a parent with no info kit yet: a short list to gather, not rows to fill. */
+function WhatToHave({ form }: { form: RegisterChecklist['form'] }) {
+  const known = GROUPS.flatMap(g => g.fields)
+  const groups = [
+    ...GROUPS.map(g => ({ title: g.title, asks: form.fields.filter(f => f.kit_field && g.fields.includes(f.kit_field)) })),
+    { title: 'On the camp\u2019s site', asks: form.fields.filter(f => !f.kit_field || !known.includes(f.kit_field)) },
+  ].filter(g => g.asks.length)
+  return (
+    <Section
+      title="What to have ready"
+      divided
+      description={form.typical
+        ? 'This is what most camps ask. We haven\u2019t seen this camp\u2019s own form yet.'
+        : 'This is what the camp\u2019s form asks.'}
+    >
+      <dl className="space-y-5">
+        {groups.map(g => (
+          <div key={g.title}>
+            <dt className="font-semibold text-ink">{g.title}</dt>
+            <dd className="mt-1">
+              <ul className="space-y-1 text-small text-ink">
+                {g.asks.map(f => <li key={f.question}>{f.question}{!f.required && <span className="text-muted"> (optional)</span>}</li>)}
+              </ul>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+  )
 }
 
 function FormAnswers({ familyId, list, signedIn, kidName }: {
@@ -192,7 +250,6 @@ function FormAnswers({ familyId, list, signedIn, kidName }: {
         {list.form.typical
           ? "We haven't mapped this camp's form yet, so this is what most camp forms ask."
           : `From this camp's form${list.form.platform ? ` (${list.form.platform})` : ''}.`}
-        {!list.kit_available && ' Sign in and fill in your info kit to have answers ready.'}
       </p>
       {error && <p className="text-small text-error">{error}</p>}
       <ul className="divide-y divide-line border-y border-line">
