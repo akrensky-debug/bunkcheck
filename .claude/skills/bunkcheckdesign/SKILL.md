@@ -62,6 +62,12 @@ Bunkcheck is remembered for real camp dates and weeks laid out as a calendar, wi
 weeks that need her in yellow. Reach for that before stock photos, illustrations or a big number.
 Show only dates checked against the camp's own site. Label made-up examples as examples.
 
+## Emails
+
+Build every email with `campfinder/emails/layout.py`. To a parent: a calendar day (yellow ahead,
+green once it's open), the news as a headline, the camp, then one button. No "Hi,", no sign-off, no
+box inside the card, and nothing said twice. Letters from Andrew to camps stay plain letters.
+
 ## Motion
 
 Press feedback and short color changes. The headline marker draws once and the open weeks lift

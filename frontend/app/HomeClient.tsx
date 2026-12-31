@@ -227,12 +227,11 @@ export default function AgentHome({ near = null, example = null }: {
               <span className="block">for you.</span>
               <span className="marker whitespace-nowrap">Week by week.</span>
             </h1>
-            {/* Andrew's subhead, 30 December 2026. */}
-            <p className="mb-8 mt-5 max-w-measure text-lead text-muted">
-              Parents finally have some help. We&rsquo;ll make it easier to plan, schedule and book your
-              family&rsquo;s summer. Enter your town to see real camps near you, with dates and prices all in
-              one place.
-            </p>
+            {/* Andrew's subhead, 30 December 2026; split in two and trimmed, 31 December. */}
+            <div className="mb-8 mt-5 max-w-measure space-y-3 text-lead text-muted">
+              <p>Parents finally have some help. We&rsquo;ll make it easier to plan, schedule and book your family&rsquo;s summer.</p>
+              <p>Enter your town to see real camps near you, with dates and prices.</p>
+            </div>
             {cameToAsk && <div className="mb-8">{ask}</div>}
             <FirstPlan near={near} family={family} example={example} onPlan={() => setHasPlan(true)} />
             {hasPlan && !cameToAsk && (

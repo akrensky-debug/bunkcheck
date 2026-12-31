@@ -35,21 +35,20 @@ class Template:
 
 
 def _body(lead: str, button: str, ignore: str) -> str:
-    return (f"<p>Hi,</p><p>{escape(lead)}</p>" + layout.button(button, LINK)
-            + f"<p style='color:{layout.MUTED};font-size:14px'>{escape(ignore)}</p><p>Bunkcheck</p>")
+    return f"<p style='margin:0'>{escape(lead)}</p>" + layout.button(button, LINK) + layout.note(escape(ignore))
 
 
 def templates() -> list[Template]:
     why = "You get this because someone asked to sign in to Bunkcheck with this address."
     return [
         Template("magic-link.html", "Magic Link", "Your Bunkcheck sign-in link", layout.wrap(
-            _body("Here's your link to sign in to Bunkcheck. It works once.", "Sign in to Bunkcheck",
+            _body("This link works once.", "Sign in",
                   "If you didn't ask to sign in, ignore this email. Nobody gets in without this link."),
-            preheader="One tap and you're in. The link works once.", why=why)),
+            heading="Sign in to Bunkcheck", preheader="One tap and you're in. The link works once.", why=why)),
         Template("confirm-signup.html", "Confirm signup", "Confirm your email for Bunkcheck", layout.wrap(
-            _body("Confirm this address and you're signed in to Bunkcheck.", "Confirm and sign in",
+            _body("One tap and you're signed in to Bunkcheck.", "Confirm and sign in",
                   "If you didn't ask for a Bunkcheck account, ignore this email."),
-            preheader="One tap confirms your address and signs you in.", why=why)),
+            heading="Confirm your email", preheader="One tap confirms your address and signs you in.", why=why)),
     ]
 
 
