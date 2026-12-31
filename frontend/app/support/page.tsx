@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Help and Support | Bunkcheck',
-  description: 'Get help with Bunkcheck on the web, in ChatGPT and in Claude.',
+  description: 'Get help with Bunkcheck on the web and in Claude.',
 }
 
 export default function SupportPage() {
