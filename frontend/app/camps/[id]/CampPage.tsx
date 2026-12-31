@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react'
 import { feeAmount, getCamp, spotsLine, type CampDetail } from '@/lib/api'
 import { NOT_LISTED, fieldLabel, listJoin } from '@/lib/format'
-import { Events, captureAssistantArrival } from '@/lib/analytics'
+import { Events, captureAssistantArrival, track } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
 import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
 import CheckFacts from '@/components/camp/CheckFacts'
+import ShareWeek from '@/components/camp/ShareWeek'
 import { CAMP_TYPE_LABEL } from '@/components/CampCard'
 import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
@@ -67,7 +68,12 @@ function backToResults(e: React.MouseEvent) {
 /** `initial` is the server's copy of the listing (page.tsx), or null when it couldn't get one.
  *  Everything drawn from it must come out the same on the server and in any browser, so dates name
  *  their time zone and numbers their locale. */
-export default function CampPage({ id, initial }: { id: string; initial: CampDetail | null }) {
+export default function CampPage({ id, initial, week = null }: {
+  id: string
+  initial: CampDetail | null
+  /** A week from a shared "Share this week" link (?week=): that session is shown and marked. */
+  week?: string | null
+}) {
   const [camp, setCamp]         = useState<CampDetail | null>(initial)
   const [problem, setProblem]   = useState<'missing' | 'failed' | null>(null)
   // The family's own summer, when this browser plans one: each session shows how it fits.
@@ -76,6 +82,16 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
   useEffect(() => {
     captureAssistantArrival(new URLSearchParams(window.location.search))
   }, [])
+
+  // Arriving from a shared week: bring that session into view, once.
+  useEffect(() => {
+    if (!week) return
+    const row = document.getElementById('shared-week')
+    if (row) {
+      row.scrollIntoView({ block: 'center' })
+      track('week_share', { step: 'arrived' })
+    }
+  }, [week])
 
   useEffect(() => {
     getCamp(id)
@@ -205,8 +221,11 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
+                  // The week a shared link points at: its session is marked and scrolled to.
+                  const shared = !!week && s.start_date <= week && week <= s.end_date
                   return (
-                    <li key={s.id} className="flex items-start justify-between gap-4 py-4">
+                    <li key={s.id} id={shared ? 'shared-week' : undefined}
+                      className={cx('flex scroll-mt-24 items-start justify-between gap-4 py-4', shared && '-mx-2 rounded-sm bg-tint px-2')}>
                       <div className="min-w-0">
                         <p className={cx('text-body font-semibold', camp.last_season ? 'text-muted' : 'text-ink')}>{s.name || 'Session'}</p>
                         <p className="text-small text-muted">
@@ -218,6 +237,10 @@ export default function CampPage({ id, initial }: { id: string; initial: CampDet
                           <p className="text-caption text-muted">{spotsLine(s)}</p>
                         )}
                         {mySummer && <SessionFit board={mySummer} session={s} />}
+                        {/* Only this summer's weeks: nobody plans around last year's. */}
+                        {!camp.last_season && (
+                          <ShareWeek campName={camp.name} campPath={`/camps/${camp.slug || camp.id}`} day={s.start_date} />
+                        )}
                       </div>
                       {(sharedPrice == null || sharedAvail == null) && (
                         <div className="shrink-0 text-right">
