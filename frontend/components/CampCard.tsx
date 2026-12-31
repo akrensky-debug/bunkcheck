@@ -13,6 +13,13 @@ export const CAMP_TYPE_LABEL: Record<string, string> = {
   day: 'Day camp', sleepaway: 'Sleepaway', specialty: 'Specialty',
 }
 
+/** The camp's type for a meta line, saying so when kids can come by day or stay overnight. */
+export function campTypeParts(camp: { camp_type: string; is_day_camp?: boolean; is_sleepaway?: boolean }): (string | false)[] {
+  const both = camp.camp_type === 'sleepaway' ? camp.is_day_camp : camp.is_sleepaway
+  if (both) return [camp.camp_type === 'specialty' && 'Specialty', 'Day or overnight']
+  return [CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type]
+}
+
 /** One camp as a row in a List: name and price, a meta line, description, why it matched, trust. */
 export default function CampCard({ camp }: Props) {
   const ages = camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null
@@ -47,7 +54,7 @@ export default function CampCard({ camp }: Props) {
         className="mt-1"
         parts={[
           place,
-          CAMP_TYPE_LABEL[camp.camp_type] ?? camp.camp_type,
+          ...campTypeParts(camp),
           ages,
           interests,
           camp.transportation && 'Transport',

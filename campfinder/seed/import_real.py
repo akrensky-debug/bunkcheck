@@ -121,7 +121,7 @@ def validate(records: list[tuple[str, dict[str, Any]]]) -> list[str]:
             err("duplicate slug")
         seen_slugs.add(slug)
 
-        unknown = set(c) - set(CAMP_FIELDS) - {"slug", "sessions", "sources", "notes", "contacts"}
+        unknown = set(c) - set(CAMP_FIELDS) - {"slug", "sessions", "sources", "notes", "contacts", "also_type"}
         if unknown:
             err(f"unknown keys {sorted(unknown)}")
         for f in REQUIRED:
@@ -129,6 +129,8 @@ def validate(records: list[tuple[str, dict[str, Any]]]) -> list[str]:
                 err(f"missing required {f}")
         if c.get("camp_type") not in CAMP_TYPES:
             err(f"camp_type must be one of {sorted(CAMP_TYPES)}")
+        if c.get("also_type") not in (None, "day", "sleepaway") or c.get("also_type") == c.get("camp_type"):
+            err("also_type is day or sleepaway, for a camp that offers it besides its camp_type")
         if c.get("state") and geocode_city(c.get("city") or "", c["state"]) is None:
             err(f"city {c.get('city')!r}, {c['state']} is not in cities.py")
         if c.get("zip") and not re.fullmatch(r"\d{5}", str(c["zip"])):
@@ -245,8 +247,8 @@ def build_rows(records: list[tuple[str, dict[str, Any]]]) -> tuple[list[dict], l
             "slug": c["slug"],
             "region": c.get("region") or metro,
             "location": f"SRID=4326;POINT({lng} {lat})",
-            "is_day_camp": c["camp_type"] == "day",
-            "is_sleepaway": c["camp_type"] == "sleepaway",
+            "is_day_camp": "day" in (c["camp_type"], c.get("also_type")),
+            "is_sleepaway": "sleepaway" in (c["camp_type"], c.get("also_type")),
             "is_specialty": c["camp_type"] == "specialty",
             "stem_focus": "STEM" in (c.get("primary_categories") or []),
             "arts_focus": bool({"arts", "performing_arts"} & set(c.get("primary_categories") or [])),

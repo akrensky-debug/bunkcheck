@@ -8,6 +8,9 @@ export interface CampSearchResult {
   city: string
   state: string
   camp_type: string
+  /** Everything the camp offers. A camp with day and overnight places has two of these. */
+  is_day_camp?: boolean
+  is_sleepaway?: boolean
   primary_categories: string[]
   age_min: number | null
   age_max: number | null

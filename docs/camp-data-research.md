@@ -24,6 +24,8 @@ in the table only if the camp's mailing address uses it; otherwise skip that cam
   "email": null, "phone": null,                 // only if published for the camp
   "street_address": "where camp is held", "city": "...", "state": "RI|MA", "zip": "02906",
   "camp_type": "day | sleepaway | specialty",     // specialty = single-focus program (sailing, sports skills, art, STEM, theater)
+  "also_type": "day | sleepaway",     // only when the camp takes both: a sleepaway camp with a day camp, or a day or specialty
+                                      // camp where kids can stay overnight. It then shows in both searches
   "primary_categories": [...], "secondary_categories": [...],
      // vocabulary ONLY: general, sports, arts, performing_arts, STEM, technology, nature, outdoor, academic,
      //                  sailing, swimming, adventure, leadership, faith, special_needs
