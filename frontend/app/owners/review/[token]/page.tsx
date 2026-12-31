@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'next/navigation'
 import { Button, Container, Field, Heading, Notice, Section, Text, Textarea } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -44,7 +45,7 @@ export default function ReviewOwnerEmailPage() {
   const [reason, setReason] = useState('')
 
   useEffect(() => {
-    fetch(`${API}/api/v1/owners/review/${token}`, { cache: 'no-store' })
+    apiFetch(`${API}/api/v1/owners/review/${token}`, { cache: 'no-store' })
       .then(async r => (r.ok ? setView(await r.json()) : setError((await r.json().catch(() => ({}))).detail || 'This review link has expired.')))
       .catch(() => setError('We could not load this page. Please try again.'))
   }, [token])
@@ -53,7 +54,7 @@ export default function ReviewOwnerEmailPage() {
     setBusy(true)
     setError('')
     try {
-      const r = await fetch(`${API}/api/v1/owners/review/${token}`, {
+      const r = await apiFetch(`${API}/api/v1/owners/review/${token}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(action === 'reject' ? { action, reason } : { action }),
       })

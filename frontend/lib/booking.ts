@@ -1,6 +1,7 @@
 import { authHeaders } from '@/lib/auth'
 import type { ShareSummary } from '@/lib/kit'
 import type { StatusTone } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -124,7 +125,7 @@ export interface BookingQuote {
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, {
+  const res = await apiFetch(`${API}/api/v1${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()), ...(init.headers || {}) },
     cache: 'no-store',

@@ -38,6 +38,12 @@ export function fieldLabel(field: string): string {
   return FIELD_LABEL[key] ?? key.replace(/_/g, ' ')
 }
 
+/** A camp category for people: "performing_arts" becomes "Performing arts". */
+export function categoryLabel(category: string): string {
+  const words = category.replace(/_/g, ' ')
+  return words.charAt(0).toUpperCase() + words.slice(1)
+}
+
 /** "a, b and c" */
 export function listJoin(items: string[]): string {
   if (items.length <= 1) return items.join('')

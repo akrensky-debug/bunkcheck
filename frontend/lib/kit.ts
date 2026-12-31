@@ -1,4 +1,5 @@
 import { authHeaders } from '@/lib/auth'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -87,7 +88,7 @@ export const CHILD_LABELS: Record<string, string> = {
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, {
+  const res = await apiFetch(`${API}/api/v1${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()), ...(init.headers || {}) },
     cache: 'no-store',
@@ -110,7 +111,7 @@ export const revokeShare = (familyId: string, shareId: string) =>
   call<ShareSummary>(`/families/${familyId}/kit/shares/${shareId}/revoke`, { method: 'POST' })
 
 export async function openShare(token: string): Promise<SharedPackage> {
-  const res = await fetch(`${API}/api/v1/shares/${token}`, { cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/shares/${token}`, { cache: 'no-store' })
   if (!res.ok) throw new Error('This link has expired or was withdrawn by the family.')
   return res.json()
 }

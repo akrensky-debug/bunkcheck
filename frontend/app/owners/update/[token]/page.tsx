@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation'
 import {
   Button, Checkbox, ChoiceChip, Container, Field, Heading, Input, Notice, Section, StatusMark, Text, Textarea,
 } from '@/components/ui'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -79,7 +80,7 @@ export default function SeasonUpdatePage() {
   const [note, setNote] = useState('')
 
   useEffect(() => {
-    fetch(`${API}/api/v1/owners/update/${token}`, { cache: 'no-store' })
+    apiFetch(`${API}/api/v1/owners/update/${token}`, { cache: 'no-store' })
       .then(async r => {
         if (!r.ok) {
           setLoadError((await r.json().catch(() => ({}))).detail || 'This link has expired or was already used.')
@@ -122,7 +123,7 @@ export default function SeasonUpdatePage() {
     }
     if (regNotSet) body.registration_not_set = true
     try {
-      const r = await fetch(`${API}/api/v1/owners/update/${token}`, {
+      const r = await apiFetch(`${API}/api/v1/owners/update/${token}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       })
       const res = await r.json().catch(() => ({}))

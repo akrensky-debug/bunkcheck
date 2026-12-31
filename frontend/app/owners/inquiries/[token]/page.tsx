@@ -52,7 +52,7 @@ export default function CampInquiryPage() {
         <Heading level="h1">A parent&rsquo;s question</Heading>
         <p className="text-small text-muted mt-1">
           Sent through {q.source}{q.delivered_at ? `, ${fmtWhen(q.delivered_at)}` : ''}
-          {q.session ? ` · about ${q.session.name ?? 'a session'}, ${fmtDate(q.session.start_date)} – ${fmtDate(q.session.end_date)}` : ''}
+          {q.session ? ` · about ${q.session.name ?? 'a session'}, ${fmtDate(q.session.start_date)} to ${fmtDate(q.session.end_date)}` : ''}
         </p>
       </header>
 

@@ -1,3 +1,4 @@
+import { apiFetch } from '@/lib/net'
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
 export interface CampSearchResult {
@@ -48,7 +49,7 @@ export interface SearchResponse {
 /** Towns we know that start with what's typed, for the Where box. */
 export async function placeSuggestions(q: string): Promise<string[]> {
   if (q.trim().length < 2) return []
-  const res = await fetch(`${API}/api/v1/places?q=${encodeURIComponent(q.trim())}`, { cache: 'no-store' }).catch(() => null)
+  const res = await apiFetch(`${API}/api/v1/places?q=${encodeURIComponent(q.trim())}`, { cache: 'no-store' }).catch(() => null)
   return res?.ok ? res.json() : []
 }
 
@@ -139,7 +140,7 @@ export interface CampDetail extends CampSearchResult {
 export async function nearestPlace(lat: number, lng: number): Promise<string> {
   // About 1 km is plenty to pick a town, and it's all we send. A POST keeps it out of request logs.
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) throw new Error('Couldn\u2019t read your location. Type your town instead.')
-  const res = await fetch(`${API}/api/v1/places/nearest`, {
+  const res = await apiFetch(`${API}/api/v1/places/nearest`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ lat: Math.round(lat * 100) / 100, lng: Math.round(lng * 100) / 100 }),
@@ -165,7 +166,7 @@ export async function searchCamps(params: {
   limit?: number
   sort?: 'best_match' | 'distance'
 }): Promise<SearchResponse> {
-  const res = await fetch(`${API}/api/v1/search`, {
+  const res = await apiFetch(`${API}/api/v1/search`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...params, limit: params.limit ?? 20 }),
@@ -176,7 +177,7 @@ export async function searchCamps(params: {
 }
 
 export async function getCamp(id: string): Promise<CampDetail> {
-  const res = await fetch(`${API}/api/v1/camps/${encodeURIComponent(id)}`, { cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/camps/${encodeURIComponent(id)}`, { cache: 'no-store' })
   if (!res.ok) throw Object.assign(new Error('Camp not found'), { status: res.status })
   return res.json()
 }
@@ -198,7 +199,7 @@ export async function submitCamp(data: {
   primary_categories?: string[]
   notes?: string
 }): Promise<{ id: string; name: string }> {
-  const res = await fetch(`${API}/api/v1/submissions`, {
+  const res = await apiFetch(`${API}/api/v1/submissions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),

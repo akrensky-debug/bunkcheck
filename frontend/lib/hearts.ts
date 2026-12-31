@@ -4,6 +4,7 @@
 // The key lives in localStorage and goes in a header, never a URL.
 
 import { signUpForAlerts } from '@/lib/alerts'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 const KEY = 'bunkcheck.heartKey'
@@ -41,7 +42,7 @@ export function onHeartsChanged(fn: () => void) {
 }
 
 async function call<T>(path: string, method = 'GET'): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, { method, headers: { 'X-Heart-Key': heartKey() || '' }, cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1${path}`, { method, headers: { 'X-Heart-Key': heartKey() || '' }, cache: 'no-store' })
   const body = await res.json().catch(() => ({}))
   if (res.status === 401) write(KEY, null)   // revoked or reset: back to the email step
   if (!res.ok) throw Object.assign(new Error(body.detail || 'Something went wrong. Try again.'), { status: res.status })

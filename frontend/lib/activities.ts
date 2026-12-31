@@ -1,4 +1,5 @@
 import { authHeaders } from '@/lib/auth'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -166,19 +167,19 @@ export function money(n: number | null | undefined) {
 }
 
 export async function getActivity(id: string): Promise<ActivityProgram> {
-  const res = await fetch(`${API}/api/v1/activities/${id}`, { cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/activities/${id}`, { cache: 'no-store' })
   if (!res.ok) throw new Error('Activity not found')
   return res.json()
 }
 
 export async function getActivitySources(id: string): Promise<FieldSource[]> {
-  const res = await fetch(`${API}/api/v1/activities/${id}/sources`, { cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/activities/${id}/sources`, { cache: 'no-store' })
   return res.ok ? res.json() : []
 }
 
 export async function getFamilyWeek(familyId: string, weekOf?: string): Promise<FamilyWeek> {
   const q = weekOf ? `?week_of=${weekOf}` : ''
-  const res = await fetch(`${API}/api/v1/families/${familyId}/week${q}`, { headers: await authHeaders(), cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/families/${familyId}/week${q}`, { headers: await authHeaders(), cache: 'no-store' })
   if (!res.ok) throw new Error('Could not load the week')
   return res.json()
 }

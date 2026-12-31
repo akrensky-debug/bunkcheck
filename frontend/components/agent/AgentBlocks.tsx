@@ -1,7 +1,7 @@
 import CampCard from '@/components/CampCard'
 import TrustBadge from '@/components/TrustBadge'
 import { List, ListRow, Meta, StatusCounts, StatusMark, type StatusTone } from '@/components/ui'
-import { listingFact, miles } from '@/lib/format'
+import { listingFact, miles, NOT_LISTED } from '@/lib/format'
 import { BookingBlock } from '@/components/booking/BookingBlocks'
 import { AssignProposal, HouseholdCard, InviteProposal, MessageDraft, TasksCard } from '@/components/household/HouseholdBlocks'
 import type { Comparison, Coverage, CoverageStatus, FamilyEvent, Plan, UIData } from '@/lib/agent'
@@ -15,7 +15,7 @@ function fmtDate(d: string) {
 }
 
 export function fmtRange(start: string, end: string) {
-  return start === end ? fmtDate(start) : `${fmtDate(start)} – ${fmtDate(end)}`
+  return start === end ? fmtDate(start) : `${fmtDate(start)} to ${fmtDate(end)}`
 }
 
 /** Minimal formatting for agent text: paragraphs, bullet lists and **bold**. */
@@ -80,8 +80,8 @@ function CampDetailCard({ camp }: { camp: Extract<UIData, { type: 'camp_detail' 
 function ComparisonView({ data }: { data: Comparison }) {
   const rows: Array<[string, (c: Comparison['camps'][number]) => string]> = [
     ['Location', c => `${c.city}, ${c.state}${c.distance_miles != null ? ` · ${miles(c.distance_miles)}` : ''}`],
-    ['Ages', c => (c.age_min != null && c.age_max != null ? `${c.age_min}–${c.age_max}` : '—')],
-    ['Per week', c => (c.price_per_week ? `$${Math.round(c.price_per_week)}${c.last_season && c.season_year ? ` (${c.season_year} price, for reference)` : ''}` : '—')],
+    ['Ages', c => (c.age_min != null && c.age_max != null ? `${c.age_min} to ${c.age_max}` : NOT_LISTED)],
+    ['Per week', c => (c.price_per_week ? `$${Math.round(c.price_per_week)}${c.last_season && c.season_year ? ` (${c.season_year} price, for reference)` : ''}` : NOT_LISTED)],
     ['Sessions', c => String(c.session_count)],
     ['Extended care', c => listingFact(c.extended_care)],
     ['Transport', c => listingFact(c.transportation)],

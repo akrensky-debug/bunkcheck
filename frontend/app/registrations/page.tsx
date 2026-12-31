@@ -93,7 +93,7 @@ function RegistrationCard({ familyId, reg, onChange, onRemove }: {
         <div className="min-w-0">
           <a href={`/camps/${reg.camp_id}`} className="font-display text-h3 text-ink hover:underline underline-offset-4">{reg.camp_name}</a>
           <Meta parts={[reg.child_name, reg.session_name,
-            reg.start_date && reg.end_date ? `${fmtDay(reg.start_date)} – ${fmtDay(reg.end_date)}` : null]} />
+            reg.start_date && reg.end_date ? `${fmtDay(reg.start_date)} to ${fmtDay(reg.end_date)}` : null]} />
           {!reg.child_name && !reg.session_name && !reg.start_date && <p className="text-small text-muted">Any session</p>}
         </div>
         <div className="flex flex-wrap items-start gap-x-4 gap-y-1">

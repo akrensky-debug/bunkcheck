@@ -222,7 +222,7 @@ export default function Reference() {
 
       <Demo title="Meta, Price, TrustMark, TextLink" note="Meta joins facts with a middle dot. Price is the bold amount and a muted unit. TrustMark shows a listing's status: green check when verified, muted otherwise.">
         <Stack gap={4}>
-          <Meta parts={['Providence, RI', '2.4 mi', 'Day camp', 'Ages 7–12']} />
+          <Meta parts={['Providence, RI', '2.4 mi', 'Day camp', 'Ages 7 to 12']} />
           <Stack row gap={6} wrap align="baseline">
             <Price amount={385} unit="/wk" />
             <Price amount={28} unit="/class" prefix="from" />
