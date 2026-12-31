@@ -44,7 +44,7 @@ def test_the_dataset_is_placed_in_the_right_town() -> None:
 
 
 def test_the_page_gets_a_map_point_and_miles(client, db) -> None:
-    db.tables["camps"].append({
+    db.tables.setdefault("camps", []).append({
         "id": camp_id("a"), "slug": "a", "name": "Main Street Camp", "camp_type": "day", "verification_status": "unverified",
         "is_active": True, "lat": 41.7, "lng": -71.4, **{k: CAMP[k] for k in ("street_address", "city", "state", "zip")}})
     assert client.get("/api/v1/camps/a").json()["map_point"] == {"lat": 41.7, "lng": -71.4, "exact": True}
@@ -57,8 +57,8 @@ def test_the_page_gets_a_map_point_and_miles(client, db) -> None:
 @pytest.mark.asyncio(loop_scope="session")
 async def test_moving_a_camp_clears_its_place(migrated) -> None:
     async with migrated.transaction():
-        await migrated.execute("INSERT INTO camps (name, street_address, city, state, zip, camp_type, lat, lng) "
-                               "VALUES ('Mover', '1 Main St', 'Cranston', 'RI', '02910', 'day', 41.7, -71.4)")
+        await migrated.execute("INSERT INTO camps (name, street_address, city, state, zip, camp_type, location, lat, lng) "
+                               "VALUES ('Mover', '1 Main St', 'Cranston', 'RI', '02910', 'day', 'SRID=4326;POINT(-71.4 41.7)', 41.7, -71.4)")
         await migrated.execute("UPDATE camps SET phone = '1' WHERE name = 'Mover'")
         assert await migrated.fetchval("SELECT lat FROM camps WHERE name = 'Mover'") == 41.7
         await migrated.execute("UPDATE camps SET street_address = '9 Elm St' WHERE name = 'Mover'")

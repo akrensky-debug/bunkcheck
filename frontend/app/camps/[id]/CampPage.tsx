@@ -117,6 +117,12 @@ export default function CampPage({ id, initial, week = null }: {
 
   const sessions = camp.sessions ?? []
   // Last season's details are a placeholder until the camp posts the summer parents are planning.
+  // A camp with day and overnight places: say both prices, so a day family doesn't read the overnight one as theirs.
+  const weekly = Math.round(camp.price_per_week ?? 0)
+  const both = `$${weekly.toLocaleString('en-US')}/week` !== camp.day_price_label && camp.day_price_label
+  const price = both
+    ? `${both.replace('/week', ' a week')} by day, $${weekly.toLocaleString('en-US')} a week overnight`
+    : `$${weekly} a week`
   const oldPrice = !!(camp.last_season && camp.season_year && camp.price_per_week)
   const now = new Date()
   const planYear = now.getMonth() < 6 ? now.getFullYear() : now.getFullYear() + 1
@@ -147,12 +153,12 @@ export default function CampPage({ id, initial, week = null }: {
           {/* Last season's price is a placeholder: it stays out of this bold line and sits under it, muted. */}
           <p className={cx('text-body font-semibold text-ink', oldPrice ? 'mb-1' : 'mb-4')}>{[
             camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null,
-            camp.price_per_week && !oldPrice ? `$${Math.round(camp.price_per_week)} a week` : null,
+            camp.price_per_week && !oldPrice ? price : null,
             camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>
           {oldPrice && (
             <p className="mb-4 text-small text-muted">
-              {camp.season_year} price, for reference: ${Math.round(camp.price_per_week!)} a week. {planYear} not posted yet.
+              {camp.season_year} price, for reference: {price}. {planYear} not posted yet.
             </p>
           )}
           <TrustBadge status={camp.verification_status} aca={camp.aca_accredited} />
@@ -275,7 +281,7 @@ export default function CampPage({ id, initial, week = null }: {
               {camp.age_min != null && camp.age_max != null && <Fact label="Ages">{camp.age_min} to {camp.age_max}</Fact>}
               {camp.price_per_week && (
                 <Fact label="Price">
-                  ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` (${camp.season_year} price, for reference)` : ''}
+                  {price}{camp.last_season && camp.season_year ? ` (${camp.season_year} price, for reference)` : ''}
                 </Fact>
               )}
               {!camp.price_per_week && camp.price_on_request && (

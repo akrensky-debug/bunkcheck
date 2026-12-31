@@ -17,11 +17,11 @@ from campfinder.database import get_supabase
 from campfinder.models.camp import CampSearchResult
 from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.seed.cities import resolve_location
-from campfinder.services.camp_types import home_every_night, offers
+from campfinder.services.camp_types import day_or_overnight, home_every_night, offers
 from campfinder.services.camps import camp_url, listing_fact
 from campfinder.services.geo import geocode_location, miles_to_camp
 from campfinder.services.pages import every_row, rows_for
-from campfinder.services.price import as_price, price_label, weekly_price
+from campfinder.services.price import as_price, day_prices, price_label, weekly_price
 from campfinder.services.ranking import score_camp
 from campfinder.services.season import is_last_season
 
@@ -69,6 +69,13 @@ async def search_camps(
             query = query.eq("aca_accredited", True)
         return query
 
+    # Someone looking for day camp sees, and budgets by, what the day places cost.
+    by_day = camp_type == "day" or (day_only and camp_type != "sleepaway")
+
+    def over_budget(camp: dict[str, Any]) -> bool:
+        weekly = weekly_price(camp)
+        return max_price_per_week is not None and weekly is not None and weekly > max_price_per_week
+
     fits: list[tuple[dict[str, Any], float]] = []
 
     for camp in every_row(active):
@@ -94,8 +101,9 @@ async def search_camps(
         # --- Price filter ---
         # Over budget is out. No weekly price posted stays in, ranked after every priced match
         # and labelled on the card, so a parent never reads it as "under budget".
-        weekly = weekly_price(camp)
-        if max_price_per_week is not None and weekly is not None and weekly > max_price_per_week:
+        # A camp with day and overnight places waits: its day price comes from its sessions.
+        waits = by_day and day_or_overnight(camp)
+        if not waits and over_budget(camp):
             continue
 
         # --- Category filter ---
@@ -114,6 +122,10 @@ async def search_camps(
     results: list[dict[str, Any]] = []
     for camp, distance in fits:
         camp_sessions = sorted(sessions.get(str(camp["id"]), []), key=lambda s: str(s["start_date"]))
+        if by_day and day_or_overnight(camp):
+            camp = {**camp, **(day_prices(camp, camp_sessions) or {})}
+            if over_budget(camp):
+                continue
         score, reasons = score_camp(
             camp,
             camp_sessions,
