@@ -172,7 +172,7 @@ function SearchResults() {
         {location && !loading && !error && !placeFound && (
           <EmptyState
             title={`We don\u2019t know \u201c${location}\u201d yet.`}
-            description="Pick a town from the list as you type, or use your location. We cover New England and parts of New York, New Jersey and Pennsylvania for now."
+            description="Pick a town from the list as you type, or use your location. We cover New England, the Chicago area, and parts of New York, New Jersey and Pennsylvania for now."
             action={<Button leadingIcon="near-me" variant="secondary" onClick={nearMe} disabled={locating}>Use my location</Button>}
           />
         )}

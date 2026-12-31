@@ -59,17 +59,17 @@ class ToolOutput:
 # ---------------------------------------------------------------------------
 
 LOCATION_HELP = (
-    "Location as 'City, ST' (e.g. 'Providence, RI'). Coverage is the Northeast US: "
-    "CT, MA, ME, NH, RI, VT. Unknown cities return no results, so try "
+    "Location as 'City, ST' (e.g. 'Providence, RI'). Coverage is the Northeast US "
+    "(CT, MA, ME, NH, NJ, NY, PA, RI, VT) and the Chicago area (IL). Unknown cities return no results, so try "
     "the nearest larger city."
 )
 
-# The states we have camps in. Counted in the live database on 18 November 2026: 457 camps,
-# none in NJ, NY or PA, which this list used to include.
-COVERED_STATES = {"CT", "MA", "ME", "NH", "RI", "VT"}
+# The states we have camps in. Counted in data/camps on 31 December 2026: 1,013 camps, 107 of them
+# in IL, all around Chicago. NY, NJ and PA are covered in part.
+COVERED_STATES = {"CT", "IL", "MA", "ME", "NH", "NJ", "NY", "PA", "RI", "VT"}
 OUTSIDE_COVERAGE = (
-    "Bunkcheck covers the Northeast US today (CT, MA, ME, NH, RI, VT), "
-    "so there is nothing for {location} yet."
+    "Bunkcheck covers the Northeast US (CT, MA, ME, NH, NJ, NY, PA, RI, VT) and the Chicago area "
+    "(IL) today, so there is nothing for {location} yet."
 )
 
 

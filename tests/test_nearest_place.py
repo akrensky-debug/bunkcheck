@@ -23,7 +23,7 @@ def test_api_near_me(client) -> None:
     r = client.post("/api/v1/places/nearest", json={"lat": 41.82, "lng": -71.41})
     assert r.status_code == 200 and r.json() == {"location": "Providence, RI"}
     far = client.post("/api/v1/places/nearest", json={"lat": 37.77, "lng": -122.42})
-    assert far.status_code == 404 and "New England" in far.json()["detail"]
+    assert far.status_code == 404 and "Chicago area" in far.json()["detail"]
     assert client.post("/api/v1/places/nearest", json={"lat": 120, "lng": 0}).status_code == 422
 
 

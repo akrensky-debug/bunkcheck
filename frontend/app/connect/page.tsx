@@ -63,7 +63,7 @@ export default function ConnectPage() {
             weekly prices, extended care and open weeks.
           </Text>
           <Text variant="small" tone="muted">
-            Covers camps in New England (CT, MA, ME, NH, RI and VT) and parts of NY, NJ and PA, with the most around
+            Covers camps in New England (CT, MA, ME, NH, RI and VT) parts of NY, NJ and PA, and the Chicago area, with the most around
             Boston and Providence.
           </Text>
         </Stack>
