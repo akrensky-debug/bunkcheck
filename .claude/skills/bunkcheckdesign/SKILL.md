@@ -93,9 +93,31 @@ Short sentences, plain verbs, sentence case. No emoji, no all-caps labels, no da
 Say what is known and what isn't: "2027 date not posted yet". An error says what happened and what
 to do next.
 
-Write American English, the way a parent in Rhode Island talks. Never "says so" or "have on" (Andrew,
-31 December 2026). Name the action with the word people already know: "Connect your calendar", not
-"See it in your calendar". For anything longer than a label, load Andrew's `writing` skill if it is available.
+For anything longer than a label, load Andrew's `writing` skill if it is available.
+
+Andrew's rules for copy, from his reviews in December 2026:
+
+1. **Write American English**, the way a parent in Rhode Island talks. That covers spelling
+   (canceled, miles) and phrasing. Never "says so", "have on", "happy to drive" or "already sorted".
+2. **Use the word people already know.** Connect, publish, unsubscribe. Don't invent a softer phrase
+   for a button everyone has seen before.
+3. **Say it once.** If the heading, the button or the next section already says it, cut the line.
+4. **Don't overblow it.** Say what the thing does and stop. No scene setting, no promises.
+5. **No totals before there is something to add up.** Weeks covered and money spent appear after she
+   picks camps, never on the first screen.
+6. **Name a page for what she does there.** "Plan your summer", not "Your summer".
+
+| Instead of | Write |
+| --- | --- |
+| See it in your calendar | Connect your calendar |
+| A camp you haven't booked yet says so. | Camps you haven't booked are marked "not booked." |
+| How far are you happy to drive? | How far will you drive? |
+| A few quick questions and your summer takes shape below. | Answer what you can and skip the rest. |
+| Who has what, and what nobody has yet | Email me the week ahead on Sundays, with any jobs that still need someone |
+| One click stops it. | Unsubscribe any time. |
+
+When Andrew corrects a line, fix it everywhere it appears, and add the rule here in the same pull
+request if it isn't covered yet.
 
 ## Never
 
@@ -112,6 +134,7 @@ Write American English, the way a parent in Rhode Island talks. Never "says so" 
    (Chromium: `Emulation.setEmulatedVisionDeficiency`, `deuteranopia`).
 3. Ask of every yellow thing: what does she need to do about this? No answer, no yellow.
 4. Read every message as a tired parent at 10 p.m. Is it kind, and does it say what to do next?
+   Then read it against the six rules in Words.
 5. Give Andrew a link that opens the change (`CLAUDE.md`, "Every review gets a preview link").
 
 ## Changing these rules
