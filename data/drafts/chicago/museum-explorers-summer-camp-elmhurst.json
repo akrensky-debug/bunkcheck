@@ -1,0 +1,117 @@
+{
+  "slug": "museum-explorers-summer-camp-elmhurst",
+  "name": "Museum Explorers Summer Camp",
+  "operator_name": "Elmhurst History Museum",
+  "website_url": "https://www.elmhursthistory.org/education/camps/",
+  "email": "EHMeducator@elmhurst.org",
+  "phone": "630-530-6879",
+  "street_address": "120 E. Park Avenue",
+  "city": "Elmhurst",
+  "state": "IL",
+  "zip": "60126",
+  "camp_type": "day",
+  "primary_categories": [
+    "academic"
+  ],
+  "secondary_categories": [
+    "nature",
+    "arts"
+  ],
+  "activities": [
+    "museum visits",
+    "history",
+    "science experiments",
+    "crafts",
+    "outdoor play"
+  ],
+  "age_min": 7,
+  "age_max": 11,
+  "grade_min": 2,
+  "grade_max": 5,
+  "description_short": "Week long camp for children entering grades 2 to 5, with bus and train trips to museums and other cultural sites, themed projects and outdoor play. Each week ends with a small exhibition for families.",
+  "indoor_outdoor": "both",
+  "price_per_week": 350,
+  "price_min": 350,
+  "price_max": 350,
+  "price_per": "week",
+  "sessions": [
+    {
+      "name": "Week 1, Time Travelers",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-18",
+      "price": 350,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2, Neighborhood Naturalists",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "price": 350,
+      "availability": "unknown"
+    }
+  ],
+  "season_year": 2027,
+  "notes": "Runs 9 am to 3 pm with drop off and pick up at the museum Education Center. Members pay $300 a week. Registration opens March 1, 2027 for members and March 2 for everyone else. Limited to 20 campers a week.",
+  "sources": [
+    {
+      "url": "https://www.elmhursthistory.org/education/camps/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "grade_min",
+        "grade_max",
+        "description_short",
+        "indoor_outdoor",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Ages derived from the grades. Price is the nonmember rate."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://www.elmhursthistory.org/education/camps/",
+      "kind": "html",
+      "title": "Museum Explorers Summer Camp"
+    },
+    "warnings": [
+      "The address is the museum address on the page. Drop off is at the Education Center, which has no separate address there."
+    ],
+    "unknowns": [
+      "lunch",
+      "extended care",
+      "refund policy"
+    ],
+    "low_confidence": [
+      "street_address"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://www.elmhursthistory.org/education/camps/",
+      "changes": [
+        "New camp, researched from https://www.elmhursthistory.org/education/camps/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

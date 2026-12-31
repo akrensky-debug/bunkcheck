@@ -1,0 +1,138 @@
+{
+  "slug": "mcgaw-ymca-summer-day-camp-evanston",
+  "name": "McGaw YMCA Summer Day Camp",
+  "operator_name": "McGaw YMCA",
+  "website_url": "https://www.mcgawymca.org/camps/summer/",
+  "phone": "847-475-8580",
+  "street_address": "1420 Maple Avenue",
+  "city": "Evanston",
+  "zip": "60201",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "STEM",
+    "arts",
+    "sports"
+  ],
+  "activities": [
+    "field trips",
+    "swimming",
+    "archery",
+    "fishing",
+    "arts and crafts",
+    "sports",
+    "group games",
+    "team building",
+    "steam activities"
+  ],
+  "age_min": 6,
+  "age_max": 12,
+  "grade_min": 1,
+  "grade_max": 6,
+  "description_short": "A YMCA day camp in Evanston for children entering grades 1 to 6. Days include swimming, field trips, archery, fishing, crafts, sports and science projects, and families sign up by the week.",
+  "price_per_week": 495,
+  "price_min": 495,
+  "price_max": 495,
+  "price_per": "week",
+  "fees": [
+    {
+      "name": "Late registration",
+      "amount": 25,
+      "per": "week",
+      "required": false,
+      "note": "Added when registering after May 14"
+    }
+  ],
+  "meals_included": true,
+  "financial_aid": true,
+  "refund_policy_summary": "Program fees are not refundable. Deposits are not refundable or transferable.",
+  "special_needs_notes": "The Y asks families of campers with disabilities to call before registering, and to provide a current 504 plan or IEP at registration.",
+  "sessions": [
+    {
+      "name": "Summer Day Camp, 10 weeks, sign up for one week or more",
+      "start_date": "2027-06-07",
+      "end_date": "2027-08-13",
+      "price": null,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "The $495 weekly rate is for non-members; members pay $450. Hours are Monday to Friday, 8am to 5:30pm. Breakfast, lunch and a snack are provided. Closed June 18 and July 5, and those weekly fees will reflect the closures. A $25 deposit per week goes toward the fee. Registration opens January 5. Full payment is due by week, from April 2 to May 28. $25 off each week for families with more than one child enrolled. Financial assistance requires a Y membership.",
+  "state": "IL",
+  "season_year": 2027,
+  "sources": [
+    {
+      "url": "https://www.mcgawymca.org/camps/summer/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "phone",
+        "street_address",
+        "city",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "grade_min",
+        "grade_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "meals_included",
+        "sessions",
+        "state"
+      ],
+      "note": "Researched by Claude from this page. Ages derived from rising grades 1 to 6. The price is the non-member rate"
+    },
+    {
+      "url": "https://www.mcgawymca.org/camps/summer/policies/",
+      "checked": "2026-12-31",
+      "fields": [
+        "financial_aid",
+        "refund_policy_summary",
+        "special_needs_notes"
+      ],
+      "note": "Researched by Claude from this page. Registration policies, updated November 30, 2026"
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://www.mcgawymca.org/camps/summer/",
+      "kind": "html",
+      "title": "Summer Day Camp, McGaw YMCA"
+    },
+    "warnings": [
+      "The one session covers the whole June 7 to August 13 run; the page does not print the dates of each week.",
+      "The page gives the location as the McGaw Y Children's Center, \"more details to come\". The address is the Children's Center address printed on the page.",
+      "The 6 week MetaMedia summer program is by invitation and only shows 2026 dates, so it is not listed."
+    ],
+    "unknowns": [
+      "dates of each week",
+      "price for the weeks of June 14 and July 5, which have closures",
+      "email",
+      "extended_care",
+      "transportation"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://www.mcgawymca.org/camps/summer/",
+      "changes": [
+        "New camp, researched from https://www.mcgawymca.org/camps/summer/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

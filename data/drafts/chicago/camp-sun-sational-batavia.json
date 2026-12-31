@@ -1,0 +1,173 @@
+{
+  "slug": "camp-sun-sational-batavia",
+  "name": "Camp Sun-Sational",
+  "operator_name": "Batavia Park District",
+  "website_url": "https://bataviaparks.org/program/camp/",
+  "phone": "630.879.5235",
+  "city": "Batavia",
+  "state": "IL",
+  "zip": "60510",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "swimming",
+    "outdoor"
+  ],
+  "activities": [
+    "field trips",
+    "crafts",
+    "games",
+    "swimming"
+  ],
+  "age_min": 5,
+  "age_max": 12,
+  "grade_min": 0,
+  "grade_max": 6,
+  "description_short": "Park district day camp for children entering kindergarten to grade 6, with field trips, crafts, games and swimming at Hall Quarry Beach. Booked by the week.",
+  "price_per_week": 231,
+  "price_min": 187,
+  "price_max": 231,
+  "price_per": "week",
+  "swim_waterfront_notes": "Campers swim at Hall Quarry Beach.",
+  "sessions": [
+    {
+      "name": "Week 1",
+      "start_date": "2027-05-24",
+      "end_date": "2027-05-28",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 2, four days",
+      "start_date": "2027-06-01",
+      "end_date": "2027-06-04",
+      "price": 187,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 3",
+      "start_date": "2027-06-07",
+      "end_date": "2027-06-11",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 4",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-18",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 5",
+      "start_date": "2027-06-21",
+      "end_date": "2027-06-25",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 6",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-02",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 7, four days",
+      "start_date": "2027-07-06",
+      "end_date": "2027-07-09",
+      "price": 187,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 8",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 9",
+      "start_date": "2027-07-19",
+      "end_date": "2027-07-23",
+      "price": 231,
+      "availability": "unknown"
+    },
+    {
+      "name": "Week 10",
+      "start_date": "2027-07-26",
+      "end_date": "2027-07-30",
+      "price": 231,
+      "availability": "unknown"
+    }
+  ],
+  "season_year": 2027,
+  "notes": "Runs 7:30 am to 4 pm in groups for ages 5 to 8, 8 to 10 and 10 to 12. A $50 registration deposit must be in the cart before any week can be booked. Adding all 10 weeks takes 5 percent off. The page says summer camp registration opens in April.",
+  "sources": [
+    {
+      "url": "https://bataviaparks.org/program/camp/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "phone",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "grade_min",
+        "grade_max",
+        "description_short",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "swim_waterfront_notes",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://bataviaparks.org/program/camp/",
+      "kind": "html",
+      "title": "Camp"
+    },
+    "warnings": [
+      "The page does not say whether the $50 deposit goes toward the weekly price, so it is in the notes and not in fees.",
+      "The camp location is listed as To Be Announced. The ZIP is the park district office.",
+      "The page prints one cost for each week and does not say if it is the resident or nonresident rate.",
+      "Most weeks show Unavailable and two show Available, while registration is said to open in April, so availability is recorded as unknown.",
+      "Nature, preschool, performing arts, sports and STEAM camps are named on the page, but no 2027 summer dates or prices are posted for them."
+    ],
+    "unknowns": [
+      "camp location",
+      "resident and nonresident rates",
+      "extended care",
+      "refund policy"
+    ],
+    "low_confidence": [
+      "price_per_week"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://bataviaparks.org/program/camp/",
+      "changes": [
+        "New camp, researched from https://bataviaparks.org/program/camp/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

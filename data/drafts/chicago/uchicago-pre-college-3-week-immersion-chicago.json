@@ -1,0 +1,130 @@
+{
+  "slug": "uchicago-pre-college-3-week-immersion-chicago",
+  "name": "UChicago Pre-College 3-Week Immersion",
+  "operator_name": "University of Chicago Summer Session",
+  "website_url": "https://summer.uchicago.edu/pre-college/pre-college/immersion/",
+  "registration_url": "https://applypcs.uchicago.edu/apply/",
+  "email": "summersession@uchicago.edu",
+  "city": "Chicago",
+  "state": "IL",
+  "zip": "60637",
+  "camp_type": "sleepaway",
+  "primary_categories": [
+    "academic"
+  ],
+  "secondary_categories": [
+    "STEM"
+  ],
+  "activities": [
+    "college courses",
+    "discussions",
+    "research projects",
+    "workshops"
+  ],
+  "age_min": 14,
+  "description_short": "Three week college courses on the University of Chicago campus in Hyde Park for students now in grades 9 to 11, who apply for a place. Each student takes one graded course for credit and lives in campus housing.",
+  "price_min": 9720,
+  "price_max": 9720,
+  "price_per": "session",
+  "fees": [
+    {
+      "name": "Application fee",
+      "amount": 75,
+      "per": "once",
+      "required": true,
+      "note": "Waived for students who apply for financial aid"
+    }
+  ],
+  "meals_included": true,
+  "financial_aid": true,
+  "refund_policy_summary": "The program fee, less the $1,000 deposit, can be refunded until May 5, 2027. No refunds after that. The application fee and deposit are not refundable.",
+  "sessions": [
+    {
+      "name": "Session 1",
+      "start_date": "2027-06-12",
+      "end_date": "2027-07-02",
+      "price": 9720,
+      "availability": "unknown"
+    },
+    {
+      "name": "Session 2",
+      "start_date": "2027-07-04",
+      "end_date": "2027-07-23",
+      "price": 9720,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Students apply with a transcript, an essay and a letter of recommendation. Deadlines are January 13 and March 3, 2027. Class runs Monday to Friday, 9 am to 3 pm. Students who live in the Chicago area may ask to commute; the costs page lists $6,375 for that. A $1,000 deposit goes toward the fee. Students whose household income is $150,000 or below can generally get aid, and must ask for it in the application.",
+  "season_year": 2027,
+  "sources": [
+    {
+      "url": "https://summer.uchicago.edu/pre-college/pre-college/immersion/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "email",
+        "city",
+        "state",
+        "zip",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "description_short",
+        "price_per",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. Session dates are arrival to departure, printed with 2027. Grades are the current school year, so they are in the description and not in the grade fields."
+    },
+    {
+      "url": "https://summer.uchicago.edu/pre-college/pre-college-costs/",
+      "checked": "2026-12-31",
+      "fields": [
+        "price_min",
+        "price_max",
+        "meals_included",
+        "financial_aid",
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page. Program costs. The page has no year in the cost table, but its refund deadline is May 5, 2027. The program fee covers tuition, housing and dining."
+    },
+    {
+      "url": "https://summer.uchicago.edu/pre-college/application-instructions/",
+      "checked": "2026-12-31",
+      "fields": [
+        "fees"
+      ],
+      "note": "Researched by Claude from this page. 2027 application steps and the $75 application fee."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://summer.uchicago.edu/pre-college/pre-college/immersion/",
+      "kind": "html",
+      "title": "Immersion | Summer"
+    },
+    "warnings": [
+      "No street address listed: the page gives only the Summer Session office, and residence halls for 2027 will be confirmed by early spring. The ZIP is from the office address on the page.",
+      "The costs page has a second table with a lower price and no heading. It sits above the note about commuters, so it is recorded in notes as the commuter rate."
+    ],
+    "unknowns": [
+      "Residence hall"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://summer.uchicago.edu/pre-college/pre-college/immersion/",
+      "changes": [
+        "New camp, researched from https://summer.uchicago.edu/pre-college/pre-college/immersion/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

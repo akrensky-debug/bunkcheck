@@ -1,0 +1,105 @@
+{
+  "slug": "budding-brookies-brookfield",
+  "name": "Budding Brookies",
+  "operator_name": "Village of Brookfield Parks and Recreation",
+  "website_url": "https://brookfieldil.gov/departments/parks_and_recreation/summer_camp_programs/",
+  "phone": "708-485-1474",
+  "street_address": "4301 Elm Ave",
+  "city": "Brookfield",
+  "state": "IL",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "arts"
+  ],
+  "activities": [
+    "arts and crafts",
+    "stories",
+    "songs",
+    "games",
+    "water play"
+  ],
+  "age_min": 3,
+  "age_max": 5,
+  "description_short": "Morning camp for ages 3 to 5 with crafts, stories, songs, games and water play at two village sites in Brookfield. Children must be toilet trained.",
+  "indoor_outdoor": "both",
+  "price_per_week": 125,
+  "price_min": 70,
+  "price_max": 125,
+  "price_per": "week",
+  "meals_included": false,
+  "season_year": 2027,
+  "notes": "Runs 9 am to 12 pm at the Recreation House, 4301 Elm Ave., and the Water Tower, 3840 Maple Ave. Nonresident rates are shown: $125 for five days a week, $100 for three and $70 for two. Residents pay $120, $90 and $60. Registration opens March 1, 2027 for residents and March 8 for nonresidents. Bring lunch, a water bottle and sunscreen. Camp weeks are not posted.",
+  "sources": [
+    {
+      "url": "https://brookfieldil.gov/departments/parks_and_recreation/summer_camp_programs/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "phone",
+        "street_address",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "indoor_outdoor",
+        "price_per_week",
+        "price_min",
+        "price_max",
+        "price_per",
+        "meals_included"
+      ],
+      "note": "Researched by Claude from this page. Prices are the nonresident rates printed under Camp Season: 2027."
+    },
+    {
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4301+Elm+Ave%2C+Brookfield%2C+IL&benchmark=Public_AR_Current&format=json",
+      "checked": "2026-12-31",
+      "fields": [
+        "zip"
+      ],
+      "note": "ZIP looked up with the Census geocoder; matched 4301 ELM AVE, BROOKFIELD, IL, 60513"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://brookfieldil.gov/departments/parks_and_recreation/summer_camp_programs/",
+      "kind": "html",
+      "title": "Summer Camp Programs"
+    },
+    "warnings": [
+      "The fees sit under a 2027 heading, but the page introduces the descriptions as highlights of the 2026 programs that will be offered in summer 2027."
+    ],
+    "unknowns": [
+      "session dates",
+      "refund policy"
+    ],
+    "low_confidence": [
+      "price_per_week",
+      "price_min",
+      "price_max"
+    ],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://brookfieldil.gov/departments/parks_and_recreation/summer_camp_programs/",
+      "changes": [
+        "New camp, researched from https://brookfieldil.gov/departments/parks_and_recreation/summer_camp_programs/"
+      ],
+      "for_andrew": [
+        "Same question as the other Brookfield camps: publish with these prices, or wait for the dates?"
+      ]
+    }
+  },
+  "zip": "60513"
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "facets-summer-film-camps-ages-8-10-chicago",
+  "website_url": "https://facets.org/family/film-camps/",
+  "state": "IL",
+  "city": "Chicago",
+  "name": "FACETS Summer Film Camps (Ages 8 to 10)",
+  "operator_name": "FACETS",
+  "street_address": "1517 W Fullerton Ave",
+  "zip": "60614",
+  "phone": "773.281.9075",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "arts"
+  ],
+  "secondary_categories": [
+    "technology"
+  ],
+  "age_min": 8,
+  "age_max": 10,
+  "description_short": "Film and animation camps for ages 8 to 10. One week covers animation; a two-week camp takes a group from story idea to a finished short film.",
+  "price_min": 375,
+  "price_max": 775,
+  "price_per": "session",
+  "activities": [
+    "animation",
+    "stop-motion",
+    "filmmaking",
+    "storyboarding",
+    "film history"
+  ],
+  "meals_included": false,
+  "price_per_week": 375,
+  "sessions": [
+    {
+      "name": "Animation Fundamentals",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "price": 375,
+      "availability": "unknown"
+    },
+    {
+      "name": "Film Fundamentals (two weeks)",
+      "start_date": "2027-07-19",
+      "end_date": "2027-07-30",
+      "price": 775,
+      "availability": "unknown"
+    }
+  ],
+  "season_year": 2027,
+  "notes": "Members pay $320 for the one-week camp and $660 for the two-week camp. Monday to Friday, 9 am to 3 pm. Bring lunch, a snack and a drink; popcorn is provided. Animation campers bring a tablet or smartphone.",
+  "sources": [
+    {
+      "url": "https://facets.org/family/film-camps/",
+      "checked": "2026-12-31",
+      "fields": [
+        "website_url",
+        "state",
+        "city",
+        "name",
+        "operator_name",
+        "street_address",
+        "zip",
+        "phone",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "age_min",
+        "age_max",
+        "description_short",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. The page is headed 2027 Summer Film Camps. Session prices come from the camp pages listed below."
+    },
+    {
+      "url": "https://facets.org/programs/animation-fundamentals/",
+      "checked": "2026-12-31",
+      "fields": [
+        "price_min",
+        "price_max",
+        "price_per",
+        "activities",
+        "meals_included",
+        "price_per_week"
+      ],
+      "note": "Researched by Claude from this page. Prices are the general rate."
+    },
+    {
+      "url": "https://facets.org/programs/film-fundamentals/",
+      "checked": "2026-12-31",
+      "fields": [],
+      "note": "Researched by Claude from this page. Dates and price for this camp."
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://facets.org/family/film-camps/",
+      "kind": "html",
+      "title": "2027 Summer Film Camps"
+    },
+    "warnings": [],
+    "unknowns": [
+      "Before or after care",
+      "Financial aid",
+      "Refund terms"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://facets.org/family/film-camps/",
+      "changes": [
+        "New camp, researched from https://facets.org/family/film-camps/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

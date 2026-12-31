@@ -1,0 +1,159 @@
+{
+  "slug": "freds-camp-chicago",
+  "name": "Fred's Camp",
+  "operator_name": "Fred's Camp",
+  "website_url": "https://fredscamp.com/parent-411/dates-and-fees/",
+  "registration_url": "https://fredscamp.campintouch.com/MyAccount.aspx",
+  "phone": "773-818-8027",
+  "street_address": "2323 N. Sheffield",
+  "zip": "60614",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "sports",
+    "swimming"
+  ],
+  "activities": [
+    "swim lessons",
+    "sports",
+    "arts & crafts",
+    "yoga",
+    "music",
+    "dance",
+    "field trips",
+    "theme days"
+  ],
+  "age_min": 5,
+  "age_max": 14,
+  "grade_min": 0,
+  "grade_max": 8,
+  "description_short": "Eight week day camp at DePaul University in Lincoln Park for children entering kindergarten to grade 8. Campers swim several times a week, play sports, make art and take field trips.",
+  "indoor_outdoor": "both",
+  "price_min": 4190,
+  "price_max": 7961,
+  "price_per": "session",
+  "fees": [
+    {
+      "name": "Before care",
+      "amount": 90,
+      "per": "week",
+      "required": false,
+      "note": "Monday to Friday from 8 am"
+    },
+    {
+      "name": "After care",
+      "amount": 160,
+      "per": "week",
+      "required": false,
+      "note": "Monday to Thursday until 6 pm"
+    }
+  ],
+  "extended_care": true,
+  "transportation": true,
+  "refund_policy_summary": "Before February 1 the deposit is refunded less a $100 application fee. Deposits are not refunded after February 1, and no tuition is refunded after April 1.",
+  "swim_waterfront_notes": "Red Cross Learn to Swim lessons four times a week at the Ray Meyer Fitness Center.",
+  "notes": "Monday to Friday, 9 am to 3 pm. The first session and the second session are $4,190 each and the full summer is $7,961. The page does not print the dates that divide the two sessions. Open enrollment discounts are $200 for 8 weeks and $100 for 4 to 7 weeks. Sibling discounts are $200 for the full summer and $100 for part. The optional bus is $170 round trip or $120 one way and needs 10 children to run.",
+  "sessions": [
+    {
+      "name": "Full Summer",
+      "start_date": "2027-06-14",
+      "end_date": "2027-08-06",
+      "price": 7961,
+      "availability": "unknown"
+    }
+  ],
+  "season_year": 2027,
+  "state": "IL",
+  "city": "Chicago",
+  "sources": [
+    {
+      "url": "https://fredscamp.com/parent-411/dates-and-fees/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "camp_type",
+        "primary_categories",
+        "secondary_categories",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "extended_care",
+        "transportation",
+        "refund_policy_summary",
+        "sessions",
+        "state",
+        "city"
+      ],
+      "note": "Researched by Claude from this page. Price is the posted tuition before discounts"
+    },
+    {
+      "url": "https://fredscamp.com/parent-411/hours-and-locations/",
+      "checked": "2026-12-31",
+      "fields": [
+        "street_address",
+        "zip",
+        "phone"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://fredscamp.com/programs/summer-day-camp/",
+      "checked": "2026-12-31",
+      "fields": [
+        "grade_min",
+        "grade_max",
+        "age_min",
+        "age_max",
+        "swim_waterfront_notes"
+      ],
+      "note": "Researched by Claude from this page. Ages derived from grades K to 8"
+    },
+    {
+      "url": "https://fredscamp.com/programs/junior-camp-kindergarten-first-grade/",
+      "checked": "2026-12-31",
+      "fields": [
+        "activities",
+        "description_short",
+        "indoor_outdoor"
+      ],
+      "note": "Researched by Claude from this page"
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://fredscamp.com/parent-411/dates-and-fees/",
+      "kind": "html",
+      "title": "Fred's Camp Schedule and Fees"
+    },
+    "warnings": [
+      "The page says there is no camp Friday, July 3. That is a 2026 date (July 3, 2027 is a Saturday), so it is left out.",
+      "Bus fees are printed with no period (week or session), so they are in the notes and not in fees.",
+      "The $100 application fee appears only in the refund policy, as part of the deposit, so it is not listed as a fee.",
+      "The hours page gives 2323 N. Sheffield as the summer location. An older camp page names the Ray Meyer Fitness Center, 2235 N. Sheffield."
+    ],
+    "unknowns": [
+      "dates of first and second session",
+      "deposit amount",
+      "email",
+      "financial_aid"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://fredscamp.com/parent-411/dates-and-fees/",
+      "changes": [
+        "New camp, researched from https://fredscamp.com/parent-411/dates-and-fees/"
+      ],
+      "for_andrew": []
+    }
+  }
+}
