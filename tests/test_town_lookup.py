@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from campfinder.services.geo import nearest_place
 from campfinder.seed.cities import resolve_location, suggest_places
 
 
@@ -39,3 +40,20 @@ def test_api_search_says_which_town_it_used_or_that_it_doesnt_know(client) -> No
     r = client.post("/api/v1/search", json={"location": "Atlantis"}).json()
     assert r["location"] == "Atlantis" and r["location_found"] is False and r["results"] == []
     assert client.get("/api/v1/places", params={"q": "south k"}).json() == ["South Kingstown, RI"]
+
+
+@pytest.mark.parametrize("typed, label", [
+    ("Chicago", "Chicago, IL"), ("chicago, illinois", "Chicago, IL"), ("Naperville IL", "Naperville, IL"),
+    ("St. Charles, IL", "St. Charles, IL"), ("Oak Park, IL 60302", "Oak Park, IL"),
+    ("New York, NY", "New York, NY"), ("nyc", "New York, NY"), ("New York City", "New York, NY"),
+    ("New York City, NY", "New York, NY"), ("Brooklyn", "Brooklyn, NY"),
+])
+def test_chicago_area_and_new_york_city_towns(typed: str, label: str) -> None:
+    found = resolve_location(typed)
+    assert found and found[0] == label
+
+
+def test_a_name_illinois_shares_still_means_our_town_first() -> None:
+    assert resolve_location("Barrington")[0] == "Barrington, RI"
+    assert resolve_location("Barrington, IL")[0] == "Barrington, IL"
+    assert nearest_place(41.88, -87.63) == "Chicago, IL"
