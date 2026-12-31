@@ -4,6 +4,7 @@ import { rememberTown } from '@/lib/town'
 import { useEffect, useId, useRef, useState } from 'react'
 import { nearestPlace, placeSuggestions } from '@/lib/api'
 import { MAX_KIDS, firstLook, type FirstLook } from '@/lib/first-look'
+import { devicePlan, keepPlan } from '@/lib/device-plan'
 import { answerBrief } from '@/lib/summer'
 import { track } from '@/lib/analytics'
 import type { Family } from '@/lib/agent'
@@ -18,11 +19,14 @@ const called = (ages: number[]) => ages.map(a => `Your ${a}-year-old`)
 /**
  * The first thing a new parent sees: a summer, week by week, with real camps in it. It opens on
  * Providence. A town swaps in the camps near them, then ages narrow it to camps that take each kid.
- * Both are saved to the guest family, so the planner and the assistant start from them.
+ * Both stay in this browser until she opens the planner, asks the assistant or signs in
+ * (lib/device-plan). A parent who already has a plan changes that plan.
  */
-export default function FirstPlan({ near, family, example, onPlan }: {
+export default function FirstPlan({ near, family, ready, example, onPlan }: {
   near: { lat: number; lng: number } | null
   family: Family | null
+  /** We know whether this browser has a family. */
+  ready: boolean
   example: FirstLook | null
   /** Called once the weeks on screen are the parent's own, not the example. */
   onPlan: () => void
@@ -52,17 +56,20 @@ export default function FirstPlan({ near, family, example, onPlan }: {
       .catch(() => { /* they type it */ })
   }, [near])  // eslint-disable-line react-hooks/exhaustive-deps
 
-  // A family that already told us its town starts on its own weeks.
+  // Start on the weeks she already asked for: her family's, or the ones this browser kept.
   const home = family?.profile.home_location
   const familyId = family?.id
+  const hasPlan = !!family && (family.signed_in || !!home)
   useEffect(() => {
-    if (!home || touched.current) return
+    if (!ready || touched.current) return
+    const start = home ? { town: home, ages: kids.map(k => k.age as number) } : devicePlan()
+    if (!start) return
     touched.current = true
-    setDraft(home)
+    setDraft(start.town)
     setGuessed(false)
-    setAges(kids.map(k => k.age as number))
-    setTown(home)
-  }, [familyId, home])  // eslint-disable-line react-hooks/exhaustive-deps
+    setAges(start.ages)
+    setTown(start.town)
+  }, [ready, familyId, home])  // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!town) return
@@ -76,19 +83,20 @@ export default function FirstPlan({ near, family, example, onPlan }: {
       setLook(l)
       rememberTown(l.location)
       onPlan()
-      if (l.location !== home) save({ home_location: l.location })
+      if (!hasPlan) keepPlan({ town: l.location, ages })
+      else if (l.location !== home) save({ home_location: l.location })
     }).catch(() => live && setError('We couldn\u2019t load the camps. Try again in a minute.')).finally(() => live && setBusy(false))
     return () => { live = false }
   }, [town, ages])  // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Someone quick can pick a town before their guest family has loaded. Save it when it does.
+  // Someone quick can pick a town before her signed-in family has loaded. Save it when it does.
   useEffect(() => {
-    if (!family || home || !look) return
+    if (!hasPlan || home || !look) return
     save({ home_location: look.location, ...(ages.length ? { kids: ages.map(age => ({ age })) } : {}) })
   }, [familyId])  // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = (update: Parameters<typeof answerBrief>[1]) => {
-    if (family) answerBrief(family.id, update).catch(() => { /* the weeks still show; the planner asks again */ })
+    if (family && hasPlan) answerBrief(family.id, update).catch(() => { /* the weeks still show; the planner asks again */ })
   }
 
   function type(v: string) {

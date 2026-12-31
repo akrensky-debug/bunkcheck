@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { loadFamily, type Family } from '@/lib/agent'
+import { carryPlan } from '@/lib/device-plan'
 import {
   addPick, confirmAnswer, answerBrief, getBoard, getBrief, removePick, skipQuestion, updatePick,
   type AwayRange, type Board, type Brief, type BriefField, type BriefUpdate, type Context, type Option, type Pick, type Week,
@@ -51,6 +52,7 @@ export default function SummerPage() {
 
   useEffect(() => {
     loadFamily()
+      .then(carryPlan)
       .then(async f => {
         if (f.role === 'caregiver' || f.role === 'viewer') return router.replace('/household')
         setFamily(f)
