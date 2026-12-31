@@ -72,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               />
             </a>
             <nav aria-label="Main" className="flex items-center gap-4 text-small font-semibold sm:gap-7">
-              <a href="/summer" data-app-only className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">Your summer</a>
+              <a href="/summer" data-app-only className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">Plan your summer</a>
               <a href="/search" data-app-only className="py-3 text-muted transition-colors hover:text-ink whitespace-nowrap">
                 <span className="sm:hidden">Camps</span>
                 <span className="hidden sm:inline">Browse camps</span>
@@ -100,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p className="text-muted">The summer camp planner for busy parents.</p>
             </div>
             <div className="grid grid-cols-2 gap-x-12 gap-y-8 sm:grid-cols-3">
-              <FooterColumn appOnly title="Parents" links={[['/#ask', 'Ask a question'], ['/summer', 'Your summer'], ['/search', 'Browse camps'], ['/connect', 'Use Bunkcheck in Claude']]} />
+              <FooterColumn appOnly title="Parents" links={[['/#ask', 'Ask a question'], ['/summer', 'Plan your summer'], ['/search', 'Browse camps'], ['/connect', 'Use Bunkcheck in Claude']]} />
               <FooterColumn title="Camps" links={[['/operators', 'For camps'], ['/operators/submit', 'List your camp'], ['/operators/claim', 'Claim your listing']]} />
               <FooterColumn title="Help" links={[['/support', 'Support'], ['/ranking', 'How we rank'], ['/privacy', 'Privacy'], ['/terms', 'Terms']]} />
             </div>

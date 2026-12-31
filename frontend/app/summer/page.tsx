@@ -154,7 +154,7 @@ export default function SummerPage() {
   return (
     <Container size="wide" className="space-y-10 py-12 sm:py-16">
       <header className="max-w-narrow space-y-3">
-        <Heading level="h1">Your summer</Heading>
+        <Heading level="h1">Plan your summer</Heading>
         <Text tone="muted">
           {isNew
             ? 'A few quick questions and your summer takes shape below. Skip anything you don’t know yet.'
