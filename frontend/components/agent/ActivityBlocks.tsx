@@ -50,7 +50,7 @@ function OfferingRow({ o }: { o: ActivityOffering }) {
         <p className="text-small font-semibold text-ink">{o.schedule || 'Day and time not published'}</p>
         <Meta
           className="text-caption"
-          parts={[label, o.start_date && o.end_date ? `${fmtDay(o.start_date)} – ${fmtDay(o.end_date)}` : null, o.location]}
+          parts={[label, o.start_date && o.end_date ? `${fmtDay(o.start_date)} to ${fmtDay(o.end_date)}` : null, o.location]}
         />
       </div>
       <div className="shrink-0 space-y-0.5 text-right">
@@ -78,7 +78,7 @@ export function ActivityResultCard({ a }: { a: ActivityCard; rank?: number }) {
             a.provider_name,
             a.city && a.state ? `${a.city}, ${a.state}` : null,
             miles(a.distance_miles),
-            a.age_min != null && a.age_max != null ? `Ages ${a.age_min}–${a.age_max}` : null,
+            a.age_min != null && a.age_max != null ? `Ages ${a.age_min} to ${a.age_max}` : null,
             a.trial_available && 'Trial class',
           ]}
         />

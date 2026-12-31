@@ -1,7 +1,7 @@
 import type { CampSearchResult } from '@/lib/api'
 import { Events } from '@/lib/analytics'
 import { ListRow, Meta, Price, TrustMark } from '@/components/ui'
-import { miles } from '@/lib/format'
+import { categoryLabel, miles } from '@/lib/format'
 
 interface Props {
   camp: CampSearchResult
@@ -13,16 +13,12 @@ export const CAMP_TYPE_LABEL: Record<string, string> = {
   day: 'Day camp', sleepaway: 'Sleepaway', specialty: 'Specialty',
 }
 
-function cap(s: string) {
-  return s.charAt(0).toUpperCase() + s.slice(1)
-}
-
 /** One camp as a row in a List: name and price, a meta line, description, why it matched, trust. */
 export default function CampCard({ camp }: Props) {
-  const ages = camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null
+  const ages = camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null
   const place = [camp.city && `${camp.city}, ${camp.state}`, miles(camp.distance_miles)]
     .filter(Boolean).join(' · ')
-  const interests = camp.primary_categories?.slice(0, 2).map(cap).join(', ')
+  const interests = camp.primary_categories?.slice(0, 2).map(categoryLabel).join(', ')
   // The meta line already carries distance and accreditation, so drop the ranking reasons
   // that repeat them (formats from campfinder/services/ranking.py).
   const reasons = (camp.match_reasons ?? []).filter(r => !/^Within \d+ miles$/.test(r) && r !== 'ACA accredited')

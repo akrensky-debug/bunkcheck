@@ -126,6 +126,7 @@ function SearchResults() {
 
   return (
     <Container size="narrow" className="py-10 sm:py-14">
+      <h1 className="sr-only">{location && placeFound ? `Summer camps near ${place}` : 'Search summer camps'}</h1>
       <SearchBar onSubmit={handleReSearch}>
         <SearchField
           label="Where"

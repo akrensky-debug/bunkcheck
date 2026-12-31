@@ -1,6 +1,7 @@
 // The admin overview: what has come in. Read-only. The API answers 404 to anyone whose
 // account isn't marked admin in Supabase (campfinder/services/admin.py).
 import { authHeaders } from '@/lib/auth'
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -26,7 +27,7 @@ export interface Overview {
 export async function getOverview(): Promise<Overview | null> {
   const headers = await authHeaders()
   if (!headers.Authorization) return null
-  const res = await fetch(`${API}/api/v1/admin/overview`, { headers, cache: 'no-store' })
+  const res = await apiFetch(`${API}/api/v1/admin/overview`, { headers, cache: 'no-store' })
   if (res.status === 404 || res.status === 401) return null
   if (!res.ok) throw new Error('The overview didn’t load. Try again in a minute.')
   return res.json()

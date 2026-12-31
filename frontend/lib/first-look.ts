@@ -1,4 +1,5 @@
 // Eight weeks of real camps near a town, before anyone has an account (POST /summer/first-look).
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -35,7 +36,7 @@ export const MAX_KIDS = 4
 export const EXAMPLE: { location: string; ages: number[] } = { location: 'Providence, RI', ages: [] }
 
 async function ask(location: string, ages: number[], init: RequestInit): Promise<FirstLook> {
-  const res = await fetch(`${API}/api/v1/summer/first-look`, {
+  const res = await apiFetch(`${API}/api/v1/summer/first-look`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ location: location.slice(0, 80), ages: ages.slice(0, MAX_KIDS) }),

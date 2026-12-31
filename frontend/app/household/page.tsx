@@ -377,7 +377,7 @@ function CalendarSection({ events, tasks, members, fullPlan, onGenerate, onAssig
               <div className="min-w-48 flex-1">
                 <p className="text-small font-semibold text-ink">{e.title}</p>
                 <p className="text-caption text-muted">
-                  {fmtDay(e.start_date)} – {fmtDay(e.end_date)}
+                  {fmtDay(e.start_date)} to {fmtDay(e.end_date)}
                   {holders.length > 0 && fullPlan && <> · jobs: {holders.join(', ')}</>}
                 </p>
               </div>

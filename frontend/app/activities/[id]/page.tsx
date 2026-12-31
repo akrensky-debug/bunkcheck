@@ -40,12 +40,12 @@ function SessionRow({ s }: { s: ActivitySession }) {
       <div className="min-w-0">
         <p className="text-body font-semibold text-ink">{s.schedule?.summary || s.name || 'Day and time not published'}</p>
         <p className="text-small text-muted">
-          {[s.skill_level, s.term, s.ages && (s.ages.min != null || s.ages.max != null) ? `Ages ${s.ages.min ?? '?'}–${s.ages.max ?? '?'}` : null]
+          {[s.skill_level, s.term, s.ages && (s.ages.min != null || s.ages.max != null) ? `Ages ${s.ages.min ?? '?'} to ${s.ages.max ?? '?'}` : null]
             .filter(Boolean).join(' · ')}
         </p>
         {s.start_date && s.end_date && (
           <p className="text-small text-muted mt-1">
-            {fmtDay(s.start_date)} – {fmtDay(s.end_date)}
+            {fmtDay(s.start_date)} to {fmtDay(s.end_date)}
             {s.schedule?.meeting_count ? ` · ${s.schedule.meeting_count} classes` : ''}
           </p>
         )}
@@ -121,7 +121,7 @@ export default function ActivityPage() {
           <section className="space-y-3">
             {a.description && <Text>{a.description}</Text>}
             <Meta parts={[
-              a.ages.min != null && a.ages.max != null && `Ages ${a.ages.min}–${a.ages.max}`,
+              a.ages.min != null && a.ages.max != null && `Ages ${a.ages.min} to ${a.ages.max}`,
               ...a.skill_levels,
               a.trial_available && `Trial class${a.trial_notes ? `: ${a.trial_notes}` : ''}`,
               a.membership_required && 'Membership required',

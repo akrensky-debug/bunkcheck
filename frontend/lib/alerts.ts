@@ -1,4 +1,5 @@
 // Public "tell me when registration opens" alerts. No account: an email and a confirm link.
+import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
@@ -34,7 +35,7 @@ export interface AlertView {
 }
 
 async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API}/api/v1${path}`, {
+  const res = await apiFetch(`${API}/api/v1${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...(init.headers || {}) },
     cache: 'no-store',

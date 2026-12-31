@@ -146,7 +146,7 @@ export default function CampPage({ id, initial, week = null }: {
               come last, so ages, price and extended care can't wait there. */}
           {/* Last season's price is a placeholder: it stays out of this bold line and sits under it, muted. */}
           <p className={cx('text-body font-semibold text-ink', oldPrice ? 'mb-1' : 'mb-4')}>{[
-            camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min}–${camp.age_max}` : null,
+            camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null,
             camp.price_per_week && !oldPrice ? `$${Math.round(camp.price_per_week)} a week` : null,
             camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>
@@ -230,7 +230,7 @@ export default function CampPage({ id, initial, week = null }: {
                         <p className={cx('text-body font-semibold', camp.last_season ? 'text-muted' : 'text-ink')}>{s.name || 'Session'}</p>
                         <p className="text-small text-muted">
                           {new Date(s.start_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                          {' – '}
+                          {' to '}
                           {new Date(s.end_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </p>
                         {spotsLine(s) && (
@@ -272,7 +272,7 @@ export default function CampPage({ id, initial, week = null }: {
           <section>
             <h2 className="mb-2 text-small font-semibold text-ink">Quick facts</h2>
             <dl className="divide-y divide-line border-y border-line">
-              {camp.age_min != null && camp.age_max != null && <Fact label="Ages">{camp.age_min}–{camp.age_max}</Fact>}
+              {camp.age_min != null && camp.age_max != null && <Fact label="Ages">{camp.age_min} to {camp.age_max}</Fact>}
               {camp.price_per_week && (
                 <Fact label="Price">
                   ${Math.round(camp.price_per_week)} a week{camp.last_season && camp.season_year ? ` (${camp.season_year} price, for reference)` : ''}
