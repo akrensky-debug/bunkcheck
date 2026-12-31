@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { feeAmount, getCamp, spotsLine, type CampDetail } from '@/lib/api'
-import { NOT_LISTED, fieldLabel, listJoin } from '@/lib/format'
+import { fieldLabel, listJoin } from '@/lib/format'
 import { Events, captureAssistantArrival, track } from '@/lib/analytics'
 import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
@@ -13,7 +13,7 @@ import ShareWeek from '@/components/camp/ShareWeek'
 import { campTypeParts } from '@/components/CampCard'
 import { CampCalendar, SessionFit, SessionsFitLine, useMySummer } from '@/components/summer/YourWeeks'
 import {
-  Button, Container, EmptyState, Heading, Icon, Meta, Notice, Section, Skeleton, StatusMark, TRUST, TextLink, cx,
+  Button, Container, EmptyState, Heading, Icon, Meta, Section, Skeleton, StatusMark, TextLink, cx,
   type StatusTone,
 } from '@/components/ui'
 
@@ -111,9 +111,19 @@ export default function CampPage({ id, initial, week = null }: {
     <Container><EmptyState title={problem === 'missing' ? 'Camp not found.' : 'We couldn\u2019t load this camp. Try again in a minute.'} action={<Button href="/search" variant="secondary">Browse camps</Button>} /></Container>
   )
 
-  // null means the listing doesn't say: show "Ask the camp", never "No".
-  const yesNo = (value: boolean | null, yes: string) =>
-    value == null ? <span className="text-muted">{NOT_LISTED}</span> : value ? yes : 'No'
+  // null means the listing doesn't say: it goes in the one "Not listed yet" line, never as "No".
+  const facts = [
+    { label: 'Transport', field: 'transportation', value: camp.transportation, yes: 'Yes' },
+    { label: 'Extended care', field: 'extended_care', value: camp.extended_care, yes: 'Yes' },
+    { label: 'Meals', field: 'meals_included', value: camp.meals_included, yes: 'Included' },
+    { label: 'Financial aid', field: 'financial_aid', value: camp.financial_aid, yes: 'Available' },
+  ]
+  const missing = [...new Set([
+    ...facts.filter(f => f.value == null).map(f => f.field),
+    ...(camp.trust_summary?.fields_missing ?? []).filter(f => f !== 'price_min'),   // weekly price covers it
+  ])].map(fieldLabel)
+  const anyFact = facts.some(f => f.value != null) || !!camp.indoor_outdoor || !!camp.gender_policy
+    || !!(!camp.price_per_week && camp.price_on_request)
 
   const sessions = camp.sessions ?? []
   // Last season's details are a placeholder until the camp posts the summer parents are planning.
@@ -212,9 +222,9 @@ export default function CampPage({ id, initial, week = null }: {
 
           {camp.sessions && camp.sessions.length > 0 && (
             <Section title={camp.last_season ? 'Last summer\u2019s weeks' : camp.season_year ? `${camp.season_year} sessions` : 'Sessions'}>
-              {camp.season_note && <Notice className="mb-4">{camp.season_note}</Notice>}
-              {(sessionsLine || sharedAvail) && (
-                <p className={cx('mb-3 flex flex-wrap items-baseline gap-x-2 text-body', camp.last_season ? 'text-muted' : 'text-ink')}>
+              {/* Last summer's weeks are over: no spots to ask about, and their price is under the name. */}
+              {!camp.last_season && (sessionsLine || sharedAvail) && (
+                <p className="mb-3 flex flex-wrap items-baseline gap-x-2 text-body text-ink">
                   {sessionsLine && <span>{sessionsLine}</span>}
                   {sharedAvail && (
                     <StatusMark tone={AVAILABILITY[sharedAvail].tone} size="md" weight="regular">{ALL_SAME[sharedAvail]}</StatusMark>
@@ -223,7 +233,7 @@ export default function CampPage({ id, initial, week = null }: {
               )}
               {mySummer && <SessionsFitLine board={mySummer} sessions={camp.sessions} />}
               {mySummer && <CampCalendar board={mySummer} sessions={camp.sessions} />}
-              <OldWeeks show={!!camp.last_season} count={sessions.length} year={camp.season_year}>
+              <OldWeeks show={!!camp.last_season} count={sessions.length} year={camp.season_year} planYear={planYear}>
               <ul className="divide-y divide-line border-y border-line">
                 {camp.sessions.map(s => {
                   const avail = AVAILABILITY[s.availability] ?? AVAILABILITY.unknown
@@ -239,7 +249,7 @@ export default function CampPage({ id, initial, week = null }: {
                           {' to '}
                           {new Date(s.end_date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </p>
-                        {spotsLine(s) && (
+                        {!camp.last_season && spotsLine(s) && (
                           <p className="text-caption text-muted">{spotsLine(s)}</p>
                         )}
                         {mySummer && <SessionFit board={mySummer} session={s} />}
@@ -248,10 +258,10 @@ export default function CampPage({ id, initial, week = null }: {
                           <ShareWeek campName={camp.name} campPath={`/camps/${camp.slug || camp.id}`} day={s.start_date} />
                         )}
                       </div>
-                      {(sharedPrice == null || sharedAvail == null) && (
+                      {(sharedPrice == null || (sharedAvail == null && !camp.last_season)) && (
                         <div className="shrink-0 text-right">
                           {s.price && sharedPrice == null && <p className="text-body font-semibold text-ink">${Math.round(s.price).toLocaleString('en-US')}</p>}
-                          {sharedAvail == null && <StatusMark tone={avail.tone} size="md">{avail.label}</StatusMark>}
+                          {sharedAvail == null && !camp.last_season && <StatusMark tone={avail.tone} size="md">{avail.label}</StatusMark>}
                         </div>
                       )}
                     </li>
@@ -269,33 +279,32 @@ export default function CampPage({ id, initial, week = null }: {
           )}
 
           {/* id: the registration calendar links "Tell me when it's posted" here. */}
-          <div id="registration" className="scroll-mt-24"><RegistrationAlert campId={camp.id} campName={camp.name} /></div>
+          <div id="registration" className="scroll-mt-24"><RegistrationAlert campId={camp.id} /></div>
           <AskCamp campId={camp.id} campName={camp.name} />
         </div>
 
         {/* Side column */}
         <aside className="space-y-10 text-small">
+          {(anyFact || missing.length > 0) && (
           <section>
             <h2 className="mb-2 text-small font-semibold text-ink">Quick facts</h2>
+            {anyFact && (
             <dl className="divide-y divide-line border-y border-line">
-              {camp.age_min != null && camp.age_max != null && <Fact label="Ages">{camp.age_min} to {camp.age_max}</Fact>}
-              {camp.price_per_week && (
-                <Fact label="Price">
-                  {price}{camp.last_season && camp.season_year ? ` (${camp.season_year} price, for reference)` : ''}
-                </Fact>
-              )}
               {!camp.price_per_week && camp.price_on_request && (
                 <Fact label="Price">Rates on request. The camp gives them when you ask.</Fact>
               )}
               {camp.indoor_outdoor && <Fact label="Setting">{sentence(camp.indoor_outdoor)}</Fact>}
               {camp.gender_policy && <Fact label="Gender">{sentence(camp.gender_policy)}</Fact>}
-              {/* The API sends false for unknown; the trust summary says which are unknown. */}
-              <Fact label="Transport">{yesNo(camp.transportation, 'Yes')}</Fact>
-              <Fact label="Extended care">{yesNo(camp.extended_care, 'Yes')}</Fact>
-              <Fact label="Meals">{yesNo(camp.meals_included, 'Included')}</Fact>
-              <Fact label="Financial aid">{yesNo(camp.financial_aid, 'Available')}</Fact>
+              {facts.map(f => f.value != null && <Fact key={f.label} label={f.label}>{f.value ? f.yes : 'No'}</Fact>)}
             </dl>
+            )}
+            {missing.length > 0 && (
+              <p className={cx('text-muted', anyFact && 'mt-3')}>
+                Not listed yet: {listJoin(missing)}. <a href="#ask-camp" className="font-semibold text-ink underline underline-offset-4">Ask the camp</a>
+              </p>
+            )}
           </section>
+          )}
 
           {/* Parents confirm or report a fact (docs/parent-checks.md). Nothing shows here until a person has looked. */}
           <CheckFacts campId={camp.id} campName={camp.name} />
@@ -324,19 +333,15 @@ export default function CampPage({ id, initial, week = null }: {
             </section>
           )}
 
-          {camp.trust_summary && (
+          {camp.trust_summary && (camp.verification_status === 'unverified' || camp.trust_summary.fields_verified.length > 0
+            || (camp.license && LICENSED[camp.license.state])) && (
             <section>
+              {(camp.trust_summary.fields_verified.length > 0 || (camp.license && LICENSED[camp.license.state])) && (
+              <>
               <h2 className="mb-2 text-small font-semibold text-ink">About this listing</h2>
-              <div className="space-y-1 text-muted">
-                <p>{(TRUST[camp.trust_summary.verification_status] ?? TRUST.unverified).label}</p>
+              <div className="mb-3 space-y-1 text-muted">
                 {camp.trust_summary.fields_verified.length > 0 && (
                   <p>{camp.trust_summary.fields_verified.length} details verified</p>
-                )}
-                {camp.trust_summary.fields_missing.length > 0 && (
-                  <p className="text-muted">Not in this listing yet: {listJoin(camp.trust_summary.fields_missing.map(fieldLabel))}.</p>
-                )}
-                {camp.trust_summary.accreditation.status === 'confirmed' && (
-                  <p className="inline-flex items-center gap-1.5 font-semibold text-checked">{/* ui-check-ignore: trust, drawn like TrustMark */}<Icon name="check" size={14} />ACA accredited</p>
                 )}
                 {camp.license && LICENSED[camp.license.state] && (
                   <p>
@@ -345,10 +350,11 @@ export default function CampPage({ id, initial, week = null }: {
                   </p>
                 )}
               </div>
+              </>
+              )}
               {camp.verification_status === 'unverified' && (
                 <TextLink
                   href={`/operators/claim?camp_id=${camp.id}`}
-                  className="mt-3"
                   arrow
                   onClick={() => Events.claimFlowStarted(camp.id)}
                 >
@@ -364,18 +370,20 @@ export default function CampPage({ id, initial, week = null }: {
 }
 
 /** Last summer's weeks, folded away: there for reference, never ahead of this summer's facts. */
-function OldWeeks({ show, count, year, children }: {
+function OldWeeks({ show, count, year, planYear, children }: {
   show: boolean
   count: number
   year?: number | null
+  planYear: number
   children: React.ReactNode
 }) {
   if (!show) return <>{children}</>
   return (
     <details>
       <summary className="cursor-pointer text-small font-semibold text-ink">
-        {year ?? 'Last year\u2019s'} dates, for reference: see {count === 1 ? 'the week' : `all ${count} weeks`}
+        {count === 1 ? 'See the week' : `See all ${count} weeks`}{year ? ` from ${year}` : ''}
       </summary>
+      <p className="mt-3 text-small text-muted">These may change for {planYear}.</p>
       <div className="mt-3">{children}</div>
     </details>
   )
