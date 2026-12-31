@@ -136,20 +136,29 @@ def render(items: list[Due]) -> Email:
                    "forms_due": f"Forms due {_in(first.days_before)}: {first.camp['name']}"}[first.kind]
     else:
         subject = f"{len(items)} camp registration reminders"
-    text_lines, html_items = [], []
+    text_lines, rows = [], []
     for it in items:
         link = f"{base}/register/{it.camp['id']}?registration={it.registration['id']}"
         action = "Get ready for registration day" if it.kind == "opens" else "Open your checklist"
         text_lines.append(f"- {it.line}\n  {action}: {link}")
-        act = layout.button(action, link) if len(items) == 1 else layout.link(action, link)
-        html_items.append(layout.box(f"{html.escape(it.line)}<br>{act}"))
+        name = html.escape(it.camp["name"] + (f" for {it.registration['child_name']}" if it.registration.get("child_name") else ""))
+        news = it.line.split(": ", 1)[1]
+        news = html.escape(news[0].upper() + news[1:])
+        if len(items) == 1:
+            if it.kind == "opens":   # the headline already says it opens, and how soon
+                news = news.split(", ", 1)[1]
+            rows.append(layout.date_tile(it.due_on) + "<div style='height:20px;line-height:20px'>&nbsp;</div>"
+                        + layout.title(subject.split(":")[0]) + f"<p style='margin:0'><strong>{name}</strong></p>"
+                        + f"<p style='margin:12px 0 0'>{news}</p>" + layout.button(action, link))
+        else:
+            act = f"<p style='margin:8px 0 0'>{layout.link(action, link)}</p>"
+            rows.append(layout.day_row(it.due_on, f"<strong>{name}</strong><br>{news}{act}"))
     manage = f"{base}/registrations"
     text = ("Hi,\n\n" + "\n".join(text_lines)
             + f"\n\nBunkcheck\n\nChange or stop these reminders: {manage}\n")
-    body = (f"<p>Hi,</p>{''.join(html_items)}<p>Bunkcheck</p>"
-            f"<p style='font-size:14px'>{layout.link('Change or stop these reminders', manage, quiet=True)}</p>")
-    email_html = layout.wrap(body, preheader=first.line,
-                             why="You get this because you turned on registration reminders on Bunkcheck.")
+    email_html = layout.wrap("".join(rows), heading="" if len(items) == 1 else "Coming up for your camps",
+                             preheader=first.line, why="You turned on registration reminders on Bunkcheck.",
+                             legal=layout.link("Change or stop these reminders", manage, quiet=True))
     return Email(to="", subject=subject, html=email_html, text=text, from_name=layout.BUNKCHECK)
 
 

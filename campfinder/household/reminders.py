@@ -34,8 +34,6 @@ from campfinder.household.service import _esc, member_names, task_rows
 
 log = logging.getLogger(__name__)
 
-KIND_ICON = {"dropoff": "🚗", "pickup": "🚗", "form": "📝", "payment": "💳", "packing": "🎒", "deadline": "⏰", "other": "•"}
-
 
 def local_today() -> date:
     return datetime.now(ZoneInfo(os.environ.get("REMINDER_TZ", "America/New_York"))).date()
@@ -70,7 +68,7 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
         when = _when(t)
         lines.append(f"- {when + ' ' if when else ''}{t['title']}" + (f"\n  {t['notes']}" if t.get("notes") else ""))
         items.append(
-            f"<li>{KIND_ICON.get(t['kind'], '•')} {'<strong>' + when + '</strong> ' if when else ''}{_esc(t['title'])}"
+            f"<li style='margin:0 0 10px'>{'<strong>' + when + '</strong> ' if when else ''}{_esc(t['title'])}"
             + (f"<br><span style='color:{layout.MUTED}'>{_esc(t['notes'])}</span>" if t.get("notes") else "")
             + (f"<br><span style='color:{layout.MUTED}'>{len(t['checklist'])} things on the list</span>" if t.get("checklist") else "")
             + "</li>"
@@ -78,15 +76,16 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
     late = ""
     if overdue:
         lines.append(f"\nStill open from before: {', '.join(t['title'] for t in overdue[:5])}")
-        late = f"<p style='color:#b45309'>Still open from before: {_esc(', '.join(t['title'] for t in overdue[:5]))}</p>"
+        late = f"<p style='color:{layout.CAUTION}'>Still open from before: {_esc(', '.join(t['title'] for t in overdue[:5]))}</p>"
     link = _app_link()
     done = "Mark it done" if len(tasks) == 1 else "Mark them done"
     settings = "You can change or stop these reminders on the same page."
     text = (f"Hi {member['display_name']},\n\nYour family jobs for {label}, {day:%A %B %-d}:\n"
             + "\n".join(lines) + f"\n\n{done}: {link}\n\nBunkcheck\n\n{settings}")
-    body = (f"<p>Hi {_esc(member['display_name'])},</p><p>Your family jobs for {label}, {day:%A %B %-d}:</p>"
-            f"<ul style='padding-left:20px'>{''.join(items)}</ul>{late}" + layout.button(done, link)
-            + f"<p>Bunkcheck</p><p style='color:{layout.MUTED};font-size:14px'>{settings}</p>")
+    body = (layout.date_tile(day) + "<div style='height:20px;line-height:20px'>&nbsp;</div>"
+            + layout.title(f"Your {'job' if len(tasks) == 1 else 'jobs'} for {label}")
+            + f"<ul style='margin:0;padding-left:20px'>{''.join(items)}</ul>{late}" + layout.button(done, link)
+            + layout.note(settings))
     first = tasks[0]
     detail = ". ".join(x for x in (_when(first), first.get("notes")) if x)
     preheader = (f"{detail}." if detail and len(tasks) == 1
@@ -104,35 +103,36 @@ def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str
     unassigned = by_person.pop("Unassigned", [])
     week_end = week_start + timedelta(days=6)
     span = f"{week_start:%B %-d} to {week_end:%B %-d}"
+    short = f"{week_start:%B %-d} to {week_end:{'%-d' if week_end.month == week_start.month else '%B %-d'}}"
     rows = [f"{name}: {len(ts)} job{'s' if len(ts) != 1 else ''}" for name, ts in sorted(by_person.items())]
     link = _app_link()
     text = [f"Hi {member['display_name']},", ""]
-    html = [f"<p>Hi {_esc(member['display_name'])},</p>"]
+    html = []
     # What needs the parent comes first: jobs nobody has, then anything overdue, then who has what.
     if unassigned:
         titles = ", ".join(t["title"] for t in unassigned[:8])
         lead = f"{len(unassigned)} job{'s' if len(unassigned) != 1 else ''} for {span} {'have' if len(unassigned) != 1 else 'has'} nobody yet"
         text += [f"{lead}: {titles}", ""]
-        html.append(f"<p><strong>{_esc(lead)}:</strong> {_esc(titles)}</p>")
+        html.append(f"<p style='margin-top:0'><strong>{_esc(lead.replace(f' for {span}', ''))}:</strong> {_esc(titles)}</p>")
     if overdue:
         titles = ", ".join(t["title"] for t in overdue[:8])
         text += [f"Overdue ({len(overdue)}): {titles}", ""]
-        html.append(f"<p style='color:#b45309'><strong>Overdue ({len(overdue)}):</strong> {_esc(titles)}</p>")
+        html.append(f"<p style='color:{layout.CAUTION}'><strong>Overdue ({len(overdue)}):</strong> {_esc(titles)}</p>")
     who = f"Who has what, {span}:"
     if rows:
         text += [who, *[f"- {r}" for r in rows]]
-        html.append(f"<p>{_esc(who)}</p><ul>" + "".join(f"<li>{_esc(r)}</li>" for r in rows) + "</ul>")
+        html.append("<p>Who has what:</p><ul>" + "".join(f"<li>{_esc(r)}</li>" for r in rows) + "</ul>")
     else:
         text += [f"Nobody has a job for {span} yet."]
-        html.append(f"<p>Nobody has a job for {_esc(span)} yet.</p>")
+        html.append("<p>Nobody has a job yet.</p>")
     action = ("Assign it" if len(unassigned) == 1 else "Assign them") if unassigned else "See the plan"
     text += ["", f"{action}: {link}", "", "Bunkcheck"]
-    html.append(layout.button(action, link) + "<p>Bunkcheck</p>")
+    html.append(layout.button(action, link))
     # The job that needs doing leads the subject; a week where everyone has a job just counts them.
     subject = (f"{len(unassigned)} job{'s' if len(unassigned) != 1 else ''} next week "
                f"{'have' if len(unassigned) != 1 else 'has'} nobody yet" if unassigned
                else f"Your week ahead: {len(tasks)} job{'s' if len(tasks) != 1 else ''}")
-    email_html = layout.wrap("".join(html), preheader=(f"{lead}." if unassigned else f"The week of {span}: " + (rows[0] if rows else "nothing assigned yet")),
+    email_html = layout.wrap("".join(html), heading=f"Your week, {short}", preheader=(f"{lead}." if unassigned else f"The week of {span}: " + (rows[0] if rows else "nothing assigned yet")),
                              why="You get this because you get the weekly summary of your family's plan on Bunkcheck.")
     return Email(to=member["email"], subject=subject, html=email_html, text="\n".join(text), from_name=layout.BUNKCHECK)
 

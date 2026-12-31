@@ -132,3 +132,29 @@ def test_supabase_templates_match_the_layout_and_carry_the_link() -> None:
         assert layout.MARK in t.html and "—" not in t.html and "–" not in t.html
         visible = _h.unescape(_re.sub(r"<[^>]+>", " ", _re.sub(r"<head>.*?</head>", "", t.html, flags=_re.S)))
         assert "http" not in visible and "{{" not in visible
+
+
+# The 31 December 2026 redesign.
+
+def test_a_date_tile_is_yellow_ahead_and_green_once_open() -> None:
+    from datetime import date
+
+    ahead, now = layout.date_tile(date(2027, 1, 13)), layout.date_tile(date(2027, 1, 13), open_now=True)
+    assert layout.NEEDS in ahead and layout.GO_SOFT not in ahead
+    assert layout.GO_SOFT in now and layout.NEEDS not in now
+    assert all(x in ahead for x in ("Jan", ">13<", "Wed"))
+
+
+def test_every_font_an_email_asks_for_is_on_the_site() -> None:
+    import re as _re
+    from pathlib import Path
+
+    public = Path(__file__).resolve().parents[1] / "frontend" / "public"
+    page = layout.wrap("<p>Body</p>", preheader="First", why="A test.")
+    files = _re.findall(r"https://www\.bunkcheck\.ai(/fonts/[^)]+)\)", page)
+    assert len(files) == 3 and all((public / f.lstrip("/")).is_file() for f in files)
+
+
+def test_a_letter_has_no_headline_and_a_parent_email_does() -> None:
+    assert "<h1" not in layout.wrap("<p>Hi Dana,</p>", preheader="First", why="A test.")
+    assert ">Confirm &amp; go</h1>" in layout.wrap("<p>x</p>", preheader="First", why="A test.", heading="Confirm & go")

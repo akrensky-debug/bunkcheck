@@ -23,11 +23,9 @@ async def send_claim_verification_email(to_email: str, camp_id: str, camp_name: 
     text = (f"Hi,\n\nYou asked to claim the listing for {camp_name} on Bunkcheck.\n\n"
             f"Confirm it's you: {page}\n\n"
             "If you didn't ask for this, ignore this email; nothing changes.\n\nBunkcheck")
-    body = (f"<p>Hi,</p><p>You asked to claim the listing for <strong>{html.escape(camp_name)}</strong> on "
-            f"Bunkcheck. Confirm it's you:</p>" + layout.button("Confirm my claim", page)
-            + f"<p style='color:{layout.MUTED};font-size:14px'>If you didn't ask for this, ignore this email; "
-            "nothing changes.</p><p>Bunkcheck</p>")
-    email_html = layout.wrap(body, preheader=f"You asked to claim the listing for {camp_name}. One button finishes it.",
+    body = (f"<p style='margin:0'>You asked to claim the listing for <strong>{html.escape(camp_name)}</strong>.</p>" + layout.button("Confirm my claim", page)
+            + layout.note("Didn't ask for this? Ignore this email and nothing changes."))
+    email_html = layout.wrap(body, heading="Confirm it's you", preheader=f"You asked to claim the listing for {camp_name}. One button finishes it.",
                              why=f"You get this because someone asked to claim {camp_name} on Bunkcheck with this address.")
     return await get_mailer().send(Email(to=to_email, subject=f"Confirm your claim for {camp_name}", html=email_html,
                                          text=text, from_name=layout.BUNKCHECK))
