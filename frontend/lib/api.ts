@@ -127,6 +127,8 @@ export interface CampDetail extends CampSearchResult {
   refund_policy_summary: string | null
   fees?: Fee[]
   /** The camp posts no tuition and says families should ask for rates. */
+  /** What coming by day costs, at a camp that also has overnight places. price_per_week may be the overnight price. */
+  day_price_label?: string | null
   price_on_request?: boolean
   /** A current state youth camp license we matched. Missing means not matched, never "unlicensed". */
   license?: { state: string; number: string; expires: string } | null

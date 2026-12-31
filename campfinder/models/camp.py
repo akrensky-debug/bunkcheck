@@ -106,6 +106,9 @@ class CampDetail(BaseModel):
     price_per: str | None = None
     fees: list[Fee] = Field(default_factory=list, description="Costs beyond tuition, each with its unit and "
                             "whether every camper pays it. Mention required ones when you give a price.")
+    day_price_label: str | None = Field(default=None, description="At a camp that takes day and overnight campers, what "
+                                        "coming by day costs. price_per_week may be the overnight price: give this one "
+                                        "to a family that wants day camp.")
     price_on_request: bool = Field(default=False, description="True when the camp doesn't post tuition and says "
                                    "families should ask for rates. Say so instead of 'price not posted'.")
     license: CampLicense | None = Field(default=None, description="The camp's current state youth camp license. None "
