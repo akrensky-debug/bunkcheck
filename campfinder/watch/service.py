@@ -21,9 +21,11 @@ import hashlib
 import html
 import logging
 import os
+import re
 import secrets
 from datetime import date, datetime, time, timedelta, timezone
 from typing import Any, Awaitable, Callable
+from urllib.parse import urlparse
 
 from campfinder.booking.service import local_tz
 from campfinder.config import get_settings
@@ -83,10 +85,22 @@ def _season_windows(camp_id: str, season: int) -> list[dict[str, Any]]:
     return [w for w in rows if not w.get("session_id") and _ts(w["opens_at"]) and _ts(w["opens_at"]) >= start]
 
 
+# Registration portals: sign-up apps that build their pages in the browser and rarely print the
+# day registration opens. On 29 December they were most of the pages that came back empty. The
+# camp's own website is read instead.
+PORTALS = re.compile(
+    r"(^|\.)(campbrainregistration\.com|campintouch\.com|ryzer\.com|enrollsy\.com|recdesk\.com|veracross\.com"
+    r"|my\.site\.com|gosignmeup\.com|learningstream\.com)$", re.I)
+
+
+def is_portal(url: str) -> bool:
+    return bool(PORTALS.search(urlparse(url).hostname or ""))
+
+
 def _urls(camp: dict[str, Any], windows: list[dict[str, Any]]) -> list[str]:
     seen: list[str] = []
     for u in [camp.get("registration_url"), *[w.get("source_url") for w in windows], camp.get("website_url")]:
-        if u and u.startswith(("http://", "https://")) and u not in seen:
+        if u and u.startswith(("http://", "https://")) and u not in seen and not is_portal(u):
             seen.append(u)
     return seen[:3]
 
@@ -223,15 +237,35 @@ def _when(f: dict[str, Any]) -> str:
     return day if not f.get("opens_time") else f"{day} at {at.strftime('%I:%M %p').lstrip('0').lower()}"
 
 
+def broken_links(now: datetime) -> list[dict[str, Any]]:
+    """Listing links that answered 404 on today's pass: the camp moved the page, so the listing
+    needs its new address. Each is {camp, url}, by camp name."""
+    sb = get_supabase()
+    start = _day_start(now)
+    pages = [p for p in sb.table("registration_watch_pages").select("camp_id,url,last_status,last_error,last_checked_at")
+             .execute().data or []
+             if p.get("last_status") == "failed" and "returned 404" in (p.get("last_error") or "")
+             and (_ts(p.get("last_checked_at")) or start - timedelta(1)) >= start]
+    if not pages:
+        return []
+    camps = {str(c["id"]): c for c in sb.table("camps").select("id,name,is_active")
+             .in_("id", list({str(p["camp_id"]) for p in pages})).execute().data or [] if c.get("is_active")}
+    return sorted(({"camp": camps[str(p["camp_id"])]["name"], "url": p["url"]} for p in pages
+                   if str(p["camp_id"]) in camps), key=lambda b: (b["camp"].lower(), b["url"]))
+
+
 async def send_digest(now: datetime) -> int:
-    """Email the findings nobody has seen yet, once the day's pass is done. Returns how many."""
+    """Email the findings nobody has seen yet, once the day's pass is done, with any listing links
+    that broke. Returns how many findings went out. With no findings, the broken links still go
+    out on Mondays, so a broken link is mentioned once a week, not twice."""
     to = os.environ.get("OWNER_FORWARD_TO", "").strip()
     sb = get_supabase()
     new = [f for f in sb.table("registration_findings").select("*").execute().data or [] if f["status"] == "new"]
-    if not new or not to:
+    broken = broken_links(now)
+    if not to or not (new or (broken and now.astimezone(local_tz()).weekday() == 0)):
         return 0
     camps = {str(c["id"]): c for c in sb.table("camps").select("id,name,city,state")
-             .in_("id", [str(f["camp_id"]) for f in new]).execute().data or []}
+             .in_("id", [str(f["camp_id"]) for f in new]).execute().data or []} if new else {}
     site = get_settings().frontend_url.rstrip("/")
     items = []
     for f in sorted(new, key=lambda f: str(f["opens_on"])):
@@ -239,9 +273,12 @@ async def send_digest(now: datetime) -> int:
         f["_link"] = f"{site}/dates/review/{token}"
         f["_camp"] = camps.get(str(f["camp_id"]), {}).get("name", "A camp")
         items.append((f, token))
-    text = (f"The {now.astimezone(local_tz()):%A} re-read found {len(items)} registration "
+    day = f"{now.astimezone(local_tz()):%A}"
+    text = (f"The {day} re-read found {len(items)} registration "
             f"date{'s' if len(items) != 1 else ''} to check. Open each camp's page, then put the date on the "
-            "calendar or mark it wrong. Parents who hearted the camp hear only after you do.\n\n")
+            "calendar or mark it wrong. Parents who hearted the camp hear only after you do.\n\n") if items else (
+            f"The {day} re-read found no new registration dates, but {len(broken)} listing "
+            f"link{'s' if len(broken) != 1 else ''} no longer work{'' if len(broken) != 1 else 's'}.\n\n")
     rows = ""
     for f, _ in items:
         who = f" (for {f['opens_for']})" if f.get("opens_for") else ""
@@ -250,8 +287,16 @@ async def send_digest(now: datetime) -> int:
                            f"&ldquo;{html.escape(f['quote'])}&rdquo;<br>"
                            f"{layout.link('The camp' + chr(39) + 's page', f['url'])} &middot; "
                            f"{layout.link('Check it', f['_link'])}")
+    if broken:
+        intro = (f"Listing links that no longer work ({len(broken)}): each page answered 404, so the camp "
+                 "probably moved it. Find the new page on the camp's site and update the listing.")
+        text += intro + "\n" + "".join(f"  {b['camp']}: {b['url']}\n" for b in broken) + "\n"
+        rows += f"<p>{html.escape(intro)}</p>" + layout.box("<br>".join(
+            f"<strong>{html.escape(b['camp'])}</strong>: {layout.link('The old link', b['url'])}" for b in broken))
     first_line = text.split(chr(10))[0]
-    email = Email(to=to, subject=f"Registration dates to check: {len(items)}", text=text,
+    subject = (f"Registration dates to check: {len(items)}" if items
+               else f"Listing links to fix: {len(broken)}")
+    email = Email(to=to, subject=subject, text=text,
                   html=layout.wrap(f"<p>{html.escape(first_line)}</p>{rows}", preheader=first_line,
                                    why="You get this because this address reads registration date findings "
                                        "for Bunkcheck (OWNER_FORWARD_TO)."),
