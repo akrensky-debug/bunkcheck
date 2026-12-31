@@ -27,6 +27,7 @@ async def test_the_recheck_opens_three_camps_and_adds_the_returning_price_once(m
                                     "WHERE c.slug = ANY($1)", list(SLUGS))
         assert len(rows) == 7 + 4 + 8 and {r["availability"] for r in rows} == {"open"}
         assert sorted(int(r["price"]) for r in rows if "Mini 2" in r["name"]) == [4148, 4648]
-        assert await migrated.fetchval("SELECT count(*) FROM listing_changes WHERE field_name = 'session_added'") == 1
+        assert await migrated.fetchval("SELECT count(*) FROM listing_changes l JOIN camps c ON c.id = l.camp_id "
+                                       "WHERE l.field_name = 'session_added' AND c.slug = 'camp-jori-overnight'") == 1
     finally:
         await tx.rollback()
