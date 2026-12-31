@@ -101,7 +101,7 @@ export function SessionsFitLine({ board, sessions }: { board: Board; sessions: A
           : 'None of these sessions fall in weeks you still need to fill.'}
         {moved && ` Using last summer\u2019s dates moved to ${summerYear(board)}.`}
       </span>
-      <TextLink href="/summer" arrow>Your summer</TextLink>
+      <TextLink href="/summer" arrow>Plan your summer</TextLink>
     </p>
   )
 }
