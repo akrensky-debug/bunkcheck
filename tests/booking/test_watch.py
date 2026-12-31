@@ -160,3 +160,32 @@ def test_wrong_date_leaves_the_calendar_alone(client: TestClient, db: FakeSupaba
     out = client.post(f"/api/v1/registration-findings/{token}/reject", json={"by": "Andrew"}).json()
     assert out["status"] == "rejected" and not db.tables.get("registration_windows")
     assert client.get("/api/v1/registration-findings/not-a-token").status_code == 404
+
+
+def test_a_day_printed_with_another_year_is_rejected() -> None:
+    # Mass Audubon, 7 December: the page still said 2026 for a 2027 date.
+    stale = "Online registration opens January 14, 2026, at 6:00 am."
+    page = f"2027 Camp Registration Details. {stale}"
+    answer = {"found": True, "season_year": 2027, "opens_on": "2027-01-14", "opens_time": "06:00", "quote": stale}
+    assert read.year_disagrees(stale, date(2027, 1, 14))
+    assert read.check(read.Opening(**answer), page, 2027) is None
+    # A year elsewhere in the sentence is fine: the day itself carries none.
+    ok = "Registration for Summer 2027 will open on December 7th."
+    assert not read.year_disagrees(ok, date(2026, 12, 7))
+    assert read.check(read.Opening(found=True, season_year=2027, opens_on="2026-12-07", quote=ok), ok, 2027)
+    assert not read.year_disagrees("Opens 1/13/2027 at 9am", date(2027, 1, 13))
+    assert read.year_disagrees("Opens 1/13/2026 at 9am", date(2027, 1, 13))
+
+
+def test_findings_already_on_the_calendar_close_and_skip_the_email(client: TestClient, db: FakeSupabase,
+                                                                  outbox: list, camps: None) -> None:
+    go(monday(6), Web({f"https://{CAMP[:4]}.example/": PAGE}))
+    assert db.tables["registration_findings"][0]["status"] == "emailed"
+    sent = len(outbox)
+    # Another session checks the same date into the calendar.
+    db.table("registration_windows").insert({"camp_id": CAMP, "verified": True,
+        "opens_at": datetime(2027, 1, 12, 9, tzinfo=local_tz()).isoformat()}).execute()
+    out = go(monday(6, weeks=1), Web({f"https://{CAMP[:4]}.example/": PAGE + " "}))
+    f = db.tables["registration_findings"][0]
+    assert out["closed_already_on_calendar"] == 1 and f["status"] == "applied" and f["handled_by"] == service.SETTLED_BY
+    assert len(db.tables["registration_findings"]) == 1 and len(outbox) == sent   # nothing new to email

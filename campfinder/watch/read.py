@@ -78,6 +78,21 @@ class Found:
     note: str | None
 
 
+_MONTH_NAMES = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+_WRITTEN = re.compile(rf"\b({MONTHS})[a-z]*\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(20\d\d)\b", re.I)
+_NUMERIC = re.compile(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)\b")
+
+
+def year_disagrees(quote: str, day: date) -> bool:
+    """True when the quote writes this very day with a different year ("January 14, 2026" for a
+    2027 date). A year elsewhere in the sentence ("Summer 2027 opens December 7") doesn't count."""
+    written = [(_MONTH_NAMES.index(m.group(1)[:3].lower()) + 1, int(m.group(2)), int(m.group(3)))
+               for m in _WRITTEN.finditer(quote)]
+    written += [(int(m.group(1)), int(m.group(2)), int(m.group(3))) for m in _NUMERIC.finditer(quote)]
+    same_day = [y for mo, d, y in written if (mo, d) == (day.month, day.day)]
+    return bool(same_day) and day.year not in same_day
+
+
 def check(answer: Opening, page_text: str, season: int) -> Found | None:
     """Keep the answer only if it is for this season, in a sensible window, and quoted from the page."""
     if not (answer.found and answer.opens_on and answer.quote and answer.season_year == season):
@@ -86,6 +101,8 @@ def check(answer: Opening, page_text: str, season: int) -> Found | None:
         return None
     if norm(answer.quote) not in norm(page_text):
         return None
+    if year_disagrees(answer.quote, answer.opens_on):
+        return None   # the page prints this day with another year: last year's page, or a typo
     t = answer.opens_time
     if t:
         try:
