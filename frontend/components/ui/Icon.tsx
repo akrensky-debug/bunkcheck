@@ -32,6 +32,11 @@ const PATHS = {
   users: <><circle cx="6" cy="5.5" r="2.25" /><path d="M1.75 13c.6-2 2.2-3 4.25-3s3.65 1 4.25 3M10.5 3.5a2.25 2.25 0 0 1 0 4.25M12 10.2c1.2.4 2 1.4 2.4 2.8" /></>,
   board: <><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" /><path d="M2.5 6.5h11M2.5 10h11M6.5 6.5v7" /></>,
   chat: <path d="M2.5 4.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H7l-3 2.75V10.5a2 2 0 0 1-1.5-2v-4Z" />,
+  // Out of the box and up: what phones use for their share sheet.
+  share: <path d="M8 9.5V2M5.25 4.5 8 1.75l2.75 2.75M5 7H3.5v6.75h9V7H11" />,
+  copy: <><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" /></>,
+  // Facebook's f in a ring, drawn in our line style. Only on a button that posts to Facebook.
+  facebook: <><circle cx="8" cy="8" r="6.25" /><path d="M10.25 5H9.5a1.5 1.5 0 0 0-1.5 1.5v7.5M6 8.75h3.75" /></>,
 } as const
 
 export type IconName = keyof typeof PATHS
