@@ -9,13 +9,8 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 
-class PlanShareCreate(BaseModel):
-    show_names: bool = Field(default=False, description="Show the kids' first names. Off: 'Kid 1', 'Kid 2'.")
-
-
 class PlanShare(BaseModel):
     """What the family sees about its live link. The link itself is shown once, when it's made."""
-    show_names: bool
     expires_at: datetime
     open_count: int = 0
     last_opened_at: datetime | None = None
@@ -37,7 +32,7 @@ class SharedCamp(BaseModel):
 
 
 class SharedKid(BaseModel):
-    label: str
+    label: str = Field(description="'Kid 1', 'Kid 2'. Never a name.")
     camps: list[SharedCamp]
 
 

@@ -3,9 +3,10 @@ The friend link: a parent shares the camps on their summer plan, read only (docs
 
 Friends going matters to most parents, so the link answers one question: which camp, which week.
 Everything else stays home. Left out on purpose: ages, notes, prices, care hours, the town, ideas
-still being weighed, weeks away, and anything typed on the calendar. Kids' first names show only
-if the parent turns them on, because the page says where a child will be and anyone holding the
-link can open it.
+still being weighed, weeks away, and anything typed on the calendar. Kids' names never show, on
+any link, because the page says where a child will be and anyone holding the link can post it
+(Andrew, 31 December 2026). They stay on the family's own calendar. The table's show_names column
+is from before that and is no longer read.
 
 The page is live: it shows the plan as it is when opened. It ends after EXPIRES_DAYS, when the
 parent turns it off, or when they make a new link.
@@ -42,7 +43,7 @@ def _live(row: dict[str, Any]) -> bool:
 
 
 def _view(row: dict[str, Any]) -> PlanShare:
-    return PlanShare(show_names=row["show_names"], expires_at=_ts(row["expires_at"]),
+    return PlanShare(expires_at=_ts(row["expires_at"]),
                      open_count=row.get("open_count") or 0, last_opened_at=row.get("last_opened_at"))
 
 
@@ -63,13 +64,13 @@ def turn_off(family_id: str) -> bool:
     return bool(live)
 
 
-def create(family_id: str, show_names: bool) -> PlanShareCreated:
+def create(family_id: str) -> PlanShareCreated:
     """A new link. The one before it stops working."""
     turn_off(family_id)
     token = secrets.token_urlsafe(24)
     now = datetime.now(timezone.utc)
     row = get_supabase().table("plan_shares").insert({
-        "family_id": family_id, "show_names": show_names, "token_hash": _hash(token),
+        "family_id": family_id, "token_hash": _hash(token),
         "expires_at": (now + timedelta(days=EXPIRES_DAYS)).isoformat(), "created_at": now.isoformat(),
     }).execute().data[0]
     return PlanShareCreated(share=_view(row), url=f"{get_settings().frontend_url.rstrip('/')}/plan/{token}")
@@ -85,10 +86,10 @@ def open_plan(token: str) -> SharedPlan:
     sb.table("plan_shares").update({
         "open_count": (share.get("open_count") or 0) + 1, "last_opened_at": datetime.now(timezone.utc).isoformat(),
     }).eq("id", share["id"]).execute()
-    return SharedPlan(kids=_kids(str(share["family_id"]), share["show_names"]), expires_at=_ts(share["expires_at"]))
+    return SharedPlan(kids=_kids(str(share["family_id"])), expires_at=_ts(share["expires_at"]))
 
 
-def _kids(family_id: str, show_names: bool) -> list[SharedKid]:
+def _kids(family_id: str) -> list[SharedKid]:
     profile = summer_board._profile(family_id)
     names = [k["name"] for k in profile.get("kids") or [] if k.get("name")]
     camps: dict[str, list[SharedCamp]] = {n.lower(): [] for n in names}
@@ -116,6 +117,6 @@ def _kids(family_id: str, show_names: bool) -> list[SharedKid]:
         camps[child].append(SharedCamp(camp_id=pick.camp_id, name=pick.name, city=pick.city, start_date=start,
                                        end_date=end, dates_posted=posted, status="picked"))
 
-    return [SharedKid(label=n if show_names else f"Kid {i}",
+    return [SharedKid(label=f"Kid {i}",
                       camps=sorted(camps[n.lower()], key=lambda c: (c.start_date, _RANK[c.status], c.name)))
             for i, n in enumerate(names, 1)]

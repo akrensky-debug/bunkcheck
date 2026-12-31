@@ -3,7 +3,7 @@ import { apiFetch } from '@/lib/net'
 
 const API = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000'
 
-export interface PlanShare { show_names: boolean; expires_at: string; open_count: number; last_opened_at: string | null }
+export interface PlanShare { expires_at: string; open_count: number; last_opened_at: string | null }
 export interface SharedCamp {
   camp_id: string
   name: string
@@ -24,8 +24,8 @@ async function call<T>(familyId: string, init: RequestInit = {}): Promise<T> {
 }
 
 export const getPlanShare = (familyId: string) => call<PlanShare | null>(familyId)
-export const makePlanShare = (familyId: string, showNames: boolean) =>
-  call<{ share: PlanShare; url: string }>(familyId, { method: 'POST', body: JSON.stringify({ show_names: showNames }) })
+export const makePlanShare = (familyId: string) =>
+  call<{ share: PlanShare; url: string }>(familyId, { method: 'POST', body: '{}' })
 export const endPlanShare = (familyId: string) => call<void>(familyId, { method: 'DELETE' })
 
 export async function openPlan(token: string): Promise<SharedPlan> {

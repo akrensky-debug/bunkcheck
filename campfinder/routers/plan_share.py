@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Response
 
 from campfinder.auth import family_access, required_user
 from campfinder.household.service import actor_for, audit
-from campfinder.models.plan_share import PlanShare, PlanShareCreate, PlanShareCreated, SharedPlan
+from campfinder.models.plan_share import PlanShare, PlanShareCreated, SharedPlan
 from campfinder.services import plan_share as service
 
 router = APIRouter()
@@ -22,10 +22,10 @@ async def current(family_id: UUID, user_id: str = Depends(required_user)) -> Pla
 
 @router.post("/families/{family_id}/plan-share", response_model=PlanShareCreated, status_code=201,
              summary="Make a friend link (the one before it stops working)")
-async def create(family_id: UUID, body: PlanShareCreate, user_id: str = Depends(required_user)) -> PlanShareCreated:
+async def create(family_id: UUID, user_id: str = Depends(required_user)) -> PlanShareCreated:
     access = family_access(family_id, user_id, require_account=True)
-    made = service.create(str(family_id), body.show_names)
-    audit(actor_for(access), "plan_shared", "plan", None, {"show_names": body.show_names})
+    made = service.create(str(family_id))
+    audit(actor_for(access), "plan_shared", "plan")
     return made
 
 

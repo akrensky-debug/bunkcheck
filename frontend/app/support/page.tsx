@@ -31,7 +31,7 @@ export default function SupportPage() {
 
       <h2>Common questions</h2>
       <ul>
-        <li><strong>Where does Bunkcheck work?</strong> All of New England (CT, MA, ME, NH, RI and VT), plus parts of NY, NJ and PA. The most camps are around Boston and Providence.</li>
+        <li><strong>Where does Bunkcheck work?</strong> All of New England (CT, MA, ME, NH, RI and VT), plus the Chicago area and parts of NY, NJ and PA. The most camps are around Boston and Providence.</li>
         <li><strong>Are the details right?</strong> Each camp shows whether it is verified by Bunkcheck or the camp. Always confirm dates and prices with the camp before you pay.</li>
         <li><strong>Does Bunkcheck see my ChatGPT or Claude conversation?</strong> No. It receives only the search details, such as town and age. See our <a href="/privacy">Privacy Policy</a>.</li>
         <li><strong>A camp&apos;s information is wrong.</strong> Email us with the camp name. Camp owners can <a href="/operators/claim">claim their listing</a> and correct it.</li>

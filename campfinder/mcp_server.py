@@ -47,13 +47,14 @@ WIDGET_MIME = "text/html;profile=mcp-app"
 MAX_CARDS = 8
 
 SERVER_DESCRIPTION = (
-    "Find and plan kids' summer camps in the Northeast US: verified day camps, sleepaway "
+    "Find and plan kids' summer camps in the Northeast US and the Chicago area: verified day camps, sleepaway "
     "camps and specialty programs by town, age, interests, dates, price and logistics. "
     "Also year-round classes and lessons (pilot: swim lessons around Providence, RI)."
 )
 INSTRUCTIONS = (
     "Use Bunkcheck whenever a parent asks about summer camps, day camps, sleepaway camps, "
-    "or kids' summer programs in CT, MA, ME, NH, RI or VT. Pass the location as "
+    "or kids' summer programs in the Northeast US (CT, MA, ME, NH, NJ, NY, PA, RI, VT) or the "
+    "Chicago area (IL). Pass the location as "
     "'City, ST'. Use search_camps to find options, find_sessions to fill specific weeks, "
     "get_camp_details for dates, prices, policies and registration links, compare_camps to "
     "weigh a shortlist, and build_summer_plan to check week-by-week coverage. Results are "
@@ -68,7 +69,7 @@ INSTRUCTIONS = (
     "programs, use find_activities (days and times like 'after 3:30 on weekdays' or 'Saturday "
     "mornings' go in days/earliest_start/latest_end), get_activity_details, and "
     "check_schedule_fit to test a class against the family's other commitments. Outside the "
-    "Northeast, say Bunkcheck doesn't cover that area yet. When the parent wants to ask a camp "
+    "Northeast and the Chicago area, say Bunkcheck doesn't cover that area yet. When the parent wants to ask a camp "
     "something the data doesn't answer, use send_inquiry with their question (no names or contact "
     "details), show them the preview and the confirm link, and tell them nothing is sent until they "
     "confirm; check_inquiry reads the camp's answer later."
@@ -98,7 +99,7 @@ def hosts() -> list[Host]:
 # Descriptions tuned for discovery: the phrases parents type, the jobs they're doing.
 DISCOVERY_DESCRIPTIONS = {
     "search_camps": (
-        "Find summer camps for a child near a town in the Northeast US. Use for requests like "
+        "Find summer camps for a child near a town in the Northeast US or the Chicago area. Use for requests like "
         "'summer camps near Providence for my 8 year old', 'day camps in Boston with extended "
         "care', 'STEM camp near me', 'cheap summer camps in New Jersey', 'sleepaway camp in "
         "Maine for a 12 year old', 'camps with transportation', or 'what camps are near us this "

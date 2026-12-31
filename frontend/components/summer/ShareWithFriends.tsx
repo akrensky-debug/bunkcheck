@@ -2,17 +2,16 @@
 
 import { useEffect, useState } from 'react'
 import { endPlanShare, getPlanShare, makePlanShare, type PlanShare } from '@/lib/plan-share'
-import { Button, Checkbox, Field, Heading, Input, Notice, Text } from '@/components/ui'
+import { Button, Field, Heading, Input, Notice, Text } from '@/components/ui'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
 
 /**
  * One link to the camps on the board, for friends (docs/summer-board.md, "Share with friends").
- * Names stay off until the parent ticks the box. The link shows once, when it's made.
+ * It never carries the kids' names: anyone can post a link. The link shows once, when it's made.
  */
 export function ShareWithFriends({ familyId }: { familyId: string }) {
   const [share, setShare] = useState<PlanShare | null | undefined>(undefined)
-  const [names, setNames] = useState(false)
   const [url, setUrl] = useState('')
   const [copied, setCopied] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -27,7 +26,7 @@ export function ShareWithFriends({ familyId }: { familyId: string }) {
     try { await step() } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
   const make = () => run(async () => {
-    const made = await makePlanShare(familyId, names)
+    const made = await makePlanShare(familyId)
     setShare(made.share)
     setUrl(made.url)
   })
@@ -51,14 +50,13 @@ export function ShareWithFriends({ familyId }: { familyId: string }) {
       <div className="space-y-2">
         <Heading level="h3" id="share-friends">Going with friends?</Heading>
         <Text tone="muted">
-          Send them a link to see which camps you picked, and which weeks. It leaves out ages, prices, notes, your
-          town and the weeks you&rsquo;re away.
+          Send them a link to see which camps you picked, and which weeks. It leaves out your kids&rsquo; names and
+          ages, prices, notes, your town and the weeks you&rsquo;re away.
         </Text>
       </div>
       {share && (
         <Text variant="small">
-          Your link is on until {day(share.expires_at)}. {share.show_names ? 'It shows first names.' : 'It doesn’t show names.'}{' '}
-          {share.open_count === 0 ? 'Nobody has opened it yet.' : `Opened ${share.open_count} ${share.open_count === 1 ? 'time' : 'times'}.`}
+          Your link is on until {day(share.expires_at)}. {share.open_count === 0 ? 'Nobody has opened it yet.' : `Opened ${share.open_count} ${share.open_count === 1 ? 'time' : 'times'}.`}
         </Text>
       )}
       {url && (
@@ -69,11 +67,6 @@ export function ShareWithFriends({ familyId }: { familyId: string }) {
           <Button size="sm" onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>
         </div>
       )}
-      <div>
-        <Checkbox checked={names} onChange={e => setNames(e.target.checked)}>
-          Show my kids&rsquo; first names. Anyone with the link can see where they&rsquo;ll be, so send it only to people you trust.
-        </Checkbox>
-      </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="secondary" size="sm" disabled={busy} onClick={make}>
           {share ? 'Make a new link' : 'Make a link'}
