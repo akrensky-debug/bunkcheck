@@ -27,7 +27,6 @@
   "age_max": 14,
   "grade_max": 8,
   "description_short": "Weekly gymnastics camp in Niles for age 4 to grade 8. Children work on each apparatus in groups by age or skill, with trampoline, obstacle courses, games and crafts. Families choose full or half days, three or five days a week.",
-  "indoor_outdoor": "indoor",
   "price_min": 138,
   "price_max": 629,
   "price_per": "week",
@@ -48,7 +47,6 @@
     }
   ],
   "extended_care": true,
-  "meals_included": false,
   "refund_policy_summary": "Fees are due at registration and are not refundable.",
   "sessions": [
     {
@@ -356,13 +354,11 @@
         "age_max",
         "grade_max",
         "description_short",
-        "indoor_outdoor",
         "price_min",
         "price_max",
         "price_per",
         "fees",
         "extended_care",
-        "meals_included",
         "refund_policy_summary",
         "sessions",
         "state"
@@ -378,17 +374,13 @@
       "title": "Summer Gymnastics Camp 2027, Viking Gymnastics"
     },
     "warnings": [
-      "The lowest price, $138, is for two half days in the short week of July 5. In a regular week the lowest is $207.",
-      "meals_included is false because the page says campers get a light snack and mentions no lunch."
+      "The lowest price, $138, is for two half days in the short week of July 5. In a regular week the lowest is $207."
     ],
     "unknowns": [
       "financial_aid",
-      "lunch plan for full day campers"
+      "meals_included"
     ],
-    "low_confidence": [
-      "meals_included",
-      "indoor_outdoor"
-    ],
+    "low_confidence": [],
     "errors": [],
     "first_pass": {
       "by": "Claude",

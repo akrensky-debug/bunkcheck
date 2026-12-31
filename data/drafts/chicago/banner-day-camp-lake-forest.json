@@ -1,0 +1,199 @@
+{
+  "slug": "banner-day-camp-lake-forest",
+  "name": "Banner Day Camp",
+  "operator_name": "Banner Day Camp",
+  "website_url": "https://www.bannerdaycamp.com/",
+  "registration_url": "https://bannerdaycamp.net/enrollment",
+  "email": "fun@bannerdaycamp.com",
+  "phone": "(847) 295-4900",
+  "street_address": "1177 Riverwoods Road",
+  "city": "Lake Forest",
+  "zip": "60045",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "secondary_categories": [
+    "sports",
+    "arts",
+    "adventure"
+  ],
+  "activities": [
+    "swimming",
+    "canoeing",
+    "kayaking",
+    "fishing",
+    "climbing",
+    "ropes course",
+    "arts & crafts",
+    "ceramics",
+    "cooking",
+    "drama",
+    "sports",
+    "farm animals"
+  ],
+  "age_min": 3,
+  "age_max": 14,
+  "description_short": "Day camp for ages 3 to 14 in Lake Forest, sold in four and eight week sessions. Campers swim, use the lakes, play sports, make art and visit the camp farm, with more electives as they get older.",
+  "indoor_outdoor": "both",
+  "price_min": 4605,
+  "price_max": 10590,
+  "price_per": "session",
+  "fees": [
+    {
+      "name": "Chicago bus, 8 week session",
+      "amount": 650,
+      "per": "session",
+      "required": false,
+      "note": "Per camper, from several city stops"
+    },
+    {
+      "name": "Chicago bus, 4 week session",
+      "amount": 325,
+      "per": "session",
+      "required": false,
+      "note": "Per camper, from several city stops"
+    },
+    {
+      "name": "Hot lunch, 8 week session, 5 days a week",
+      "amount": 410,
+      "per": "session",
+      "required": false
+    },
+    {
+      "name": "Hot lunch, 4 week session, 5 days a week",
+      "amount": 205,
+      "per": "session",
+      "required": false
+    },
+    {
+      "name": "Hot lunch, 8 week session, 3 days a week",
+      "amount": 246,
+      "per": "session",
+      "required": false
+    },
+    {
+      "name": "Hot lunch, 4 week session, 3 days a week",
+      "amount": 123,
+      "per": "session",
+      "required": false
+    },
+    {
+      "name": "Friday cookout only, 8 week session",
+      "amount": 82,
+      "per": "session",
+      "required": false
+    },
+    {
+      "name": "Friday cookout only, 4 week session",
+      "amount": 41,
+      "per": "session",
+      "required": false
+    }
+  ],
+  "transportation": true,
+  "meals_included": false,
+  "sessions": [
+    {
+      "name": "8 week session",
+      "start_date": "2027-06-14",
+      "end_date": "2027-08-06",
+      "price": null,
+      "availability": "open"
+    },
+    {
+      "name": "1st session (4 weeks)",
+      "start_date": "2027-06-14",
+      "end_date": "2027-07-09",
+      "price": null,
+      "availability": "open"
+    },
+    {
+      "name": "2nd session (4 weeks)",
+      "start_date": "2027-07-12",
+      "end_date": "2027-08-06",
+      "price": null,
+      "availability": "open"
+    }
+  ],
+  "notes": "Tuition for 8 weeks, then 4 weeks. Banner Beginnings (ages 3 to 4): $9,525 or $5,910 for 5 days a week, $7,430 or $4,605 for 3 days. Junior Camp (PreK to K): $10,030 or $6,220 for 5 days, $7,660 or $4,750 for 3 days. Senior Camp (grades 1 to 3): $10,030 or $6,220. Tween Camp (grades 4 to 6): $10,590 or $6,560. Counselors in training (grades 7 to 8): $7,575 or $4,700. SIT program (grade 9): $3,210 for 8 weeks. Grades are the current grade as of September 2026. Families with more than one child save $150 to $1,300. The posted early registration savings ended September 30, 2026.",
+  "state": "IL",
+  "season_year": 2027,
+  "sources": [
+    {
+      "url": "https://www.bannerdaycamp.com/dates-fees/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "camp_type",
+        "primary_categories",
+        "price_min",
+        "price_max",
+        "price_per",
+        "fees",
+        "transportation",
+        "meals_included",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://www.bannerdaycamp.com/",
+      "checked": "2026-12-31",
+      "fields": [
+        "website_url",
+        "registration_url",
+        "email",
+        "phone",
+        "street_address",
+        "city",
+        "zip",
+        "state",
+        "age_min",
+        "age_max"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://www.bannerdaycamp.com/programs/activities/",
+      "checked": "2026-12-31",
+      "fields": [
+        "activities",
+        "secondary_categories",
+        "indoor_outdoor",
+        "description_short"
+      ],
+      "note": "Researched by Claude from this page"
+    }
+  ],
+  "review": {
+    "status": "ready",
+    "source": {
+      "url": "https://www.bannerdaycamp.com/dates-fees/",
+      "kind": "html",
+      "title": "Dates & Fees, Banner Day Camp"
+    },
+    "warnings": [
+      "Session prices are blank because tuition differs by age group and days per week; the notes give each one.",
+      "The price range covers campers. The SIT program (grade 9) costs less, $3,210.",
+      "The site menu lists an Extended Day page, but the link is broken, so extended care is not recorded."
+    ],
+    "unknowns": [
+      "extended_care",
+      "financial_aid",
+      "refund_policy_summary"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://www.bannerdaycamp.com/dates-fees/",
+      "changes": [
+        "New camp, researched from https://www.bannerdaycamp.com/dates-fees/"
+      ],
+      "for_andrew": []
+    }
+  }
+}

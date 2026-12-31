@@ -1,0 +1,125 @@
+{
+  "slug": "jcys-sunflower-camp-highland-park",
+  "name": "JCYS Sunflower Camp Highland Park",
+  "operator_name": "Jewish Council for Youth Services",
+  "website_url": "https://jcys.org/highlandpark/sunflower-camp/",
+  "phone": "(847) 433-6001",
+  "street_address": "George W. Lutz Family Center, 800 Clavey Rd",
+  "city": "Highland Park",
+  "zip": "60035",
+  "camp_type": "day",
+  "primary_categories": [
+    "general"
+  ],
+  "activities": [
+    "theme weeks",
+    "sprinklers",
+    "stories",
+    "songs",
+    "swimming",
+    "games"
+  ],
+  "age_min": 0,
+  "age_max": 4,
+  "description_short": "Eight week summer program for ages 6 weeks to 4 years at the JCYS family center in Highland Park, with weekly themes and in house visits. Rising prekindergarten campers also go to a local pool. Families of all backgrounds are welcome.",
+  "religious_affiliation": "Jewish",
+  "fees": [
+    {
+      "name": "Registration fee",
+      "amount": 100,
+      "per": "once",
+      "required": true,
+      "note": "Per child, non refundable"
+    }
+  ],
+  "meals_included": true,
+  "refund_policy_summary": "Registration fees are non refundable.",
+  "swim_waterfront_notes": "Rising prekindergarten campers take a school bus to the local pool for free swim on Monday, Tuesday and Thursday.",
+  "sessions": [
+    {
+      "name": "Summer 2027",
+      "start_date": "2027-06-14",
+      "end_date": "2027-08-06",
+      "price": null,
+      "availability": "waitlist"
+    }
+  ],
+  "notes": "Every age group has a waitlist for summer 2027. Half day is 9am to noon and full day is 7:30am to 5:30pm. Toddlers and up can come 2 to 5 days a week; infants come 5 full days. A monthly security fee of $80 to $115 per child is added, based on days per week.",
+  "state": "IL",
+  "season_year": 2027,
+  "sources": [
+    {
+      "url": "https://jcys.org/highlandpark/sunflower-camp/",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "age_min",
+        "age_max",
+        "description_short",
+        "religious_affiliation",
+        "fees",
+        "meals_included",
+        "swim_waterfront_notes",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. The minimum age is 6 weeks, recorded as 0"
+    },
+    {
+      "url": "https://jcys.org/highlandpark/",
+      "checked": "2026-12-31",
+      "fields": [
+        "phone",
+        "street_address",
+        "city",
+        "zip",
+        "state"
+      ],
+      "note": "Researched by Claude from this page"
+    },
+    {
+      "url": "https://jcys.org/register/",
+      "checked": "2026-12-31",
+      "fields": [
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page"
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://jcys.org/highlandpark/sunflower-camp/",
+      "kind": "html",
+      "title": "JCYS Sunflower Camp in Highland Park"
+    },
+    "warnings": [
+      "The tuition table prints one amount per schedule (for example $2,743 for infants, 5 full days, and $899 for three year olds, 2 half days) beside \"2 Installments\" and does not say whether that is the total or each installment. Most of the same amounts appear for the 10 installment school year, which suggests each installment. Price left out.",
+      "The security fee is monthly, a unit fees cannot hold, so it is in the notes."
+    ],
+    "unknowns": [
+      "price",
+      "email",
+      "financial_aid",
+      "extended_care"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://jcys.org/highlandpark/sunflower-camp/",
+      "changes": [
+        "New camp, researched from https://jcys.org/highlandpark/sunflower-camp/"
+      ],
+      "for_andrew": [
+        "The tuition table does not say if its amounts are per installment or for the summer. Ask JCYS, or publish with no price?",
+        "Every age group is on a waitlist and this is a childcare center's summer term for babies to age 4. List it?"
+      ]
+    }
+  }
+}

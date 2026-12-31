@@ -983,6 +983,7 @@ CITY_COORDS: dict[tuple[str, str], tuple[float, float]] = {
     ("port barrington", "IL"): (42.2442, -88.1951),
     ("posen", "IL"): (41.6291, -87.6858),
     ("prairie grove", "IL"): (42.2739, -88.2699),
+    ("prairie view", "IL"): (42.2045, -87.9578),  # not a Census place: a Prairie View address, from the Census geocoder
     ("prospect heights", "IL"): (42.1037, -87.9290),
     ("richton park", "IL"): (41.4802, -87.7425),
     ("river forest", "IL"): (41.8949, -87.8191),

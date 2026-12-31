@@ -1,0 +1,141 @@
+{
+  "slug": "cubs-summer-camp-lake-forest-academy-lake-forest",
+  "name": "Chicago Cubs Baseball Summer Camp, Lake Forest Academy",
+  "operator_name": "Chicago Cubs",
+  "website_url": "https://www.mlb.com/cubs/fans/kids/summer-camps",
+  "registration_url": "https://campscui.active.com/orgs/ChicagoCubsSummerCamps?season=3887731",
+  "email": "info@cubscamps.com",
+  "phone": "773-289-1505",
+  "city": "Lake Forest",
+  "state": "IL",
+  "camp_type": "specialty",
+  "primary_categories": [
+    "sports"
+  ],
+  "activities": [
+    "baseball",
+    "wrigley field visit"
+  ],
+  "age_min": 5,
+  "age_max": 13,
+  "grade_min": 0,
+  "grade_max": 8,
+  "description_short": "A one week baseball day camp at Lake Forest Academy for players entering kindergarten to grade 8, at any skill level. Campers have four days of lessons and games and one day at Wrigley Field.",
+  "price_per_week": 735,
+  "price_per": "week",
+  "fees": [
+    {
+      "name": "Morning extended day, from 8 am",
+      "amount": 60,
+      "per": "week",
+      "required": false
+    },
+    {
+      "name": "Afternoon extended day, until 5 pm",
+      "amount": 150,
+      "per": "week",
+      "required": false
+    },
+    {
+      "name": "Small group lesson after camp, 3:15 to 4 pm",
+      "amount": 70,
+      "per": "day",
+      "required": false
+    }
+  ],
+  "extended_care": true,
+  "meals_included": false,
+  "refund_policy_summary": "Before March 17, 2027, half of tuition is refunded and half becomes a credit. From March 17 on, a full credit toward a 2027 or 2028 session and no refund.",
+  "sessions": [
+    {
+      "name": "Lake Forest Academy, June 28 to July 2",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-02",
+      "price": 735,
+      "availability": "unknown"
+    }
+  ],
+  "notes": "Camp runs 8:45 am to 3 pm, Monday to Friday. The registration site shows $753.16 with its estimated fees. The fee includes a Cubs uniform and an offer of two tickets to a select 2027 home game. Campers ride a charter bus to Wrigley Field. Bring a lunch without nuts, a glove and cleats. Siblings get 5 percent off each additional camper, and Clark's Crew members get 10 percent off. The Cubs also run this camp in Palatine, Evanston, Lisle and Chicago (Welles Park).",
+  "season_year": 2027,
+  "sources": [
+    {
+      "url": "https://www.mlb.com/cubs/fans/kids/summer-camps",
+      "checked": "2026-12-31",
+      "fields": [
+        "name",
+        "operator_name",
+        "website_url",
+        "registration_url",
+        "email",
+        "phone",
+        "city",
+        "state",
+        "camp_type",
+        "primary_categories",
+        "activities",
+        "grade_min",
+        "grade_max",
+        "description_short",
+        "price_per_week",
+        "price_per",
+        "fees",
+        "extended_care",
+        "sessions"
+      ],
+      "note": "Researched by Claude from this page. 2027 registration page. The Lake Forest Academy week is June 28 to July 2; the camp registration page prints it with 2027."
+    },
+    {
+      "url": "https://campscui.active.com/orgs/ChicagoCubsSummerCamps?season=3887731",
+      "checked": "2026-12-31",
+      "fields": [
+        "age_min",
+        "age_max"
+      ],
+      "note": "Researched by Claude from this page. Camp registration page, linked from the Cubs page: ages 5 to 13, grades K to 8, dates printed with 2027."
+    },
+    {
+      "url": "https://www.mlb.com/cubs/fans/kids/summer-camps/faq",
+      "checked": "2026-12-31",
+      "fields": [
+        "meals_included"
+      ],
+      "note": "Researched by Claude from this page. Families pack lunch every day."
+    },
+    {
+      "url": "https://www.mlb.com/cubs/fans/kids/summer-camps/policies",
+      "checked": "2026-12-31",
+      "fields": [
+        "refund_policy_summary"
+      ],
+      "note": "Researched by Claude from this page. 2027 credit and refund policy."
+    }
+  ],
+  "review": {
+    "status": "needs_andrew",
+    "source": {
+      "url": "https://www.mlb.com/cubs/fans/kids/summer-camps",
+      "kind": "html",
+      "title": "Cubs Baseball Summer Camps | Chicago Cubs"
+    },
+    "warnings": [
+      "No ZIP is recorded, so the draft fails validation until one is added."
+    ],
+    "unknowns": [
+      "Street address, which the Cubs pages do not print",
+      "ZIP"
+    ],
+    "low_confidence": [],
+    "errors": [],
+    "first_pass": {
+      "by": "Claude",
+      "date": "2026-12-31",
+      "page_checked": "https://www.mlb.com/cubs/fans/kids/summer-camps",
+      "changes": [
+        "New camp, researched from https://www.mlb.com/cubs/fans/kids/summer-camps"
+      ],
+      "for_andrew": [
+        "Missing: street address and ZIP. The Cubs print neither, and a listing needs a ZIP. The school's own site refused our reader. Where may we take the ZIP from?"
+      ]
+    }
+  }
+}
