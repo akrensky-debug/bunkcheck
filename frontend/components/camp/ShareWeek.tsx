@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { track } from '@/lib/analytics'
 import { weekLink, weekMessage } from '@/lib/share-week'
-import { Button, Text, TextLink } from '@/components/ui'
+import { Button, Text } from '@/components/ui'
 
 /**
  * "Is anyone going this week?" for one week of a camp. It never carries a name or anything about
@@ -44,12 +44,15 @@ export default function ShareWeek({ campName, campPath, day }: { campName: strin
 
   return (
     <div className="mt-2">
-      <Button variant="link" size="sm" onClick={share} aria-expanded={open}>Share this week</Button>
+      <Button variant="link" size="sm" leadingIcon="share" onClick={share} aria-expanded={open}>Share this week</Button>
       {open && (
         <div className="mt-2 max-w-measure space-y-2 rounded-md border border-line bg-surface p-3">
           <Text variant="small">&ldquo;{message}&rdquo;</Text>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-small">
-            <TextLink
+            <Button
+              variant="link"
+              size="sm"
+              leadingIcon="facebook"
               href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
               external
               onClick={() => {
@@ -59,8 +62,8 @@ export default function ShareWeek({ campName, campPath, day }: { campName: strin
               }}
             >
               Share on Facebook
-            </TextLink>
-            <Button variant="link" size="sm" onClick={copy}>{copied ? 'Copied' : 'Copy the message'}</Button>
+            </Button>
+            <Button variant="link" size="sm" leadingIcon={copied ? 'check' : 'copy'} onClick={copy}>{copied ? 'Copied' : 'Copy the message'}</Button>
           </div>
           {copied && <Text variant="small" tone="muted">The message is copied. Paste it into your post.</Text>}
           <Text variant="caption" tone="muted">
