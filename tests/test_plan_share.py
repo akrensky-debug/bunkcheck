@@ -38,10 +38,13 @@ def test_a_friend_sees_camps_and_weeks_only(client, db, family):
         assert private not in res.text, private
 
 
-def test_names_show_only_when_the_parent_says_so(client, db, family):
+def test_names_never_show_even_on_a_link_made_when_they_could(client, db, family):
     fid = family["id"]
     seed(db, fid)
-    assert opened(client, share(client, fid, show_names=True)).json()["kids"][0]["label"] == "Maya"
+    token = share(client, fid, show_names=True)              # a page loaded before the change still sends it
+    db.tables["plan_shares"][0]["show_names"] = True         # and links made with the box ticked are still live
+    res = opened(client, token)
+    assert res.json()["kids"][0]["label"] == "Kid 1" and "Maya" not in res.text
 
 
 def test_registered_beats_picked_for_the_same_camp(client, db, family):

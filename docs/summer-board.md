@@ -144,8 +144,9 @@ table `plan_shares`).
 - **Shown:** camps picked, registered or waitlisted, with their dates.
 - **Never shown:** ages, notes, prices, care hours, the town, ideas, calendar entries and weeks
   away. "Away July 5" tells a stranger the house is empty.
-- **Names are off** until the parent ticks the box. The page says where a child will be, and
-  whoever holds the link can open it. Off, the kids read "Kid 1" and "Kid 2".
+- **Names never show** (Andrew, 31 December 2026). The page says where a child will be, and
+  anyone holding the link can post it. The kids read "Kid 1" and "Kid 2". Names stay on the
+  family's own calendar.
 - The page is live, so a change to the plan shows up. The link ends after 90 days, when it's
   turned off, or when a new one is made. We keep only its hash, so it can be copied only when made.
 
