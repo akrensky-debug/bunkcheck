@@ -60,7 +60,7 @@ async def places_nearest(request: Request) -> NearestPlace:
     pos = _read_position(await request.body())
     place = nearest_place(round(pos.lat, 2), round(pos.lng, 2))
     if place is None:
-        raise NotFound("We don't have camps near you yet. Bunkcheck is in New England for now.")
+        raise NotFound("We don't have camps near you yet. Bunkcheck covers the Northeast and the Chicago area for now.")
     return NearestPlace(location=place)
 
 

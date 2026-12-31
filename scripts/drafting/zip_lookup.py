@@ -12,5 +12,5 @@ if len(zips) != 1: sys.exit('no single ZIP, nothing written')
 if '--write' in sys.argv:
     d['zip'] = zips.pop()
     for s in d['sources']: s['fields'] = [f for f in s['fields'] if f != 'zip']
-    d['sources'].append({'url': url, 'checked': '2026-12-30', 'fields': ['zip'], 'note': f"ZIP looked up with the Census geocoder; matched {m[0]['matchedAddress']}"})
+    d['sources'].append({'url': url, 'checked': __import__('datetime').date.today().isoformat(), 'fields': ['zip'], 'note': f"ZIP looked up with the Census geocoder; matched {m[0]['matchedAddress']}"})
     json.dump(d, open(p, 'w'), indent=2, ensure_ascii=False); print('wrote', d['zip'])
