@@ -27,6 +27,11 @@ def _day(days: int) -> str:
     return local.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
 
 
+def _utc(ts: str) -> str:
+    """As Postgres returns it; the in-memory fake compares timestamps as text."""
+    return datetime.fromisoformat(ts).astimezone(timezone.utc).isoformat()
+
+
 def _seed(db: Any) -> None:
     db.table("camps").insert([
         {"id": WHEELER, "slug": "wheeler", "name": "Wheeler Summer Camp", "city": "Seekonk", "state": "MA", "is_active": True},
@@ -101,3 +106,20 @@ def test_not_posted_lists_live_region_camps_without_a_checked_date(client: TestC
     assert [c["name"] for c in body["not_posted"]] == ["Summer at PCD"]
     boston = client.get("/api/v1/registration/calendar", params={"region": "Boston, MA"}).json()["not_posted"]
     assert boston == []   # Park has a checked date
+
+
+def test_a_day_only_opening_stays_upcoming_and_in_the_feed_all_day(client: TestClient, db: Any) -> None:
+    db.table("camps").insert([
+        {"id": PARK, "slug": "park", "name": "Today Camp", "city": "Brookline", "state": "MA", "is_active": True},
+        {"id": PCD, "slug": "pcd", "name": "Yesterday Camp", "city": "Boston", "state": "MA", "is_active": True},
+    ]).execute()
+    db.table("registration_windows").insert([
+        {"camp_id": PARK, "opens_at": _utc(_day(0)), "verified": True},
+        {"camp_id": PCD, "opens_at": _utc(_day(-1)), "verified": True},
+    ]).execute()
+    rows = client.get("/api/v1/registration/calendar").json()["openings"]
+    assert {r["name"]: r["status"] for r in rows} == {"Today Camp": "upcoming", "Yesterday Camp": "open"}
+    feed = client.get("/api/v1/registration/calendar.ics").text
+    assert "Today Camp" in feed and "Yesterday Camp" not in feed
+    home = client.get("/api/v1/registration/upcoming").json()["openings"]
+    assert [o["name"] for o in home] == ["Today Camp"]

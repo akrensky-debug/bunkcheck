@@ -10,7 +10,7 @@ share; nothing is registered, paid or shared without her doing it.
 from __future__ import annotations
 
 import os
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -82,8 +82,8 @@ def camp_window(camp_id: str, session_id: str | None) -> dict[str, Any] | None:
     if not pool:
         return None
     now = datetime.now(timezone.utc)
-    upcoming = sorted((r for r in pool if _parse_ts(r["opens_at"]) >= now), key=lambda r: _parse_ts(r["opens_at"]))
-    past = sorted((r for r in pool if _parse_ts(r["opens_at"]) < now), key=lambda r: _parse_ts(r["opens_at"]), reverse=True)
+    upcoming = sorted((r for r in pool if surely_open(_parse_ts(r["opens_at"])) >= now), key=lambda r: _parse_ts(r["opens_at"]))
+    past = sorted((r for r in pool if surely_open(_parse_ts(r["opens_at"])) < now), key=lambda r: _parse_ts(r["opens_at"]), reverse=True)
     return (upcoming or past)[0]
 
 
@@ -93,14 +93,27 @@ def has_time(opens_at: datetime) -> bool:
     return (local.hour, local.minute) != (0, 0)
 
 
+def surely_open(opens_at: datetime) -> datetime:
+    """When we can say registration is open. For a day without a time that is the end of the day:
+    "January 1" could mean 9 am, so until then all we know is that it opens today."""
+    if has_time(opens_at):
+        return opens_at
+    return datetime.combine(opens_at.astimezone(local_tz()).date() + timedelta(days=1), time(), tzinfo=local_tz())
+
+
 def upcoming_openings(limit: int = 6) -> list[dict[str, Any]]:
     """Registration openings still ahead, soonest first, one per camp. Only dates a person
     has checked on the camp's website: the same rule the alerts follow."""
     db = get_supabase()
+    now = datetime.now(timezone.utc)
+    # From midnight, so a camp that gave only a day stays listed on that day.
+    since = datetime.combine(local_today(), time(), tzinfo=local_tz()).astimezone(timezone.utc).isoformat()
     windows = (db.table("registration_windows").select("camp_id,opens_at,source_url,notes")
-               .eq("verified", True).gte("opens_at", _now()).order("opens_at").limit(limit * 4).execute().data or [])
+               .eq("verified", True).gte("opens_at", since).order("opens_at").limit(limit * 4).execute().data or [])
     first: dict[str, dict[str, Any]] = {}
     for w in windows:
+        if surely_open(_parse_ts(w["opens_at"])) <= now:
+            continue
         first.setdefault(str(w["camp_id"]), w)  # a camp with several sessions shows its first opening
     if not first:
         return []
@@ -159,6 +172,10 @@ def next_step(r: dict[str, Any], opens_at: datetime | None, today: date | None =
         if opens_day > today:
             days = (opens_day - today).days
             return f"Registration opens {_fmt_when(opens_at)} ({'tomorrow' if days == 1 else f'in {days} days'})."
+        if surely_open(opens_at) > datetime.now(timezone.utc) and opens_day == today:
+            if has_time(opens_at):
+                return f"Registration opens today, {_fmt_when(opens_at)}."
+            return "Registration opens today. We don't have the time, so check the camp's site."
         return "Registration is open. Register on the camp's site, then mark it here."
     steps = []
     if status == "waitlisted":

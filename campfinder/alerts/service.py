@@ -8,7 +8,8 @@ registration_windows row):
 
   announced   the date is known and more than a day away
   opens_soon  it opens today or tomorrow
-  open_now    it has opened (within the last 36 hours) and hasn't closed
+  open_now    it has opened (within the last 36 hours) and hasn't closed. For a camp that gave a
+              day and no time, this goes at 7am that day and says it opens today, not that it's open
 
 Run the job hourly so "open now" lands close to the opening:
     python -m campfinder.alerts [--dry-run] [--now 2027-01-12T14:05:00+00:00]
@@ -32,7 +33,7 @@ from typing import Any
 from fastapi import HTTPException
 
 from campfinder.alerts import emails
-from campfinder.booking.service import _parse_ts, camp_window, get_camp_row, get_session_row, local_tz
+from campfinder.booking.service import _parse_ts, camp_window, get_camp_row, get_session_row, has_time, local_tz
 from campfinder.database import get_supabase
 from campfinder.mailer import get_mailer
 
@@ -211,10 +212,18 @@ class Item:
     source_url: str | None
 
 
+def _too_early(opens_at: datetime, now: datetime) -> bool:
+    """Before 7am on the opening day."""
+    local, day = now.astimezone(local_tz()), opens_at.astimezone(local_tz()).date()
+    return local.date() == day and local.hour < MORNING
+
+
 def pick_kind(opens_at: datetime, closes_at: datetime | None, now: datetime) -> str | None:
     """Which alert this opening date calls for right now, if any."""
     if opens_at <= now:
         if now - opens_at <= OPEN_NOW_FOR and (closes_at is None or closes_at > now):
+            if not has_time(opens_at) and _too_early(opens_at, now):
+                return None
             return "open_now"
         return None
     local_now = now.astimezone(local_tz())

@@ -14,6 +14,11 @@
    - **opens soon**: it opens today or tomorrow
    - **open now**: it has opened (in the last 36 hours) and hasn't closed
 
+   A camp that gives a day and no time is stored as midnight Eastern. We don't know the hour, so
+   we never say it's open that day: the last email goes at 7am and says "opens today", and the
+   camp page, calendar and planner say the same until the day is over (`surely_open` in
+   `campfinder/booking/service.py`, `surelyOpen` in `frontend/lib/booking.ts`).
+
    If the camp moves the date, the new date is news again. Several camps due for the same
    address go in one email.
 4. Every email has "Stop alerts for {camp}". Stopping is final for that link; signing up
