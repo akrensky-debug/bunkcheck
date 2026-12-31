@@ -41,6 +41,7 @@ export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
   showTotal?: boolean
 }) {
   const sum = total(look)
+  const cost = showTotal && sum.cost > 0
   const everyone = kids.length === 2 ? 'Both kids' : `All ${kids.length} kids`
   return (
     <div className={cx('transition-opacity duration-150', busy && 'opacity-50')} aria-busy={busy}>
@@ -84,16 +85,17 @@ export function SummerWeeks({ look, kids, busy = false, showTotal = true }: {
           )
         })}
       </ol>
-      {sum.any && (
+      {/* Only when there's something to act on or add up: a full summer needs no line saying so. */}
+      {sum.any && (sum.open > 0 || cost) && (
         <div className="flex items-baseline justify-between gap-4 border-t border-ink py-3 font-semibold text-ink">
-          <p>{sum.open ? `${sum.open} ${sum.open === 1 ? 'week' : 'weeks'} still open` : 'Every week covered'}</p>
-          {showTotal && sum.cost > 0 && (
+          <p>{sum.open ? `${sum.open} ${sum.open === 1 ? 'week' : 'weeks'} still open` : 'Total'}</p>
+          {cost && (
             <p className="shrink-0 tabular-nums">{dollars(sum.cost)}</p>
           )}
         </div>
       )}
       <p className="text-small text-muted">
-        {showTotal && sum.cost > 0 && sum.unpriced > 0 && `The total leaves out ${sum.unpriced === 1 ? 'one camp that hasn\u2019t' : `${sum.unpriced} camps that haven\u2019t`} posted a weekly price. `}
+        {cost && sum.unpriced > 0 && `The total leaves out ${sum.unpriced === 1 ? 'one camp that hasn\u2019t' : `${sum.unpriced} camps that haven\u2019t`} posted a weekly price. `}
         Dates and prices come from each camp&rsquo;s website{look.updated_from && look.updated_to && (
           <>, last updated {look.updated_from === look.updated_to
             ? day(look.updated_to, { month: 'long', day: 'numeric' })
