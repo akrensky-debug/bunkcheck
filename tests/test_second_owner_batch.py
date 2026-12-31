@@ -26,6 +26,8 @@ async def test_ten_camps_are_checked_and_the_fixes_land_once(migrated: asyncpg.C
             await migrated.execute(statement)
         # Back to what production had: last summer's prices, no commuter sessions, nothing checked.
         sa = await migrated.fetchval("SELECT id FROM camps WHERE slug = 'summer-at-st-andrews-barrington'")
+        # Only the Voyager weeks: the other programs came with the next migration.
+        await migrated.execute("DELETE FROM sessions WHERE camp_id = $1 AND name NOT LIKE 'Voyager:%'", sa)
         await migrated.execute("UPDATE sessions SET price = CASE price WHEN 415 THEN 385 ELSE 305 END WHERE camp_id = $1", sa)
         await migrated.execute("UPDATE camps SET price_per_week = 385, price_min = 255, price_max = 455 WHERE id = $1", sa)
         await migrated.execute("DELETE FROM sessions WHERE name LIKE '%(commuter)' AND camp_id = "
