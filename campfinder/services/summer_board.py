@@ -113,6 +113,7 @@ async def build_board(family_id: str) -> Board:
         dated = p.start_date and p.end_date and not p.last_season  # last season's dates stand in for the week
         extra.append({
             "title": p.name, "child_name": row["child_name"], "camp_id": str(p.camp_id),
+            "session_id": str(p.session_id) if p.session_id else None,
             "start_date": (p.start_date if dated else week).isoformat(),
             "end_date": (p.end_date if dated else week + timedelta(days=4)).isoformat(),
         })

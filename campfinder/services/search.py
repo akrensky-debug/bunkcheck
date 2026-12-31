@@ -16,8 +16,9 @@ from supabase import Client
 from campfinder.database import get_supabase
 from campfinder.models.camp import CampSearchResult
 from campfinder.models.search import SearchRequest, SearchResponse
-from campfinder.services.camps import camp_url, listing_fact
 from campfinder.seed.cities import resolve_location
+from campfinder.services.camp_types import home_every_night, offers
+from campfinder.services.camps import camp_url, listing_fact
 from campfinder.services.geo import geocode_location, haversine_miles
 from campfinder.services.pages import every_row, rows_for
 from campfinder.services.price import as_price, price_label, weekly_price
@@ -56,10 +57,6 @@ async def search_camps(
     def active() -> Any:
         """Every active camp, less what the server can rule out."""
         query = client.table("camps").select("*").eq("is_active", True)
-        if camp_type:
-            query = query.eq("camp_type", camp_type)
-        elif day_only:
-            query = query.neq("camp_type", "sleepaway")
         if requires_transport:
             query = query.eq("transportation", True)
         if requires_extended_care:
@@ -75,6 +72,12 @@ async def search_camps(
     fits: list[tuple[dict[str, Any], float]] = []
 
     for camp in every_row(active):
+        # --- Type filter --- a camp with day and overnight places counts as both
+        if camp_type and not offers(camp, camp_type):
+            continue
+        if day_only and not camp_type and not home_every_night(camp):
+            continue
+
         # --- Geo filter ---
         camp_coords = geocode_location(f"{camp['city']}, {camp['state']}")
         if camp_coords is None:

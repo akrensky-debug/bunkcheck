@@ -16,6 +16,7 @@ from campfinder.database import get_supabase
 from campfinder.models.coverage import (
     AwayRange, CoverageGap, CoverageOption, CoverageResponse, CoverageWeek, KidCoverage, SummerWeek, WorkBlock,
 )
+from campfinder.services.camp_types import day_or_overnight, is_day_session
 from campfinder.services.errors import NotFound
 from campfinder.services.price import session_price, session_price_label
 from campfinder.services.search import search_camps
@@ -173,7 +174,7 @@ def _day_cover(
     for e in todays:
         camp = camps.get(str(e.get("camp_id"))) if e.get("camp_id") else None
         s, en = parse_time(e.get("start_time")), parse_time(e.get("end_time"))
-        if camp and camp.get("camp_type") == "sleepaway":
+        if e.get("overnight", bool(camp) and camp.get("camp_type") == "sleepaway"):
             return "covered", e["title"], None
         if s and en and hours_known:
             if s <= window[0] and en >= window[1]:
@@ -290,6 +291,20 @@ def compute_coverage(
     )
 
 
+def _mark_overnight(client: Any, events: list[dict[str, Any]], camps: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Say which bookings are overnight at camps that take day campers too: only the session tells."""
+    both = [e for e in events if e.get("session_id") and day_or_overnight(camps.get(str(e.get("camp_id"))) or {})]
+    if not both:
+        return events
+    ids = sorted({str(e["session_id"]) for e in both})
+    rows = client.table("sessions").select("id,name").in_("id", ids).execute().data or []
+    kinds = {str(s["id"]): s for s in rows}
+    return [
+        {**e, "overnight": not is_day_session(camps[str(e["camp_id"])], kinds[str(e["session_id"])])}
+        if e in both and str(e["session_id"]) in kinds else e for e in events
+    ]
+
+
 def week_options(
     camps: list[dict[str, Any]], week_of: date, care: tuple[time, time] | None, limit: int = OPTIONS_PER_WEEK,
 ) -> list[CoverageOption]:
@@ -303,10 +318,10 @@ def week_options(
     wants_extra = bool(care) and (care[0] < CORE_START or care[1] > CORE_END)  # type: ignore[index]
     found: list[tuple[int, int, CoverageOption]] = []
     for rank, c in enumerate(camps):
-        if c.get("camp_type") == "sleepaway":
-            continue  # options fill day-care gaps; sleepaway weeks are chosen as anchors, not fillers
         hit, old = None, None
         for s in c.get("sessions") or []:
+            if not is_day_session(c, s):
+                continue  # options fill day-care gaps; sleepaway weeks are chosen as anchors, not fillers
             s0, s1 = _as_date(s["start_date"]), _as_date(s["end_date"])
             if s0 <= week_end and s1 >= week_of and (s1 - s0).days <= 13:
                 hit = s
@@ -343,10 +358,10 @@ async def check_coverage(
     camp_ids = list({str(e["camp_id"]) for e in events if e.get("camp_id")})
     camps = {
         str(c["id"]): c for c in (
-            client.table("camps").select("id,camp_type,extended_care").in_("id", camp_ids).execute().data or []
+            client.table("camps").select("id,camp_type,is_day_camp,is_sleepaway,extended_care").in_("id", camp_ids).execute().data or []
         )
     } if camp_ids else {}
-    result = compute_coverage(profile, events, camps)
+    result = compute_coverage(profile, _mark_overnight(client, events, camps), camps)
 
     home = profile.get("home_location")
     if not with_options:
