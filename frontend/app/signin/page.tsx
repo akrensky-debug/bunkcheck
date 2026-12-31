@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { APPLE_SIGNIN_ON, googleEnabled, sendSignInLink, signInWithApple, signInWithGoogle, supabase, useSession } from '@/lib/auth'
 import { loadFamily } from '@/lib/agent'
+import { carryPlan } from '@/lib/device-plan'
 import { Button, Container, Heading, Input, Text } from '@/components/ui'
 
 export default function SignInPage() {
@@ -29,7 +30,7 @@ export default function SignInPage() {
   // verified email address, so an existing parent lands in their own account.
   useEffect(() => {
     if (!session) return
-    loadFamily().then(() => router.replace('/kit')).catch(() => router.replace('/'))
+    loadFamily().then(carryPlan).then(() => router.replace('/kit')).catch(() => router.replace('/'))
   }, [session, router])
 
   async function submit(e: React.FormEvent) {

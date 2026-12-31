@@ -216,7 +216,7 @@ async function createGuestFamily(): Promise<Family> {
 /**
  * Load this browser's family. Signed in: the account's family, saving the current
  * guest family to the account the first time. Signed out: the guest family, created
- * on first visit.
+ * the first time a page needs one. The home page uses existingFamily instead.
  */
 export async function loadFamily(): Promise<Family> {
   const auth = await authHeaders()
@@ -250,6 +250,19 @@ export async function loadFamily(): Promise<Family> {
     if (res.ok) return res.json()
   }
   return createGuestFamily()
+}
+
+/**
+ * The family this browser already has, or null. Never creates one, so looking at the home page
+ * stores nothing about the visitor.
+ */
+export async function existingFamily(): Promise<Family | null> {
+  const auth = await authHeaders()
+  if (auth.Authorization) return loadFamily()
+  const id = readFamilyId()
+  if (!id) return null
+  const res = await apiFetch(`${API}/api/v1/families/${id}`, { cache: 'no-store' })
+  return res.ok ? res.json() : null
 }
 
 /** New private calendar link; anyone holding the old one loses access. */

@@ -36,6 +36,7 @@ export default function PrivacyPage() {
 
       <h2>On the Bunkcheck website</h2>
       <ul>
+        <li><strong>Your first look.</strong> The town and ages you pick on our home page stay in your browser. We use them to find camps and don&apos;t keep them. If you then open the planner, ask the assistant or sign in, we save them to your family profile so you don&apos;t have to type them again.</li>
         <li><strong>Planning chat and family profile.</strong> What you tell the planner (your town, your kids&apos; first names, ages and interests, dates, trips, budget and notes) is stored as your family profile and calendar so it can plan with you. Chat messages are processed by Anthropic&apos;s Claude model to produce answers.</li>
         <li><strong>Account.</strong> You can sign in with a link we email you, or with Google. Either way we store your email address to keep your family attached to your account. If you use Google, Google tells us your name, your email address and your profile picture; we ask for nothing else from your Google account, and we can&apos;t see your Google password, contacts, calendar or email.</li>
         <li><strong>Info kit.</strong> Details you add to the info kit (contacts, pickups, insurance, medical notes) are encrypted before storage, are never sent to the AI model, and are shared only through links you create, which you can revoke. Every opening of a shared link is logged so you can see it.</li>
