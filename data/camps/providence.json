@@ -7880,8 +7880,8 @@
       "slug": "arnold-s-gymnastics-academy-summer-camp-mansfield",
       "name": "Arnold's Gymnastics Academy Summer Camp",
       "operator_name": "Arnold's Gymnastics Academy",
-      "website_url": "https://www.arnoldsgymnastics.com/camps",
-      "registration_url": "https://www.arnoldsgymnastics.com/portal/summer-camp",
+      "website_url": "https://www.arnoldsgymnastics.com/events-camps",
+      "registration_url": "https://www.arnoldsgymnastics.com/portal389e/booking",
       "email": "agaoffice@arnoldsgymnastics.com",
       "phone": "(508) 339-6843",
       "street_address": "249 Oakland St",
@@ -7962,8 +7962,6 @@
           "fields": [
             "name",
             "operator_name",
-            "website_url",
-            "registration_url",
             "email",
             "phone",
             "street_address",
@@ -7980,6 +7978,22 @@
             "sessions"
           ],
           "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-12, approved by Andrew"
+        },
+        {
+          "url": "https://www.arnoldsgymnastics.com/events-camps",
+          "checked": "2026-12-31",
+          "fields": [
+            "website_url"
+          ],
+          "note": "The listed page answered 404; the camp's own site links this page instead. Checked by Claude on 2026-12-31, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://www.arnoldsgymnastics.com/portal389e/booking",
+          "checked": "2026-12-31",
+          "fields": [
+            "registration_url"
+          ],
+          "note": "The listed page answered 404; the camp's own site links this page instead. Checked by Claude on 2026-12-31, approved by Andrew Krensky"
         }
       ]
     },
@@ -19116,7 +19130,7 @@
       "slug": "saunderstown-yacht-club-junior-sailing-saunderstown",
       "name": "Saunderstown Yacht Club Junior Sailing Program",
       "operator_name": "Saunderstown Yacht Club",
-      "website_url": "https://saunderstownyachtclub.org/home-public/junior-sailing-public/",
+      "website_url": "https://saunderstownyachtclub.org/junior-sailing",
       "registration_url": "https://form.jotform.com/waterwayext/2026-syc-non-member-junior-sailing-",
       "email": "sycsailingchair@gmail.com",
       "city": "Saunderstown",
@@ -19225,7 +19239,6 @@
           "fields": [
             "name",
             "operator_name",
-            "website_url",
             "registration_url",
             "email",
             "camp_type",
@@ -19252,6 +19265,14 @@
             "zip"
           ],
           "note": "Drafted by the listing tool, checked against this page by Claude on 2026-11-20, approved by Andrew Krensky"
+        },
+        {
+          "url": "https://saunderstownyachtclub.org/junior-sailing",
+          "checked": "2026-12-31",
+          "fields": [
+            "website_url"
+          ],
+          "note": "The listed page answered 404; the camp's own site links this page instead. Checked by Claude on 2026-12-31, approved by Andrew Krensky"
         }
       ]
     },
