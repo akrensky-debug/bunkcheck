@@ -239,9 +239,11 @@ export default function SummerPage() {
         )}
       </div>
 
+      {/* Here from the first visit, before any question is answered: a vacation is often the first thing a parent knows. */}
+      <Trips trips={trips} board={board} busy={busy} editing={editingTrip} onEdit={setEditingTrip} onSave={saveTrips} />
+
       {showBoard ? (
-        <div aria-busy={!fresh} className={cx('space-y-10 transition-opacity duration-150', !fresh && 'opacity-60')}>
-          <Trips trips={trips} board={board} busy={busy} editing={editingTrip} onEdit={setEditingTrip} onSave={saveTrips} />
+        <div aria-busy={!fresh} className={cx('transition-opacity duration-150', !fresh && 'opacity-60')}>
           <SummerBoard board={board} busy={busy || !fresh} home={family.profile.home_location ?? null}
             overnight={family.profile.sleepaway === true} onAdd={onAdd} onChoose={onChoose} onRemove={onRemove}
             onAway={onAway} onEditTrip={onEditTrip} />
@@ -249,10 +251,17 @@ export default function SummerPage() {
       ) : (
         <div className="max-w-narrow">
           <KidLines kids={board.kids} year={summerYear()} />
+          {/* Every question skipped: say what the weeks are waiting for, and open it. */}
+          {!question && !board.kids.length && (
+            <div className="space-y-3">
+              <Text>Add a first name and we&rsquo;ll lay out the summer week by week.</Text>
+              <Button onClick={() => setEditing('kids')}>Add your kids</Button>
+            </div>
+          )}
         </div>
       )}
 
-      {feed && showBoard && (
+      {feed && (showBoard || trips.length > 0) && (
         <section className="max-w-narrow space-y-4 border-t border-line pt-6" aria-labelledby="in-calendar">
           <div className="space-y-2">
             <Heading level="h3" id="in-calendar">See it in your calendar</Heading>

@@ -72,3 +72,11 @@ def test_a_caregivers_calendar_never_says_the_house_is_empty(client, db, family)
         join(client, invite(client, fid, "Grandma", "grandma@example.com", role), GRANDMA)
         ics = feed(client, client.get("/api/v1/me/family", headers=h(GRANDMA)).json()["my_calendar_url"])
         assert "BEGIN:VCALENDAR" in ics and "Cape Cod" not in ics and "Kent County Y" not in ics
+
+
+def test_a_trip_can_come_before_any_other_answer(client, db):
+    """The planner takes a vacation from a new guest who hasn't named a kid or a school yet."""
+    fam = client.post("/api/v1/families").json()
+    res = client.patch(f"/api/v1/families/{fam['id']}/brief", json={"away": [TRIP]})
+    assert res.status_code == 200 and res.json()["next_question"]["field"] == "kids"
+    assert "SUMMARY:Cape Cod" in feed(client, fam["calendar_url"])

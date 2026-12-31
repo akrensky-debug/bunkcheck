@@ -227,7 +227,7 @@ def apply_skip(profile: dict[str, Any], field: BriefField, today: date, *, not_s
 def _names(kids: list[dict[str, Any]]) -> str:
     names = [k["name"] for k in kids if k.get("name")]
     if not names:
-        return "your kids" if len(kids) > 1 else "your kid"
+        return "your kids" if len(kids) != 1 else "your kid"
     return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
