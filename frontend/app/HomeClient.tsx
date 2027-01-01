@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Events, captureAssistantArrival, track } from '@/lib/analytics'
 import {
-  ChatRefused, kidDetail, loadFamily, resetCalendarLink, streamChat,
+  ChatRefused, existingFamily, kidDetail, loadFamily, resetCalendarLink, streamChat,
   type AgentEvent, type Family, type UIData,
 } from '@/lib/agent'
 import { AgentBlock, AgentText, CalendarList } from '@/components/agent/AgentBlocks'
@@ -12,6 +12,7 @@ import { WeekView } from '@/components/agent/ActivityBlocks'
 import { getFamilyWeek, type FamilyWeek } from '@/lib/activities'
 import { Landing } from '@/components/home/Landing'
 import FirstPlan from '@/components/home/FirstPlan'
+import { carryPlan } from '@/lib/device-plan'
 import type { FirstLook } from '@/lib/first-look'
 import { Button, Composer, IconButton, cx } from '@/components/ui'
 import { AddToCalendar } from '@/components/AddToCalendar'
@@ -38,6 +39,8 @@ export default function AgentHome({ near = null, example = null }: {
   example?: FirstLook | null
 }) {
   const [family, setFamily] = useState<Family | null>(null)
+  // False until we know whether this browser has a family. A new visitor doesn't, and gets none here.
+  const [ready, setReady] = useState(false)
   const [familyError, setFamilyError] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [conversationId, setConversationId] = useState<string | null>(null)
@@ -76,13 +79,14 @@ export default function AgentHome({ near = null, example = null }: {
   const router = useRouter()
 
   useEffect(() => {
-    loadFamily()
+    existingFamily()
       .then(f => {
         // Caregivers and viewers see their jobs and the calendar, not the planning chat.
-        if (f.role === 'caregiver' || f.role === 'viewer') router.replace('/household')
+        if (f?.role === 'caregiver' || f?.role === 'viewer') router.replace('/household')
         else setFamily(f)
       })
       .catch(() => setFamilyError(true))
+      .finally(() => setReady(true))
     // Arriving from ChatGPT or another assistant: pre-fill what the parent was asking for.
     const params = new URLSearchParams(window.location.search)
     const q = params.get('q')
@@ -149,7 +153,7 @@ export default function AgentHome({ near = null, example = null }: {
 
   async function send(text: string) {
     const message = text.trim()
-    if (!message || busy || !family) return
+    if (!message || busy || !ready) return
     setInput('')
     setBusy(true)
     setMessages(prev => [
@@ -159,7 +163,10 @@ export default function AgentHome({ near = null, example = null }: {
     ])
     track('agent_message_sent', { conversation_id: conversationId, first: !conversationId })
     try {
-      await streamChat({ family_id: family.id, conversation_id: conversationId, message }, handleEvent)
+      // The first question starts her family: the assistant plans from it.
+      const mine = await carryPlan(family ?? await loadFamily())
+      setFamily(mine)
+      await streamChat({ family_id: mine.id, conversation_id: conversationId, message }, handleEvent)
     } catch (e) {
       const error = e instanceof ChatRefused && [429, 503].includes(e.status) ? e.message : 'We lost the connection. Try sending that again.'
       updateLast(m => ({ ...m, error, status: undefined }))
@@ -185,7 +192,7 @@ export default function AgentHome({ near = null, example = null }: {
         value={input}
         onChange={setInput}
         onSubmit={() => send(input)}
-        canSend={!!family}
+        canSend={ready}
         busy={busy}
         placeholder="Ask about any camp"
         label="Ask a question about camps"
@@ -233,7 +240,7 @@ export default function AgentHome({ near = null, example = null }: {
               <p>Enter your town to see real camps near you, with dates and prices.</p>
             </div>
             {cameToAsk && <div className="mb-8">{ask}</div>}
-            <FirstPlan near={near} family={family} example={example} onPlan={() => setHasPlan(true)} />
+            <FirstPlan near={near} family={family} ready={ready} example={example} onPlan={() => setHasPlan(true)} />
             {hasPlan && !cameToAsk && (
               <div className="mt-8">
                 {asking ? ask : (
@@ -267,7 +274,7 @@ export default function AgentHome({ near = null, example = null }: {
                   value={input}
                   onChange={setInput}
                   onSubmit={() => send(input)}
-                  canSend={!!family}
+                  canSend={ready}
                   busy={busy}
                   placeholder="Reply"
                   voice

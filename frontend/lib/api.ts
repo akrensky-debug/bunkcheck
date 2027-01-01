@@ -111,7 +111,20 @@ export interface TrustSummary {
   confirmed_by_camp_at?: string | null
 }
 
+/** Where a camp's map is centered. `exact` is false when we only know the town. */
+export interface MapPoint { lat: number; lng: number; exact: boolean }
+export interface CampDistance { from_town: string; miles: number; exact: boolean }
+
+/** Straight line miles from a town to a camp. */
+export async function campDistance(ref: string, town: string): Promise<CampDistance> {
+  const res = await apiFetch(`${API}/api/v1/camps/${encodeURIComponent(ref)}/distance?town=${encodeURIComponent(town)}`)
+  if (!res.ok) throw new Error('We couldn\u2019t work out the distance.')
+  return res.json()
+}
+
 export interface CampDetail extends CampSearchResult {
+  /** Missing from an API older than this page. */
+  map_point?: MapPoint | null
   operator_name: string | null
   website_url: string | null
   registration_url: string | null
