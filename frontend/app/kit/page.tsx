@@ -53,8 +53,8 @@ export default function KitPage() {
       .catch(e => setError(e.message))
   }, [session, router])
 
-  async function save() {
-    if (!family) return
+  async function save(): Promise<boolean> {
+    if (!family) return false
     setStatus('Saving…')
     setError('')
     try {
@@ -63,9 +63,11 @@ export default function KitPage() {
         children: kit.children.filter(c => c.name.trim()),
       })
       setStatus('Saved and encrypted.')
+      return true
     } catch (e) {
       setStatus('')
       setError((e as Error).message)
+      return false
     }
   }
 
@@ -209,7 +211,7 @@ export default function KitPage() {
         {error && <span className="text-small text-error">{error}</span>}
       </div>
 
-      <SharePanel familyId={family.id} kit={kit} shares={shares} onShares={setShares} />
+      <SharePanel familyId={family.id} kit={kit} shares={shares} onShares={setShares} onSave={save} />
 
       <Section title="Your data" divided className="space-y-4">
         {family.role === 'owner' && (
@@ -256,8 +258,9 @@ function ContactList({ label, contacts, onChange }: { label: string; contacts: C
   )
 }
 
-function SharePanel({ familyId, kit, shares, onShares }: {
+function SharePanel({ familyId, kit, shares, onShares, onSave }: {
   familyId: string; kit: InfoKit; shares: ShareSummary[]; onShares: (s: ShareSummary[]) => void
+  onSave: () => Promise<boolean>
 }) {
   const [recipient, setRecipient] = useState('')
   const [kids, setKids] = useState<string[]>([])
@@ -273,6 +276,8 @@ function SharePanel({ familyId, kit, shares, onShares }: {
   async function share(e: React.FormEvent) {
     e.preventDefault()
     setError('')
+    // The camp reads the saved kit, so save what's on the page first.
+    if (!await onSave()) { setError('We couldn\u2019t save your kit, so there\u2019s no link yet. Try again.'); return }
     try {
       const res = await createShare(familyId, {
         recipient, children: kids, household_fields: household, child_fields: kids.length ? childFields : [],
@@ -297,7 +302,7 @@ function SharePanel({ familyId, kit, shares, onShares }: {
     <Section
       title="Share with a camp"
       divided
-      description="Pick the kids and only the fields this camp asks for. They get a private link that expires; you can withdraw it any time and see when it was opened. Save your kit first."
+      description="Pick the kids and only the fields this camp asks for. They get a private link that expires; you can withdraw it any time and see when it was opened. This saves your kit too."
       className="space-y-6"
     >
       <form onSubmit={share} className="space-y-5">
