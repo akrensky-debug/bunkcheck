@@ -1,4 +1,4 @@
-"""The database refuses camp facts that can't be true (migration 0077)."""
+"""The database refuses camp facts that can't be true (migration 0078)."""
 from __future__ import annotations
 
 from datetime import date

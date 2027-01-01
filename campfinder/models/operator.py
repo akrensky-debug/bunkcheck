@@ -23,7 +23,7 @@ class CampSubmissionCreate(BaseModel):
     phone: str | None = Field(default=None, max_length=40)
     contact_name: str | None = Field(default=None, max_length=200)
     contact_role: str | None = Field(default=None, max_length=100)
-    # The same range the database holds camps to (migration 0077).
+    # The same range the database holds camps to (migration 0078).
     age_min: int | None = Field(default=None, ge=0, le=25)
     age_max: int | None = Field(default=None, ge=0, le=25)
     description: str | None = Field(default=None, max_length=5000)
