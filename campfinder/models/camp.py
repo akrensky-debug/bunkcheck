@@ -105,6 +105,8 @@ class CampDetail(BaseModel):
     age_max: int | None = None
     grade_min: int | None = None
     grade_max: int | None = None
+    # Who the camp is for, in its own words: ages, or grades when that's all it gives.
+    ages_label: str | None = None
     description_short: str | None = None
     description_full: str | None = None
     activities: list[str] = Field(default_factory=list)
@@ -185,6 +187,8 @@ class CampSearchResult(BaseModel):
     primary_categories: list[str] = Field(default_factory=list)
     age_min: int | None = None
     age_max: int | None = None
+    # Who the camp is for, in its own words: ages, or grades when that's all it gives.
+    ages_label: str | None = None
     price_per_week: float | None = None
     price_min: float | None = None
     price_max: float | None = None

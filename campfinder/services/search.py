@@ -17,6 +17,7 @@ from campfinder.database import get_supabase
 from campfinder.models.camp import CampSearchResult
 from campfinder.models.search import SearchRequest, SearchResponse
 from campfinder.seed.cities import resolve_location
+from campfinder.services.ages import ages_label, fits_age
 from campfinder.services.camp_types import day_or_overnight, home_every_night, offers
 from campfinder.services.camps import camp_url, listing_fact
 from campfinder.services.geo import geocode_location, miles_to_camp
@@ -92,12 +93,8 @@ async def search_camps(
             continue
 
         # --- Age filter ---
-        if age is not None:
-            mn, mx = camp.get("age_min"), camp.get("age_max")
-            if mn is not None and age < mn:
-                continue
-            if mx is not None and age > mx:
-                continue
+        if not fits_age(camp, age):   # grades stand in when the camp gives no ages
+            continue
 
         # --- Price filter ---
         # Over budget is out. No weekly price posted stays in, ranked after every priced match
@@ -199,6 +196,7 @@ def to_search_result(camp: dict[str, Any]) -> CampSearchResult:
         primary_categories=list(camp.get("primary_categories") or []),
         age_min=camp.get("age_min"),
         age_max=camp.get("age_max"),
+        ages_label=ages_label(camp),
         price_per_week=as_price(camp.get("price_per_week")),
         price_min=as_price(camp.get("price_min")),
         price_max=as_price(camp.get("price_max")),

@@ -14,6 +14,8 @@ export interface CampSearchResult {
   primary_categories: string[]
   age_min: number | null
   age_max: number | null
+  /** Who the camp is for in its own words: "Ages 5 to 12", or "Grades K to 5" when it gives only grades. */
+  ages_label?: string | null
   price_per_week: number | null
   price_min: number | null
   price_max: number | null

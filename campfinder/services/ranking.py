@@ -32,6 +32,7 @@ import math
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
+from campfinder.services.ages import age_range
 from campfinder.services.price import weekly_price
 
 # Categories are matched lowercase; these read wrong that way in a reason line.
@@ -52,7 +53,7 @@ def _weeks_from_dates(start_iso: str, end_iso: str) -> list[date]:
 
 # Every camp field ranking may read. Nothing about payment, billing, plans or inquiries.
 CAMP_FIELDS = frozenset({
-    "age_min", "age_max", "primary_categories", "price_per_week", "price_min", "price_per",
+    "age_min", "age_max", "grade_min", "grade_max", "primary_categories", "price_per_week", "price_min", "price_per",
     "description_short", "description_full", "verification_status", "aca_accredited",
     "last_updated_date",
 })
@@ -83,8 +84,7 @@ def score_camp(
     reasons: list[str] = []
 
     # --- Age fit ---
-    age_min = camp.get("age_min")
-    age_max = camp.get("age_max")
+    age_min, age_max = age_range(camp)
     if age is not None and age_min is not None and age_max is not None:
         if age_min <= age <= age_max:
             score += 0.20

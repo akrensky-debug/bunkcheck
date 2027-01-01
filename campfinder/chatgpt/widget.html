@@ -113,7 +113,8 @@
     const chips = [];
     if (TRUST[c.verification_status]) chips.push(`<span class="chip ok">✓ ${esc(TRUST[c.verification_status])}</span>`);
     else chips.push(`<span class="chip">Not yet verified</span>`);
-    if (c.age_min != null && c.age_max != null) chips.push(`<span class="chip">Ages ${c.age_min}–${c.age_max}</span>`);
+    if (c.ages_label) chips.push(`<span class="chip">${esc(c.ages_label)}</span>`);
+    else if (c.age_min != null && c.age_max != null) chips.push(`<span class="chip">Ages ${c.age_min}–${c.age_max}</span>`);
     // A chip only for a listed yes. null means the listing doesn't say, which is not a no,
     // so the card shows no chip and says nothing either way; the note tells the assistant.
     if (c.extended_care === true) chips.push(`<span class="chip">Extended care</span>`);
