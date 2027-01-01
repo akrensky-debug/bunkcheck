@@ -112,7 +112,7 @@ def create_share(family_id: str, req: ShareCreate) -> tuple[ShareSummary, str]:
     known = {c.name.lower() for c in kit.children}
     missing = [n for n in req.children if n.lower() not in known]
     if missing:
-        raise HTTPException(status_code=422, detail=f"No child named {missing} in the info kit")
+        raise HTTPException(status_code=422, detail=f"{' and '.join(missing)} {'is' if len(missing) == 1 else 'are'}n't in your saved info kit. Save the kit, then share it.")
     token = secrets.token_urlsafe(24)
     now = datetime.now(timezone.utc)
     row = get_supabase().table("kit_shares").insert({

@@ -91,7 +91,7 @@ def render_digest(member: dict[str, Any], tasks: list[dict[str, Any]], day: date
     preheader = (f"{detail}." if detail and len(tasks) == 1
                  else f"First up: {' '.join(x for x in (_when(first), first['title']) if x)}")
     html = layout.wrap(body, preheader=preheader,
-                       why="You get this because you turned on job reminders in your family's plan on Bunkcheck.")
+                       why="You get this because you have a job in your family's plan on Bunkcheck.")
     return Email(to=member["email"], subject=subject, html=html, text=text, from_name=layout.BUNKCHECK)
 
 
@@ -133,7 +133,7 @@ def render_weekly(member: dict[str, Any], week_start: date, tasks: list[dict[str
                f"{'have' if len(unassigned) != 1 else 'has'} nobody yet" if unassigned
                else f"Your week ahead: {len(tasks)} job{'s' if len(tasks) != 1 else ''}")
     email_html = layout.wrap("".join(html), heading=f"Your week, {short}", preheader=(f"{lead}." if unassigned else f"The week of {span}: " + (rows[0] if rows else "nothing assigned yet")),
-                             why="You get this because you get the weekly summary of your family's plan on Bunkcheck.")
+                             why="You get this weekly because you help run your family's plan on Bunkcheck. Stop it on your Household page.")
     return Email(to=member["email"], subject=subject, html=email_html, text="\n".join(text), from_name=layout.BUNKCHECK)
 
 

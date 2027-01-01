@@ -410,6 +410,9 @@ function PeopleSection({ household, familyId, act, onLeft }: {
   const [email, setEmail] = useState('')
   const [role, setRole] = useState<Exclude<Role, 'owner'>>('caregiver')
   const [link, setLink] = useState<{ url: string; emailed: boolean } | null>(null)
+  const [mine, setMine] = useState('')
+  // We never asked the owner's name, so an invite would read "Parent invited you". Ask once, here.
+  const unnamed = household.you?.display_name === 'Parent' ? household.you : null
   const manage = household.can_manage
 
   function rename(m: Member) {
@@ -420,6 +423,7 @@ function PeopleSection({ household, familyId, act, onLeft }: {
   async function invite(e: React.FormEvent) {
     e.preventDefault()
     await act(async () => {
+      if (unnamed) await updateMember(familyId, unnamed.id, { display_name: mine.trim() })
       const res = await inviteMember(familyId, { display_name: name, email, role })
       setLink({ url: res.url, emailed: res.emailed })
       setName('')
@@ -511,6 +515,9 @@ function PeopleSection({ household, familyId, act, onLeft }: {
             <Input required aria-label="Name" placeholder="What you call them, like Grandma" value={name} onChange={e => setName(e.target.value)} />
             <Input required type="email" aria-label="Email" placeholder="Their email" value={email} onChange={e => setEmail(e.target.value)} />
           </div>
+          {unnamed && (
+            <Input required maxLength={60} aria-label="Your name" placeholder="Your name, so they know who it's from" value={mine} onChange={e => setMine(e.target.value)} />
+          )}
           <fieldset>
             <legend className="mb-2 text-small font-semibold text-ink">Role</legend>
             <div className="flex flex-wrap gap-2">
