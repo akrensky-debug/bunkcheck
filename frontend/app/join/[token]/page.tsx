@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import { Button, Container, Heading, Input, Text, TextLink } from '@/components/ui'
-import { sendSignInLink, signOut, supabase, useSession } from '@/lib/auth'
+import { returnProblem, sendSignInLink, signOut, supabase, useSession } from '@/lib/auth'
 import { rememberFamily } from '@/lib/agent'
 import { ROLE_LABELS, acceptInvite, previewInvite, type InvitePreview } from '@/lib/household'
 
@@ -19,6 +19,7 @@ export default function JoinPage() {
   const tried = useRef(false)
 
   useEffect(() => {
+    setError(returnProblem() ?? '')
     previewInvite(token).then(setInvite).catch(e => setError(e.message))
   }, [token])
 

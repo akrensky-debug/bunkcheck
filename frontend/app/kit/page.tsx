@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { signOut, useSession } from '@/lib/auth'
+import { isLeaving, signOutHome, useSession } from '@/lib/auth'
 import { deleteFamily, downloadFamilyData, loadFamily, type Family } from '@/lib/agent'
 import {
   CHILD_LABELS, HOUSEHOLD_LABELS, createShare, getKit, listShares, revokeShare, saveKit,
@@ -32,7 +32,7 @@ export default function KitPage() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    if (session === null) router.replace('/signin')
+    if (session === null && !isLeaving()) router.replace('/signin')
     if (!session) return
     loadFamily()
       .then(async f => {
@@ -95,8 +95,7 @@ export default function KitPage() {
     if (!family) return
     if (!confirm('Delete your family, calendar, conversations, info kit and registration alerts, and close your Bunkcheck account? This cannot be undone.')) return
     await deleteFamily(family.id)
-    await signOut()
-    router.replace('/')
+    await signOutHome()
   }
 
   if (error === 'private') {
@@ -220,7 +219,7 @@ export default function KitPage() {
           </Text>
         )}
         <div className="flex flex-wrap gap-6">
-          <Button variant="quiet" onClick={() => signOut().then(() => router.replace('/'))}>Sign out</Button>
+          <Button variant="quiet" onClick={() => signOutHome()}>Sign out</Button>
           {family.role === 'owner' && (
             <>
               <Button variant="link" onClick={download}>Download my family&rsquo;s data</Button>

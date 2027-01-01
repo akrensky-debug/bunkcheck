@@ -28,6 +28,26 @@ export async function authHeaders(): Promise<Record<string, string>> {
   return data.session ? { Authorization: `Bearer ${data.session.access_token}` } : {}
 }
 
+/** Supabase's errors, in our words. Its own ("For security purposes, you can only request this after
+ *  19 seconds") tell a parent nothing she can use. */
+function linkProblem(error: { code?: string; status?: number }): string {
+  if (error.code === 'over_email_send_rate_limit') return 'We just sent you a link. Check your email, and your spam folder. If it isn\u2019t there, try again in a minute.'
+  if (error.status === 429) return 'That\u2019s a lot of tries in a short time. Wait a few minutes, then try again.'
+  if (error.code === 'email_address_invalid' || error.code === 'validation_failed') return 'That email looks like it\u2019s missing something. Check it and try again.'
+  return 'We couldn\u2019t send the link. Try again in a minute.'
+}
+
+/** A sign-in that failed on the way back (a used or expired link, or a cancelled Google sign-in) comes
+ *  home with the reason in the address. Says it in our words and clears it. Null when there is none. */
+export function returnProblem(): string | null {
+  const back = new URLSearchParams(window.location.hash.slice(1) || window.location.search)
+  if (!back.get('error') && !back.get('error_code')) return null
+  window.history.replaceState(null, '', window.location.pathname)
+  return back.get('error_code') === 'otp_expired'
+    ? 'That sign-in link was already used or has expired. Enter your email and we\u2019ll send a new one.'
+    : 'That didn\u2019t sign you in. Try again, or use your email.'
+}
+
 /** Email sign-in link. Returns an error message, or null on success. */
 export async function sendSignInLink(email: string, returnPath = '/signin'): Promise<string | null> {
   const sb = supabase()
@@ -36,7 +56,7 @@ export async function sendSignInLink(email: string, returnPath = '/signin'): Pro
     email,
     options: { emailRedirectTo: `${window.location.origin}${returnPath}` },
   })
-  return error ? error.message : null
+  return error ? linkProblem(error) : null
 }
 
 /** Continue with Google. Leaves the page for Google and comes back to returnPath signed in.
@@ -78,6 +98,19 @@ export async function googleEnabled(): Promise<boolean> {
 
 export async function signOut() {
   await supabase()?.auth.signOut()
+}
+
+let leaving = false
+
+/** True once a parent chose to sign out, so a private page doesn't send her to sign in again. */
+export function isLeaving() {
+  return leaving
+}
+
+/** Sign out and go to the home page. The full load also clears her family from the page's memory. */
+export async function signOutHome() {
+  leaving = true
+  try { await signOut() } finally { window.location.assign('/') }
 }
 
 /** Current session; undefined while loading. */
