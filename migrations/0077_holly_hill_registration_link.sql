@@ -2,6 +2,9 @@
 -- didn't connect on 31 December 2026; the farm now takes registrations on its own MyRec site. Checked by
 -- a Claude session, approved by Andrew by merging this. It emails no one. Safe to rerun: the link changes
 -- only while the listing still has the old address. Skips the camp if its owner confirmed the listing.
+-- First merged as 0076, the same number as 0076_day_sessions.sql, and applied under that name on
+-- 1 January 2027. Renamed to 0077 so the numbers stay unique. Running it again changes nothing:
+-- the listing no longer has the old link.
 
 DROP TABLE IF EXISTS pg_temp.link_fix;
 CREATE TEMP TABLE link_fix (camp_id uuid, field text, old_url text, new_url text, evidence text) ON COMMIT DROP;
