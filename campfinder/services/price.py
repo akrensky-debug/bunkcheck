@@ -87,7 +87,7 @@ def price_label(camp: dict[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# A camp that takes day and overnight campers: what the day places cost
+# A camp that takes day and overnight campers: what each kind of place costs
 # ---------------------------------------------------------------------------
 
 def day_prices(camp: dict[str, Any], sessions: list[dict[str, Any]]) -> dict[str, Any] | None:
@@ -95,10 +95,22 @@ def day_prices(camp: dict[str, Any], sessions: list[dict[str, Any]]) -> dict[str
     isn't day and overnight, or no day session has a price: then the listing's own price stands.
 
     Per week only when the listing already quotes a week, and then only from one-week sessions."""
+    return _prices_for(camp, sessions, day=True)
+
+
+def overnight_prices(camp: dict[str, Any], sessions: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """The same for sleeping there. A listing's price_per_week is its overnight price already, so it
+    stands; only a range, which starts at the day price, is narrowed to the overnight sessions."""
+    if as_price(camp.get("price_per_week")) is not None:
+        return None
+    return _prices_for(camp, sessions, day=False)
+
+
+def _prices_for(camp: dict[str, Any], sessions: list[dict[str, Any]], *, day: bool) -> dict[str, Any] | None:
     if not day_or_overnight(camp):
         return None
     priced = [(p, session_weeks(_day(s.get("start_date")), _day(s.get("end_date")))) for s in sessions
-              if is_day_session(camp, s) and (p := as_price(s.get("price"))) is not None]
+              if is_day_session(camp, s) is day and (p := as_price(s.get("price"))) is not None]
     if not priced:
         return None
     one_week = [p for p, weeks in priced if weeks == 1]
