@@ -20118,7 +20118,7 @@
     },
     {
       "slug": "ballet-ri-summer-dance-intensive-providence",
-      "name": "Ballet RI Summer Dance Intensive and Intensive Jr.",
+      "name": "Ballet RI Summer Dance Intensive",
       "operator_name": "School of Ballet RI",
       "website_url": "https://balletri.org/sdi/",
       "phone": "(401) 353-1129",
@@ -20135,10 +20135,10 @@
         "ballet",
         "pointe"
       ],
-      "age_min": 8,
+      "age_min": 12,
       "age_max": 22,
-      "description_short": "Weekday ballet training at the Ballet RI studios in Providence, entered by audition. The Intensive is for ages 12 to 22 with at least three years of training, and the Intensive Jr. is for ages 8 to 13 with one to two years.",
-      "price_min": 1500,
+      "description_short": "Weekday ballet training at the Ballet RI studios in Providence, 9 am to 5 pm, for ages 12 to 22 with at least three years of training. Entry is by audition. Dancers can live at home or in dorms at the Rhode Island School of Design. Housing costs extra and its price isn't posted, so ask the school.",
+      "price_min": 2100,
       "price_max": 3105,
       "price_per": "session",
       "refund_policy_summary": "No refund of tuition or housing if a student withdraws before the start without a doctor's note, and none once the program has begun. A medical withdrawal during the program may bring a 50% refund.",
@@ -20157,23 +20157,9 @@
           "end_date": "2027-07-30",
           "price": 2100,
           "availability": "unknown"
-        },
-        {
-          "name": "Summer Dance Intensive Jr., 3 weeks (ages 8 to 13)",
-          "start_date": "2027-07-19",
-          "end_date": "2027-08-06",
-          "price": 1950,
-          "availability": "unknown"
-        },
-        {
-          "name": "Summer Dance Intensive Jr., 2 weeks (ages 8 to 13)",
-          "start_date": "2027-07-19",
-          "end_date": "2027-07-30",
-          "price": 1500,
-          "availability": "unknown"
         }
       ],
-      "notes": "Entry is by audition, in person or by video. Video auditions are taken until June 25, 2027. A $100 registration fee is listed for each program. Dancers in the Intensive can choose optional housing at the Rhode Island School of Design, with breakfast and dinner on campus and a bagged lunch; the housing price is not on the page. There is no housing for the Intensive Jr.",
+      "notes": "Entry is by audition, in person or by video. Video auditions are taken until June 25, 2027. A $100 registration fee is listed. Optional housing at the Rhode Island School of Design comes with breakfast and dinner on campus and a bagged lunch; the housing price is not on the page. The Intensive Jr. has its own listing.",
       "sources": [
         {
           "url": "https://balletri.org/sdi/",
@@ -20198,8 +20184,80 @@
             "refund_policy_summary",
             "sessions"
           ],
-          "note": "Drafted by the listing tool, checked against this page by Claude on 2026-12-30, approved by Andrew Krensky",
-          "checked": "2026-12-30"
+          "note": "Read again by Claude on 2027-01-01, approved by Andrew by merging.",
+          "checked": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "slug": "ballet-ri-summer-dance-intensive-jr-providence",
+      "name": "Ballet RI Summer Dance Intensive Jr.",
+      "operator_name": "School of Ballet RI",
+      "website_url": "https://balletri.org/sdi/",
+      "phone": "(401) 353-1129",
+      "street_address": "825 Hope Street",
+      "city": "Providence",
+      "state": "RI",
+      "zip": "02906",
+      "camp_type": "specialty",
+      "also_type": "day",
+      "primary_categories": [
+        "performing_arts"
+      ],
+      "activities": [
+        "ballet"
+      ],
+      "age_min": 8,
+      "age_max": 13,
+      "description_short": "Weekday ballet training at the Ballet RI studios in Providence, 9 am to 5 pm, for ages 8 to 13 with one to two years of experience. No pointe work is needed. Entry is by audition. There is no housing: dancers go home each night.",
+      "price_min": 1500,
+      "price_max": 1950,
+      "price_per": "session",
+      "refund_policy_summary": "No refund of tuition or housing if a student withdraws before the start without a doctor's note, and none once the program has begun. A medical withdrawal during the program may bring a 50% refund.",
+      "season_year": 2027,
+      "sessions": [
+        {
+          "name": "Summer Dance Intensive Jr., 3 weeks (ages 8 to 13)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-08-06",
+          "price": 1950,
+          "availability": "unknown"
+        },
+        {
+          "name": "Summer Dance Intensive Jr., 2 weeks (ages 8 to 13)",
+          "start_date": "2027-07-19",
+          "end_date": "2027-07-30",
+          "price": 1500,
+          "availability": "unknown"
+        }
+      ],
+      "notes": "Entry is by audition, in person or by video. Video auditions are taken until June 25, 2027. A $100 registration fee is listed. The page says housing is not available for the Intensive Jr. The Intensive for ages 12 to 22 has its own listing.",
+      "sources": [
+        {
+          "url": "https://balletri.org/sdi/",
+          "fields": [
+            "name",
+            "operator_name",
+            "website_url",
+            "phone",
+            "street_address",
+            "city",
+            "state",
+            "zip",
+            "camp_type",
+            "primary_categories",
+            "activities",
+            "age_min",
+            "age_max",
+            "description_short",
+            "price_min",
+            "price_max",
+            "price_per",
+            "refund_policy_summary",
+            "sessions"
+          ],
+          "note": "Read again by Claude on 2027-01-01, approved by Andrew by merging.",
+          "checked": "2027-01-01"
         }
       ]
     },
