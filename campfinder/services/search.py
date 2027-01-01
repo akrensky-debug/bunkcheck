@@ -22,7 +22,7 @@ from campfinder.services.camp_types import day_or_overnight, home_every_night, o
 from campfinder.services.camps import camp_url, listing_fact
 from campfinder.services.geo import geocode_location, miles_to_camp
 from campfinder.services.pages import every_row, rows_for
-from campfinder.services.price import as_price, day_prices, price_label, weekly_price
+from campfinder.services.price import as_price, day_prices, overnight_prices, price_label, weekly_price
 from campfinder.services.ranking import score_camp
 from campfinder.services.season import is_last_season
 
@@ -70,8 +70,9 @@ async def search_camps(
             query = query.eq("aca_accredited", True)
         return query
 
-    # Someone looking for day camp sees, and budgets by, what the day places cost.
-    by_day = camp_type == "day" or (day_only and camp_type != "sleepaway")
+    # Someone looking for day camp sees, and budgets by, what the day places cost; for sleepaway, the overnight ones.
+    prices_for = (overnight_prices if camp_type == "sleepaway"
+                  else day_prices if camp_type == "day" or day_only else None)
 
     def over_budget(camp: dict[str, Any]) -> bool:
         weekly = weekly_price(camp)
@@ -98,8 +99,8 @@ async def search_camps(
         # --- Price filter ---
         # Over budget is out. No weekly price posted stays in, ranked after every priced match
         # and labelled on the card, so a parent never reads it as "under budget".
-        # A camp with day and overnight places waits: its day price comes from its sessions.
-        waits = by_day and day_or_overnight(camp)
+        # A camp with day and overnight places waits: the price asked for comes from its sessions.
+        waits = prices_for and day_or_overnight(camp)
         if not waits and over_budget(camp):
             continue
 
@@ -119,8 +120,8 @@ async def search_camps(
     results: list[dict[str, Any]] = []
     for camp, distance in fits:
         camp_sessions = sorted(sessions.get(str(camp["id"]), []), key=lambda s: str(s["start_date"]))
-        if by_day and day_or_overnight(camp):
-            camp = {**camp, **(day_prices(camp, camp_sessions) or {})}
+        if prices_for and day_or_overnight(camp):
+            camp = {**camp, **(prices_for(camp, camp_sessions) or {})}
             if over_budget(camp):
                 continue
         score, reasons = score_camp(
