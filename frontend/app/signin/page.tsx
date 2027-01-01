@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { APPLE_SIGNIN_ON, googleEnabled, sendSignInLink, signInWithApple, signInWithGoogle, supabase, useSession } from '@/lib/auth'
+import { APPLE_SIGNIN_ON, googleEnabled, returnProblem, sendSignInLink, signInWithApple, signInWithGoogle, supabase, useSession } from '@/lib/auth'
 import { loadFamily } from '@/lib/agent'
 import { carryPlan } from '@/lib/device-plan'
 import { Button, Container, Heading, Input, Text } from '@/components/ui'
@@ -17,6 +17,7 @@ export default function SignInPage() {
   const [google, setGoogle] = useState(false)
 
   useEffect(() => { googleEnabled().then(setGoogle) }, [])
+  useEffect(() => { setError(returnProblem() ?? '') }, [])
 
   async function withProvider(signIn: () => Promise<string | null>) {
     setBusy(true)

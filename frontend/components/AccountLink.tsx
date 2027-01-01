@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { signOut, supabase, useSession } from '@/lib/auth'
+import { signOutHome, supabase, useSession } from '@/lib/auth'
 import { Icon } from '@/components/ui'
 
 const ITEMS = [
@@ -68,7 +68,7 @@ export default function AccountLink() {
         </div>
         <button
           type="button"
-          onClick={() => signOut().then(() => window.location.assign('/'))}
+          onClick={() => signOutHome()}
           className="block w-full border-t border-line px-4 pb-1 pt-2.5 text-left text-small text-muted hover:text-ink transition-colors"
         >
           Sign out
