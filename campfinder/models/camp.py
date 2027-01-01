@@ -63,6 +63,21 @@ class CampLicense(BaseModel):
     expires: date
 
 
+class MapPoint(BaseModel):
+    """Where the camp page's map is centered."""
+
+    lat: float
+    lng: float
+    exact: bool = Field(description="True for the camp's street address. False for its town's center, when the "
+                        "listing has no address we could place: never give that as where the camp is.")
+
+
+class CampDistance(BaseModel):
+    from_town: str = Field(description="The town as we know it: 'Providence, RI'.")
+    miles: float = Field(description="Straight line, not driving.")
+    exact: bool = Field(description="False when the camp is placed at its town's center.")
+
+
 class CampDetail(BaseModel):
     """Full camp record returned by GET /camps/{id or slug}."""
 
@@ -106,6 +121,9 @@ class CampDetail(BaseModel):
     price_per: str | None = None
     fees: list[Fee] = Field(default_factory=list, description="Costs beyond tuition, each with its unit and "
                             "whether every camper pays it. Mention required ones when you give a price.")
+    day_price_label: str | None = Field(default=None, description="At a camp that takes day and overnight campers, what "
+                                        "coming by day costs. price_per_week may be the overnight price: give this one "
+                                        "to a family that wants day camp.")
     price_on_request: bool = Field(default=False, description="True when the camp doesn't post tuition and says "
                                    "families should ask for rates. Say so instead of 'price not posted'.")
     license: CampLicense | None = Field(default=None, description="The camp's current state youth camp license. None "
@@ -142,6 +160,7 @@ class CampDetail(BaseModel):
     sessions: list[SessionSummary] = Field(default_factory=list)
     trust_summary: TrustSummary | None = None
     detail_url: str | None = None
+    map_point: MapPoint | None = None
 
 
 class CampAddress(BaseModel):

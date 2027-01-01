@@ -104,7 +104,7 @@ top space).
 | --- | --- |
 | `Button` | Every button. `primary` (one per view), `secondary`, `ghost`, `link` (inline action), `quiet` (cancel, housekeeping), `danger` (remove, delete). Sizes `sm`/`md`/`lg`. `href` renders a link; `external` opens a new tab. `icon`/`leadingIcon` add an Icon. |
 | `IconButton` | A round button with one icon. `label` is required. |
-| `Icon` | Inline SVG line icons: arrow-right, arrow-left, arrow-up, check, search, x, chevron-*, calendar, user, plus, external, bell, lock, users, board, chat, clock, share, copy, facebook, and the five status shapes (status-needs, status-go, status-caution, status-stop, status-neutral). Stroke is 1.5px to match body text; `Button` raises it to match its semibold label. |
+| `Icon` | Inline SVG line icons: arrow-right, arrow-left, arrow-up, check, search, x, chevron-*, calendar, user, plus, external, bell, lock, users, board, chat, clock, share, copy, facebook, pin, and the five status shapes (status-needs, status-go, status-caution, status-stop, status-neutral). Stroke is 1.5px to match body text; `Button` raises it to match its semibold label. |
 | `Heading` | `display`, `h1`, `h2`, `h3`; `as` overrides the element. |
 | `Text` | `lead`, `body`, `small`, `caption`; tones `ink`, `muted`, `error` (`checked` remains for trust; a status uses `StatusMark`). Capped at 65ch unless `wide`. |
 | `Container` | Page width (`narrow`, `default`, `wide`) and gutters. |

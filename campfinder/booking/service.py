@@ -441,27 +441,27 @@ def checklist(family: dict[str, Any], camp_id: str, session_id: str | None, chil
 
     missing = [f.question for f in form.fields if f.required and f.ready is False]
     kit_ok = kit is not None
-    steps = [
-        ChecklistStep(key="kit", href="/kit",
-                      text=("Info kit has everything this form asks for." if kit_ok and not missing else
-                            f"Fill in your info kit: {', '.join(missing[:4])}{'…' if len(missing) > 4 else ''}." if kit_ok
-                            else "Sign in and fill in your info kit so answers are ready to copy."),
-                      done=kit_ok and not missing),
-        ChecklistStep(key="package", text="Prepare a package of just what this camp asks for, ready to send or copy.",
-                      done=bool(shares) if kit_ok else None),
-        ChecklistStep(key="payment", text="Have a card ready. Many camps take a deposit at registration"
-                      + (f"; this session is ${session['price']:,.0f}." if session and session.get("price") else ".")),
-        ChecklistStep(key="other", text="Forms usually also ask for a signed waiver, a photo release and how you heard "
-                      "about the camp. Those are yours to answer on the camp's site."),
-        ChecklistStep(key="register", text="Register on the camp's site at opening time.",
-                      href=camp.get("registration_url"),
-                      done=reg_row["status"] in ("registered", "waitlisted") if reg_row else False),
-        ChecklistStep(key="record", text="Come back and mark it registered, waitlisted or paid, so your calendar and "
-                      "reminders update.", done=(reg_row or {}).get("payment_status") == "paid"),
-    ]
+    # Only what a parent can do here. What the form asks is the page's own list, and registering is its button.
+    steps = []
+    if kit_ok:
+        steps += [
+            ChecklistStep(key="kit", href="/kit", done=not missing,
+                          text=("Info kit has everything this form asks for." if not missing else
+                                f"Fill in your info kit: {', '.join(missing[:4])}{'…' if len(missing) > 4 else ''}.")),
+            ChecklistStep(key="package", text="Prepare a package of just what this camp asks for, ready to send or copy.",
+                          done=bool(shares)),
+        ]
+    steps.append(ChecklistStep(key="payment", text="Have a card ready. Many camps take a deposit at registration"
+                               + (f"; this session is ${session['price']:,.0f}." if session and session.get("price") else ".")))
+    if reg_row:
+        steps.append(ChecklistStep(key="record", text="After you register, mark it here so your calendar and reminders update.",
+                                   done=reg_row["status"] in ("registered", "waitlisted")))
+    window = camp_window(camp_id, str(session_id) if session_id else None)
+    camp_page = (window or {}).get("source_url") if (window or {}).get("verified") else None
     return RegisterChecklist(
         camp_id=camp_id, camp_name=camp["name"], session_id=session_id, session_name=(session or {}).get("name"),
-        registration_url=camp.get("registration_url"), opens_at=opens_at, opens_at_source=source, closes_at=closes_at,
+        registration_url=camp.get("registration_url"), camp_page=camp_page or camp.get("website_url"),
+        opens_at=opens_at, opens_at_source=source, closes_at=closes_at,
         price=float(session["price"]) if session and session.get("price") else None,
         availability=(session or {}).get("availability"), refund_policy=camp.get("refund_policy_summary"),
         form=form, kit_available=kit_ok, shares=shares, steps=steps,

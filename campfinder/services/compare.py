@@ -9,7 +9,7 @@ from campfinder.models.compare import CampComparison, CompareRequest, CompareRes
 from campfinder.services.camps import listing_fact
 from campfinder.services.differences import generate_differences
 from campfinder.services.errors import NotFound
-from campfinder.services.geo import geocode_location, haversine_miles
+from campfinder.services.geo import geocode_location, miles_to_camp
 from campfinder.services.season import is_last_season, planning_year
 
 
@@ -43,9 +43,8 @@ def compare_camps(req: CompareRequest) -> CompareResponse:
 
         distance = None
         if ref_coords:
-            coords = geocode_location(f"{camp['city']}, {camp['state']}")
-            if coords:
-                distance = round(haversine_miles(ref_coords[0], ref_coords[1], coords[0], coords[1]), 2)
+            miles = miles_to_camp(ref_coords[0], ref_coords[1], camp)
+            distance = round(miles, 2) if miles is not None else None
 
         comparisons.append(CampComparison(
             camp_id=camp["id"],

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { nearestPlace, placeSuggestions, searchCamps, type CampSearchResult } from '@/lib/api'
 import { Events } from '@/lib/analytics'
+import { rememberTown } from '@/lib/town'
 import CampCard from '@/components/CampCard'
 import { Button, ChoiceChip, Container, EmptyState, List, SearchBar, SearchField, Skeleton, Text, TextLink } from '@/components/ui'
 
@@ -58,7 +59,7 @@ function SearchResults() {
         setResults(data.results)
         setPlace(data.location)
         setPlaceFound(data.location_found !== false)
-        if (data.location_found !== false) setLoc(data.location)
+        if (data.location_found !== false) { setLoc(data.location); rememberTown(data.location) }
         Events.resultsViewed({ count: data.total, location })
       })
       .catch(() => setError('Search failed. Please try again.'))

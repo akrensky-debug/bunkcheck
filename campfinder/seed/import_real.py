@@ -48,6 +48,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from campfinder.seed import geocode
 from campfinder.seed.cities import geocode_city
 
 DATA_DIR = Path(__file__).resolve().parents[2] / "data" / "camps"
@@ -238,6 +239,7 @@ def validate(records: list[tuple[str, dict[str, Any]]]) -> list[str]:
 
 def build_rows(records: list[tuple[str, dict[str, Any]]]) -> tuple[list[dict], list[dict], list[dict]]:
     camps, sessions, sources = [], [], []
+    places = geocode.load()
     for metro, c in records:
         cid = camp_id(c["slug"])
         lat, lng = geocode_city(c["city"], c["state"])
@@ -247,6 +249,7 @@ def build_rows(records: list[tuple[str, dict[str, Any]]]) -> tuple[list[dict], l
             "slug": c["slug"],
             "region": c.get("region") or metro,
             "location": f"SRID=4326;POINT({lng} {lat})",
+            **dict(zip(("lat", "lng"), geocode.place(c, places))),   # the street address; None without one
             "is_day_camp": "day" in (c["camp_type"], c.get("also_type")),
             "is_sleepaway": "sleepaway" in (c["camp_type"], c.get("also_type")),
             "is_specialty": c["camp_type"] == "specialty",

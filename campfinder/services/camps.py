@@ -9,12 +9,17 @@ from uuid import UUID
 from campfinder.config import get_settings
 from campfinder.database import get_supabase
 from campfinder.models.camp import (
+    CampDistance,
+    MapPoint,
     AccreditationSummary,
     CampDetail,
     SessionSummary,
     TrustSummary,
 )
+from campfinder.seed.cities import resolve_location
 from campfinder.services.errors import NotFound
+from campfinder.services.geo import camp_point, miles_to_camp
+from campfinder.services.price import day_prices, price_label
 from campfinder.services.season import is_last_season, season_note
 
 TRUST_IMPORTANT_FIELDS = [
@@ -93,6 +98,23 @@ def find_camp_row(ref: UUID | str) -> dict[str, Any]:
     return rows[0]
 
 
+def map_point(camp: dict[str, Any]) -> MapPoint | None:
+    point = camp_point(camp)
+    return MapPoint(lat=point[0], lng=point[1], exact=point[2]) if point else None
+
+
+def distance_to_camp(ref: UUID | str, town: str) -> CampDistance:
+    """How far a camp is from a town, for the top of its page. NotFound if we don't know either."""
+    place = resolve_location(town)
+    if not place:
+        raise NotFound(f"We don't know {town!r} yet")
+    camp = find_camp_row(ref)
+    miles, point = miles_to_camp(*place[1], camp), camp_point(camp)
+    if miles is None or point is None:
+        raise NotFound("We can't place this camp on the map yet")
+    return CampDistance(from_town=place[0], miles=round(miles, 2), exact=point[2])
+
+
 def get_camp_detail(ref: UUID | str) -> CampDetail:
     """The full camp record with sessions and trust summary, by id or slug.
     NotFound if missing or taken down."""
@@ -120,6 +142,8 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         )
         for s in sessions
     ]
+
+    by_day = day_prices(camp, sessions)
 
     return CampDetail(
         id=camp["id"],
@@ -160,6 +184,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         price_max=float(camp["price_max"]) if camp.get("price_max") else None,
         price_per_week=float(camp["price_per_week"]) if camp.get("price_per_week") else None,
         price_per=camp.get("price_per"),
+        day_price_label=price_label({**camp, **by_day}) if by_day else None,
         fees=camp.get("fees") or [],
         price_on_request=camp.get("price_on_request") is True,
         license=current_license(camp),
@@ -192,6 +217,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         sessions=session_summaries,
         trust_summary=trust,
         detail_url=camp_url(camp),
+        map_point=map_point(camp),
     )
 
 

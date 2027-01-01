@@ -129,6 +129,19 @@ def test_checklist_for_guest_has_no_kit(client: TestClient, db: FakeSupabase) ->
     guest = client.post("/api/v1/families").json()
     c = client.get(f"/api/v1/families/{guest['id']}/register-checklist", params={"camp_id": CAMP}).json()
     assert c["kit_available"] is False and all(f["ready"] is None for f in c["form"]["fields"])
+    assert [s["key"] for s in c["steps"]] == ["payment"]       # nothing to do in a kit she doesn't have
+
+
+def test_checklist_links_the_page_the_date_came_from(client: TestClient, db: FakeSupabase) -> None:
+    """Many camps have no registration link, but we know the page we read the date on."""
+    window(db, 2)
+    row = db.tables["registration_windows"][0]
+    row.update({"source_url": "https://riverside.example/summer", "verified": True})
+    guest = client.post("/api/v1/families").json()
+    url = f"/api/v1/families/{guest['id']}/register-checklist"
+    assert client.get(url, params={"camp_id": CAMP}).json()["camp_page"] == "https://riverside.example/summer"
+    row["verified"] = False        # an unchecked date's page isn't offered as the camp's
+    assert client.get(url, params={"camp_id": CAMP}).json()["camp_page"] != "https://riverside.example/summer"
 
 
 def test_camp_form_mapping_is_used(client: TestClient, db: FakeSupabase, family: dict[str, Any]) -> None:

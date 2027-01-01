@@ -1,7 +1,7 @@
 """Remove guest families nobody is using.
 
-Every visit to an app page creates a guest family, a row anyone holding its id can use
-(campfinder/auth.py). Search engines, link previews and people who look once and leave create
+Opening the planner, the household page or the assistant creates a guest family, a row anyone
+holding its id can use (campfinder/auth.py). Search engines, link previews and people who look once and leave create
 them too, so they pile up. Decided by Andrew on 27 November 2026:
 
     nothing in it                   deleted 24 hours after it was created
