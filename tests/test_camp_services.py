@@ -55,6 +55,15 @@ def test_detail(listed) -> None:
             camps.get_camp_detail(missing)
 
 
+def test_a_camp_takes_questions_only_with_a_confirmed_contact(listed) -> None:
+    """The page shows the question form on this flag: without it a parent typed a question and was refused."""
+    assert camps.get_camp_detail(OPEN).takes_questions is False
+    row = listed.table("camp_contacts").insert({"camp_id": OPEN, "email": "dana@camp.example", "verified_at": None}).execute().data[0]
+    assert camps.get_camp_detail(OPEN).takes_questions is False
+    listed.table("camp_contacts").update({"verified_at": "2026-12-01T00:00:00+00:00"}).eq("id", row["id"]).execute()
+    assert camps.get_camp_detail(OPEN).takes_questions is True
+
+
 def test_compare_leaves_out_taken_down_camps(listed) -> None:
     with pytest.raises(NotFound, match=CLOSED):
         compare.compare_camps(CompareRequest(camp_ids=[OPEN, CLOSED]))
