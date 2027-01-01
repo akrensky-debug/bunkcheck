@@ -7,7 +7,7 @@ from uuid import UUID
 
 from typing import Annotated
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class CampSubmissionCreate(BaseModel):
@@ -23,11 +23,18 @@ class CampSubmissionCreate(BaseModel):
     phone: str | None = Field(default=None, max_length=40)
     contact_name: str | None = Field(default=None, max_length=200)
     contact_role: str | None = Field(default=None, max_length=100)
-    age_min: int | None = None
-    age_max: int | None = None
+    # The same range the database holds camps to (migration 0078).
+    age_min: int | None = Field(default=None, ge=0, le=25)
+    age_max: int | None = Field(default=None, ge=0, le=25)
     description: str | None = Field(default=None, max_length=5000)
     primary_categories: list[Annotated[str, Field(max_length=50)]] | None = Field(default=None, max_length=20)
     notes: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode="after")
+    def _ages_in_order(self) -> "CampSubmissionCreate":
+        if self.age_min is not None and self.age_max is not None and self.age_min > self.age_max:
+            raise ValueError("The youngest age is above the oldest")
+        return self
 
 
 class CampSubmissionResponse(BaseModel):
