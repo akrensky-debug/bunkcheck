@@ -86,3 +86,32 @@ def test_the_dataset_no_longer_has_the_broken_links() -> None:
     for slug, record in _records().items():
         for field, url in OLD[slug].items():
             assert record[field] != url, slug
+
+
+HOLLY_HILL = "holly-hill-farm-summer-programs-cohasset"
+HOLLY_HILL_OLD = "https://hollyhillfarmprogramregistration.org"
+HOLLY_HILL_MIGRATION = next((Path(__file__).resolve().parents[1] / "migrations").glob("*_holly_hill_registration_link.sql"))
+
+
+async def test_holly_hill_gets_the_farms_own_registration_site_once(migrated: asyncpg.Connection) -> None:
+    tx = migrated.transaction()
+    await tx.start()
+    try:
+        records = [r for r in import_real.load_dataset(import_real.DATA_DIR) if r[1]["slug"] == HOLLY_HILL]
+        for statement in import_real.to_sql(*import_real.build_rows(records)):
+            await migrated.execute(statement)
+        cid = import_real.camp_id(HOLLY_HILL)
+        await migrated.execute("UPDATE camps SET registration_url = $1 WHERE id = $2", HOLLY_HILL_OLD, cid)
+        await migrated.execute("DELETE FROM listing_changes WHERE camp_id = $1", cid)
+        for _ in range(2):
+            await migrated.execute(HOLLY_HILL_MIGRATION.read_text())
+
+        new = records[0][1]["registration_url"]
+        assert new != HOLLY_HILL_OLD and "myrec.com" in new
+        assert await migrated.fetchval("SELECT registration_url FROM camps WHERE id = $1", cid) == new
+        assert await migrated.fetchval("SELECT source_url FROM field_sources WHERE camp_id = $1 "
+                                       "AND field_name = 'registration_url'", cid) == new
+        logged = await migrated.fetch("SELECT field_name, old_value #>> '{}' AS old FROM listing_changes WHERE camp_id = $1", cid)
+        assert [(r["field_name"], r["old"]) for r in logged] == [("registration_url", HOLLY_HILL_OLD)]
+    finally:
+        await tx.rollback()
