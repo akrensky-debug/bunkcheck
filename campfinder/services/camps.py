@@ -144,8 +144,10 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
     ]
 
     by_day = day_prices(camp, sessions)
+    contacts = client.table("camp_contacts").select("verified_at").eq("camp_id", cid).execute().data or []
 
     return CampDetail(
+        takes_questions=any(c.get("verified_at") for c in contacts),
         id=camp["id"],
         slug=camp.get("slug"),
         name=camp["name"],

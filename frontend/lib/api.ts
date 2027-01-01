@@ -125,6 +125,8 @@ export async function campDistance(ref: string, town: string): Promise<CampDista
 export interface CampDetail extends CampSearchResult {
   /** Missing from an API older than this page. */
   map_point?: MapPoint | null
+  /** The camp has a confirmed contact, so a question sent through us reaches someone. */
+  takes_questions?: boolean
   operator_name: string | null
   website_url: string | null
   registration_url: string | null

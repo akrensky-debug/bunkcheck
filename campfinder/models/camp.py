@@ -161,6 +161,8 @@ class CampDetail(BaseModel):
     trust_summary: TrustSummary | None = None
     detail_url: str | None = None
     map_point: MapPoint | None = None
+    takes_questions: bool = Field(default=False, description="The camp has a confirmed contact, so a question sent "
+                                  "through Bunkcheck reaches someone. When false, use the camp's own contact details.")
 
 
 class CampAddress(BaseModel):

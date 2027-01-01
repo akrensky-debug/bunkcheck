@@ -8,6 +8,7 @@ import TrustBadge from '@/components/TrustBadge'
 import RegistrationAlert from '@/components/booking/RegistrationAlert'
 import HeartButton from '@/components/HeartButton'
 import AskCamp from '@/components/inquiries/AskCamp'
+import AskDirectly from '@/components/inquiries/AskDirectly'
 import CheckFacts from '@/components/camp/CheckFacts'
 import CampPlace from '@/components/camp/CampPlace'
 import ShareWeek from '@/components/camp/ShareWeek'
@@ -282,7 +283,9 @@ export default function CampPage({ id, initial, week = null }: {
 
           {/* id: the registration calendar links "Tell me when it's posted" here. */}
           <div id="registration" className="scroll-mt-24"><RegistrationAlert campId={camp.id} /></div>
-          <AskCamp campId={camp.id} campName={camp.name} />
+          {camp.takes_questions
+            ? <AskCamp campId={camp.id} campName={camp.name} />
+            : <AskDirectly camp={camp} />}
         </div>
 
         {/* Side column */}
