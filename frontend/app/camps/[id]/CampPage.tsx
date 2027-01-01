@@ -135,6 +135,7 @@ export default function CampPage({ id, initial, week = null }: {
     ? `${both.replace('/week', ' a week')} by day, $${weekly.toLocaleString('en-US')} a week overnight`
     : `$${weekly} a week`
   const oldPrice = !!(camp.last_season && camp.season_year && camp.price_per_week)
+  const ages = camp.ages_label ?? (camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null)
   const now = new Date()
   const planYear = now.getMonth() < 6 ? now.getFullYear() : now.getFullYear() + 1
   const sharedPrice = shared(sessions.map(s => (s.price ? Math.round(s.price) : null)))
@@ -163,7 +164,7 @@ export default function CampPage({ id, initial, week = null }: {
               come last, so ages, price and extended care can't wait there. */}
           {/* Last season's price is a placeholder: it stays out of this bold line and sits under it, muted. */}
           <p className={cx('text-body font-semibold text-ink', oldPrice ? 'mb-1' : 'mb-4')}>{[
-            camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null,
+            ages,
             camp.price_per_week && !oldPrice ? price : null,
             camp.extended_care === true ? 'Extended care' : null,
           ].filter(Boolean).join(' \u00b7 ')}</p>

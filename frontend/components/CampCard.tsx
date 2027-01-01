@@ -22,7 +22,7 @@ export function campTypeParts(camp: { camp_type: string; is_day_camp?: boolean; 
 
 /** One camp as a row in a List: name and price, a meta line, description, why it matched, trust. */
 export default function CampCard({ camp }: Props) {
-  const ages = camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null
+  const ages = camp.ages_label ?? (camp.age_min != null && camp.age_max != null ? `Ages ${camp.age_min} to ${camp.age_max}` : null)
   const place = [camp.city && `${camp.city}, ${camp.state}`, miles(camp.distance_miles)]
     .filter(Boolean).join(' · ')
   const interests = camp.primary_categories?.slice(0, 2).map(categoryLabel).join(', ')

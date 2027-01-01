@@ -12,6 +12,7 @@ from typing import Any
 from campfinder.database import get_supabase
 from campfinder.models.first_look import FirstLook, LookCamp, LookKid, LookRequest, LookWeek
 from campfinder.seed.cities import resolve_location
+from campfinder.services.ages import fits_age
 from campfinder.services.camp_types import is_day_session
 from campfinder.services.price import price_label, session_price, session_price_label
 from campfinder.services.search import search_camps
@@ -50,8 +51,7 @@ def _runs(camp: dict[str, Any], monday: date) -> dict[str, Any] | None:
 
 
 def _fits(camp: dict[str, Any], age: int | None) -> bool:
-    low, high = camp.get("age_min"), camp.get("age_max")
-    return age is None or ((low is None or age >= low) and (high is None or age <= high))
+    return fits_age(camp, age)
 
 
 def _camp(camp: dict[str, Any], session: dict[str, Any]) -> LookCamp:

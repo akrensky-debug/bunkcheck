@@ -17,6 +17,7 @@ from campfinder.models.camp import (
     TrustSummary,
 )
 from campfinder.seed.cities import resolve_location
+from campfinder.services.ages import ages_label
 from campfinder.services.errors import NotFound
 from campfinder.services.geo import camp_point, miles_to_camp
 from campfinder.services.price import day_prices, price_label
@@ -170,6 +171,7 @@ def get_camp_detail(ref: UUID | str) -> CampDetail:
         age_max=camp.get("age_max"),
         grade_min=camp.get("grade_min"),
         grade_max=camp.get("grade_max"),
+        ages_label=ages_label(camp),
         description_short=camp.get("description_short"),
         description_full=camp.get("description_full"),
         activities=list(camp.get("activities") or []),
